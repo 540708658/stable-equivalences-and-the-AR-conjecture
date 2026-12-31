@@ -17,7 +17,7 @@ The stable equivalence need not be $k$-linear. More generally, it suffices to as
 **Manuscript [1]**  
 *The Auslander–Reiten conjecture for stable equivalences of tame algebras*
 
-[PDF](pdf/1%20-%20The%20Auslander–Reiten%20conjecture%20for%20stable%20equivalences%20of%20tame%20algebras.pdf) · [LaTeX source](tex/1-Tame-AR.tex) · [Research notes](research-notes/index/Tame.md)
+[PDF](pdf/1%20-%20The%20Auslander–Reiten%20conjecture%20for%20stable%20equivalences%20of%20tame%20algebras.pdf) · [LaTeX source](tex/1%20-%20The%20Auslander–Reiten%20conjecture%20for%20stable%20equivalences%20of%20tame%20algebras.tex) · [Research notes](research-notes/index/Tame.md)
 
 ### 2. A structure theorem for stable equivalences of tame algebras
 
@@ -38,7 +38,7 @@ In general, the composite of the stable equivalences in such a sequence need not
 **Manuscript [2]**  
 *Stable equivalences of Morita type and proper corners* — *Matching simple modules for tame algebras*
 
-[PDF](pdf/2%20-%20Stable%20equivalences%20of%20Morita%20type%20and%20proper%20corners%20-%20Matching%20simple%20modules%20for%20tame%20algebras.pdf) · [LaTeX source](tex/2-Morita-type-and-proper-corners.tex) · [Research notes](research-notes/index/Connectivity.md)
+[PDF](pdf/2%20-%20Stable%20equivalences%20of%20Morita%20type%20and%20proper%20corners%20-%20Matching%20simple%20modules%20for%20tame%20algebras.pdf) · [LaTeX source](tex/2%20-%20Stable%20equivalences%20of%20Morita%20type%20and%20proper%20corners%20-%20Matching%20simple%20modules%20for%20tame%20algebras.tex) · [Research notes](research-notes/index/Connectivity.md)
 
 ## Status of the proofs
 

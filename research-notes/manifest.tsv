@@ -1,14 +1,14 @@
 path	bytes	sha256	version	source_kind	source	source_sha256	notes
-Computations.md	2800	d629a5004a3cd53ac016de90018ac108f6a356e44eca69b01a661517f9fa4300	new	new guide or index			
+Computations.md	2901	e64d4b365d64096b0b9ae6986bad82eba5e2b69b8c35099b8d1418e7bef0d90f	new	new guide or index			
 Earlier-work.md	3549	95634bc89c06e820d2fdc7a1901f2e5f8afe75fb85e129ea8e46250080e8741a	new	new guide or index			
-Manuscripts.md	9214	03bf45694598dd3a9af2ab07543d98625e4e2d5603b116149e6adc0586f11cf6	new	new guide or index			
-README.md	5458	8721ed28b77816df94981107783ac90c5800bf28f7e398151087811e51f0d9c5	new	new guide or index			
+Manuscripts.md	9808	b789348e28f9ef3dbbdee94fa6aed1acbaf3778add05210ac07434422c639de2	new	new guide or index			
+README.md	5648	034b7d1a24033640134564b7aab41ce2a749c513035c58548d86d9db3477dde9	new	new guide or index			
 Sources.md	8578	b59b2f5f6f6ca7424a1852ad43d86bcf85c18e2815d916553dfba1cf629922e3	new	new guide or index			
 checks/check_tubular.txt	410	feec6c6736b13ef79bbde59495311dbde11a2e5daf6591cdd3bddd9608d3dd99	new	new program output			
 checks/check_tubular_trace.txt	1698	2185f761b731662e31e33a6274d5dfe4030f9050f847132bab0ea4789527fb5a	new	new program output			
 index/Background.md	9676	c6b1e0eb554e910fb16e5b22994e8274060c80a2ea0e76446049fdd555cb9e8f	new	new guide or index			
-index/Connectivity.md	82127	f7e0abde9c623a3cd7874806c0eba80c1b28f41ecb0f8c8858b57759ecd9038a	new	new guide or index			
-index/E-labels.md	67186	4eb830f550c7048ac5249955e5f276412a72db5d91bf3be0badfe7dedd5c0679	new	new guide or index			
+index/Connectivity.md	136768	7ce79a6ce4e908b89d4689b20ca1fca08b9346f662320509c2257473ac5ee5ef	new	new guide or index			
+index/E-labels.md	134580	21ac2e948634a0c7e46608d2a05da634226120d1e33de1bb12591b61e39ff45b	new	new guide or index			
 index/Further-sources.md	25304	b53d03d80cb04039be6137e948a5632c63de568f8af87748285075f37d456b94	new	new guide or index			
 index/Monomial-support.md	20435	a777cd3c6e1c3e16f3993b99647d816fd6f81e941d5336b806340939187674a3	new	new guide or index			
 index/Tame.md	38096	4c6a5ba9bccad3647cae0b3039d50e160100c507d25db37bd08f63ddda45308e	new	new guide or index			
@@ -1957,7 +1957,7 @@ records/资料/Tame-AR-连通性-20261229/check_two_directions.py	3559	e28e1e9e2
 records/资料/Tame-AR-连通性-20261229/暂停交接-20261230-连通性.md	814	e242153cdf3efa6e8b58c8d25519e5f8cb8bde387220dc3d2abc0e2dc0a04eb4	adapted	earlier original	Tame-AR-Final/资料/Tame-AR-连通性-20261229/暂停交接-20261230-连通性.md	cb4cc8b539046f823ddd63055ed59b76bd7313a42a1ef76a7d79f0ce79062680	Internal instructions or research plans omitted
 records/资料/Tame-AR-连通性-20261229/暂停交接-20261231-连通性-第二次.md	1231	8dd1d4c6e15fad98358bb976531907a2a09a6089227032273df7196a62cfe8d4	adapted	earlier reading copy	Tame-AR-Final/资料/Tame-AR-连通性-20261229/暂停交接-20261231-连通性-第二次.md	cd38684a0dc2ef27b006277af5331a63b5617884ec59b24fd89c811cd13005ab	Internal instructions or research plans omitted
 records/资料/Tame-AR-连通性-20261229/连通性证明索引.md	50388	0c8254347318e94f74054373fb50a7373fbfcbd6aaa9a0a32a194efe77d6899f	unchanged	earlier original	Tame-AR-Final/资料/Tame-AR-连通性-20261229/连通性证明索引.md	0c8254347318e94f74054373fb50a7373fbfcbd6aaa9a0a32a194efe77d6899f	
-records/资料/Tame-Structure-Review-20261231/复核与修订记录.md	20375	692ed081b536ceb8750afa0af5350f409d592cc251b07ac015544c841a893960	adapted	earlier original	Tame-AR-Final/资料/Tame-Structure-Review-20261231/复核与修订记录.md	9216823e9004ce9a2f228cf1f0144132b68e4d7893e8639c4e9d3531eaf41de3	links
+records/资料/Tame-Structure-Review-20261231/复核与修订记录.md	20476	5caec39cc1dc6783e7a018e343bc8fa95e2b3192823b02a7b1c4ebf37773c9e6	adapted	earlier original	Tame-AR-Final/资料/Tame-Structure-Review-20261231/复核与修订记录.md	9216823e9004ce9a2f228cf1f0144132b68e4d7893e8639c4e9d3531eaf41de3	links
 records/资料/Wild-AR-20261229/01-相对正交滤过族逐个删去投射内射项与自入射角.md	9719	0295569faae65472fb5866b26cdefe43725bb025b0a35dc0d3e616d8dc5419c3	unchanged	project file	Wild-AR-20261229/01-相对正交滤过族逐个删去投射内射项与自入射角.md	0295569faae65472fb5866b26cdefe43725bb025b0a35dc0d3e616d8dc5419c3	
 records/资料/Wild-AR-20261229/02-加一个顶点后所有模的合冲增长和稳定正交的位置限制.md	9142	8d8017c92771ac9b7d7cfc8066b2f095ddf548eaebb2cd900e28a7937a99df03	unchanged	project file	Wild-AR-20261229/02-加一个顶点后所有模的合冲增长和稳定正交的位置限制.md	8d8017c92771ac9b7d7cfc8066b2f095ddf548eaebb2cd900e28a7937a99df03	
 records/资料/Wild-AR-20261229/03-在一个无周期稳定AR分支同时指定多组全部直接前驱.md	10064	07dbe63638e69ae4fa44a5945e5e56b9dae1499042af3a75b89ca7f7e2095a71	unchanged	project file	Wild-AR-20261229/03-在一个无周期稳定AR分支同时指定多组全部直接前驱.md	07dbe63638e69ae4fa44a5945e5e56b9dae1499042af3a75b89ca7f7e2095a71	

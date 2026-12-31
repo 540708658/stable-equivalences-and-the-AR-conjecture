@@ -18,7 +18,7 @@ On the evening of 29 December, I discussed this possibility with Codex. Codex su
 
 I therefore asked Codex to investigate this connectivity problem for tame algebras without relying on the equality of the numbers of nonprojective simple modules obtained in the earlier proof.
 
-At the same time, I asked Codex to explore the stable Auslander–Reiten conjecture for wild algebras. For basic self-injective algebras $A$ without semisimple direct summands, we obtained a [counting argument](research-notes/topics/monomial-socle.md) for the conjecture whenever $A/\operatorname{soc} A$ is monomial, regardless of the representation type of $A$.
+At the same time, I asked Codex to explore the stable Auslander–Reiten conjecture for wild algebras. For basic self-injective algebras $A$ without semisimple direct summands, we obtained a [counting argument](research-notes/topics/monomial-socle.md) for the conjecture whenever the quotient of $A$ by its socle is a monomial algebra, regardless of the representation type of $A$.
 
 Codex produced more material than I could handle, but I tried to follow its progress. I gradually realized that the connectivity problem was of considerable interest in its own right and therefore encouraged Codex to concentrate on this problem and the structure of the intermediate stable equivalences.
 

@@ -1,6 +1,6 @@
 # Checking the finite calculation of mouth intersections
 
-[Research notes](README.md) · [Manuscripts](Manuscripts.md) · [Calculation in manuscript 2](../tex/2-Morita-type-and-proper-corners.tex#L11450) · [N82](records/资料/Tame-AR-连通性-20261229/82-非标量斜率作用下的管口匹配.md) · [N266](records/资料/Tame-AR-连通性-20261229/266-管状型的迹与管口交集复核.md)
+[Research notes](README.md) · [Manuscripts](Manuscripts.md) · [Calculation in manuscript 2](../tex/2%20-%20Stable%20equivalences%20of%20Morita%20type%20and%20proper%20corners%20-%20Matching%20simple%20modules%20for%20tame%20algebras.tex#L11450) · [N82](records/资料/Tame-AR-连通性-20261229/82-非标量斜率作用下的管口匹配.md) · [N266](records/资料/Tame-AR-连通性-20261229/266-管状型的迹与管口交集复核.md)
 
 Both programs were run with Python 3.14.4 and the standard library when these notes were collected. They require no input files. From the directory containing this page, run
 
