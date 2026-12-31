@@ -29,11 +29,15 @@ In particular, we obtain the following characterization.
 
 1. $A$ and $B$ are stably equivalent of Morita type.
 2. $A$ and $B$ can be connected by a finite sequence of stable equivalences of Morita type, each sending at least one nonprojective simple module to a simple module.
-3. One can pass from $A$ to $B$ by a finite sequence of explicit constructions involving stable self-equivalences of Morita type of proper corners.
+3. One can pass from $A$ to $B$ by a finite sequence of explicit constructions involving stable self-equivalences of Morita type of proper corners, which we call *proper corner steps*.
 
 For arbitrary additive stable equivalences, it suffices to allow at most one additional stable equivalence inducing a bijection between the isomorphism classes of nonprojective simple modules.
 
-In general, the composite of the stable equivalences in such a sequence need not be naturally isomorphic to a prescribed stable equivalence between $A$ and $B$.
+Suppose that a given stable equivalence $F$ from $A$ to $B$ sends at least one nonprojective simple module to a simple module. Then the sequence of proper corner steps, together with the additional stable equivalence if necessary, can be chosen so that its composite is naturally isomorphic to $F$. Moreover, every nonprojective simple module sent to a simple module by $F$ remains simple at each intermediate stage.
+
+If $F$ is of Morita type, no additional stable equivalence is needed. More precisely, given any minimal bimodule $M$ inducing $F$, the steps can be chosen so that the tensor product of the corresponding bimodules is isomorphic to $M\oplus P$, where $P$ is a projective $A$-$B$-bimodule.
+
+Without the assumption that $F$ sends at least one nonprojective simple module to a simple module, such a factorization of $F$ need not exist.
 
 **Manuscript [2]**  
 *Stable equivalences of Morita type and proper corners* — *Matching simple modules for tame algebras*
