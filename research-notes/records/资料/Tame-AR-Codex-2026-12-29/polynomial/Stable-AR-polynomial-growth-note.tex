@@ -1,0 +1,346 @@
+% Single-file note. Compile twice with pdfLaTeX.
+\documentclass[10pt,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[paperwidth=155mm,paperheight=235mm,
+  left=16.65mm,right=16.65mm,top=20.3mm,bottom=19.5mm,
+  headheight=11pt,headsep=11.5pt]{geometry}
+\usepackage{microtype,fancyhdr,xcolor,needspace}
+\definecolor{navy}{RGB}{0,0,125}
+\newcommand{\term}[1]{\textcolor{navy}{\emph{#1}}}
+\definecolor{citeblue}{RGB}{0,0,185}
+\usepackage[unicode,colorlinks=true,linkcolor=citeblue,citecolor=citeblue,
+  urlcolor=citeblue,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={The stable Auslander--Reiten conjecture for algebras of polynomial growth},
+  pdfsubject={Stable equivalences of algebras of polynomial growth}}
+\newcommand{\shorttitle}{The stable Auslander--Reiten conjecture for algebras of polynomial growth}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\fontsize{8}{9}\selectfont\thepage}
+\fancyhead[RE,LO]{\fontsize{8}{9}\selectfont\shorttitle}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{11.5pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheoremstyle{main}{0pt}{9pt}{\itshape}{}{\bfseries}{}{.6em}{}
+\theoremstyle{main}
+\newtheorem*{theorem}{Theorem}
+\newenvironment{demonstration}{\par\pushQED{\qed}\noindent\textit{Outline of the proof}\enspace
+  \ignorespaces}{\popQED\par}
+\newcommand{\smod}{\underline{\mathrm{mod}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{\textcolor{black}{#2}}}
+\newcommand{\arXiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\proofpart}[1]{\par\addvspace{6pt}\Needspace{4\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}
+\newcounter{partno}
+\newcommand{\partnamehere}{Part}
+\newcommand{\detail}[1]{\par\addvspace{10pt}\Needspace{6\baselineskip}%
+  \refstepcounter{partno}\pdfbookmark[1]{\partnamehere\space\thepartno. #1}{d.\thepartno}%
+  \noindent\textit{\partnamehere~\thepartno.\quad #1.}\enspace\ignorespaces}
+\allowdisplaybreaks[1]
+\begin{document}
+\fontsize{10}{11.5}\selectfont
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\thispagestyle{empty}
+\pdfbookmark[0]{\shorttitle}{main}
+{\noindent\fontsize{13.6}{15.5}\selectfont\bfseries
+The stable Auslander--Reiten conjecture\\
+for algebras of polynomial growth\par}
+\vspace{2pt}
+{\noindent\fontsize{8.25}{9.65}\selectfont\itshape Working draft\par}
+\vspace{10pt}
+
+\begin{theorem}
+Let $A$ and $B$ be finite-dimensional algebras over an algebraically
+closed field $k$. Suppose that their stable module categories are
+$k$-linearly equivalent. If $A$ is of polynomial growth, then $A$
+and $B$ have the same number of isomorphism classes of nonprojective
+simple modules.
+\end{theorem}
+
+\begin{demonstration}
+Write $\smod\,R$ for the category of finite-dimensional right
+$R$-modules modulo maps through projectives, and $s(R)$ for the
+number of nonprojective simple right $R$-modules up to isomorphism.
+
+Let $\mu_R(d)$ be the least number of one-parameter families needed
+to cover all but finitely many isomorphism classes of indecomposable
+$R$-modules of dimension $d$. A family consists of the specializations
+at $t=\lambda\in k$ of a $k[t]$-$R$-bimodule free of rank $d$ over
+$k[t]$. We say that $R$ is of \term{polynomial growth} if
+$\mu_R(d)\le c d^a$ for all $d\ge1$ and some constants $c,a\ge0$.
+This includes algebras of finite representation type.
+
+\proofpart{Reduction to self-injective algebras}
+Polynomial growth is preserved by stable equivalences. Indeed, let
+$g_R(d)$ count the isomorphism classes of indecomposable
+infinite-dimensional modules of length $d$ over their endomorphism
+rings. With $\gamma_R(N)=\sum_{d\le N}g_R(d)$, we have for tame $R$
+\[
+ \mu_R(d)=\sum_{j\mid d}g_R(j),\qquad
+ \gamma_R(N)\le\sum_{d\le N}\mu_R(d)\le N\gamma_R(N)
+\]
+by \cite[Theorems~4.4 and~5.6]{CB91} and \cite[p.~618]{KZ00}.
+By \cite[Corollary~2]{KZ00}, tameness is preserved. Moreover,
+$\gamma_A(N)\le\gamma_B(cN)$ and $\gamma_B(N)\le\gamma_A(cN)$
+for some integer $c\ge1$. The translation $D\operatorname{Tr}$,
+where $D=\Hom_k(-,k)$, identifies $\smod\,R$ with the category
+modulo injectives used in \cite{KZ00}.
+
+Polynomial growth also passes to corners. Put $C=eRe$ for an
+idempotent $e$ of $R$. The functor $X\mapsto X\otimes_C eR$ is
+fully faithful by adjunction, since $(X\otimes_C eR)e\simeq X$.
+In particular an indecomposable $C$-module of dimension $d$ is
+obtained by restriction from an indecomposable $R$-module of
+dimension at most $d\dim_k eR$. In a family $M$ the summand $Me$
+is free over $k[t]$ and specializes to the corresponding restrictions.
+Keeping just the summands of rank $d$ gives
+\[
+                  \mu_C(d)\le\sum_{j\le d\dim_k eR}\mu_R(j).
+\]
+
+A \term{node} is a nonprojective noninjective simple module for which
+the almost split sequence starting at it has projective middle term.
+Remove the nodes of both algebras by \cite[Lemma~3.12(1)--(3)]{XZ26}.
+This preserves the stable categories and the counts $s(A),s(B)$.
+For either resulting algebra $R$, let $eR$ be a basic additive
+generator of the projectives $P$ for which $\nu_R^jP$ is projective
+for all $j\ge0$, where
+$\nu_R=D\Hom_R(-,R)$. Its \term{Frobenius part}
+$\End_R(eR)\simeq eRe$ is self-injective \cite[\S2.3]{XZ26}
+and of polynomial growth. By \cite[Lemma~5.1(2)]{XZ26}, the two
+parts are stably equivalent and equality for them implies $s(A)=s(B)$.
+A zero part gives equality immediately. We may thus assume that $A,B$
+are basic self-injective of polynomial growth with no semisimple blocks.
+
+\newpage
+\noindent\textit{Parts 1--14 and Calculations A--F refer to the detailed proof.
+The orbit calculation in Part 14 and its supporting calculations
+await independent verification.}\par
+
+\proofpart{Two families in one stable category}
+For self-injective algebras, isolated stable indecomposables are
+precisely the simples in radical-square-zero cycle blocks. Count them
+separately. The remaining blocks correspond under the equivalence.
+Indeed the simples at the ends of an arrow are joined by nonzero
+stable maps through the corresponding length-two extension, and every
+indecomposable nonprojective receives a nonzero stable map from a
+simple. Finite blocks are distinguished by the finiteness of the
+set of stable indecomposables. For them use
+\cite[Theorem~3.4]{MV85}.
+
+Fix corresponding connected representation-infinite blocks, again
+denoted by $A,B$. Work in $\mathcal T=\smod\,A$, with
+$H(X,Y)=\Hom_{\mathcal T}(X,Y)$, suspension $\Sigma=\Omega^{-1}$,
+translation $\tau$, Nakayama functor $\nu$ and Serre functor
+$\mathbb S=\Sigma\tau$. Consider the two families $\mathcal Z$
+given by the simples of $A$ and the inverse images of the simples
+of $B$. Both consist of pairwise orthogonal bricks permuted by $\nu$.
+Every nonzero object $Y$ can be reduced to zero in finitely many
+triangles
+\[
+              Z\longrightarrow Y\longrightarrow Y'
+                    \longrightarrow\Sigma Z
+\]
+with $Z\in\mathcal Z$ and nonzero first map. For the ordinary
+simples this just amounts to factoring out simple submodules.
+
+For the second family one needs only the isomorphism class of the
+cone of each map. Part~1 recovers it from the additive category.
+Indeed the first four terms of the minimal projective resolution
+of the simple functor at an indecomposable $X$ are represented,
+in order, by $X,E,\tau X,\Omega X$, where $E\to X$ is minimal
+right almost split. This recovers $\tau,\Omega$ and hence $\nu$
+on objects. After splitting off the maximal summand of the source
+on which a map vanishes, the target of a minimal weak cokernel gives
+the cone of the remaining map. Add the suspension of the discarded
+summand. This also recovers $K_0(\mathcal T)$ with its triangle
+relations.
+
+\proofpart{Counting by means of tubes}
+For a stable tube $C$ write $N_l(C)$ for the sum of its vertices of
+quasi-length $l$. If $[Y:C_j]$ denotes the total multiplicity in $Y$
+of vertices of quasi-length $j$ in $C$, the mesh relations give
+\[
+ \dim H(N_l(C),Y)=l b_C(Y)+
+       \sum_{j\ge1}\min(l,j)\big([Y:C_j]+[\Omega Y:C_j]\big).
+\]
+The nonnegative integral slope $b_C(Y)$ measures the unbounded
+part of these dimensions. Select a nonempty family of tubes closed
+under shifts, subject to $b_C(V)=0$ for each selected $C$ and
+every object $V$ in their additive closure $\mathcal U$.
+
+Parts~2 and~3 use homogeneity in each dimension and finiteness
+of the possible indecomposable summands of radicals
+\cite{CB88,CCWX}. If there is a nonperiodic object, take all tubes
+whose slope vanishes on every fixed periodic object. They detect every
+nonperiodic indecomposable. If all objects are periodic, a tube $C$
+can start a selection precisely when
+\[
+                  b_C(\Sigma^jN_1(C))=0\qquad(j\in\Z).
+\]
+In that case take a maximal selection. Whenever a selection is
+obtained in this way, put $\mathcal W=\mathcal U^\perp$.
+All objects of $\mathcal W$ are periodic.
+
+Suppose first that $\mathcal W=0$. There is a single hereditary
+abelian category $\mathcal R$ for both families of simples.
+In the category $\mathcal F$ of finitely presented contravariant
+functors on $\mathcal T$ write $h_X=H(-,X)$. For the ray
+$U_1,U_2,\ldots$ starting at a selected mouth $U$, put
+\[
+ \Phi_U(M)=\varinjlim_l\Hom_{\mathcal F}(M,h_{U_l}),\qquad
+ \mathcal R=\mathcal F\big/\bigcap_U\ker\Phi_U,\qquad PX=\overline{h_X}.
+\]
+Part~4 identifies $\operatorname{Ext}^1_{\mathcal R}(PX,PY)$
+with the dual of $\Hom_{\mathcal R}(PY,P\tau X)$.
+For either $\mathcal Z$ the objects $PZ$ and $P\Sigma Z$,
+$Z\in\mathcal Z$, ordered in two successive groups, form a full
+exceptional sequence in $D^b(\mathcal R)$. Orthogonality to the
+two groups forces both terms in the stable Hom dimension formula
+of Part~4 to vanish, and reduction by $\mathcal Z$ then forces
+the object to be zero. Generation gives spanning in $K_0$ and
+the unit triangular Euler matrix gives independence. Hence
+\[
+             2s(A)=\operatorname{rk}K_0(\mathcal R)=2s(B).
+\]
+
+\proofpart{Why a nonzero orthogonal subcategory forces growth}
+Suppose $\mathcal W\ne0$. Parts~5--7 restrict $H(-,X)$ to
+$\mathcal W$ for objects $X$ with no summands in $\mathcal U$
+or $\mathcal W$. On a finite list of such objects, quotienting the
+endomorphisms of the restrictions by maps through representables
+gives a complete order. The essential observation is that some
+finite list must give a nonhereditary order. Otherwise Part~7 produces infinitely many
+nonisomorphic fibres of bounded dimension. For a translation-fixed
+fibre the error terms would yield arbitrarily long nonzero radical
+products in the endomorphism algebra of a fixed finite sum of
+representables. Nilpotence excludes such a fibre, contradicting
+homogeneity in each dimension.
+
+There are three possible obstructions to heredity. A summand has
+total rank at least two, a rank-one endomorphism ring is a proper
+subring of its power series ring, or the two exponents of opposite
+morphism lattices between rank-one summands on the same branch
+sum to at least two. In each case Part~8 encodes primitive binary
+cyclic words of length $n$ by one-parameter families of pairwise
+distinguishable indecomposable cokernels. The inverse matrices
+have a common denominator independent of $n$.
+
+This uniform bound is needed to pass back to actual modules.
+Part~9 adds an identity on a complement, lifts each matrix to a
+map between sums of $O(n)$ copies of fixed objects and uses the
+last evaluation map to lift the entire representable error.
+One indecomposable summand of the resulting fibre recovers the
+prescribed cokernel. Its dimension is at most $Cn$ for a fixed
+constant $C$. On any parameter line the set of points giving a
+specified word is constructible. Two distinct words give disjoint
+sets, whereas two infinite constructible subsets of the line
+intersect. Thus each word requires its own family, giving
+\[
+               \sum_{d\le Cn}\mu_A(d)\ge c\,2^n/n
+\]
+for some $c>0$ and all large $n$. Polynomial growth excludes this case.
+
+\proofpart{When no tube can start a selection}
+Let $\pi$ take the top of an indecomposable projective to its socle.
+Every proper nonzero $\pi$-stable corner is representation-finite.
+Indeed, Part~10 shows that a representation-infinite corner supplies
+a homogeneous tube satisfying the required vanishing. One chooses
+the tube away from the restrictions of the outside projectives
+and their shifts. Induction then preserves its stable Hom spaces,
+syzygies and almost split sequences.
+
+If a proper orbit has no internal arrow, Part~11 reconstructs a
+graded self-injective algebra with the same socle quotient and
+permutation and a common nonzero socle degree $d$. Parts~12 and~13
+transfer the two families and compare their sizes. To indicate the
+argument, list the indecomposable projectives followed by the
+members of one family as $Z_i$. With $rZ_i$ denoting upward grading
+shift, put
+\[
+    M(t)_{ij}=\sum_r p_{\mathrm{gr}}(rZ_i,Z_j)t^r,
+\]
+where $p_{\mathrm{gr}}$ counts the dimension of the degree-zero maps
+factoring through graded projectives. Reduction shows that $M(t)$
+is invertible over $\Z[t,t^{-1}]$. If $\Pi$ represents $\nu$ on
+the list, then on $|t|=1$ we have $M(t)^*=t^{-d}M(t)\Pi$.
+On the $e^{i\alpha}$-eigenspace the Hermitian forms
+\[
+                     e^{i(\alpha-d\theta)/2}M(e^{i\theta})
+\]
+therefore have constant signature. At $d\theta=\alpha$ and
+$d\theta=\alpha+2\pi$, positivity on the Nakayama fixed spaces
+of the finite grading covers gives the same unscaled signature,
+namely the projective multiplicity minus the label multiplicity.
+The two phases have opposite signs, so these multiplicities agree.
+Summing gives the required equality.
+
+Finally assume every orbit has an internal arrow. The separated
+quiver then forces two incoming and two outgoing arrows at every
+vertex. Three or more orbits would give a representation-infinite
+proper corner on two adjacent orbits. Part~14 and Calculations~A--F
+analyze the remaining one- and two-orbit cases. After the graded
+cases and two quotients of exponential growth are removed, one
+is left with a two-vertex matrix case and a mixed case with two
+orbits of size $q$ and a length $n\ge4$ satisfying $q\mid n-3$.
+For two mixed blocks the action of $\nu$ gives both divisibilities
+between the orbit lengths. In the comparison with the matrix case,
+the group $K_0(\mathcal T)/(1-\nu)K_0(\mathcal T)$ has order
+\[
+            \det\begin{pmatrix}4&2\\2&n+1\end{pmatrix}=4n
+\]
+on the mixed side and order eight or sixteen on the other.
+Hence $n=4$, $q=1$, and both blocks have two simples.
+
+Summing over blocks and applying the reduction gives $s(A)=s(B)$.
+\end{demonstration}
+
+\begingroup
+\pdfbookmark[1]{References}{refs}
+\renewcommand{\refname}{References}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}%
+  {-13pt plus -1pt minus -1pt}{9pt}{\normalfont\fontsize{10}{11.5}\selectfont\bfseries}}
+\makeatother
+\fontsize{8.25}{9.65}\selectfont
+\setlength{\labelsep}{5pt}
+\begin{thebibliography}{CCWX26}
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\bibitem[CCWX26]{CCWX}
+Chen, L., Chen, Z., Wen, Y., Xia, W.: Auslander--Reiten translation
+and the representation dimension of tame algebras.
+\arXiv{2611.41684} (2026)
+\bibitem[CB88]{CB88}
+Crawley-Boevey, W.W.: On tame algebras and bocses.
+Proc. Lond. Math. Soc. (3) \textbf{56}, 451--483 (1988)
+\bibitem[CB91]{CB91}
+Crawley-Boevey, W.:
+\doi{10.1112/plms/s3-63.2.241}{Tame algebras and generic modules}.
+Proc. Lond. Math. Soc. (3) \textbf{63}, 241--265 (1991)
+\bibitem[KZ00]{KZ00}
+Krause, H., Zwara, G.:
+\doi{10.1112/S0024609300007293}{Stable equivalence and generic modules}.
+Bull. Lond. Math. Soc. \textbf{32}, 615--618 (2000)
+\bibitem[MV85]{MV85}
+Mart\'{\i}nez-Villa, R.:
+\doi{10.1080/00927878508823203}{The stable equivalence for algebras of finite
+representation type}. Comm. Algebra \textbf{13}, 991--1018 (1985)
+\bibitem[XZ26]{XZ26}
+Xi, C., Zhang, J.:
+\doi{10.1007/s00208-026-03422-8}{New invariants of stable equivalences and
+Auslander--Reiten conjecture}. Math. Ann. \textbf{394}, Art.~99 (2026)
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,54 @@
+\section[Nonperiodic modules]{The number of simple modules in the presence of nonperiodic modules}\label{np:nonperiodic}
+	Throughout this part, a periodic module means a module which is periodic under $\tau$ in the stable category.
+	We first prove the following result.
+
+	\begin{theorem}\label{np:comparison}
+		Let $A$ be a connected representation-infinite tame self-injective algebra over an algebraically closed field $k$.
+		Suppose that there exists a nonperiodic indecomposable $A$-module.
+		If $B$ is a self-injective algebra over $k$ stably equivalent to $A$, then $s(A)=s(B)$.
+	\end{theorem}
+
+	By Proposition~\ref{f:stable} and Lemma~\ref{f:type}, we may take $A$ and $B$ to be basic and connected, with no semisimple summands.
+	Both algebras are tame and have nonperiodic indecomposable modules.
+	Unless otherwise specified, we work with $A$.
+	Let $\mathcal U$ be the additive closure of all the tubes satisfying \textup{(B)}, and put $\mathcal W=\mathcal U^\perp$.
+	By Theorem~\ref{t:directions}, $\mathcal U\ne0$, and $\mathcal W$ consists of the remaining periodic modules with no summand in $\mathcal U$.
+	The choice of $\mathcal U$ is preserved by a stable equivalence.
+	The case $\mathcal W=0$ follows from Theorem~\ref{t:complete}.
+	We assume that $\mathcal W\ne0$.
+	This family is complete in its directions in the sense of Section~\ref{sec:ideals}.
+	We do not require maximality among compatible families.
+
+	Let $i$ run through the directions of $\mathcal U$.
+	We shall show that there is at most one nonhomogeneous tube in each direction.
+	Denote its rank by $r_i$ and put $r_i=1$ if there is no such tube.
+	If there is no module $X$ with $\sum_i b_i(X)=1$, we shall obtain $2s(A)=\sum_i r_i$.
+	Otherwise, we shall prove in Theorem~\ref{np:count} that
+	\[
+		2s(A)=\sum_i r_i+\frac{3f+b}{2},
+	\]
+	where $f$ and $b$ are determined by finite families of direct summands of the functors $M_X=H(-,X)|_{\mathcal W}$.
+	In order to compute these two integers we shall change the algebra by tilting and then pass to an idempotent subalgebra.
+	We carry out these operations separately for each algebra.
+
+	We write $\mathcal N$ for the full subcategory of $\smod A$ consisting of the objects without nonzero periodic summands.
+	Thus $\mathcal N$ consists of the visible objects and zero, by Theorem~\ref{t:directions}.
+	All representatives in the module category are taken without projective direct summands unless otherwise stated.
+	We use $H(X,Y)=\sHom_A(X,Y)$, $h(X,Y)=\dim_k H(X,Y)$ and $r_f(X)=\rk H(X,f)$.
+	We use the same notation for the induced operations on isomorphism classes.
+
+\input{nonperiodic/states}
+\input{nonperiodic/evaluation}
+\input{nonperiodic/rates}
+\input{nonperiodic/extensions}
+\input{nonperiodic/contacts}
+\input{nonperiodic/corners}
+\input{nonperiodic/four}
+\input{nonperiodic/trace}
+\input{nonperiodic/socles}
+\input{nonperiodic/arcs}
+\input{nonperiodic/groups}
+\input{nonperiodic/translation}
+\input{nonperiodic/segments}
+\input{nonperiodic/change}
+\input{nonperiodic/extrema}

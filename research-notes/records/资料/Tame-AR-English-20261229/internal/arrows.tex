@@ -1,0 +1,256 @@
+\section{Nakayama orbits with internal arrows}\label{int:arrows}
+
+	Throughout Sections~\ref{int:arrows}--\ref{int:comparison} let $A$ and $B$ be basic connected representation-infinite tame self-injective algebras over the algebraically closed field $k$.
+	Suppose that $\smod A$ and $\smod B$ are equivalent as additive categories.
+	The two algebras have no simple projective modules, so $s(A)$ and $s(B)$ are the numbers of vertices of their quivers.
+	We consider two cases.
+	\begin{enumerate}
+		\item Every nonzero proper Nakayama-stable corner of either algebra is representation-finite.
+		\item On both sides $\tau^2$ fixes the isomorphism class of each simple module.
+	\end{enumerate}
+	In the first case we prove $s(A)=s(B)$ in Theorem~\ref{int:finite-corners}.
+	In the second case we consider the situation where at least one algebra has no rigid orbit of simple modules.
+	We reduce the comparison to the case where both algebras have a rigid orbit and two further cases, described in Theorem~\ref{int:reduction}.
+	In particular, the first case will be treated without any periodicity assumption on the simple modules.
+
+	The common point is that, in the absence of a rigid orbit, every vertex has precisely two outgoing and two incoming arrows.
+	A general radical element then generates the radical square both on the left and on the right.
+	We use this fact to separate the arrow directions by the lengths of the paths they admit and to study the resulting multiplication in Sections~\ref{int:lengths}--\ref{int:mixed}.
+	For many of the resulting algebras we can give all the projective socles the same nonzero degree, sometimes after passing to a finite covering.
+	Theorem~\ref{f:degree} then gives the count.
+	For the others we bound the orbit lengths on the opposite side using the radicals of the images of its simple modules.
+	The table in the proof of Theorem~\ref{int:finite-corners} records all the bounds needed in the two comparisons.
+
+	Write $J=\rad A$, $Z=\soc A$, $P_i=e_iA$ and $S_i=\top P_i$.
+	We use the permutation $\pi$ given by $\soc P_i\cong S_{\pi i}$, so that $\nu S_i\cong S_{\pi^{-1}i}$.
+	An orbit will mean a $\pi$-orbit of vertices unless otherwise specified.
+	It is rigid precisely when there is no arrow with both ends in this orbit.
+	We call an arrow with both ends in the same orbit an internal arrow.
+	We put
+	\[
+		Q_{ij}=\dim_k\Ext^1_A(S_i,S_j),\qquad
+		R_{ij}=\dim_k e_i(J^2/J^3)e_j,\qquad D=Q^2-R.
+	\]
+	Thus $Q$ is the arrow matrix with the sources indexing the rows.
+	The source of an arrow $\alpha$ is denoted by $s(\alpha)$.
+	We write paths in the order in which they are traversed.
+
+\subsection{Three consecutive layers}
+
+	\begin{lemma}\label{int:three}
+		For all nonnegative real column vectors $a,b,c$ indexed by the vertices, we have
+		\begin{equation}\label{int:eq-three}
+			a^tQb+b^tQc\leq \|a\|^2+\|b\|^2+\|c\|^2+a^tDc.
+		\end{equation}
+		In particular, the operator norm of $Q$ is at most two.
+		Moreover, $D_{ij}$ is the dimension of the image of the Yoneda product
+		\begin{equation}\label{int:eq-products}
+			\bigoplus_l\Ext^1_A(S_i,S_l)\otimes_k\Ext^1_A(S_l,S_j)
+			\longrightarrow\Ext^2_A(S_i,S_j).
+		\end{equation}
+	\end{lemma}
+
+	\begin{proof}
+		First take $a,b,c$ integral.
+		Choose vector spaces of dimensions $a_i,b_i,c_i$ at $i$ in degrees $0,1,2$, respectively.
+		Let every arrow have degree one.
+		The space of all choices of arrow maps has dimension $a^tQb+b^tQc$.
+		To obtain an $A$-module it suffices to impose the quadratic relations of $A/J^3$.
+		Indeed, after choosing representatives of the arrows, these relations form the kernel of the multiplication map
+		\[
+			(J/J^2)\otimes_{A/J}(J/J^2)\longrightarrow J^2/J^3.
+		\]
+		The part from $i$ to $j$ has dimension $D_{ij}$.
+		There are at most $a^tDc$ scalar equations and the zero arrow maps give a solution.
+		Consequently the dimension of the variety of such representations is at least $a^tQb+b^tQc-a^tDc$.
+
+		Each isomorphism class of ungraded modules occurring here gives only finitely many graded isomorphism classes in these three degrees.
+		To see this, let two graded modules be isomorphic after forgetting the grading.
+		Decompose each into graded indecomposable summands.
+		For a summand of the first module, express its identity as the sum of the degree zero components of the composites through the summands of the second module, using an isomorphism and its inverse.
+		Each such component is a sum of composites of homogeneous maps of opposite degrees.
+		Since the graded endomorphism ring of the summand is local, one composite is invertible.
+		Hence the two summands in this composite are isomorphic up to a shift of degree.
+		Cancel them in the ungraded category and proceed by induction.
+		There are only finitely many shifts keeping a nonzero summand in degrees $0,1,2$.
+
+		Let $d=\sum_i(a_i+b_i+c_i)$.
+		By tameness, all $d$-dimensional modules occur up to isomorphism in finitely many families with at most $d$ parameters, by taking direct sums of the families of indecomposable modules.
+		For each family the condition that a graded representation above be isomorphic to a member of the family after forgetting the grading is constructible.
+		One can impose the intertwining equations and the invertibility of a change of basis and project out that change of basis.
+		Over each parameter the fiber is a finite union of orbits of the group of degree-preserving changes of basis, of dimension at most $\|a\|^2+\|b\|^2+\|c\|^2$.
+		Comparing dimensions, we obtain \eqref{int:eq-three} with the additional term $d$ on the right.
+		Replace the three vectors by $ma,mb,mc$, divide by $m^2$ and let $m$ tend to infinity.
+		This proves the inequality for integral vectors and hence for all nonnegative real vectors.
+		Taking $c=0$ and $b=Q^ta/2$ gives $\|Q^ta\|\leq 2\|a\|$.
+		The same bound holds for arbitrary real $a$ by taking absolute values coordinatewise.
+
+		For the last assertion, take the projective cover
+		\[
+			P^1=\bigoplus_{\alpha:i\to l}P_l\longrightarrow e_iJ
+		\]
+		given by the arrows starting at $i$.
+		The image of $\Omega^2 S_i$ in $P^1J/P^1J^2$ is the kernel of the induced map to $e_iJ^2/e_iJ^3$, since $P^1J^2$ maps onto $e_iJ^3$.
+		This kernel is the space of quadratic relations starting at $i$.
+		An element of $\Ext^1_A(S_i,S_l)$ dual to $\alpha$ lifts on the projective covers to the corresponding projection $P^1\to P_l$.
+		Restrict it to $\Omega^2S_i$ and compose with a coordinate map $P_lJ\to S_j$.
+		These restrictions represent precisely the products in \eqref{int:eq-products} on the arrow bases.
+		They are the restrictions of all the path coordinates to the space of quadratic relations ending at $j$.
+		Their span therefore has dimension $D_{ij}$.
+	\end{proof}
+
+	\begin{lemma}\label{int:layers}
+		For every integer $d\geq1$, the matrix
+		\[
+			R^{(d)}_{ij}=\dim_k e_i(J^d/J^{d+1})e_j
+		\]
+		has operator norm at most two.
+		This holds for any basic tame algebra.
+	\end{lemma}
+
+	\begin{proof}
+		Let $a$ be a nonnegative integral column and $P=\bigoplus_i P_i^{a_i}$.
+		Put $r=(R^{(d)})^t a$, the vector of multiplicities in $PJ^d/PJ^{d+1}$.
+		In each vertex space of this layer take a subspace of dimension $\lfloor r_i/2\rfloor$, and let $K$ be the inverse image of their sum in $PJ^d$.
+		The quotients $P/K$ so obtained are parametrized by a product of Grassmannians of dimension $\sum_i\lfloor r_i^2/4\rfloor$.
+		The map $P\to P/K$ is a projective cover.
+		Thus if two quotients are isomorphic an automorphism of $P$ takes one kernel to the other.
+		On the chosen layer the action factors through the changes of basis on the top of $P$, since an endomorphism with image in $PJ$ maps $PJ^d$ into $PJ^{d+1}$.
+		Each isomorphism class therefore occupies a subset of dimension at most $\sum_i a_i^2$ in the product.
+
+		As in the proof of Lemma~\ref{int:three}, tameness bounds the number of parameters for all isomorphism classes in this dimension by $\dim_k P$.
+		The relation with the quotient family is constructible, by choosing bases of the quotients on the standard affine charts and imposing an isomorphism.
+		Hence
+		\[
+			\sum_i\lfloor r_i^2/4\rfloor\leq \sum_i a_i^2+\dim_k P .
+		\]
+		Replace $a$ by $ma$, divide by $m^2$ and let $m$ tend to infinity.
+		This gives $\|(R^{(d)})^t a\|\leq2\|a\|$, and the real case follows by homogeneity, continuity and nonnegativity of the matrix.
+	\end{proof}
+
+	\begin{lemma}\label{int:two-in-out}
+		Suppose that $A$ has no rigid orbit.
+		There are exactly two arrows starting and two arrows ending at each vertex.
+		The $r$ orbits have the same length $q$.
+		After numbering the orbits suitably, the matrix obtained from $Q$ by taking one source in each orbit and summing over each target orbit is $I+P_r$, where $P_r$ is the permutation matrix of an $r$-cycle.
+		For $r=1$ we read this matrix as $[2]$.
+	\end{lemma}
+
+	\begin{proof}
+		The quiver is strongly connected.
+		In fact, any arrow $i\to j$ can be extended to a path with nonzero image in $\soc P_i$, since $\soc P_i$ is essential in $P_i$.
+		Thus $j$ is joined by a path to $\pi i$, and the socles of the successive projectives on this orbit give paths back to $i$.
+		Now use connectedness of the underlying graph.
+
+		If there are at least two orbits, each has an outgoing and an incoming arrow joining different orbits.
+		The Nakayama permutation preserves all arrow multiplicities.
+		Each vertex therefore has at least two outgoing and two incoming arrows, including an internal arrow in each direction.
+		For one orbit the two valencies are constant and equal.
+		Valency one would give a truncated oriented cycle, which is representation-finite.
+		Indeed, in an oriented cycle any relation of least leading length at a vertex is its leading path times a unit, in a sufficiently large truncation.
+		The indecomposables of the resulting algebra are the successive quotients of the indecomposable projectives by powers of their radicals.
+
+		By Lemma~\ref{int:three}, the sum of all entries of $Q$ is at most twice the number of vertices.
+		This gives equality at every vertex.
+		For $r\geq2$, the arrows between different orbits now define a permutation of the vertices commuting with $\pi$.
+		It maps each orbit bijectively onto another orbit.
+		The induced permutation of orbits is transitive by connectedness.
+	\end{proof}
+
+	\begin{lemma}\label{int:finite-rank}
+		If $A$ has no rigid orbit and every nonzero proper Nakayama-stable corner of $A$ is representation-finite, then $r\leq2$.
+	\end{lemma}
+
+	\begin{proof}
+		Recall that a cycle in the separated quiver gives infinitely many indecomposable modules already modulo the radical square.
+		Indeed, put a copy of $k$ at each source of the cycle in the top and at each sink in the radical, take nonzero scalars on the edges of the cycle and zero elsewhere.
+		The radical equals the socle.
+		An endomorphism induces scalars on the top and on the radical which are all equal by connectedness.
+		The remaining endomorphisms have square zero.
+		The ratio of the products of the scalars on the two alternating sets of edges is invariant under isomorphism and takes infinitely many values.
+		This also applies to a cycle consisting of two parallel edges and when a vertex of the original quiver occurs in both copies of the separated quiver.
+
+		If $r\geq3$, take the corner on two consecutive orbits.
+		The internal arrows and the arrows from the first orbit to the second are still arrows in this corner, since its radical square is contained in $J^2$.
+		The corner is self-injective, since the Frobenius pairing of $A$ restricts to a nondegenerate pairing on a corner given by a $\pi$-stable set of vertices.
+		Each of its connected components is strongly connected by the first argument in the proof of Lemma~\ref{int:two-in-out}.
+		Hence there is also an arrow in the corner from the second orbit to the first.
+		By the Nakayama permutation, every vertex has at least two outgoing and two incoming arrows in the corner.
+		Its separated quiver contains a cycle, a contradiction.
+	\end{proof}
+
+\subsection{The extra condition on the simple modules}
+
+	\begin{lemma}\label{int:quadratic}
+		Suppose that $\tau^2S_i\cong S_i$ for every $i$.
+		Then
+		\begin{equation}\label{int:eq-reverse}
+			\dim_k\Ext^2_A(S_i,S_j)=Q_{j,\pi i}.
+		\end{equation}
+		If in addition $A$ has no rigid orbit, then \eqref{int:eq-products} is surjective for every $i,j$, and $r\leq3$.
+		In this case $Z\subseteq J^3$.
+	\end{lemma}
+
+	\begin{proof}
+		We have $\Omega^4\nu S_i\cong S_{\pi i}$ and $\Ser S_i\cong\Sigma^3 S_{\pi i}$.
+		Serre duality gives
+		\[
+			\Hom_k(\Ext^2_A(S_i,S_j),k)
+			\cong H(S_j,\Omega^3\nu S_i)
+			\cong\Ext^1_A(S_j,S_{\pi i}).
+		\]
+		This proves \eqref{int:eq-reverse}.
+		If $A$ has no rigid orbit, let $n$ be the number of vertices and apply \eqref{int:eq-three} with $(a,b,c)=(\mathbf1,2\mathbf1,\mathbf1)$.
+		By Lemmas~\ref{int:three} and~\ref{int:two-in-out},
+		\[
+			8n\leq6n+\sum_{i,j}D_{ij}\leq6n+\sum_{i,j}Q_{j,\pi i}=8n.
+		\]
+		Thus $D_{ij}=Q_{j,\pi i}$ for all $i,j$, proving surjectivity.
+		In particular, if $j\to\pi i$ is an arrow between different orbits, there must be a path of length two from $i$ to $j$.
+		Such a path advances $r-1$ orbits modulo $r$, so $r\leq3$.
+		Finally $\dim_k e_iJ^2/e_iJ^3=4-2=2$.
+		As $\soc P_i$ is simple, $e_iJ^3$ is nonzero and contains $\soc P_i$.
+	\end{proof}
+
+\subsection{A common generator of the radical square}
+
+	We shall need the following consequence of tameness also when the simple modules are not known to be fixed by $\tau^2$.
+
+	\begin{lemma}\label{int:generator}
+		Suppose that each vertex of the quiver of $A$ has two outgoing and two incoming arrows.
+		For a general $t\in J$ we have
+		\[
+			tJ=Jt=J^2,\qquad t^dJ=Jt^d=J^{d+1}\quad(d\geq1).
+		\]
+	\end{lemma}
+
+	\begin{proof}
+		The separated quiver is a disjoint union of cycles.
+		Use the modules of the proof of Lemma~\ref{int:finite-rank} on one cycle, and denote the sets of its sources and sinks by $I$ and $D_0$, respectively.
+		Put $P=\bigoplus_{i\in I}P_i$ and $T=\bigoplus_{j\in D_0}S_j$.
+		Choose the coordinates of a map $PJ/PJ^2\to T$ on this cycle to be nonzero, and let $K$ be the inverse image of its kernel in $PJ$.
+		Then $M=P/K$ is one of the indecomposable modules above,
+		\[
+			MJ=\soc M\cong T,\qquad K/PJ^2\cong T.
+		\]
+		Each $e_iJ^2$ is nonzero since otherwise $e_iJ$ would be semisimple of dimension two in $P_i$.
+		Thus $M$ is nonprojective.
+		By Lemma~\ref{f:tame}, in this dimension all but finitely many isomorphism classes of indecomposables are fixed by $\tau$.
+		The nonconstant ratio of alternating products allows us to avoid these classes on a nonempty open set of the parameters.
+		For such a choice we have
+		\[
+			\dim_k\Hom_A(K,S_j)=h(\Omega M,S_j)
+			=h(S_j,\tau M)=\dim_k\Hom_A(S_j,M).
+		\]
+		Here we used Serre duality and the fact that the source of a map to a simple module, or the target of a map from a simple module, has no projective summand in the two outer equalities.
+		Hence $\top K\cong T$ and $KJ=PJ^2$.
+
+		For each sink lift a generator of its kernel line to $K$ with that endpoint.
+		Let $w$ be the sum of these elements, viewing $P$ as a direct summand of $A$.
+		Multiplication by the sink idempotents recovers the individual generators, so $K=wA$ and $wJ=PJ^2$.
+		Sum these $w$ over all cycles to obtain $t$.
+		The sink sets are disjoint, as are the source sets, whence $tJ=J^2$.
+		This is a nonempty open condition on $J$.
+		Applying the same argument to the opposite algebra gives the nonempty open condition $Jt=J^2$.
+		Intersect the two open sets and use induction on $d$.
+	\end{proof}

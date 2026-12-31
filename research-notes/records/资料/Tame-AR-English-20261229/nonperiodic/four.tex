@@ -1,0 +1,246 @@
+\section{The restrictions of simple modules of general rank one}\label{np:four-section}
+	Assume from now on that there is a unit.
+	Apply Proposition~\ref{np:contacts} and then Proposition~\ref{np:deletion}.
+	We work in one block of the resulting algebra and again denote it by $A$.
+	Thus every simple module is visible or belongs to $\mathcal W$, and every vertex of the latter kind is in contact with the visible vertices.
+	Each direction has a unit and each rank one nonrepresentable restriction summand has a unit as a representative by Proposition~\ref{np:no-unit}.
+	These statements use all the tubes satisfying \textup{(B)}.
+
+	Write $S_*$ for the sum of one copy of every simple module, and $M_*=M_{S_*}$.
+	In particular $M_*$ contains the representable summands for the simple modules in $\mathcal W$.
+	For a visible simple module $S$, both $\Phi(M_S,M_*)$ and $\Phi(M_*,M_S)$ are zero by Proposition~\ref{t:restrictions} and orthogonality of the simple modules.
+	We allow nonzero maps in $\Phi$ between the representable summands.
+	Let
+	\[
+		N=\{M_S\mid S\text{ is a visible simple module of total general rank one}\}.
+	\]
+	Here and below sets of indecomposables are taken up to isomorphism.
+	The members of $N$ are distinct for distinct $S$.
+	Indeed two equal restriction summands would contribute one to the scalar product in~\eqref{np:principal-form}, in addition to a nonnegative mouth contribution, contradicting $Q(S,S')\le0$.
+
+	For $M_S\in N$ with $M_{S'}\cong\tau M_S$ also in $N$ there are two possibilities.
+	If $S,S'$ use the same position, then $d(S',\tau S)=d(S,\tau S')=0$.
+	Otherwise exactly one of these numbers is one and the other is zero.
+	This follows from~\eqref{np:principal-form}, since the scalar product of the restriction coordinates is $-1$.
+	Put both members of a pair of the first kind in $D_0$ and put $M_S$ in $E_0$ for a pair of the second kind if $d(S',\tau S)=1$.
+	Thus $|D_0|=2d_0$.
+	For any other two simple modules, including two copies of the same simple, $d(S',\tau S)=0$ by~\eqref{np:principal-form} and Proposition~\ref{t:epsilon}.
+	When a variable belongs to $\mathcal W$ we use $d=0$ as given by the general ranks.
+
+\subsection{The last evaluation with nonzero general image}
+	Let $P$ be a nonrepresentable indecomposable restriction summand of rank one and let $X$ be a unit with $M_X\cong P$.
+	Write $i$ for its direction and $C=C_i$.
+	Put $X_t=T_C^tX$ for $t\in\Z$.
+	By Proposition~\ref{np:evaluation} we have triangles
+	\begin{equation}\label{np:unit-sequence}
+		U_t\xrightarrow{\alpha_t} X_t\xrightarrow{q_t}X_{t+1}\longrightarrow\Sigma U_t,
+		\qquad M_{X_t}\cong P ,
+	\end{equation}
+	where $U_t$ is the unique mouth of $C$ with $h(U_t,X_t)=1$ and $U_{t+1}\cong\tau^{-1}U_t$.
+	The map $q_t$ is invertible on the general fiber in direction $i$.
+
+	\begin{lemma}\label{np:last-evaluation}
+		The $X_t$ are pairwise nonisomorphic and exhaust the units with restriction $P$.
+		There is a unique $t$ such that
+		\[
+			d(X_t,S_*)>0,\qquad d(X_{t+1},S_*)=0 .
+		\]
+		In particular $Y=X_t$ and $Y^+=X_{t+1}$ at this step are determined by $P$.
+	\end{lemma}
+	\begin{proof}
+		Every unit with restriction $P$ has direction $i$.
+		By shifting the index we can match its unique position on $C$.
+		All other chosen tubes in the same direction are homogeneous, so their mouth values already agree.
+		Proposition~\ref{np:units} gives existence and uniqueness after changing $t$ by a multiple of $r_i$.
+		In fact a full turn subtracts one from the appropriate integer, while a proper part of a turn changes the mouth position.
+
+		By~\eqref{np:mouth-differences}, $d(X_t,S_*)$ is nonincreasing in $t$.
+		For a full turn we have $X_{t+r_i}\cong\Theta_i X_t$.
+		Whenever $d(X_t,S_*)>0$, at least one dimension is detected at a general homogeneous mouth in this direction, so a full turn decreases this number by at least one.
+		In the other direction each inverse turn increases $\epsilon(X_t,S_*)$ by $b_i(S_*)>0$ by~\eqref{np:turn}.
+		As $d(X_t,S_*)\ge\epsilon(X_t,S_*)$, this proves the assertion.
+	\end{proof}
+
+	We shall repeatedly use the following two elementary facts about ordinary maps.
+	For $L$ without a projective summand any map $L\to S$ to a simple module factoring through a projective is zero, since a nonzero composite would give a surjection onto a projective cover of $S$.
+	Hence
+	\[
+		[\top L:S]=h(L,S).
+	\]
+	Moreover if an epimorphism $f\colon L\to Z$ induces an isomorphism on tops, a lift between projective covers is an isomorphism.
+	If a representative of $\Omega f$ is also surjective, we can use the map of kernels of this lift since projective factorizations do not affect the top of a map with reduced source.
+	The map of kernels is then an isomorphism, so $f$ is an isomorphism.
+
+\subsection{Two vanishing conditions}
+	\begin{proposition}\label{np:two-vanishings}
+		Among the nonrepresentable indecomposable restriction summands of rank one put
+		\[
+			\mathscr T=\{P\mid\Phi(P,M_*)=\Phi(\Omega P,M_*)=0\}.
+		\]
+		Then
+		\begin{equation}\label{np:threshold}
+			\mathscr T=\Sigma N\ \sqcup\ D_0\ \sqcup\ E_0 .
+		\end{equation}
+	\end{proposition}
+	\begin{proof}
+		Take $P\in\mathscr T$ and use~\eqref{np:unit-sequence}.
+		For $L=X_t$ or $\Omega X_t$ we have, by~\eqref{np:three-terms},
+		\begin{equation}\label{np:two-tops}
+			h(L,S)=d(L,S)+d(S,\Ser L)
+		\end{equation}
+		for every simple module $S$.
+		The two terms on the right cannot both occur, even for different simple modules.
+		Otherwise choose $L\to S$ and $S'\to\Ser L$ with nonzero general images.
+		Applying $\Ser$ to the first and composing with the second gives a map $S'\to\Ser S$ with nonzero general image, since the intermediate general space is one dimensional.
+		But $H(S',\Ser S)$ is zero or spanned by an almost vanishing map and has zero general image.
+		Here and in the following, the maps involved may all be evaluated simultaneously at a general mouth in the relevant direction.
+		Since $L$ has nonzero top, precisely one of the two terms in~\eqref{np:two-tops} accounts for its entire top.
+
+		Take the last positive step of Lemma~\ref{np:last-evaluation} and denote it by
+		\[
+			U\xrightarrow{\alpha}Y\longrightarrow Y^+\longrightarrow\Sigma U .
+		\]
+		Every top map $Y\to S$ is detected on $U$.
+		In fact if its composite with $\alpha$ is zero in the stable category, it factors through $Y^+$, so its general image is zero.
+		By~\eqref{np:two-tops} this forces it to be zero.
+		Thus $\alpha$ is surjective on tops and every ordinary representative is an epimorphism.
+		Its kernel is $\Omega Y^+$, since a projective summand of the kernel would split off $U$.
+		By the principal mouth values, the top of $U$ is a simple module or the sum of the two simple modules using the same position.
+
+		Suppose first that $d(S',\tau Y)>0$ for some simple module $S'$.
+		For a top quotient $Y\to S$, compose its translate with a map $S'\to\tau Y$ having nonzero general image.
+		The result has nonzero general image, whence $d(S',\tau S)=1$, $M_S\in E_0$ and $M_{S'}\cong\tau M_S$.
+		We claim that the composite induces an isomorphism on restrictions.
+		Evaluate $S'$ successively at $C$ until its position first agrees with that of $\tau S$.
+		This takes fewer than $r_i$ steps.
+		Initially $\epsilon(S',\tau S)=1$, since $d(\tau S,\tau S')=0$.
+		At each preceding step the occupied mouth position of the source differs from that of $\tau S$.
+		The scalar product subtracted in~\eqref{np:mouth-differences} is therefore zero and the value remains one.
+		At the end the restrictions and all mouth values agree.
+		By Proposition~\ref{np:units} the resulting module is isomorphic to $\tau S$.
+		Hence there is a morphism $S'\to\tau S$ with nonzero general image which induces an isomorphism on restrictions.
+		Since $d(S',\tau S)=1$, any other such morphism differs from a nonzero multiple of this one by a map in $I$.
+		The restriction of the difference is in $\Phi$, contained in the radical on nonrepresentable summands.
+		This proves the claim.
+		The composite in question factors through the rank one indecomposable $\tau M_Y$ on restrictions.
+		Consequently $M_Y\cong M_S$.
+		The composite $U\to Y\to S$ is nonzero, hence $Y$ and $S$ also have the same principal position.
+		Now $d(Y,S)=1$ by the simple top of $U$ at this position.
+		Proposition~\ref{np:units} gives $Y\cong S$.
+
+		Assume next that $d(S',\tau Y)=0$ for all simple modules $S'$.
+		As $\Ser\Omega Y=\tau Y$, the top of $\Omega Y$ is given by the first term of~\eqref{np:two-tops}.
+		If the top of $\Omega Y^+$ is also given by the first term, choose a top quotient $\Omega Y^+\to T$ with nonzero general image.
+		There is a map $S'\to\Ser Y^+$ with nonzero general image since $d(Y^+,S_*)=0$.
+		Composing it with the image of the quotient under $\nu$ gives a map
+		\[
+			S'\longrightarrow\Ser Y^+=\nu\Omega Y^+\longrightarrow \nu T
+		\]
+		with nonzero general image.
+		This is an isomorphism of simple modules.
+		The middle term is indecomposable, so $\Omega Y^+\cong T$.
+		Hence $P\cong\Sigma M_T$ with $M_T\in N$.
+
+		It remains to treat the case where the top of $\Omega Y^+$ is given by the second term.
+		Apply $\Omega$ to the triangle and repeat the argument for surjectivity on tops, using $d(\Omega Y^+,S_*)=0$.
+		We get an epimorphism $\Omega U\to\Omega Y$.
+		If $\alpha$ induced an isomorphism on tops, the comparison of projective covers would give $U\cong Y$, which is impossible.
+		Thus $U$ has two simple top summands and $Y$ has simple top $S$ using that same position.
+
+		The restriction $M_S$ itself belongs to $\mathscr T$.
+		Indeed its partner occurs in $N$, and $\phi(\Omega M_S,M_*)=\phi(M_*,\tau M_S)=0$.
+		Also $d(Z,\tau S)=0$ for every simple module $Z$, as $M_S\in D_0$.
+		If we start the evaluation at $S$, the identity is the only top map up to scalars and is detected at $U$.
+		Thus $S$ is the last positive term of its sequence.
+		The kernel of the evaluation $U\to S$ cannot be simple since then $U$ would have length two and a top of length two.
+		The first two cases just considered are therefore excluded for $S$, so the induced map $\Omega U\to\Omega S$ is an epimorphism.
+		We may take $U\to S$ to be the composite of $\alpha$ and the quotient $Y\to S$.
+		After applying $\Omega$ the composite still factors stably through $\Omega Y$ and projective factorizations do not change the induced top maps.
+		Hence $\Omega Y\to\Omega S$ is surjective on tops.
+		Since $Y\to S$ induces an isomorphism on tops, the comparison of covers gives $Y\cong S$.
+		This puts $P$ in $D_0$.
+
+		The reverse inclusion follows from the vanishing of $\Phi$ in both directions between the restrictions of visible simple modules and $M_*$.
+		For $P\in D_0\cup E_0$ use $\phi(\Omega P,M_*)=\phi(M_*,\tau P)$ and the occurrence of $\tau P$ in $N$.
+		For $P=\Sigma M_T$ with $M_T\in N$ use $\phi(\Sigma M_T,M_*)=\phi(M_*,\nu M_T)$.
+
+		We finish by verifying disjointness.
+		For $P=M_S\in D_0\cup E_0$ the last positive term is $Y=S$, since $U\to S$ detects its identity.
+		For $P=\Sigma M_T$ with $M_T\in N$, start the sequence at $\Sigma T$.
+		We have $d(\Sigma T,S_*)=0$ since
+		$H(\Sigma T,S)\cong H(T,\Ser\nu^{-1}S)$ and the latter is at most spanned by an almost vanishing map.
+		Write $X^-$ for the preceding term.
+		By~\eqref{np:unit-sequence} there is a map $\Omega X^-\to T$ with nonzero general image.
+		If $d(X^-,S_*)=0$, then a map $S'\to\Ser X^-$ with nonzero general image followed by the $\nu$-translate of this map would be an isomorphism between simples, as above.
+		This would give $\Omega X^-\cong T$, contrary to Lemma~\ref{np:last-evaluation}.
+		Thus $Y^+\cong\Sigma T$.
+
+		Membership in both $\Sigma N$ and $D_0$ would again give a module $U$ of length two with top of length two.
+		If $M_S\in E_0\cap\Sigma N$, we have a short exact sequence
+		\[
+			0\longrightarrow T\longrightarrow U\longrightarrow S\longrightarrow0
+		\]
+		with $U$ of simple top $S$.
+		Lifting the cover of $S$ to $U$ gives an epimorphism $\Omega S\to T$.
+		For the simple module $S'$ with $M_{S'}\cong\tau M_S$ we have $d(S',\tau S)=1$.
+		Hence~\eqref{np:two-tops} applied to $\Omega S$ gives $\top\Omega S\cong S'$, so $T\cong S'$.
+		Now $\Omega M_S\cong\tau M_S$ implies $\Omega^2M_S\cong M_S$, and $\nu$ interchanges $M_S$ and $M_{S'}$.
+		It therefore interchanges the two simple modules by uniqueness in $N$.
+		This contradicts $d(S',\tau S)=1$ and $d(S,\tau S')=0$, proving~\eqref{np:threshold}.
+	\end{proof}
+
+\subsection{The four successive shifts}
+	For nonrepresentable indecomposable restriction summands of rank one put
+	\[
+		\mathcal H_*=\{P\mid\Phi(P,M_*)=\Phi(M_*,P)=0\},\qquad
+		\mathcal F_*=\{P\mid\Sigma^jP\in\mathcal H_*\text{ for all }j\in\Z\}.
+	\]
+
+	\begin{corollary}\label{np:four}
+		The members of $\mathcal H_*$ are paired and $\Phi(\mathcal H_*,\mathcal H_*)=0$.
+		We have
+		\[
+			\begin{aligned}
+				\mathcal H_*\setminus\mathcal F_*&=N\setminus\mathcal F_*,\\
+				\mathcal F_*&=\bigcup_{j=0}^3\Sigma^j\{P\in N\mid\tau P\in N\},\\
+				2s(A)&=\sum_i r_i+\tfrac34|\mathcal F_*|
+					+|\mathcal H_*\setminus\mathcal F_*|+2z .
+			\end{aligned}
+		\]
+	\end{corollary}
+	\begin{proof}
+		Since $\nu M_*\cong M_*$, duality gives $\phi(M_*,P)=\phi(\Sigma P,M_*)$.
+		Thus
+		\[
+			\mathcal H_*=\Omega\mathscr T=N\sqcup\Omega D_0\sqcup\Omega E_0.
+		\]
+		This proves the assertion about pairing.
+		The $\Phi$ spaces within $N$ vanish, as do those within $\Omega(D_0\cup E_0)$.
+		The cross terms vanish by the defining property of $\mathcal H_*$ since every member of $N$ is a summand of $M_*$.
+
+		For such $P$ we have $\Sigma^2P\cong\nu\tau P$ and $\Sigma^4P\cong\nu^2P$.
+		If $P,\tau P\in\mathcal H_*$, then the shifts by $0,1,2,3$ all have zero $\Phi$ to $M_*$.
+		The same holds for all shifts by $\nu$-invariance, so $P\in\mathcal F_*$.
+		This applies to $D_0$ and $E_0$, as their partners lie in $N$.
+		It also applies to any pair occurring in the restriction of a simple module using two positions.
+		In particular the first displayed equality follows.
+
+		For $P\in\mathcal F_*$ denote by $n_j,d_j,e_j$ the indicators of membership of $\Sigma^jP$ in $N,D_0,E_0$, respectively.
+		These indicators have period dividing four, including the orientation used to define $E_0$, by invariance under $\nu$.
+		By~\eqref{np:threshold},
+		\[
+			1=n_{j-1}+d_j+e_j .
+		\]
+		If $n_j=n_{j+2}=1$, either both positions belong to $D_0$ or exactly one belongs to $E_0$.
+		Otherwise neither belongs to $D_0\cup E_0$.
+		If neither opposite pair of indices had both $n$-values equal to one, the equality would force all $n$-values to be one.
+		If both pairs did, it would force all $d$- and $e$-values to vanish.
+		Thus exactly one pair does, and the sums of $(n_j,d_j,e_j)$ over the four indices are either $(2,2,0)$ or $(3,0,1)$.
+		This proves the description of $\mathcal F_*$.
+		Sum over all $P\in\mathcal F_*$ and count each of the four shifts, even when some coincide.
+		Each shift permutes $\mathcal F_*$, so
+		\[
+			|N|+d_0=\tfrac34|\mathcal F_*|+|\mathcal H_*\setminus\mathcal F_*|.
+		\]
+		The last assertion follows from~\eqref{np:ordinary-count}.
+	\end{proof}

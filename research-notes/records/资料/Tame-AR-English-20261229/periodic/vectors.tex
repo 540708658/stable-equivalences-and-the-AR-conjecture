@@ -1,0 +1,401 @@
+\section{The integral form for another system of simple modules}\label{per:vectors-section}
+	Fix $\mathcal U=\mathcal U_{\mathcal X}$ and a family $\mathcal F$ as in Proposition~\ref{per:corner-count}, including its assertion about the rank one summands outside $\mathcal F$.
+	We work with the simple modules of any realization which has a rigid orbit of simple modules.
+	They need not give the chosen vertex $\mathcal X$.
+	Transport $\mathcal U$ and $\mathcal F$ by Proposition~\ref{t:additive}(3),(4) and perform the constructions below in the module category of the realization being tested.
+	In particular all the triangles involving these simple modules are taken in that realization.
+	We shall compare the numbers of coordinates and the permutations on them, without transporting a choice of approximation sequence between realizations.
+
+\subsection{An integral vector for each simple module}
+	Use the sequences \eqref{per:change} of Lemma~\ref{np:change-approx} with the family $\mathcal F$ and put
+	\[
+		e(L,N)=\dim_k\{p_Ng a_L\mid g\in\mathcal A^+(C_L,X_N)\},
+		\qquad \phi'(L,N)=\phi(X_L,X_N).
+	\]
+	The letter $e$ in this section denotes this integer.
+	The choices for direct sums are made by taking direct sums of the sequences.
+	Proposition~\ref{np:change} gives
+	\begin{equation}\label{per:phi-split}
+		\begin{aligned}
+			\phi(L,N)&=\phi'(L,N)+e(L,\Omega N)+e(N,\tau L),\\
+			(v(L),v(N))&=(\lambda(L),\lambda(N))-e(L,N)-e(N,L)\\
+				&\hspace{25mm}{}+e(N,\tau L)+e(L,\tau N).
+		\end{aligned}
+	\end{equation}
+	Here $v(L)=\lambda(C_L)-\lambda(X_L)$.
+	We have $e(L,N)\leq\phi(L,\Sigma N)$.
+	These formulas also apply with representable arguments, for which $\lambda$ is zero.
+
+	For objects $U,V$ with no summand in $\mathcal U$, put $L=M_U$, $N=M_V$ and
+	\[
+		d_{\mathcal F}(U,V)=d(U,V)+e(N,\tau L),\qquad
+		\epsilon_{\mathcal F}(U,V)=d_{\mathcal F}(U,V)-d_{\mathcal F}(V,\tau U).
+	\]
+	The old general rank term $d(U,V)$ is zero if either object is in $\mathcal W$.
+	When either argument is a mouth of a selected tube, we recall the convention for $d$ in \eqref{t:ideals}.
+	For two selected mouths take the dimension of the space of finite paths, namely $[U\cong V]$.
+	From an object outside the selected tubes to a selected mouth use the whole stable morphism dimension, and in the opposite direction take zero.
+	These conventions are extended by additivity.
+	The restriction of a selected mouth is zero.
+	With this convention \eqref{per:three} holds also for the additional arguments, by Serre duality and the two finite path contributions for a pair of selected mouths.
+
+	For a visible object $U$ define $\beta(U)$ by keeping the mouth coordinates of $\alpha(U)$ in \eqref{per:alpha} and replacing $\lambda(M_U)$ by $v(M_U)$.
+	For $U\in\mathcal W$ take zero mouth coordinates and the same $v(M_U)$.
+	For a selected mouth $U$ take the column
+	\begin{equation}\label{per:mouth-vector}
+		\mathbf e_{\Ser^{-1}U}-\mathbf e_{\tau\Ser^{-1}U}
+	\end{equation}
+	in the tube of $\Ser^{-1}U$, with zero columns elsewhere.
+	Take the differences of the mouth entries in each of the two tubes of rank two in each direction and use their half sum and half difference as in \eqref{per:alpha}.
+	This gives the mouth part of $\beta(U)$ with zero restriction part.
+	A homogeneous mouth gives zero and a rank two mouth gives one entry of absolute value one in each of the two mouth coordinates of the corresponding direction.
+	We extend the vectors by additivity.
+
+	\begin{lemma}\label{per:changed-form}
+		With these conventions we have
+		\begin{equation}\label{per:changed-H}
+			\begin{aligned}
+				h(U,V)&=d_{\mathcal F}(U,V)+d_{\mathcal F}(V,\Ser U)+\phi'(M_U,M_V),\\
+				\epsilon_{\mathcal F}(U,V)&=\epsilon(U,V)+e(M_V,\tau M_U)-e(M_U,M_V),\\
+				(\beta(U),\beta(V))&=\epsilon_{\mathcal F}(U,V)+\epsilon_{\mathcal F}(V,U).
+			\end{aligned}
+		\end{equation}
+		The action of $\tau$ on the vectors is multiplication by $-1$.
+		Both $\Sigma$ and $\nu$ act by signed permutations, with $\nu$ acting as $-\Sigma^2$ on these coordinates.
+		For $R\in\mathcal W$ and $N\in\mathcal A^+$ we have
+		\begin{equation}\label{per:representable-rank}
+			e(N,\tau M_R)=\rk\big(a_N(R)\colon N(R)\longrightarrow C_N(R)\big).
+		\end{equation}
+	\end{lemma}
+
+	\begin{proof}
+		The correction in the first line is $e(M_V,\tau M_U)+e(\Ser M_U,\tau M_V)$.
+		The second summand equals $e(M_U,\Omega M_V)$ by simultaneous invariance under the shifts.
+		Thus the first line follows from \eqref{per:three} and \eqref{per:phi-split}.
+		The second follows from $e(\tau M_U,\tau M_V)=e(M_U,M_V)$.
+		For arguments without summands in the selected tubes, adding the second line in the two orders and using \eqref{per:phi-split} and \eqref{per:alpha} proves the third line.
+		If $V$ is a selected mouth and $U$ is visible, the symmetric form is
+		\[
+			h(U,V)-h(U,\tau V)=h(\Ser^{-1}V,U)-h(\tau\Ser^{-1}V,U),
+		\]
+		which is precisely the pairing with \eqref{per:mouth-vector}.
+		For two selected mouths $U,V$ the value is $2[U\cong V]-[\tau U\cong V]-[U\cong\tau V]$.
+		This is again the required inner product since the half sum and half difference preserve the inner product on the two centered columns.
+		The assertion for a selected mouth and an object in $\mathcal W$ follows from orthogonality.
+
+		The actions on the restriction coordinates follow from the equivariance of the minimal approximations and interchange of the two members of each pair by $\tau$.
+		On the two mouth differences in one direction, a shift can interchange the two tubes and can interchange the two mouths of either tube.
+		On their half sum and half difference these operations are signed permutations as well.
+		This proves the assertions about the actions, including $\nu=\tau\Sigma^2$.
+
+		Finally, for $L=M_R$ every map out of $\Sigma L$ belongs to $\Phi$.
+		By Yoneda and the pointwise exact sequence for $N$,
+		\[
+			\dim_k p_N\Phi(\Sigma M_R,X_N)=\dim_k\ker a_N(R).
+		\]
+		By \eqref{np:split-image} in the proof of Proposition~\ref{np:change} the left hand side is $\phi'(M_R,N)+e(M_R,\Omega N)$.
+		Subtracting it from $\phi(M_R,N)=\dim_k N(R)$ proves \eqref{per:representable-rank}.
+	\end{proof}
+
+	Put $M_i=M_{S_i}$ for the simple modules in the realization being tested.
+	The detecting property of $\mathcal F$ implies that $a_{M_i}\ne0$ when $S_i\in\mathcal W$, since $\mathcal A^+(M_i,F)=F(S_i)$ for $F\in\mathcal F$.
+	In this case the identity of $S_i$ has nonzero image under $a_{M_i}(S_i)$.
+	In the visible case the identity has nonzero general image, and in the selected tubes it is a finite path of length zero.
+	Thus $d_{\mathcal F}(S_i,S_i)\geq 1$ in every case.
+	Since $h(S_i,S_j)=[i=j]$, the first line of \eqref{per:changed-H} yields
+	\begin{equation}\label{per:changed-diagonal}
+		d_{\mathcal F}(S_i,S_j)=[i=j],\qquad
+		d_{\mathcal F}(S_j,\Ser S_i)=0,\qquad \phi'(M_i,M_j)=0 .
+	\end{equation}
+	In particular no $X_{M_i}$ has a representable summand.
+	To deduce that each $\beta(S_i)$ has squared length two, we still have to rule out $d_{\mathcal F}(S_i,\tau S_i)>0$.
+
+\subsection{Acyclicity}
+	\begin{proposition}\label{per:acyclic}
+		Let
+		\[
+			J_{ij}=d_{\mathcal F}(S_j,\tau S_i)
+				=d(S_j,\tau S_i)+e(M_i,M_j).
+		\]
+		The quiver with an arrow $i\longrightarrow j$ when $J_{ij}>0$ has no oriented cycle.
+		In particular $J_{ij}=0$ if $S_i$ and $S_j$ lie in the same $\nu$-orbit.
+		Each vector $\beta(S_i)$ has squared length two, and different simple modules belonging to the same $\nu$-orbit have orthogonal vectors.
+	\end{proposition}
+
+	\begin{proof}
+		The formula for $J_{ij}$ follows by simultaneous invariance of $e$ under translation.
+		No arrow goes from a vertex outside the selected tubes to a vertex in them by the convention for $d$.
+		Among the simple modules in the selected tubes an arrow would require two translated mouths of the same rank two tube.
+		This is impossible by Theorem~\ref{per:periodic-simples}.
+		We need only consider a cycle among the other vertices.
+
+		First suppose that the cycle contains a visible simple module.
+		Abbreviate $C_{M_i},X_{M_i},a_{M_i},p_{M_i}$ to $C_i,X_i,a_i,p_i$.
+		We traverse the cycle repeatedly in the reverse order.
+		At the current vertex $j$ suppose we have obtained a map $b_n\colon B_n\longrightarrow S_j$ which is surjective on the general fibers, where $B_n$ has no selected tube summands, and a map
+		\[
+			p'_j\colon X_j\longrightarrow\Sigma M_{B_n},\qquad
+			(\Sigma M_{b_n})p'_j=p_j .
+		\]
+		For $n=1$ take $B_1=S_j$, $b_1=\id_{S_j}$ and $p'_j=p_j$.
+
+		For the next arrow $i\longrightarrow j$ in the cycle we construct a nonzero $\delta\colon S_i\longrightarrow\Sigma B_n$ in $I$.
+		If $e(M_i,M_j)>0$, take $g\colon C_i\longrightarrow X_j$ with $p_j g a_i\ne 0$.
+		The map $p'_j g a_i$ belongs to $\Phi$ and is nonzero by composition with $\Sigma M_{b_n}$.
+		By Proposition~\ref{t:restrictions} it lifts to a morphism $\delta\in I(S_i,\Sigma B_n)$.
+		If instead $d(S_j,\tau S_i)>0$, take a nonzero map in the original ideal $J(S_i,\Sigma S_j)$ of Proposition~\ref{t:epsilon}.
+		The map
+		\[
+			J(S_i,\Sigma B_n)\longrightarrow J(S_i,\Sigma S_j)
+		\]
+		is surjective, since the dual map is the injection
+		\[
+			D(S_j,\tau S_i)\longrightarrow D(B_n,\tau S_i)
+		\]
+		induced by $b_n$.
+		Injectivity follows from surjectivity of $b_n$ on every general fiber.
+		Take a lift $\delta$ in this ideal.
+		In this case $M_\delta=0$, and in the first case $M_\delta=p'_j g a_i$.
+
+		Complete $\delta$ to a triangle
+		\[
+			B_n\longrightarrow B_{n+1}\xrightarrow{b_{n+1}}S_i
+				\xrightarrow{\delta}\Sigma B_n .
+		\]
+		Since $\delta$ and its shifts belong to $I$, they vanish on the selected tubes and on the general fibers.
+		Thus all the mouth values and the general ranks add, and $b_{n+1}$ is surjective on the general fibers.
+		By the correction terms of \eqref{t:homlayers}, $B_{n+1}$ still has no selected tube summand.
+		In both cases $(\Sigma M_\delta)p_i=0$, since $(\Sigma a_i)p_i=0$ in \eqref{per:change}.
+		The long exact sequence of restrictions, tested with $\mathcal A^+(X_i,-)$, gives the required lift $p'_i$ for the next arrow.
+		Here exactness of the test follows from injectivity of the pointwise dual of $X_i$.
+
+		Let $S$ be the direct sum of all the simple modules of this realization.
+		Since $H(S,S_i)$ is one-dimensional and composition with $\delta$ is nonzero, we have
+		\[
+			h(S,B_{n+1})\leq h(S,B_n)\leq 1.
+		\]
+		The reduced representatives of the $B_n$ have socle of length at most one.
+		Their dimensions are bounded by the maximum dimension of an indecomposable injective.
+		But repeated passage through a visible simple module makes the rank in some fixed direction unbounded.
+		This rank is bounded by evaluation at the mouths of a fixed tube in that direction, a contradiction.
+
+		Now suppose that the whole cycle consists of simple modules in $\mathcal W$.
+		Write them in cyclic order as $R_i$, with indices extended periodically for $i\geq1$.
+		Use $C_i,X_i,a_i,f_i,p_i$ for the data of the representable $M_{R_i}$ in \eqref{per:change}.
+		All the arrows on the cycle come from $e$.
+		Choose $g_i\colon C_i\longrightarrow X_{i+1}$ with
+		\begin{equation}\label{per:outside-arrow}
+			p_{i+1}g_i a_i\ne0 .
+		\end{equation}
+		For each positive integer $n$ form the map
+		\[
+			u_n\colon \bigoplus_{i=1}^n C_i\longrightarrow\bigoplus_{i=1}^n X_i,\qquad
+			u_n=
+			\begin{pmatrix}
+				f_1&0&\cdots&0\\
+				g_1&f_2&\ddots&\vdots\\
+				&\ddots&\ddots&0\\
+				0&&g_{n-1}&f_n
+			\end{pmatrix}.
+		\]
+		Since each $M_{R_i}$ is representable, $f_i$ is an isomorphism over the fraction fields, and so is $u_n$.
+		The $X_i$ have no representable summands by \eqref{per:changed-diagonal}.
+		As $C_i,X_i\in\mathcal A$, Lemma~\ref{t:realize}(3) gives $Y_n\in\mathcal W$ with a pointwise exact sequence
+		\begin{equation}\label{per:matrix-fiber}
+			\cdots\longrightarrow M_{Y_n}\longrightarrow
+				\bigoplus_{i=1}^n C_i\xrightarrow{u_n}\bigoplus_{i=1}^n X_i
+					\longrightarrow M_{\Sigma Y_n}\longrightarrow\cdots .
+		\end{equation}
+		Here $M_{Y_n}$ is the representable $P_{Y_n}$ of \eqref{t:abstractfiber}.
+		We need only the realization for each finite $n$ separately.
+
+		At any simple module $S$ in $\mathcal W$, the diagonal sequences \eqref{per:change} give
+		\[
+			\ker f_i(S)=
+			\begin{cases}
+				k\,a_i(R_i)(\id_{R_i})&\text{if }S=R_i,\\
+				0&\text{otherwise},
+			\end{cases}
+			\qquad (\Omega f_i)(S)\ \text{is surjective}.
+		\]
+		Indeed $a_i(S)$ is injective since its source is zero unless $S=R_i$, and it is nonzero on the identity in that case by detection.
+		Thus $(\Omega u_n)(S)$ is surjective by triangularity.
+		In a nonzero vector in $\ker u_n(S)$ the first nonzero component, say the $i$-th, must be a scalar multiple of $a_i(R_i)(\id_{R_i})$ with $S=R_i$.
+		If $i<n$ the next row is impossible, since \eqref{per:outside-arrow} and Yoneda show that the image of this component under $g_i(R_i)$ is outside the image of $f_{i+1}(R_i)$.
+		Thus only the last component is possible.
+		By \eqref{per:matrix-fiber} we obtain
+		\[
+			h(S,Y_n)=\dim_k\ker u_n(S)=[S=R_n].
+		\]
+
+		For a simple module $S$ outside $\mathcal W$ put $L=M_{\Ser S}$.
+		Serre duality gives $h(S,Y_n)=\dim_k L(Y_n)$.
+		Apply $\mathcal A^+(-,L)$ to \eqref{per:matrix-fiber}.
+		By exactness and Yoneda the term $L(Y_n)$ is an extension of the kernel of precomposition with $\Omega u_n$ by the cokernel of precomposition with $u_n$.
+		For each diagonal map $f_i$ the corresponding term is $L(R_i)$, which vanishes since $h(S,R_i)=0$.
+		Thus precomposition with $f_i$ is surjective and precomposition with $\Omega f_i$ is injective.
+		The same holds for $u_n$ and $\Omega u_n$ by solving the triangular systems successively.
+		This reasoning does not involve subtraction of dimensions of infinite dimensional spaces.
+		Hence $h(S,Y_n)=0$ also for these simple modules.
+
+		The reduced representative of $Y_n$ has simple socle $R_n$, so its dimension is bounded independently of $n$.
+		Choose $F\in\mathcal F$ with $F(R_1)\ne0$.
+		In the test $\mathcal A^+(-,F)$, precomposition with $f_i$ and with $\Omega f_i$ is injective because these maps are invertible over the fraction fields and the $\Phi$ spaces to $F$ vanish on the terms $C_i,X_i$ and their shifts.
+		By the diagonal sequence the cokernel of the first map has dimension $\dim_k F(R_i)$.
+		The cokernel dimensions add for the triangular matrix $u_n$ since the diagonal maps are injective.
+		For example this follows by induction using the kernel and cokernel sequence for the last diagonal block and the complementary triangular matrix.
+		Precomposition with $\Omega u_n$ is still injective.
+		Consequently \eqref{per:matrix-fiber} gives
+		\[
+			\dim_k F(Y_n)=\sum_{i=1}^n\dim_k F(R_i).
+		\]
+		The right hand side is unbounded by periodic repetition of $R_1$.
+		But $F$ is a direct summand of the restriction of a fixed object, so the dimension bound on $Y_n$ gives a bound on the left hand side.
+		This contradiction excludes the cycle, including the case of a loop.
+
+		Finally $J_{ij}$ is unchanged by simultaneous application of $\nu$.
+		Any arrow within a $\nu$-orbit would therefore give an oriented cycle by repeated translation along that orbit.
+		The last two assertions now follow from \eqref{per:changed-H} and \eqref{per:changed-diagonal}.
+	\end{proof}
+
+\subsection{Multiplicity at the outside positions}
+	Of the coordinates of $\beta$ we group the $2d$ mouth coordinates and the $f$ positions in $\mathcal F$ together, and denote the projection onto them by $\beta_0$.
+	These are $\rho=2d+f$ coordinates.
+	Write $\beta_1$ for the projection onto the $b$ outside positions of Proposition~\ref{per:corner-count}.
+	All vectors under consideration are supported on these two groups, since every $X_L$ in \eqref{per:change} is orthogonal to $\mathcal F$ for $\Phi$.
+	Both groups of coordinates are stable under the signed permutations of Lemma~\ref{per:changed-form}.
+
+	\begin{proposition}\label{per:outside-multiplicity}
+		Let $t_i=\|\beta_1(S_i)\|^2$.
+		Then
+		\begin{equation}\label{per:outside-positions}
+			t_i\in\{0,1\},\qquad \|\beta_0(S_i)\|^2=2-t_i,\qquad
+			2\sum_i t_i\le b.
+		\end{equation}
+		For $t_i=1$ the $\nu$-orbit of $S_i$ has an internal arrow.
+		In the two lists $S_i,\Sigma S_i$ taken together, no two different entries use the same outside position.
+		In particular the vectors $\beta_0(S_i)$ are nonzero and pairwise orthogonal within each $\nu$-orbit.
+	\end{proposition}
+
+	\begin{proof}
+		Let $\ell$ be the length of the $\nu$-orbit of $S_i$.
+		Suppose that a rank one summand $P$ of $X_{M_i}$ occurs at an outside position.
+		By Proposition~\ref{per:corner-count} there is $j$ with $\phi(P,\Sigma\nu^jP)>0$.
+		As $\nu^\ell X_{M_i}\cong X_{M_i}$, we may reduce $j$ modulo $\ell$ in the target $\Sigma\nu^j X_{M_i}$.
+		Thus each occurrence of such a summand contributes at least one to
+		\[
+			\sum_{j=0}^{\ell-1}\phi'(M_i,\Sigma\nu^j M_i)
+				\leq\sum_{j=0}^{\ell-1}h(S_i,\Sigma\nu^jS_i)\leq 1.
+		\]
+		The first inequality is \eqref{per:changed-H} and the second is Lemma~\ref{per:arrow-bound}.
+		This counts actual direct summands with multiplicities before taking differences.
+		There is at most one such occurrence, and it contributes a unit entry to $\beta_1$ when present, since $C_{M_i}\in\add\mathcal F$.
+		This proves the assertions about $t_i$ and internal arrows and the norm of $\beta_0(S_i)$ by Proposition~\ref{per:acyclic}.
+
+		When $t_i=1$, uniqueness forces $\nu^\ell P\cong P$.
+		The length of its $\nu$-orbit is exactly $\ell$, since a shorter length would give at least two nonzero summands in the last displayed sum.
+		If two different simple orbits gave the same $\nu$-orbit of restriction summands, their lengths would be equal and the ordinary orbits would have internal arrows and arrows between them in both directions.
+		Lemma~\ref{per:arrow-bound} would exclude the additional rigid orbit of simple modules.
+		If the two restriction orbits were different but in the same full orbit, this would contradict \eqref{per:changed-diagonal} and Proposition~\ref{np:relative-arrows} applied to the indecomposable summands of the $X_{M_i}$.
+		Indeed this is a finite $\nu$-stable family orthogonal for $\Phi$, and a full orbit with an internal arrow can have only one of its four $\nu$-orbits in that family.
+
+		Each ordinary orbit with $t_i=1$ therefore uses $\ell$ different positions.
+		Its suspensions use another $\ell$ different positions in the same full orbit since the period of the position under $\Sigma$ is $2\ell$ and $\nu$ moves two steps.
+		Distinct ordinary orbits use disjoint sets of positions.
+		This proves the inequality in \eqref{per:outside-positions} and the assertion about the two lists.
+		Removing these coordinates does not alter the inner product of different vectors within one $\nu$-orbit.
+	\end{proof}
+
+	For later use note that if $f=0$, no simple module of the realization under consideration belongs to $\mathcal W$.
+	Otherwise it would have $\beta_0=0$, contrary to Proposition~\ref{per:outside-multiplicity}.
+	The result applies even when the vertex used to define $\mathcal U$ is not a vertex of simple modules of this realization.
+
+\subsection{The two lists of simple modules and their suspensions}
+	We record the precise pairings needed below.
+	Let
+	\[
+		D_{ij}=d_{\mathcal F}(S_i,\Sigma S_j),\qquad
+		T_{ij}=\phi'(M_i,\Sigma M_j),\qquad
+		B_{ij}=D_{ij}-D_{j,\nu^{-1}i}.
+	\]
+	The matrix of extension dimensions and the matrix of $\epsilon_{\mathcal F}$ on the ordered lists $(S_i)_i,(\Sigma S_i)_i$ are, respectively,
+	\begin{equation}\label{per:two-lists}
+		Q^{\rm ar}=D+J+T,\qquad
+		\begin{pmatrix}
+			1-J&B\\
+			0&1-J
+		\end{pmatrix}.
+	\end{equation}
+	Indeed, the second term in the formula for $h(S_i,\Sigma S_j)$ in \eqref{per:changed-H} is $d_{\mathcal F}(S_j,\tau S_i)=J_{ij}$.
+	The diagonal blocks follow from \eqref{per:changed-diagonal}.
+	In the upper right block use $\tau S_i\cong\Sigma^2\nu^{-1}S_i$.
+	In the lower left block $d_{\mathcal F}(S_j,\tau\Sigma S_i)=0$ by \eqref{per:changed-diagonal}.
+	Also $d_{\mathcal F}(\Sigma S_i,S_j)=0$, since applying $\Ser$ to the two arguments gives $d_{\mathcal F}(\nu S_i,\Ser S_j)=0$.
+
+	The only nonzero entries of $T$ are the internal arrows on the orbits with $t_i=1$, one outgoing and one incoming at each member of such an orbit.
+	To see this, the indecomposable summands of the $X_{M_i}$ are orthogonal for $\Phi$ by \eqref{per:changed-diagonal}.
+	A rank two summand is fixed by $\tau$, so by \eqref{np:arrow-number} it gives no arrow with another member of this family.
+	A summand in $\mathcal F$ gives none either, since all shifts of the $X_{M_i}$ are orthogonal to $\mathcal F$ for $\Phi$.
+	The remaining summands have the internal arrows described in Proposition~\ref{per:outside-multiplicity}, and no others by Proposition~\ref{np:extensions}.
+	In particular $\sum_{i,j}T_{ij}=\sum_i t_i$.
+	The Gram matrix of the two lists of $\beta$ vectors is the second matrix of \eqref{per:two-lists} plus its transpose.
+	For the $\beta_0$ vectors the only further change is to subtract $\operatorname{diag}(t_i)$ from each diagonal block, by Proposition~\ref{per:outside-multiplicity}.
+
+\subsection{Vectors of mouths of other tubes}
+	We shall also use finite compatible families of rank two tubes which are closed under shifts and may differ from the selected tubes.
+	For any such family the stable morphisms between its mouths satisfy the dimension formula \eqref{per:internal-H}, with both contributions counted if a mouth is its own Serre image.
+
+	\begin{lemma}\label{per:mouth-bound}
+		Let $\mathcal R$ consist of the mouths of such a family.
+		For $R,R'\in\mathcal R$ we have
+		\[
+			d_{\mathcal F}(R,R')=[R\cong R'],\qquad
+			\phi'(M_R,M_{R'})=0,\qquad \beta_1(R)=0.
+		\]
+		Choosing one mouth in each tube gives pairwise orthogonal vectors $\beta_0(R)$ of squared length two.
+		In particular there are at most $\rho$ tubes in the family.
+	\end{lemma}
+
+	\begin{proof}
+		For visible mouths only the identity contributes to $d$, since an almost vanishing morphism vanishes on each general fiber.
+		The restrictions of these mouths are orthogonal for $\Phi$, as observed after Lemma~\ref{per:unit-neighbor}.
+		The correction $e(M_{R'},\tau M_R)$ vanishes as well, since it is bounded by $\phi(M_{R'},\Ser M_R)$.
+		For selected mouths the assertion for $d_{\mathcal F}$ follows from the convention on finite paths.
+		If $R,R'$ lie in different classes among the visible objects, the selected tubes and $\mathcal W$, then $h(R,R')=0$ as neither equality in \eqref{per:internal-H} is possible.
+
+		Suppose that $R,R'\in\mathcal W$.
+		By \eqref{per:representable-rank},
+		\[
+			d_{\mathcal F}(R,R')=\rk a_{M_{R'}}(R).
+		\]
+		The map $a_{M_{R'}}$ is nonzero on the identity of $R'$ by detection.
+		It kills the almost vanishing map into $R'$.
+		Indeed, a map from $M_{R'}$ to a member of $\mathcal F$ can be followed by a split inclusion into a visible restriction.
+		By Yoneda the resulting map is induced by a morphism from $R'$ to a visible object.
+		This morphism cannot be a section, and hence kills an almost vanishing morphism into $R'$.
+		The asserted rank follows, also when $\Ser R'\cong R'$.
+
+		We have proved the first equality.
+		It and the first line of \eqref{per:changed-H} account for all of $h(R,R')$, giving the second equality.
+		Since $\mathcal R$ is closed under the shifts, an outside rank one summand in $X_{M_R}$ would contradict the second equality by its internal arrow.
+		Thus $\beta_1(R)=0$.
+		For two mouths of different tubes there is no equality with each other or each other's translate.
+		The last assertion now follows from the remaining lines of \eqref{per:changed-H} and $\tau R\not\cong R$.
+	\end{proof}
+
+	For a vertex $\mathcal Y$ of orbit length $r$ choose one mouth $Y_C$ in each of its $2r$ tubes and write
+	\[
+		w_{\mathcal Y}=\sum_C\beta_0(Y_C)\pmod 2.
+	\]
+	This vector is independent of the choices since the other mouth is $\tau Y_C$.
+	For every object $Z$ to which \eqref{per:changed-H} applies, in particular for any visible object, any object of $\mathcal W$ or any selected mouth, we have
+	\begin{equation}\label{per:parity}
+		h(Z,\mathcal Y)\equiv(\beta_0(Z),w_{\mathcal Y})\pmod 2.
+	\end{equation}
+	Indeed $X_{M_{Y_C}}$ has no representable summand and no outside rank one summand by Lemma~\ref{per:mouth-bound}.
+	Its summands in $\mathcal F$ have zero $\Phi$ from $X_{M_Z}$ and its remaining summands are fixed by $\tau$.
+	In particular $\phi'(M_Z,M_{Y_C})$ and $\phi'(M_Z,M_{\tau Y_C})$ are equal.
+	Thus the $\phi'$ terms cancel modulo two when we sum \eqref{per:changed-H} over the vertex.
+	The terms $d_{\mathcal F}(Y,\Ser Z)$ can be replaced in the sum by $d_{\mathcal F}(Y,\tau Z)$ since $\Sigma$ permutes the vertex.
+	Pairing the two mouths of each tube, the resulting four terms are the symmetrized $\epsilon_{\mathcal F}$ modulo two, by simultaneous invariance under $\tau$ and $\tau^2Y_C\cong Y_C$.
+	This is \eqref{per:parity}.

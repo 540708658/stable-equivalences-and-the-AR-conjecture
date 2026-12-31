@@ -1,0 +1,718 @@
+\documentclass[UTF8,12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=16pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{navy}{HTML}{142F49}\definecolor{sea}{HTML}{006A63}\definecolor{mid}{HTML}{546979}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={用合痕函子的核检验大小有限维数和稳定 AR 猜想},bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}稳定 AR 猜想\quad\color{mid}合痕函子与大小有限维数}
+\fancyhead[R]{\small\color{sea}\rightmark}
+\fancyfoot[L]{\small\color{mid}研究札记\enspace / \enspace 2026 年 12 月 15 日}
+\fancyfoot[R]{\small\color{navy}\thepage\enspace / \enspace 29}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}\linespread{1.23}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\hd}[1]{\par\smallskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\pg}[3]{\clearpage\markright{#2}\pdfbookmark[1]{#3}{s#1}{\Large\bfseries\color{sea}\ifnum#1<10 0\fi#1}\quad{\LARGE\bfseries\color{navy}#3}\par\smallskip}
+\newcommand{\bt}[1]{\par\vfill{\color{sea!45}\hrule height .6pt}\smallskip{\small\color{mid}#1\par}}
+\newcommand{\B}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{sea!6}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\md}{\text{-}\mathrm{mod}}
+\newcommand{\sm}[1]{\underline{#1\md}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Q}{\mathbb Q}
+\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\add}{add}
+
+\DeclareMathOperator{\Filt}{Filt}\DeclareMathOperator{\Ann}{Ann}\DeclareMathOperator{\topm}{top}
+\DeclareMathOperator{\End}{End}\DeclareMathOperator{\domd}{domdim}\DeclareMathOperator{\gld}{gl.dim}
+\DeclareMathOperator{\fd}{findim}\DeclareMathOperator{\FD}{Findim}\DeclareMathOperator{\inj}{id}\DeclareMathOperator{\pd}{pd}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Ker}{ker}
+\newcommand{\E}{\mathcal E}\newcommand{\V}{\mathcal V}\newcommand{\PP}{\mathcal P}
+\newcommand{\U}{\mathcal U}\newcommand{\X}{\mathcal X}\newcommand{\Y}{\mathcal Y}
+\newcommand{\AR}{\mathsf{StAR}}\newcommand{\StM}{\mathsf{StAR}_{\mathrm{M,si}}}
+\newcommand{\dimk}{\dim_k}\newcommand{\rr}{\mathfrak r}\newcommand{\jj}{\mathfrak j}
+\newcommand{\sHom}{\underline{\Hom}}\newcommand{\sEnd}{\underline{\End}}
+\newcommand{\D}{D_k}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\fin}{\hfill$\square$}\newcommand{\st}[1]{\par{\bfseries\color{navy}#1}\quad}
+\newcommand{\imod}[1]{#1\text{-}\mathrm{inj}}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\begin{document}
+
+
+\newcommand{\T}{\mathcal T}
+\newcommand{\C}{\mathcal C}
+\newcommand{\I}{\mathcal I}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ZZa}{A/\rad A}
+\newcommand{\Om}{\Omega}
+\newcommand{\OO}{\underline{\Omega}}
+\newcommand{\co}{\overline{\Omega}^{-1}}
+\newcommand{\ov}[1]{\overline{#1\md}}
+\newcommand{\Mod}{\text{-}\mathrm{Mod}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\idn}{\operatorname{id}}
+\newcommand{\lln}{\operatorname{LL}}
+\newcommand{\Top}{\operatorname{top}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dct}{\mathsf D}
+\newcommand{\ac}{\mathcal A}
+\newcommand{\cg}{\mathrm{cg}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\pii}{\mathrm{pi}}
+\newcommand{\sQ}{\mathsf Q}
+\newcommand{\sR}{\mathsf R}
+\pg{1}{两个有限维数}{只在有限维模之间检验幂零性}
+设 $A$ 为域 $k$ 上的非零有限维代数。取左模，$A\md$ 指有限维模，$A\Mod$ 允许任意维数。小有限维数 $\fd A$ 和大有限维数 $\FD A$ 分别在这两个范畴中对有限投射维数取上确界。
+
+在稳定范畴 $\T_A=\sm A$ 中，$\OO$ 是由投射覆盖的核给出的合痕函子。对整数 $j\ge0$，记
+\[
+    \I_j=\ker(\OO^j:\T_A\to\T_A),\qquad
+    \C_j=\T_A/\I_j,\qquad \mathcal N_j=\I_{j+1}/\I_j .
+\]
+核指\textbf{态射理想}。例如 $\I_0=0$，$\I_j\subseteq\I_{j+1}$。商范畴 $\C_j$ 有和 $\T_A$ 相同的对象，将每个 Hom 群模去相应的子群。
+
+\B{\textbf{定理 Q}\quad 每个整数 $d\ge0$ 都有
+\[
+\begin{aligned}
+  \fd A\le d &\quad\Longleftrightarrow\quad
+               \mathcal N_d\subseteq\rad\C_d,\\
+  \FD A\le d &\quad\Longleftrightarrow\quad
+               \mathcal N_d^{\,N}=0\ \text{对某个有限的 }N\ge1 .
+\end{aligned}
+\]
+第二行的 $N$ 对所有对象和所有可复合的 $N$ 支箭同时有效。}
+
+\hd{怎样实际计算}
+第 4--7 页构造一列确定的有限维模和态射，只跟踪一个向量。向量在有限步内变零，恰好给出 $\FD A\le d$ 的证书。向量若永不消失，整列的直极限是一个投射维数恰为 $d+1$ 的可数生成模。
+
+由此，若 $\fd A=d<\infty$，则大小有限维数不同的精确条件是 $\mathcal N_d$ 落在根基里却不幂零。第 8--10 页给出一个只计算单支箭的充分条件。第 11 页以后证明稳定不变性，并回到稳定 AR 猜想。
+\bt{这里没有预设小有限维数或大有限维数有限。判据允许有限时间核实一个成立的上界，未给出对所有输入都停机的判定算法。}
+
+\pg{2}{约定与低次}{用恒等态射识别小有限维数}
+令 $J=\rad A$，$D=\Hom_k(-,k)$。对左模 $X$，从极小投射分解
+\[
+       \cdots\longrightarrow P_2(X)\longrightarrow P_1(X)
+                  \longrightarrow P_0(X)\longrightarrow X\longrightarrow0
+\]
+得到 $\Om^0X=X$、$\Om^{j+1}X=\ker(P_j(X)\to\Om^jX)$。在稳定范畴中模掉经投射模分解的箭。对 $f:X\to Y$，把 $f$ 提到两列分解间，在第 $j$ 个核上限制，所得稳定类 $\OO^j\underline f$ 不依赖提升。
+
+在 $A\Mod$ 中也存在极小分解。对任意模 $M$，分解半单顶 $M/JM$，按其中的单模重数取投射覆盖的直和并提升到 $M$。因 $J$ 幂零，所得箭满且核在根基内。依次取核可继续构造。因此对 $r\ge1$ 有
+\[
+ T_r(M):=\Tor^A_r(A/J,M)\simeq P_r(M)/JP_r(M),\qquad
+                 T_r(M)=0\ \Longleftrightarrow\ \pd_A M<r .
+\]
+$A/J$ 在这里是右模，$T_r$ 是协变函子。
+
+\hd{定理 Q 第一行的证明}
+先证正向。若 $\fd A\le d$，取在 $\C_d$ 中非零的不可分解模 $X$，则 $\pd_A X>d$，故 $\pd_A X>d+1$。其在 $\C_d$ 中的恒等不属于 $\mathcal N_d$。不可分解对象的自同态环是局部环或零环，跨越不同同构类的非同构箭在根基中。因而 $\mathcal N_d$ 的所有矩阵分量都在根基中。具体地，一旦有可逆分量，理想就包含该对象的恒等。
+
+再证逆向。若 $\fd A>d$，从一个投射维数为 $m>d$ 的有限维模取第 $m-d-1$ 个合痕，得到投射维数 $d+1$ 的模。它在 $\C_d$ 中的恒等非零且属于 $\mathcal N_d$，不可能在根基中。\fin
+\bt{在商范畴中若 $X$ 的恒等没有被杀掉，过商时它的局部自同态环只模去了真理想，故仍为局部环。所有对象仍有有限的不可分解直和分解。}
+
+\pg{3}{态射理想}{把一次 Tor 检验换成合痕函子的核}
+定义 $\LL_r=\ker(T_r|_{\T_A})$，$r\ge1$。正次 Tor 在投射模上为零，所以 $\LL_r$ 有定义。令 $\lln(A)=\min\{a\ge1:J^a=0\}$，$L=\max\{1,\lln(A)-1\}$。理想的 $b$ 次幂是全部 $b$ 支可复合箭的复合所生成的加性子群。
+
+\hd{引理 1}
+对有限维模间的箭 $f:X\to Y$ 及整数 $r\ge1$，有
+\[
+ \underline f\in\I_{r-1}
+   \quad\Longleftrightarrow\quad
+ \Ext_A^r(f,Z):\Ext_A^r(Y,Z)\to\Ext_A^r(X,Z)
+                    \text{ 对每个 }Z\in A\md\text{ 都是零箭}.
+\]
+此外
+\[
+                         \LL_r^{\,L}\subseteq\I_{r-1}\subseteq\LL_r .
+\]
+
+\textbf{证明。} 按第一变量维数平移，Ext 条件等价于 $g=\Om^{r-1} f$ 在所有 $\Ext^1_A(-,Z)$ 上作用为零。若 $g$ 经投射模分解，作用当然为零。反过来，对靶 $\Om^{r-1}Y$ 的投射覆盖列沿 $g$ 拉回。扩张为零说明 $g$ 提升到该投射覆盖，故稳定为零。
+
+取 $Z=D(A/J)$，有自然同构 $\Ext_A^r(-,Z)\simeq DT_r(-)$，得到右侧包含。为了控制左侧包含的指数，直接使用极小分解。
+
+取 $\LL_r$ 中的 $L$ 支可复合箭，在各个极小投射分解之间取提升。由第 2 页，每支箭在 $\Om^r$ 之间的限制在顶上为零，故将源的第 $a$ 个根基送入靶的第 $a+1$ 个根基。总复合在 $\Om^r$ 上为零，因为 $\Om^r X\subseteq JP_{r-1}(X)$，$J^L\Om^r X=0$。于是复合在 $P_{r-1}$ 间的分量经源的商 $\Om^{r-1}$ 分解，给出从源的 $\Om^{r-1}$ 到靶的 $P_{r-1}$ 的提升。这说明总复合属于 $\I_{r-1}$。\fin
+\bt{特别地，只检验半单模与检验所有有限维模之间至多相差一个有界的理想幂。后面要用到两个包含的方向。}
+
+\pg{4}{有限表示}{每个 Tor 向量都是一个固定向量的像}
+给右 $A$-模 $A/J$ 选取逐项有限生成的投射分解
+\[
+     \cdots\longrightarrow Q_{r+1}\xrightarrow{\delta_{r+1}}Q_r
+             \xrightarrow{\delta_r} Q_{r-1}\longrightarrow\cdots
+             \longrightarrow Q_0\longrightarrow A/J\longrightarrow0.
+\]
+对有限生成右投射模 $Q$ 写 $Q^\vee=\Hom_{A^\op}(Q,A)$，这是左投射模。令
+\[
+ U_r=\cok(\delta_r^\vee:Q_{r-1}^\vee\to Q_r^\vee),
+ \qquad v_r:U_r\longrightarrow Q_{r+1}^\vee,\quad
+              [a]\longmapsto\delta_{r+1}^\vee(a).
+\]
+$\delta_r\delta_{r+1}=0$ 保证 $v_r$ 良定义。$v_r$ 未必是单射。
+
+\hd{引理 2}
+对任意左模 $M$，有函子性的表示
+\[
+ \Hom_A(Q_{r+1}^\vee,M)\xrightarrow{-\circ v_r}
+        \Hom_A(U_r,M)\longrightarrow T_r(M)\longrightarrow0.
+\]
+特别地，记 $\eps_r\in T_r(U_r)$ 为恒等箭 $1_{U_r}$ 的类。每个 $x\in T_r(M)$ 都可写成 $T_r(a)\eps_r$，其中 $a:U_r\to M$。
+
+\textbf{证明。} 自然箭
+\[
+  Q_i\otimes_A M\longrightarrow\Hom_A(Q_i^\vee,M),\qquad
+                   y\otimes m\longmapsto [b\mapsto b(y)m]
+\]
+对有限自由模是同构，取直和项得对 $Q_i$ 也是同构。第 $r$ 处的循环正是杀掉 $\im\delta_r^\vee$ 的箭 $Q_r^\vee\to M$，即从 $U_r$ 出发的箭。边界恰是经 $v_r$ 延拓到 $Q_{r+1}^\vee$ 的箭。因此得到所列表示。再对恒等箭后合成 $a$ 即得末句。\fin
+
+当 $U_r=0$ 或 $\eps_r=0$ 时，$T_r$ 在全部模上为零。此时下页以 $U_r$ 为起点的检验若只需消灭 $\eps_r$，可在第零步停止。
+\bt{构造 $U_r$ 时使用右投射分解，$U_r$ 自身是左模。第 $r+1$ 个投射项仅用于指定哪类箭代表零向量。}
+
+\pg{5}{一次有限构造}{一次推出同时处理全部待消去的箭}
+对 $X\in A\md$ 和 $s\ge1$，选 $a_1,\ldots,a_m:U_s\to X$，使其在 $T_s(X)$ 中的类形成 $k$-基。令 $a:U_s^{\oplus m}\to X$ 为以各 $a_i$ 为分量的行箭。作推出
+\[
+ X^+=\big(X\oplus(Q_{s+1}^\vee)^{\oplus m}\big)/
+            \im\big((a,-v_s^{\oplus m})^{\mathsf T}\big),\qquad
+ p_X:X\longrightarrow X^+,\quad x\longmapsto[(x,0)] .
+\]
+若 $m=0$，取 $p_X=1_X$。每一步只用有限维线性代数。
+
+\hd{引理 3}
+有 $T_s(p_X)=0$。对任意 $M\in A\Mod$ 和 $f:X\to M$，
+\[
+       T_s(f)=0\quad\Longleftrightarrow\quad
+          \exists\,g:X^+\to M,\quad g p_X=f .
+\]
+允许 $M$ 无限维，也不要求 $g$ 唯一。
+
+\textbf{证明。} 推出关系使每个 $p_Xa_i$ 都经 $v_s$ 分解。引理 2 表明 $T_s(p_X)$ 杀掉所选基，故为零。于是分解条件推出左侧。
+
+反向若 $T_s(f)=0$，则每个 $fa_i$ 代表零类。由引理 2，存在 $b_i:Q_{s+1}^\vee\to M$ 满足 $b_i v_s=fa_i$。定义
+\[
+       g\big([(x,y_1,\ldots,y_m)]\big)=f(x)+\sum_{i=1}^m b_i(y_i).
+\]
+在每个关系向量 $(a_i(u),0,\ldots,-v_s(u),\ldots,0)$ 上，右边为 $fa_i(u)-b_i v_s(u)=0$，故 $g$ 良定义，且 $g p_X=f$。\fin
+
+\hd{直接推论}
+任意从 $X$ 出发、逐支被 $T_s$ 杀掉的有限箭列，其总复合经等长的标准箭列分解。先分解第一支，再把所得后半支与原第二支复合，复合仍被 $T_s$ 杀掉，故可逐次使用引理 3。
+\bt{可在每一步先删去 $X^+$ 中不承载 $p_X$ 像的直和项。只要仍满足本页的两项性质，后续证明不变。}
+
+\pg{6}{上界证书}{一个向量的有限消失与无限存活}
+固定 $d\ge0$，置 $r=d+1$、$s=d+2$。取 $X_0=U_r$ 和 $x_0=\eps_r$，反复对 $T_s$ 用引理 3，得到
+\[
+ X_0\xrightarrow{p_0}X_1\xrightarrow{p_1}X_2\longrightarrow\cdots,
+ \quad p_i=p_{X_i},\quad x_{i+1}=T_r(p_i)x_i .
+\]
+\hd{定理 R}
+下列三项等价。按 $(1)\Rightarrow(2)\Rightarrow(3)\Rightarrow(1)$ 证明。
+\[
+\begin{array}{ll}
+ (1)&\FD A\le d,\\
+ (2)&\text{存在 }n\ge0\text{ 使 }x_n=0,\\
+ (3)&\text{存在 }N\ge1\text{ 使 }\LL_s^{\,N}\subseteq\LL_r .
+\end{array}
+\]
+
+\st{\underline{$(1)\Rightarrow(2)$}} 取 $M=\varinjlim_i X_i$。用第 4 页的右投射分解计算，张量与滤过直极限交换，直极限正合。因此 $T_s(M)=0$，因为 $T_s(p_i)=0$，故 $\pd_A M\le r$。由 (1)，$\pd_A M\le d$。于是 $x_0$ 在 $T_r(M)$ 中为零。直极限中一个给定元素为零，恰好意味着它在某个有限阶段为零。
+
+\st{\underline{$(2)\Rightarrow(3)$}} 取 $N=\max(1,n)$。对 $\LL_s$ 中任意 $N$ 支可复合箭，选择普通代表，记总复合为 $f:Y_0\to Y_N$。任取 $x\in T_r(Y_0)$，写 $x=T_r(a)\eps_r$。将 $a$ 与第一支箭复合，用引理 3 逐次分解，得到 $b:X_N\to Y_N$ 使 $fa=b p_{N-1}\cdots p_0$。于是 $T_r(f)x=T_r(b)x_N=0$。
+
+\st{\underline{$(3)\Rightarrow(1)$}} 若有模 $W$ 的有限投射维数大于 $d$，先取合痕得到 $\pd_A W'=r$。取 $0\ne x\in T_r(W')$，写 $x=T_r(a)\eps_r$。因 $T_s(W')=0$，$a$ 经任意长的标准箭列分解。但 (3) 使长度 $N$ 的标准复合在 $T_r$ 上为零，矛盾。\fin
+\bt{若检验永不停止，第一段的 $M$ 满足 $T_s(M)=0$ 而 $T_r(M)\ne0$，所以 $\pd_A M=d+1$。它是可数个有限维模的直极限，因而可数生成。}
+
+\pg{7}{统一的复合长度}{幂零指数与停止步数相互控制}
+\hd{定理 Q 第二行的证明}
+先证 $\FD A\le d$ 推出幂零。令 $r=d+1$，$s=d+2$。由定理 R，存在 $N\ge1$ 使 $\LL_s^N\subseteq\LL_r$。引理 1 两次给出
+\[
+      \I_{d+1}^{\,NL}\subseteq\LL_s^{\,NL}
+               \subseteq\LL_r^{\,L}\subseteq\I_d .
+\]
+所以 $\mathcal N_d^{NL}=0$。反向若 $\I_{d+1}^{\,b}\subseteq\I_d$，则
+\[
+      \LL_s^{\,Lb}\subseteq\I_{d+1}^{\,b}\subseteq\I_d\subseteq\LL_r.
+\]
+由定理 R 得 $\FD A\le d$。这也给出停止步数至多 $Lb$ 的上界，因为每个 $p_i$ 都被 $T_s$ 杀掉。\fin
+
+\hd{哪些量只涉及有限维模}
+用 $b_d$ 记 $\mathcal N_d$ 的最小正幂零指数，若不存在记 $\infty$。令 $c_d=\max(1,\inf\{i:x_i=0\})$，空集下确界取 $\infty$。第 6 页证明还说明 $c_d$ 就是使 $\LL_{d+2}^{\,c_d}\subseteq\LL_{d+1}$ 的最小正整数。因而
+\[
+                 b_d\le Lc_d,\qquad c_d\le Lb_d.
+\]
+基的选择、冗余直和项的删除，都不改变 $c_d$。
+
+\hd{一个可检查的区分}
+若 $\fd A\le d$ 而 $x_i$ 永远非零，则标准箭列在 $\C_d$ 中的任意前缀复合都非零。事实上前缀在 $T_{d+1}$ 上不为零，引理 1 排除它属于 $\I_d$。但每支箭 $p_i$ 只知属于 $\LL_{d+2}$。将每 $L$ 支合成一组，才保证组箭属于 $\I_{d+1}$，于是组箭在 $\C_d$ 中都属根基。
+
+若各 $X_i$ 的不可分解直和项始终来自同一个有限集合，把该集合的直和记作 $G$。所有组箭就是 $\End_{\C_d}G$ 的根基中元素组成的矩阵。有限维代数的根基幂零，与所有前缀非零矛盾。
+\bt{因此一个大、小有限维数有差的例子在这一列中必须出现无穷多个互不同构的不可分解模。仅有任意长的根基链通常不能推出这一特定的 Tor 检验失败。}
+
+\pg{8}{只检验一支箭}{投射直和项与顶商映射}
+令 $\ov A$ 为模掉经内射模分解的箭所得的余稳定范畴。余合痕函子 $\co$ 取内射包的余核。置
+\[
+        \pi_A:A\longrightarrow A/J,\qquad a\longmapsto a+J .
+\]
+以 $\overline{\pi_A}$ 表示其余稳定类。取第 $d$ 次余合痕时，先把 $\pi_A$ 逐项延拓至内射分解，再取余核上的箭。以下记
+\[
+              \sQ_d(A):\qquad (\co)^d\,\overline{\pi_A}=0.
+\]
+
+\hd{命题 4}
+固定 $d\ge0$，$r=d+1$。下列三项等价。
+\begin{enumerate}\setlength{\itemsep}{.17em}
+\item $\sQ_d(A)$。
+\item 对每个有限维 $X$，$\Ext^r_A(X,\pi_A)$ 为零箭。
+\item 每个有限维 $X$ 的极小合痕 $\Om^r X$ 都没有非零投射直和项。
+\end{enumerate}
+
+先证明 $(1)\Leftrightarrow(2)$，再证明 $(2)\Leftrightarrow(3)$。
+
+\st{\underline{$(1)\Leftrightarrow(2)$}} 在第二变量维数平移，条件 (2) 化为第 $d$ 次余合痕上的箭在 $\Ext^1_A(X,-)$ 上恒为零。经内射模分解显然足够。反向把该箭的源嵌入内射包，用该箭推出内射包列。令 $X$ 为原内射包列的余核，推出扩张分裂，故箭可延至内射包。
+
+\st{\underline{$(2)\Leftrightarrow(3)$}} 因分解极小，$P_{r-1}(X)\to A/J$ 的任意箭在 $\Om^r X$ 上都是零。因此 $\Ext^r_A(X,\pi_A)$ 的像恰为
+\[
+       \big\{\pi_A u:\Om^r X\longrightarrow A/J\mid
+                                     u:\Om^rX\to A\big\}.
+\]
+若某个复合非零，则投向 $A$ 的某个不可分解投射项 $P$ 后，所得箭在顶上非零，故为分裂满射。反向若有投射直和项，取其中一个不可分解项，先投影再嵌入 $A$ 即得非零复合。\fin
+\bt{这里不要求给定的 $\Om^r X$ 本身投射。排除一个非零投射直和项比排除投射维数恰为 $r$ 的模更强。}
+
+\pg{9}{有界的有限计算}{一次余合痕检验给出复合长度}
+\hd{推论 5}
+若 $\sQ_d(A)$ 成立，则
+\[
+       \I_{d+1}\subseteq\LL_{d+1},\qquad
+       b_d\le L,\qquad c_d\le L,\qquad \FD A\le d .
+\]
+
+\textbf{证明。} 取 $f:X\to Y$ 且 $\underline f\in\I_{d+1}$。由定义，$\Om^{d+1} f$ 经某个投射模 $P$ 分解。命题 4 保证 $\Om^{d+1}X$ 到 $P$ 的箭在顶上为零，否则向某个不可分解投射项的投影分裂满。因此 $\Om^{d+1} f$ 在顶上为零。由极小投射覆盖在顶上是同构，得到 $T_{d+1}(f)=0$。
+
+由引理 1，
+\[
+       \I_{d+1}^{\,L}\subseteq\LL_{d+1}^{\,L}\subseteq\I_d,\qquad
+       \LL_{d+2}^{\,L}\subseteq\I_{d+1}\subseteq\LL_{d+1}.
+\]
+再用定理 Q、R。\fin
+
+\hd{另一个只用一次投射分解的检验}
+用右模 $D(A/J)$ 代替第 4 页的 $A/J$，作同样的构造，记所得有限维左模为 $U'_r$。当 $r=d+1$ 时，
+\[
+  \sQ_d(A)\quad\Longleftrightarrow\quad
+     \Om^r U'_r\ \text{没有非零投射直和项}.
+\]
+正向见命题 4。反向将 $\Ext^r_A(-,\pi_A)$ 对偶，得到自然变换
+\[
+   \Tor_r^A(D(A/J),-)\longrightarrow\Tor_r^A(DA,-)
+\]
+在有限维模上的限制。它在 $U'_r$ 处为零，故杀掉第 4 页的恒等类。由该类生成整个源函子，变换处处为零。再用命题 4。
+
+若 $\Om^r U'_r$ 的确含投射项，只能判定 $\sQ_d(A)$ 不成立。单凭这项结果还无法断定 $\FD A>d$。
+\bt{可以直接延拓一次顶商箭，也可以只分解一个给定的有限维模。前者要在余稳定范畴判断箭，后者只需判断普通模的直和项。}
+
+\pg{10}{主导维数}{只有一个例外投射时的强消失}
+记 $\domd A$ 为正则左模极小内射分解开头连续为投射的项数。设 $\domd A=d$ 有限且 $d\ge1$，$P$ 是唯一一种非内射不可分解投射左模。则也只有一种非投射不可分解内射模 $I$。置 $S=\soc I$。
+
+\hd{命题 6}
+上述假设推出 $\sQ_d(A)$，从而 $\fd A=\FD A=d$。
+
+\textbf{证明。} 因 $S$ 的内射包非投射，$S$ 不嵌入任何投射内射模。极小内射分解的第 $d$ 项首次出现 $I$。对分解用 $\Hom_A(S,-)$，微分均为零，故
+\[
+  \Ext^i_A(S,A)=0\quad(0\le i<d),\qquad V=\Ext^d_A(S,P)\ne0 .
+\]
+这里 $\Ext^0$ 指普通 Hom。取 $0\ne v\in V$ 被 $\rad\End_A(P)$ 杀掉，这可通过取根基幂作用的最后一个非零子空间做到。
+
+对每个有限维 $X$，有 $\Ext_A^{d-1}(S,\Om^d X)=0$。事实上从 $0\to\Om^jX\to P_{j-1}(X)\to\Om^{j-1}X\to0$ 逐次移位，归到 $\Hom_A(S,\Om X)=0$。故包含 $\Om^{d+1}X\to P_d(X)$ 给出单射
+\[
+       \Ext_A^d(S,\Om^{d+1}X)\lhook\joinrel\longrightarrow
+                                      \Ext_A^d(S,P_d(X)).
+\]
+$\Om^{d+1}X$ 不含内射项，因为该包含的像在根基内。若含 $P$，将 $v$ 放在这一份上。它到 $P_d(X)$ 的各个 $P$ 分量由极小性都经根基箭作用，到内射项的分量为零。这与上式单性矛盾。命题 4 给出 $\sQ_d(A)$。
+
+反向的数值下界取 $P$ 的第 $d$ 次余合痕。前面 $d$ 项都投射，且 $P$ 到首项的嵌入不分裂，所以该余合痕的投射维数恰为 $d$。\fin
+\bt{数值等式可比较 \href{https://doi.org/10.1007/s10468-021-10046-w}{Gélinas，Algebr. Represent. Theory 25 (2022), 793--800} 和同调项目 AU4--5。上面的论证把同一个根基向量用于任意极小分解的第 $d+1$ 个核。}
+
+\pg{11}{无节点的稳定等价}{先在函子范畴区分两种对应}
+本页起固定代数闭域 $k$。设 $A,B$ 为无节点代数，$F:\T_A\to\T_B$ 为加性等价，不要求 $k$ 线性。节点是非投射且非内射的单模，使从它出发的几乎分裂列的中项为投射模。删去半单直因子并取基本代表，不影响本节讨论的数值。
+
+\hd{两种对应}
+在有限表示逆变加性函子的范畴 $\F_A=\operatorname{mod}\T_A$ 中写
+\[
+       h_Z=\sHom_A(-,Z),\qquad E_W=\Ext_A^1(-,W).
+\]
+$Z$ 取无投射项代表，$W$ 取无内射项代表。前者给出全部投射函子，后者给出全部内射函子，并把 $\ov A$ 等价到内射函子范畴。由 AR 对偶，$E_{\tau_A Z}\simeq D\sHom_A(Z,-)$ 是 $h_Z$ 的单顶的内射包，这里 $Z$ 不可分解，$\tau_A:\T_A\to\ov A$ 是 AR 平移。
+
+以 $F$ 的准逆预合成得到正合等价 $\alpha:\F_A\to\F_B$，因此有余稳定等价 $F':\ov A\to\ov B$ 满足
+\[
+      \alpha h_Z\simeq h_{FZ},\qquad
+      \alpha E_W\simeq E_{F'W},\qquad F'\tau_A Z\simeq\tau_B FZ .
+\]
+末式只用单顶与内射包来比较对象。
+
+\hd{极小余表示}
+对去掉分裂直和项的短正合列 $0\to K\to M\xrightarrow p Z\to0$，取 $H=\cok(h_M\to h_Z)$。则
+\[
+        h_M\to h_Z\to H\to0,\qquad
+        0\to H\to E_K\to E_M
+\]
+分别为极小投射展示、极小内射余表示。正合性来自长正合列，至 $Z$ 的投射分解箭可沿 $p$ 提升。极小性可由根基微分判定。
+\bt{本页使用 \href{https://arxiv.org/pdf/2207.10848\#page=7}{Xi--Zhang，§3.1、引理 3.3} 的单代数事实。第 11--15 页整理同调项目 L4--L9 的加性论证，特别注意何时只比较对象，何时必须比较态射。}
+
+\pg{12}{两种对应的一致性}{合痕、余合痕与正次扩张}
+\hd{引理 7}
+对非投射且非内射的不可分解模 $W$，$FW,F'W$ 取相应的约化代表后为同一个非投射非内射模。并有对象同构
+\[
+       F'(\Om Z)\simeq\Om(FZ),\qquad
+       F(\Om^{-1}W)\simeq\Om^{-1}(F'W).
+\]
+前式的 $Z$ 无投射项，后式的 $W$ 可为任意无内射项的模。式中的合痕和余合痕均取极小者。
+
+\textbf{证明。} 对 $Z$ 的投射覆盖 $P_Z\to Z$ 用第 11 页。有极小内射余表示 $0\to h_Z\to E_{\Om Z}\to E_{P_Z}$。所有第二内射项的不可分解直和项恰是 $E_P$，其中 $P$ 是非内射、非单的不可分解投射模。投射单模若出现会使 $Z$ 有投射单商，反过来可取 $Z=\Top P$。记此类函子为 $\mathcal P_A$，则 $\alpha$ 将它们双射到 $\mathcal P_B$。
+
+对非投射非内射 $W$，有稳定非零的根基箭 $w:W\to Z$，$Z$ 不可分解。若 $W$ 非单取单商，若 $W$ 是单模则用无节点条件取几乎分裂列到非投射项的分量。给 $w$ 添加 $P_Z$ 的必要直和项使之成为极小满射 $W\oplus P_0\to Z$。$W$ 不能删去，因为 $w$ 稳定非零。于是 $\cok(h_w)$ 的第二内射项为 $E_W\oplus E_{P_0}$，恰有一个不可分解项不属 $\mathcal P_A$。对 $Fw$ 重做可知 $FW$ 非内射且 $\alpha E_W\simeq E_{FW}$。再用准逆，得到所述对应，亦知 $F$ 保持非投射内射模、$F'$ 保持非内射投射模。
+
+第一条合痕公式来自 $h_Z$ 的第一内射项。把内射包列代入第 11 页，得 $h_{I_W}\to h_{\Om^{-1}W}\to E_W\to0$ 是极小投射展示，故有第二式。两式中核无内射项、余核无投射项，由极小性可知。\fin
+\bt{第一个公式保留 $\Om Z$ 的非内射投射项。若直接把 $\Om Z$ 先送入稳定范畴，这些项会丢失。}
+
+\pg{13}{左右大小有限维数}{加性等价保持整列态射理想}
+\B{\textbf{定理 S}\quad 无节点有限维代数间的任意加性稳定等价 $F$ 满足
+\[
+          F(\I_j(A))=\I_j(B)\qquad (j\ge0).
+\]
+因此 $b_j$、$\fd$、$\FD$ 分别相等。对立代数的上述数值也分别相等。}
+
+\textbf{证明。} 固定 $W$ 和 $r\ge1$。从第 11 页的 $\alpha E_W\simeq E_{F'W}$ 得到在第一变量 $Z$ 上自然的阿贝尔群同构
+\[
+        \Ext_A^r(Z,W)\simeq \Ext_B^r(FZ,F'W).
+\]
+对 $r=1$ 这是所给函子同构。对 $r>1$，先把第二变量换成 $\Om^{-(r-1)}W$，再用一次扩张。每一步的余合痕没有投射项。其内射项可丢掉，其余不可分解项上 $F$ 与 $F'$ 给出的对象由引理 7 一致。因此 $F'(\Om^{-(r-1)}W)$ 与 $\Om^{-(r-1)}F'W$ 在余稳定范畴同构。选定这个同构就足够，因为 $W$ 已固定。
+
+于是 $f:Z\to Z'$ 杀掉全部 $\Ext_A^r(-,W)$，恰好等价于 $F\underline f$ 杀掉全部 $\Ext_B^r(-,V)$，这里使用 $F'$ 的本质满性。引理 1 得到理想对应。等价保持商范畴的根基与理想乘法，定理 Q 给出数值等式。对偶 $D$ 将余稳定范畴反变等价到对立代数的稳定范畴。对立代数仍无节点，故用 $DF'D$ 即可。\fin
+
+\hd{为何要说明无节点}
+$k[t]/(t^2)$ 与一个箭头的路代数稳定范畴都只有一种非投射不可分解模，稳定自同态环为 $k$。二者的大小有限维数分别同为零、同为一。消节点保持非投射单模数，却不能据此把定理 S 无条件推广到含节点的等价。
+\bt{证明没有使用 $F\OO\simeq\OO F$ 作为函子的自然同构。只在第二变量固定以后，利用第一变量的自然性比较一支指定的箭。}
+
+\pg{14}{可数模的比较}{正次扩张的逐项传递}
+\hd{推论 8}
+继续假设定理 S 的条件。若 $M$ 为可数生成左 $A$-模，则存在可数生成左 $B$-模 $N$，对每个有限维左 $A$-模 $W$ 和 $r\ge1$ 有阿贝尔群同构
+\[
+                \Ext^r_A(M,W)\simeq\Ext^r_B(N,F'W).
+\]
+特别地 $M,N$ 的投射维数相同，允许为无穷。按约定把零模的投射维数记为零。
+
+\textbf{证明。} 把 $M$ 写成递增有限维子模的并 $X_0\to X_1\to\cdots$。对每个 $i$，给 $FX_i$ 取无投射项代表 $Y_i$，给稳定箭 $F(\underline{X_i\to X_{i+1}})$ 取任意普通代表 $b_i:Y_i\to Y_{i+1}$。置 $N=\varinjlim(Y_i,b_i)$。构造中各支 $b_i$ 无须单射。
+
+当 $W$ 有限维时，对任意左模 $Z$ 有
+\[
+        \Ext_A^r(Z,W)\simeq D\Tor^A_r(DW,Z).
+\]
+这是由 $W\simeq DDW$、张量与 Hom 的伴随以及向量空间对偶正合得到的，对 $Z$ 不需要双对偶同构。由 Tor 与滤过直极限交换，得到
+\[
+ \begin{aligned}
+  \Ext_A^r(M,W)&\simeq\varprojlim_i\Ext_A^r(X_i,W)\\
+       &\simeq\varprojlim_i\Ext_B^r(Y_i,F'W)
+          \simeq \Ext_B^r(N,F'W).
+ \end{aligned}
+\]
+中间等号使用第 13 页第一变量的自然性。经投射分解的箭不影响正次 Ext。所有有限维第二变量上的消失由 $F'$ 的本质满性对应，故第 2 页的半单检验给出相同的投射维数。\fin
+\bt{这是对指定模构造一个对应模。没有断言 $F$ 已延到全部大模的稳定范畴，也没有要求对第二变量选出的高次同构彼此自然。}
+
+\pg{15}{非投射单模数}{从无节点代数归到自入射角}
+记 $s(A)$ 为非投射单模数，$\Delta_A=eAe$，其中 $Ae$ 由所有 $\nu_A$-稳定投射模各取一份组成。即投射模 $P$ 满足所有 $\nu_A^a P$（$a\ge0$）均投射，$\nu_A=DA\otimes_A-$。允许 $e=0$。
+
+\hd{引理 9\quad 恢复链首的单模}
+记 $P$ 为非内射非单的不可分解投射模，$S=\Top P$。则 $F(S)\simeq\Top(F'P)$。
+
+\textbf{证明。} 置 $H=\soc E_P$，这是单函子。由第 12 页的 $h_Z$ 的极小内射余表示，对无投射项 $Z$ 有
+\[
+ \Ext^1_{\F_A}(H,h_Z)\simeq\Hom_{\F_A}(H,E_{P_Z})
+            \simeq\Hom_A(P,P_Z)/\rad(P,P_Z)
+            \simeq D\sHom_A(Z,S).
+\]
+第一式因极小内射分解在单底上微分为零。第二式把 $E_P\to E_{P_Z}$ 限制在单底，内射性确保扩张，根基分量恰好在单底上为零。第三式用 $P\to P_Z\to Z\to S$ 配对，投射覆盖在顶上同构使配对完美。$Z\to S$ 经投射分解则必为零，否则 $Z$ 含投射覆盖为直和项。
+
+上述配对对 $Z$ 自然。把 $Z\to Z'$ 提到覆盖之间，不同提升在顶上一致，并给出极小余表示之间的比较。对第一项按 $\End(H)$ 取对偶，恢复表示函子 $h_S$。$\alpha$ 同时识别这个除环和相应的除环，即便 $F$ 不保指定的 $k$ 作用，得到的表示函子仍按加性对应。由 Yoneda 即得。\fin
+
+若 $P$ 非内射且为投射单模，则 $F'P$ 也是投射单模，因为第 12 页已匹配全部非内射非单的投射模。以上两种情形覆盖了下页所用的全部链首。
+\bt{第 15--16 页只用于全称稳定 AR 的归约。第 13 页关于大有限维数的论证不需要先证明稳定等价保持任何指定的一族单模。}
+
+\pg{16}{逐个匹配}{区分投射内射模给出的链和圈}
+以单模 $S_i$ 为顶点，记 $P_i,I_i$ 为其投射覆盖和内射包。若 $I_i\simeq P_j$，就连一支箭 $i\to j$。每点入度、出度至多一，故得到链和圈，单点链允许。圈上投射模恰组成 $\add Ae$，因为 $\nu_A P_i=I_i$。
+
+\hd{命题 10}
+无节点代数间的加性稳定等价 $F$ 匹配全部链上的单模，并在自入射角之间给出加性稳定等价。特别地
+\[
+                  s(B)-s(A)=s(\Delta_B)-s(\Delta_A).
+\]
+
+\textbf{链上的对应。} 链首由引理 9 及第 15 页末段匹配。若已知对应的 $S_i$ 为内射模，链在此终止，$F$ 保持此性质。若 $S_i$ 非内射，用 $F'$ 对应。此时若 $S_i$ 也非投射，引理 7 保证两种对应一致。由第 12 页 $E_{S_i}$ 的极小投射展示，$I_i$ 是否投射可以通过 $h_{I_i}$ 是否为零判断。
+
+若 $I_i=P_j=P$，有
+\[
+   0\to\rad P\to P\oplus(\rad P/\soc P)\to P/\soc P\to0,
+       \qquad S_j\simeq\Om^{-1}\tau_A\Om^{-1} S_i .
+\]
+第一列为几乎分裂列。右箭为投影与包含之差。来自不可分解模的非满射落在根基，非分裂满射可沿 $P\to P/\soc P$ 从 $P$ 提升。提升若杀底就给出截面，故在单底上非零，从而为分裂单射，满射的源就是 $P$。该列非分裂且核有单底，故确为几乎分裂列。第二式由 $\tau_A(P/\soc P)=\rad P$ 且 $I(\rad P)=P$ 得到。
+
+第 11--12 页的对象公式由此匹配 $S_j$。对准逆同理，全部链逐点匹配，并保持哪些点为投射单模。
+\bt{半单直因子已删去，所以这里的 $P$ 长度大于一。链上的投射单模由 $F'$ 处理，它们在 $\T_A$ 中本来就是零对象。}
+
+\pg{17}{自入射归约}{用同一个加性等价取角}
+\textbf{命题 10 的证明续。} 设 $\E_A$ 为具有展示
+\[
+            P_1\longrightarrow P_0\longrightarrow Z\longrightarrow0,
+                    \qquad P_i\in\add Ae
+\]
+的模类。取无投射项 $Z$，则条件等价于 $Z,\Om Z$ 的顶都只含圈上的单模。第一项由到链上非投射单模的稳定 Hom 是否全零检验，因单商不能投射且任一单商箭稳定非零。对 $\Om Z$ 的无投射部分也如此。若 $\Om Z$ 有投射项，则它必非内射，属链首，必须排除。引理 7 及链的对应保证 $F$ 保持并反映这些条件。
+
+$Z\mapsto eZ$ 将 $\E_A$ 等价到 $\Delta_A\md$，逆函子为 $\lambda_A(U)=Ae\otimes_{\Delta_A}U$。这是因为 $e(-)$ 在 $\add Ae$ 上给出投射范畴的等价，提升投射展示并取余核即可。两对象间经任意投射模分解的箭都可沿靶的投射覆盖改为经 $\add Ae$ 分解。因此 $F$ 给出
+\[
+       F_\Delta:\sm{\Delta_A}\longrightarrow\sm{\Delta_B},
+       \qquad F\lambda_A\simeq\lambda_B F_\Delta .
+\]
+两角自入射且无半单直因子。确实，$\nu_A$ 置换 $Ae$ 的不可分解项，取角得到同样的投射内射对应，且各项的顶和底都保留。故角内计数就是圈上顶点数，命题得证。\fin
+
+\hd{全称命题}
+对任意代数先消去节点，得到加性稳定等价且保持 $s$ 的无节点代数，见 \href{https://arxiv.org/pdf/2207.10848\#page=10}{Xi--Zhang，引理 3.12}。所以对所有有限维代数的 $\AR$ 等价于对所有自入射代数的同一断言。正向是限制范围，逆向对消节点后的两端用命题 10。零角的计数约定为零。
+\bt{这一归约只传递 $s$ 的差。第 13 页的例子说明不能在消节点前后直接传递有限维数。本节也没有假设加性等价由双模张量给出。}
+
+\pg{18}{回到给定的代数类}{把入选条件中的补项消去}
+固定有限整数 $d\ge3$。按同调项目 BR38 的定义，取连通基本代数 $A$，记 $\PP$ 为全部投射内射模，$[\PP]$ 为经这些模分解的态射理想，$J_A(M)$ 为 $M$ 的内射包的最大投射直和项。要求 $\domd A=d$，且有有限族 $X_1,\ldots,X_b$ 和 $Q\in\PP$，满足
+\begin{enumerate}\setlength{\itemsep}{.1em}
+\item $\dimk\big(\Hom_A(X_i,X_j)/[\PP](X_i,X_j)\big)=\delta_{ij}$。
+\item 每个单模 $S$ 都有 $Q_S\in\PP$ 使 $S\oplus Q_S$ 有以 $X_i$ 为层商的有限滤过。
+\item $J_A(X_i)\simeq Q\oplus I_i$，其中非零的 $I_i$ 是两两不同构的不可分解投射内射模，至多一个 $I_i$ 为零。
+\end{enumerate}
+这些代数构成 $\V_d$。令 $r_A$ 为不可分解投射内射模数，$q(A)=n(A)-r_A$ 为其余不可分解投射模数。$n(A)$ 是全部单模数。
+
+\hd{引理 11}
+条件等价于前两项加上 $b\le r_A+1$。在后一种写法中，可令各 $X_i$ 无投射内射直和项。
+
+\textbf{证明。} 第三项直接给出上界。层商中的投射内射项可以从商处由投射性分裂，再利用内射性从往后每一项分裂，得到去掉该层商直和项的滤过。总模中删去的都是投射内射项，故单模 $S$ 仍保留，因为 $A$ 没有半单直因子。
+
+反过来，在允许的 $r_A+1$ 个标号中为每个 $i$ 选不同的 $I_i$，包含一个可选的零标号。取足够大的 $Q$ 使 $J_A(X_i)$ 是 $Q\oplus I_i$ 的直和项，给 $X_i$ 添加相应补项。将补项从该层起加入滤过中，前两项仍成立。\fin
+\bt{以下第 19--21 页只为证明 $\AR$ 成立时必有 $q(A)=1$。给出较短的三项复形论证，取自同调项目 X 章的比较方法，止于加性稳定等价。}
+
+\pg{19}{三项投射复形}{由正交滤过族造有限长度范畴}
+\hd{命题 12}
+若第 18 页的约化族满足前两项，则存在有限维基本代数 $B$ 和加性稳定等价 $\T_B\simeq\T_A$，满足 $n(B)=b$，且 $B$ 的投射单模数不少于 $A$ 的投射单模数。
+
+\textbf{第一步。} 给每个 $X_i$ 取投射分解的三项上链复形 $P_i$，占次数 $-2,-1,0$。对两只这样的复形写
+\[
+ \dct^a(P,Q)=\bigoplus_p\Hom_A(P^p,Q^{p+a}),\qquad
+              \partial u=d_Q u-(-1)^a u d_P .
+\]
+对任意同样形状且 $H^{-1}P=H^{-1}Q=0$ 的投射复形，有
+\[
+ H^0\dct(P,Q)\twoheadrightarrow\Hom_A(H^0P,H^0Q),\qquad
+ H^1\dct(P,Q)\simeq\Ext_A^1(H^0P,H^0Q).
+\]
+因为 $Q\to H^0Q$ 的核拟同构于 $H^{-2}Q[2]$，从 $P$ 到该核的 Hom 复形无正次上同调。换成 $H^0Q$ 后，三项投射分解足够计算前两次。
+
+在 $\dct_{ij}=\dct(P_i,P_j)$ 中取子复形 $K_{ij}$。零次只保留 $i=j$ 时标量恒等，一次取 $\partial\dct^0_{ij}$ 的线性补空间，二次取全部，其余为零。它们对复合封闭，包含箭在正次上同调上是同构。
+
+\hd{第二步\quad 定义范畴 $\HH$}
+写 $K^a(V,W)=\bigoplus_{i,j}K^a_{ij}\otimes_k\Hom_k(V_i,W_j)$。对象为有限维空间族 $V=(V_i)$ 配上 $\gamma\in K^1(V,V)$，满足 $\partial\gamma+\gamma^2=0$，且存在逐点有限滤过使 $\gamma$ 的每个矩阵系数都将一层送入前一层。态射 $g:(V,\gamma)\to(W,\beta)$ 为逐点线性箭，满足 $g\gamma=\beta g$。
+\bt{此处的滤过只要求存在，不是态射必须保持的附加数据。矩阵系数指按各个 $K^1_{ij}$ 的固定基展开所得的 $V_i\to V_j$。}
+
+\pg{20}{两个比较同时归纳}{普通 Hom 的余项由投射内射模吸收}
+$\HH$ 逐点取核和余核，滤过由交和像继承，故为阿贝尔有限长度范畴，单对象 $U_i$ 为各点的一维对象。对 $Y=(V,\gamma)$，置
+\[
+      P(Y)=(\bigoplus_i P_i\otimes_k V_i,\ d+\gamma),\qquad FY=H^0P(Y).
+\]
+由滤过归纳有 $H^{-1}P(Y)=0$。短正合列给出逐项分裂的复形短正合列，故 $F$ 正合且 $FU_i=X_i$。各 $X_i$ 非零，故 $F$ 忠实。
+
+对 $Z=(W,\beta)$，赋 $K^\bullet(V,W)$ 微分 $u\mapsto\partial u+\beta u-(-1)^{|u|}u\gamma$，记为 $K(Y,Z)$，是 $\dct(P(Y),P(Z))$ 的子复形。零次上同调是 $\Hom_\HH(Y,Z)$，一次是 $\Ext_\HH^1(Y,Z)$。因为分裂各点向量空间后，扩张由矩阵 $\left(\begin{smallmatrix}\beta&u\\0&\gamma\end{smallmatrix}\right)$ 给出，方程为闭条件，改变分裂差一个边界，滤过可沿两端拼接。
+
+\hd{第三步\quad 对两端长度之和归纳}
+同时证明
+\[
+ \begin{aligned}
+ \Hom_A(FY,FZ)&=F\Hom_\HH(Y,Z)+[\PP](FY,FZ),\\
+ H^j K(Y,Z)&\xrightarrow{\sim} H^j\dct(P(Y),P(Z))\qquad(j>0).
+ \end{aligned}
+\]
+对两个单对象即为正交条件与补空间的选择。一般在非单的变量取非平凡短正合列，按方差排列。两种复形都有短正合列，记三处分别为 $L,M,R$，并称 $K$ 行为上行、$\dct$ 行为下行。
+
+下行的连接箭 $H^0R\to H^1L$ 在第 19 页识别下就是普通箭对该扩张的拉回或推出，至多差号。具体地，选择逐项分裂后微分的非对角项为 $u$，连接箭由与 $u$ 复合给出，扩张类由 $-u^{-1}$ 再投向零次上同调表示。故普通像经 $\PP$ 分解的类都被连接箭杀掉。
+\bt{$u^{-1}$ 指一次矩阵 $u$ 从源复形第 $-1$ 次到靶复形第零次的分量。这里依次用投射性消去拉回，用内射性消去推出。}
+
+\pg{21}{加性稳定等价的实现}{只需一次扩张与投射覆盖}
+\textbf{零次比较。} 把 $M$ 处的普通箭送到 $R$ 处，按归纳假设分解为上行的箭和经 $\PP$ 分解的箭。后一部分由投射性或内射性提回 $M$ 处扣除。剩余箭在 $R$ 处来自上行，其上行连接像映到下行零元，由 $H^1L$ 的单性，连接像已为零。故可在上行提回 $M$。相减后用普通 Hom 的左正合性，从 $L$ 处再按归纳分解。
+
+\textbf{正次比较。} 满性先把给定类在 $H^jR$ 的像提到上行，利用 $H^{j+1}L$ 的单性消去连接障碍，在 $H^jM$ 提升，再用 $H^jL$ 修正。单性先将核元素提自上行 $H^jL$，其下行像来自下行 $H^{j-1}R$。若 $j>1$，用归纳提回上行。若 $j=1$，用 $R$ 处的零次比较和第 20 页末段，把连接像改成来自上行。扣掉上行连接像，再用 $H^jL$ 单性即可。特别地 $F$ 给出一次 Ext 同构。
+
+\hd{第四步\quad 得到代数和稳定等价}
+每个 $A$-模 $V$ 都有 $Q\in\PP$ 使 $V\oplus Q$ 属于 $F$ 的像。先沿组成列拼接第 18 页的滤过，添加的直和项随两端分裂补入。再按滤过逐层用一次 Ext 满性。故 $Y$ 投射当且仅当 $FY$ 投射，由一次 Ext 同构和上述补项检测。
+
+给 $FY$ 取投射满射，给核及中项同时补入同一个投射内射模，使核成为像。由一次 Ext 同构，该列可提到 $\HH$，其中项投射。故 $\HH$ 有足够投射。取各单对象的不可分解投射覆盖的直和 $P'$，则 $\HH\simeq B\md$，$B=\End_\HH(P')^\op$。零次比较给稳定满性。若 $Fg$ 经投射分解，沿靶的投射满射拉回，所得扩张施 $F$ 后分裂，由一次 Ext 单性原来已分裂。故 $g$ 经投射分解，稳定忠实性亦得。
+
+若 $S$ 为投射单模，将 $S\oplus Q_S$ 的滤过投影到 $S$，首个非零限制给出 $X_i\twoheadrightarrow S$。它分裂，$X_i$ 不可分解，故 $X_i=S$，相应 $U_i$ 投射。命题 12 得证。\fin
+\bt{取不可分解投射覆盖可先给单对象取投射满射，再选一个仍满的不可分解项。其极小性由 Fitting 分解得到。有限长度和有限维 Hom 保证上述生成元给出有限维代数。}
+
+\pg{22}{稳定 AR 的单箭检验}{全称命题只看每个代数的一支箭}
+\B{\textbf{定理 T}\quad 固定任意有限整数 $d\ge3$。下列各项等价。
+\begin{enumerate}\setlength{\itemsep}{.1em}
+\item $\AR$。所有有限维 $k$-代数间的加性稳定等价都保持非投射单模数。
+\item 对每个 $A\in\V_d$，有 $(\co)^d\overline{\pi_A}=0$。
+\item 对每个 $A\in\V_d$，有 $\mathcal N_d(A)^{\lln(A)-1}=0$。
+\item 对每个 $A\in\V_d$，有 $\FD A=d$。
+\item 对每个 $A\in\V_d$，有 $\fd A=d$。
+\end{enumerate}}
+这里 $\pi_A:A\to A/\rad A$，$\mathcal N_d$ 和 $\V_d$ 分别在第 1、18 页定义。证明顺序为 $(1)\Rightarrow(2)\Rightarrow(3)\Rightarrow(4)\Rightarrow(5)\Rightarrow(1)$。
+
+\st{\underline{$(1)\Rightarrow(2)$}} 用命题 12 得 $B$。由 (1) 和投射单模数的不等式，$b=n(B)\ge n(A)$。引理 11 给 $b\le r_A+1$，故 $q(A)\le1$。主导维数有限排除自入射，故 $q(A)=1$，再用命题 6。
+
+\st{\underline{$(2)\Rightarrow(3)$}} 由推论 5。
+
+\st{\underline{$(3)\Rightarrow(4)$}} 定理 Q 给出上界。任取非内射不可分解投射模 $P$，其极小内射分解前 $d$ 项都投射，第 $d$ 次余合痕的投射维数恰为 $d$，如第 10 页末段。
+
+\st{\underline{$(4)\Rightarrow(5)$}} 用 $\fd A\le\FD A$ 及同一下界。
+
+\st{\underline{$(5)\Rightarrow(1)$}} 下一页构造逆否命题。特别要注意，(5) 只给出了一个固定数值。不能把某个代数的 $\fd A=\FD A$ 直接换成 $\fd A=d$。
+\bt{左侧始终对全体有限维代数量化。证明到此没有用一般的 simple-image 假设，也没有用任何同调猜想反例。}
+
+\pg{23}{构造逆否命题}{把任意计数下降带到指定主导维数}
+设 $\AR$ 失败。第 17 页给出无半单块的自入射代数间的加性稳定等价 $G:\sm R\to\sm\Pi$，使 $n(R)<n(\Pi)$。将各 $R$-单模的像取无投射项代表，记成族 $N$。这是稳定正交族，且每个 $\Pi$-单模 $S$ 补上投射项后有以 $N_i$ 为层商的普通滤过。
+
+\hd{为什么最后一句不需要 Morita 型}
+取 $G^{-1}S$ 的无投射项代表，沿普通组成列取单商。满射稳定非零，前箭是右极小弱核。即在三角 $U\xrightarrow u V\xrightarrow v W\to\Sigma U$ 中，若 $W$ 不可分解且 $v\ne0$，则 $u$ 为 $v$ 的弱核且 $uc=u$ 迫使 $c$ 可逆。否则 Fitting 分解给出 $U$ 的非零直和项 $U'$ 在 $u$ 下为零，迫使 $W\to\Sigma U'$ 分裂满并杀掉 $v$，矛盾。
+
+极小弱核唯一到同构，故 $G$ 在每一步保持纤维的同构类。对像的每支箭加投射模到源使之满，保留此前的投射直和项。得到普通短正合列，最后的核为投射模。它内射，故可从整列中分裂并商去，剩余总模仍为 $S$ 补投射项，层商恰为 $N_i$。
+
+\hd{使用已写出的连接构造}
+现在可直接应用配套稿《AR-Vd》第 6--9 页的构造，取 $h=d+1$。该构造的输入只有 $\Pi$、$N$ 的上述两项性质和 $|N|<n(\Pi)$。在 $\Pi$ 旁接两个顶点数为 $d-1,d$ 的根基平方零圈，并取一个自入射代数上生成元的自同态代数的反环 $A$。两种非投射内射模的投射维数分别为 $d,d+1$，且 $\domd A=d$。提升 $N$ 再添加补集单模得到长度至多 $r_A+1$ 的族，故 $A\in\V_d$。于是 $\fd A\ge d+1$，与 (5) 矛盾。\fin
+\bt{这里只引用《AR-Vd》的反向构造。原稿正向使用的 strong simple-image 工作前提，已由第 19--21 页的加性实现替代。}
+
+\pg{24}{一个有差的例子}{在 Smalø 的代数上计算两个维数}
+取三个顶点 $2,1,0$，各有三支箭 $\rho_i,\sigma_i,\tau_i:i\to i-1$（$i=1,2$），在 $0$ 另加两圈 $\alpha,\beta$。箭 $a:i\to j$ 属于 $e_jAe_i$，路径先走右端的箭。所有连续两支箭的乘积为零，除了
+\[
+       \beta\rho_1,\quad\beta\sigma_1,\quad\alpha\tau_1,\qquad
+       \rho_1\rho_2=\sigma_1\sigma_2=\tau_1\tau_2 .
+\]
+三箭的乘积均为零。写 $P_i=Ae_i$。这是 \href{https://elekpub.bib.uni-wuppertal.de/ubwhsmig/content/titleinfo/3553220/full.pdf\#page=55}{Smalø 例子的三点情形}，此处转成左模约定。
+
+\hd{有限维模的上界}
+若某个有限维模有至少二且有限的投射维数，则极小分解末端有单射 $P\to Q$，像在 $\rad Q$ 内，余核还能嵌入另一个投射模的根基。因 $P_1,P_2$ 的 Loewy 长度为三，$P=P_0^m$，$m>0$。写 $Q=\bigoplus P_i^{m_i}$。在 $\soc P$ 上，单射在 $P_0,P_2$ 分量为零，因为顶点零处的相应根基都被两圈杀掉。故投到 $P_1^{m_1}$ 后仍单。
+
+$\alpha P$ 的维数为 $m$，而 $\alpha P_1^{m_1}$ 的维数为 $m_1$，故 $m\le m_1$。$J^2 P_1^{m_1}$ 的维数为 $3m_1$，与 $P$ 的像相交的维数至多为 $2m$，因为逆像被 $J$ 杀掉。于是余核的 $J^2$ 作用非零，不可能嵌入投射模的根基。反之，把 $P_0$ 的生成元送到 $\rho_1+\tau_1\in P_1$ 得根基内单射，余核投射维数一。所以 $\fd A=1$。
+
+\hd{任意模的上界}
+任意模的第一次合痕只支撑在 $1,0$ 上，第二次合痕只支撑在 $0$ 上。顶点 $0$ 处是两圈根基平方零局部代数，有限投射维数的模均投射，因为任一非零合痕为非投射单模的直和，继续取核不会终止。因此 $\FD A\le2$。
+\bt{下一页写出有限维模的箭列，直接给 $\FD A=2$，并定位在商范畴 $\C_1$ 中不幂零的理想。}
+
+\pg{25}{无穷箭列}{逐支二次合痕消失，复合仍然可见}
+令 $W_m=k^m$，基为 $w_0,\ldots,w_{m-1}$。定义 $L_m,R_m:W_m\to W_m$，偶数基 $w_{2i}$ 由 $L_m$ 送到 $w_i$、由 $R_m$ 杀掉，奇数基 $w_{2i+1}$ 则由 $R_m$ 送到 $w_i$、由 $L_m$ 杀掉。写 $P_i(W)=P_i\otimes_k W$。定义
+\[
+ \begin{aligned}
+ g_m:P_1(W_m)&\longrightarrow P_2(W_m\oplus W_m),\\
+ e_1\otimes w&\longmapsto \rho_2\otimes(w,0)+\sigma_2\otimes(0,w)
+                     -\tau_2\otimes(L_m w,R_m w),\\
+ X_m&=\cok g_m .
+ \end{aligned}
+\]
+$g_m$ 在顶点 $1$ 处单，像在根基内，故给出极小投射展示。置 $K_m=\ker g_m=\Om^2 X_m$。
+
+\hd{核的两类生成元}
+在 $P_1(W_m)$ 的第一个根基层，$K_m$ 恰由
+\[
+    a_m(w)=\rho_1\otimes L_m w+\sigma_1\otimes R_m w+\tau_1\otimes w
+\]
+生成，另含整个 $J^2P_1(W_m)$。这是因为三个同名乘积相等，异名乘积为零。$\alpha a_m(w)$ 给出第三组底向量，$\beta a_m(w)$ 在前两组中的系数为 $(L_m w,R_m w)$，此列箭为单射。故 $a_m$ 生成 $P_0(W_m)$，剩下 $m$ 维底可取补，得到 $K_m\simeq P_0^m\oplus S_0^m$，$S_0=\Top P_0$。
+
+\hd{翻倍的作用}
+标准包含 $W_m\subset W_{2m}$ 与两算子相容，诱导箭 $f_m:X_m\to X_{2m}$。$K_m\to K_{2m}$ 的像全在 $a_{2m}$ 生成的投射项内，因为 $(L_{2m},R_{2m})$ 的像为 $W_m\oplus W_m$。故 $\underline f_m\in\I_2$。然而 $a_m(w_0)$ 的顶类在所有后续核中仍非零。于是所有前缀复合都不在 $\LL_2$，当然也不在 $\I_1$。
+\bt{从 $m=1$ 不断翻倍。定理 Q 给出 $\FD A>1$，上页给出 $\FD A=2$。每支箭在 $\C_1$ 中属于根基，而这些箭的任意长前缀复合都非零。}
+
+\pg{26}{结论的界限}{单个代数的检验与全称检验}
+\hd{一个反向不成立的例子}
+取顶点 $u,v$，在 $u$ 有一个圈，另有一支箭 $u\to v$，模掉全部长二路径。则 $P_v=S_v$，$\Om S_u=S_u\oplus S_v$。任意模的一次合痕都是半单模，若含有 $S_u$ 就有无限投射维数。把 $P_u$ 中的 $S_v$ 商去得到投射维数一的模。所以
+\[
+            \fd A=\FD A=1,\qquad
+            \sQ_d(A)\ \text{对每一个有限 }d\ge0\text{ 都失败}.
+\]
+失败是因为每次正次合痕 $\Om^{d+1} S_u$ 都含有投射直和项 $S_v$。由此，不能把第 22 页全称命题的等价解释为任意单个代数上的等价。
+
+\hd{如何与原来的有限维数等式衔接}
+同调项目 BR38--40 的原结论是
+\[
+   \AR\quad\Longleftrightarrow\quad
+         (\forall A\in\V_d)\ \fd A=\FD A .
+\]
+其反向使用可以造成非零大小有限维数差的专门构造。本文的定理 T 使用另一个反向构造，给出固定数值 $d$ 和一支可计算箭的全称检验。第 23 页所得的代数本身允许两个维数相等，故不能拿该页代替原来等式的反向证明。
+
+\hd{仍待解决的数学问题}
+在完全不预设稳定计数的前提下，能否从第 18 页的正交与滤过条件直接推出顶商箭的第 $d$ 次余合痕经内射模分解。若能，定理 T 即推出全称稳定 AR 猜想。目前在 $q(A)=1$ 时已有第 10 页证明，$q(A)\ge2$ 时仍缺一般论证。
+
+\bt{配套程序采用精确线性代数复核第 4--7 页的有限构造和第 25 页的翻倍箭列。程序的有限运行只核对所列范围，任意长度的结论来自第 25 页的解析公式。}
+
+\pg{27}{再缩短指数}{只用非内射投射模之间的根基}
+设 $e$ 是全部投射内射左模对应的顶点幂等元之和。记 $H=A/AeA$，$h=\lln(H)$，若 $H=0$ 则约定 $h=0$。本页 $e$ 不要求为第 15 页的 $\nu_A$-稳定部分。
+
+\hd{命题 13}
+若 $\sQ_d(A)$ 成立，则 $b_d\le \min(L,h+1)$。
+
+\textbf{证明。} $b_d\le L$ 已在第 9 页证明。取 $\I_{d+1}$ 中 $h+1$ 支可复合箭 $f_i:X_{i-1}\to X_i$，$1\le i\le h+1$。写 $Z_i=\Om^d X_i$，$K_i=\Om Z_i$，$q_i:Q_i\to K_i$ 为投射覆盖。从分解间的提升取限制
+\[
+       g_i:Z_{i-1}\to Z_i,\qquad a_i:K_{i-1}\to K_i .
+\]
+由于 $a_i$ 稳定为零，可沿 $q_i$ 提升为 $u_i:K_{i-1}\to Q_i$。命题 4 使 $K_{i-1}$ 无投射项，故 $u_i$ 的像在 $JQ_i$ 中。于是 $u_iq_{i-1}:Q_{i-1}\to Q_i$ 为根基箭。
+
+在投射模范畴中模掉经 $\add Ae$ 分解的箭，所得范畴由 $A$ 的像生成，其自同态代数为 $H^\op$。因此连续 $h$ 支投射模间根基箭的复合经 $\add Ae$ 分解。具体地，写成正则模直和项间的矩阵，各根基分量模去 $AeA$ 后在 $\rad H$ 中，$h$ 个相乘为零。故
+\[
+    a_{h+1}\cdots a_1
+      =q_{h+1}(u_{h+1}q_h)\cdots(u_2q_1)u_1
+\]
+经内射模分解。$h=0$ 时 $Q_1$ 本身内射，也有此结论。
+
+把这个复合延拓到 $P_0(Z_0)\to K_{h+1}$，再接包含 $K_{h+1}\to P_0(Z_{h+1})$，从 $g_{h+1}\cdots g_1$ 的投射提升中扣掉。余箭杀掉 $K_0$，故给出 $Z_0\to P_0(Z_{h+1})$ 的提升。即 $g_{h+1}\cdots g_1$ 稳定为零。\fin
+\bt{若非内射投射模只有一种，$H$ 就是该模的自同态环模去投射内射分解理想之后的反环。这个指数可以远小于整个代数的 Loewy 长度。}
+
+\pg{28}{一个锐的比较}{自入射代数上的准确停止步数}
+\hd{命题 14}
+设 $A$ 自入射且非半单，$l=\lln(A)$。则每个 $d\ge0$ 均有
+\[
+                   b_d=1,\qquad c_d=l-1 .
+\]
+特别地，第 7 页的两个量不能直接等同。
+
+\textbf{证明。} 自入射时 $\OO$ 是自等价，所有 $\I_d=0$，故 $b_d=1$。由第 7 页 $c_d\le l-1$。若 $l=2$ 已经相等。以下设 $l\ge3$，删去半单直因子。
+
+对无投射项的模 $W$，有 $W\subseteq JI_W$，其中 $I_W$ 为内射包。否则 $W$ 投向某个不可分解内射直和项时在顶上非零，由该项同时投射可知这是分裂满射，矛盾。因此
+\[
+                   \Top(\Om^{-1}W)\simeq\Top(I_W).
+\]
+对 $a:W\to W'$，延拓到两内射包间。若 $a$ 在底上非零，就有一个内射包间的矩阵分量在单底上非零，故该分量为同构。因此 $\Om^{-1}a$ 在顶上非零。这里底与顶的判断都只依赖稳定类，因为无投射项模之间经投射分解的箭在顶和底上都为零。
+
+取 Loewy 长度 $l$ 的不可分解投射模 $P$，令 $W=P/\soc P$，其 Loewy 长度为 $l-1$。考虑 $l-2$ 支包含箭
+\[
+         J^{l-2}W\ \longrightarrow\ J^{l-3}W
+               \longrightarrow\cdots\longrightarrow JW\longrightarrow W.
+\]
+每支箭在顶上零，总复合在底上非零。这些模都没有投射项。对整列取 $\OO^{-(d+2)}$，第 2 页的顶公式表明各支箭属于 $\LL_{d+2}$，而总复合不属于 $\LL_{d+1}$。故 $c_d>l-2$。\fin
+\bt{这里使用 $J^{l-1}P=\soc P$。它来自 $P$ 的单底和 $J^{l-1}P\ne0$。即使 $\OO$ 已经忠实，按 Tor 推出的有限计算仍可能需要任意多步。}
+
+\pg{29}{复核方法}{如何读程序给出的证书}
+程序 \texttt{findim\_test.py} 使用同目录的 \texttt{sms\_test.py} 提供的稀疏线性代数，只需 Python 3.10 或更新版本的标准库。为保持两份程序兼容，输入仍按行进顺序列出路径。只要求各不可分解左投射模的路径基与箭的作用，不要求代数自入射。
+
+\hd{运行方式}
+\begingroup\small
+\begin{verbatim}
+python findim_test.py
+python findim_test.py --example > sample.json
+python findim_test.py sample.json -d 1 --steps 3
+python findim_test.py sample.json -d 2 --steps 2
+\end{verbatim}
+\endgroup
+首行运行内置检验。第二行输出第 24 页的代数。后两行分别检验候选上界 $1,2$。状态 \texttt{proved} 表示得到上界，\texttt{undecided} 表示步数用完，\texttt{limit} 表示触及规模限制。后两种都不证明候选上界错误。
+
+\hd{独立核对}
+第 8 页的余合痕箭可对偶为右模间的合痕箭，程序判断它能否沿投射覆盖提升。第 9 页的单个模检验另从一个左模的极小分解出发。内置检验比较这两条路径。
+
+对第 25 页的箭列，程序直接构造 $g_m$ 的核，计算它在 $K_{2m}$ 中的像，并检查 $a_m(w_0)$ 的像不进根基。另对 $m=1,2$ 从余核重新作两次投射覆盖，直接计算稳定零性。对第 6 页的推出，程序把互不涉及的矩阵方程分开求解，对相同的系数矩阵只保留右端项的基，因而保留第 5 页的泛性质。
+
+\hd{计算范围}
+用有理数和特征 $2,3,5$ 的素域。内置测试包括 20 个截断线形箭图、48 个自入射圈代数、16 次单箭条件与数值上界的区别检验、24 支翻倍箭和 8 次 Smalø 例子的候选上界检验。各项有限线性代数与扩域相容。
+\bt{程序设置了推出前的维数限制。较大的箭图和较高的上界会先使右投射分解变大。建议从较低次或已知例子开始核对。}
+
+\end{document}

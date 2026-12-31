@@ -1,0 +1,225 @@
+\section{The order of rank one summands at a completion point}\label{np:arcs-section}
+	Let $\mathcal G$ consist of the members of $G$ together with all indecomposable summands of the restrictions of the simple modules using two mouth positions.
+	By~\eqref{np:trace-hom} this finite $\nu$-stable set satisfies $\Phi(\mathcal G,\mathcal G)=0$.
+	The added summands are either of rank two or form pairs.
+	In either case the sum for each such simple module is fixed by $\tau$.
+	Since these sums are permuted by $\nu$, duality and $\Sigma^2=\tau^{-1}\nu$ give
+	\[
+		\Phi(L,Z)=\Phi(Z,L)=0
+	\]
+	for all shifts and translates $L$ of these summands and all shifts and translates $Z$ of members of $\mathcal G$.
+	By Corollary~\ref{np:four} every pair so added belongs to a full orbit already meeting $N\subseteq G$.
+
+	We call a full orbit of rank one objects \emph{free} if it meets $G$ and all of its members are orthogonal with respect to $\Phi$ to all shifts and translates of $\mathcal G$.
+	In this section we prove that the latter orthogonality already implies that the orbit meets $G$, and determine how many of four consecutive shifts occur in $G$.
+	The proof uses the ordinary inclusions between units with the same socle.
+
+\subsection{Open intervals and their endpoints}
+	At each completion point of a finite list use the order given by Proposition~\ref{t:standard}, read from the last index to the first.
+	Thus a constant entry between distinct positions is allowed from an earlier position to a later one.
+	A pair of partners gives a single position, with the two distinct summands retained at that position.
+	We also allow a test by an unpaired summand.
+	We may move any initial interval to the end by multiplying the corresponding basis vectors by a local parameter.
+	Indeed this increases by one the order of the matrix entries from this interval to its complement and decreases by one the orders in the reverse direction, without changing diagonal entries.
+	We always move partners together.
+	Thus after any cut in the resulting cyclic order the smallest valuation $a(P,T)$ in the lattice from $P$ to $T$ is zero for a forward map between distinct positions and one for a backward map.
+	At a single position it is zero for the same summand and one between partners.
+	By a shortest map between rank one summands we mean a generator of the corresponding lattice over the local discrete valuation ring.
+	For three distinct positions, their representatives $P,T,L$ occur in this cyclic order precisely when
+	\[
+		\mathcal B(T,L)\mathcal B(P,T)=\mathcal B(P,L).
+	\]
+	This criterion follows by adding the valuations.
+	It is independent of the choices of partners and shows that the cyclic order is compatible with enlarging the finite set and is preserved by $\Omega,\Sigma,\tau$.
+	All interval assertions below are understood on finite sets which can include any additional positions under consideration.
+
+	Let $g\colon X\hookrightarrow Y$ be any proper inclusion of units with the same socle.
+	Write $x=M_X,\ y=M_Y$ and $R=Y/X$.
+	We have $R\in\mathcal W$ in the stable category.
+	Use $I_g$ for the positive open interval from the position of $x$ to that of $y$ at their common point.
+	If $y=\bar x$, it goes once around the entire circle with this position omitted.
+	Membership in the interval refers to positions, while equality with an endpoint in the following formulas refers to individual summands.
+
+	\begin{lemma}\label{np:arc-cokernels}
+		The map $M_g$ is shortest in $\mathcal B(x,y)$.
+		For any rank one summand $P$,
+		\begin{equation}\label{np:arc-formulas}
+			\begin{aligned}
+				q_g^+(P)&=[P\in I_g]+[P=x]+[P=\bar y],\\
+				q_g^-(P)&=[P\in I_g]+[P=\bar x]+[P=y].
+			\end{aligned}
+		\end{equation}
+		If $P$ is orthogonal with respect to $\Phi$ to all shifts and translates of $\mathcal G$, then
+		\begin{equation}\label{np:arc-quotient}
+			\phi(M_R,P)=q_g^+(\Omega P),\qquad
+			\phi(P,M_R)=q_g^-(P).
+		\end{equation}
+	\end{lemma}
+	\begin{proof}
+		By~\eqref{np:cokernel-epsilon} and $d(Y,X)=0$ we have
+		$q_g^+(x)=1+d(X,\tau Y)$.
+		This is one for nonpartners and at most two for partners by Lemma~\ref{np:partners}.
+		For a shortest map followed by a shortest map in the opposite direction the sum of the two valuations is already one for nonpartners and two for partners.
+		Any higher valuation of $M_g$ would increase this dimension, which proves the first assertion.
+
+		At the point of $x,y$ the dimensions in~\eqref{np:cokernels} therefore equal
+		\[
+			a(x,y)+a(y,P)-a(x,P),\qquad a(x,y)+a(P,x)-a(P,y),
+		\]
+		respectively.
+		If the endpoint positions are distinct, take a cut with $x$ before $y$.
+		Then $a(x,y)=0$ and for positions strictly between them both differences are one.
+		Outside the closed interval the differences are zero.
+		At the endpoints the diagonal valuation zero and the valuation one between partners give the terms in~\eqref{np:arc-formulas}.
+		If $y=\bar x$, then $a(x,y)=1$ and the two differences including this term are both one at all other positions.
+		At $x,y$ the ordered pairs of dimensions are $(2,0)$ and $(0,2)$, respectively.
+		At all other completion points the spaces in question vanish.
+
+		Under the additional assumption apply $\Nat(-,P)$ and $\Nat(P,-)$ to the restriction of the triangle of $g$.
+		The terms involving the shifts of $x,y$ are the morphism lattices, and the maps between them induced by the shifts of $M_g$ are injective since they are invertible on fraction spaces.
+		All maps to or from $M_R$ belong to $\Phi$, since $M_R$ is representable.
+		Exactness gives
+		\[
+			\begin{aligned}
+				\Phi(M_R,P)&\cong\mathcal B(\Sigma x,P)/\mathcal B(\Sigma y,P)(\Sigma M_g),\\
+				\Phi(P,M_R)&\cong\mathcal B(P,y)/M_g\mathcal B(P,x).
+			\end{aligned}
+		\]
+		Shifting the first quotient by $\Omega$ proves~\eqref{np:arc-quotient}.
+	\end{proof}
+
+	\begin{lemma}\label{np:disjoint-arcs}
+		For any two proper inclusions $g,g'$ as above, possibly equal, we have
+		\[
+			I_g\cap\Omega I_{g'}=\varnothing,\qquad
+			I_g\cap\Sigma I_{g'}=\varnothing .
+		\]
+	\end{lemma}
+	\begin{proof}
+		For any $Z,V\in\mathcal R$ we have
+		\[
+			\epsilon(Z,\Omega V)=d(Z,\Ser\nu^{-1}V)-d(V,\Ser Z)=0.
+		\]
+		In fact~\eqref{np:trace-hom} applied to $(\nu^{-1}V,Z)$ and $(Z,V)$ makes both terms zero by~\eqref{np:three-terms}.
+		It follows from~\eqref{np:cokernel-epsilon} that
+		\begin{equation}\label{np:excluded-shifts}
+			q_g^+(\Omega M_Z)=q_g^-(\Sigma M_Z)=0\qquad(Z\in\mathcal R).
+		\end{equation}
+		In particular no position of $\Omega G$ or $\Sigma G$ belongs to $I_g$.
+
+		Suppose $I_g$ and $\Omega I_{g'}$ have a common interior position.
+		Write $g'\colon X'\hookrightarrow Y'$, $x'=M_{X'}$, $y'=M_{Y'}$.
+		Add the four endpoints and this common position to the finite set.
+		Neither interval contains an endpoint of the other by~\eqref{np:excluded-shifts}.
+		Moving from the common position in either direction until the first endpoint is met shows that the starting positions agree and the ending positions agree.
+		If one interval goes around the circle with a single endpoint position, then so does the other.
+		In that case $\Omega x',\Omega y'$ are the two different members at the endpoint, where the values of $q_g^+$ are two and zero.
+		This contradicts~\eqref{np:excluded-shifts}.
+
+		For distinct endpoint positions,~\eqref{np:arc-formulas} and~\eqref{np:excluded-shifts} force
+		\[
+			\Omega x'\cong\bar x,\qquad \Omega y'\cong y .
+		\]
+		The first is equivalent to $\Omega x\cong\nu^{-1}x'$ since $\Omega^2=\tau\nu^{-1}$.
+		Lemma~\ref{np:syzygy-pairs} now implies that $X'$ is maximal at its socle and $Y'$ is simple.
+		This contradicts $X'\subsetneq Y'$.
+		The second disjointness follows by interchanging the two inclusions and applying $\Sigma$.
+	\end{proof}
+
+\subsection{Realizing an intermediate position by a submodule}
+	\begin{lemma}\label{np:insert}
+		Let $P$ be a rank one summand whose position belongs to $I_g$ for some proper inclusion $g\colon X\to Y$ as above.
+		If $\Phi(M_*,P)=0$, then $P\in G$.
+	\end{lemma}
+	\begin{proof}
+		By Proposition~\ref{np:no-unit}, choose a unit $Z$ with $M_Z\cong P$.
+		This choice is possible also for an unpaired summand.
+		Move $Z$ by evaluations to the common principal mouth position of $X$ and $Y$.
+		By~\eqref{np:turn} we can make further full turns to arrange $\epsilon(X,Z)=1$.
+		By~\eqref{np:cokernel-epsilon} and~\eqref{np:arc-formulas} we have $\epsilon(Y,Z)=0$.
+		The position of $P$ in the restriction category is different from both endpoint positions, so $Q(Y,Z)=1$ by~\eqref{np:principal-form}.
+		Consequently $\epsilon(Z,Y)=1$, and there are maps
+		\[
+			X\longrightarrow Z\xrightarrow{u}Y
+		\]
+		with nonzero general image.
+
+		We show first that $u$ induces isomorphisms on evaluation at every chosen tube.
+		The mouth values of $Z,Y$ agree on all these tubes.
+		If $u$ vanishes at a mouth with nonzero value, it factors through $T_{C'}Z$ for the tube $C'$ of that mouth by~\eqref{np:mouth-triangle}.
+		But $\epsilon(T_{C'}Z,Y)=0$ by~\eqref{np:mouth-differences}, so $d(T_{C'}Z,Y)=0$ by Proposition~\ref{np:units}.
+		This contradicts the choice of $u$.
+		Hence it induces isomorphisms at every chosen mouth since all nonzero values have dimension one.
+		The same holds for its shifts since the family is closed under shifts.
+		The fiber of $u$ thus receives no nonzero maps from the chosen mouths.
+		The mesh inequality, applied successively at each quasi-length, gives the same vanishing from the whole of each tube.
+		So the fiber belongs to $\mathcal W$.
+
+		Take an ordinary representative of $u$.
+		If its kernel were nonzero it would contain a simple module $S$.
+		The resulting map $S\to Z$ is nonzero in the stable category.
+		Indeed a nonzero map from a simple module through a projective to $Z$ would split off an injective summand of $Z$.
+		The stable map factors through the fiber, hence belongs to $I(S,Z)$.
+		Since $\Phi(M_*,P)=0$, it belongs to $J(S,Z)$ by Proposition~\ref{t:restrictions}.
+		However
+		\[
+			\dim_k J(S,Z)=d(Z,\Ser S)=0 .
+		\]
+		For $S\in\mathcal W$ this follows from the general ranks.
+		For a visible $S$ we have $H(S,X)\cong D(S,X)$ by~\eqref{np:trace-hom}, and thus $d(X,\Ser S)=0$.
+		A map $Z\to\Ser S$ with nonzero general image would still have nonzero general image after precomposition with the chosen $X\to Z$, since $Z$ has just one general space of dimension one.
+		This proves the vanishing also when $S$ uses two mouth positions.
+		The contradiction shows that $u$ is injective.
+		Now $Z$ is an ordinary submodule of $Y$ and hence belongs to $\mathcal R$.
+		Therefore $P\in G$.
+	\end{proof}
+
+	\begin{proposition}\label{np:saturation}
+		Let $P$ be any nonrepresentable indecomposable of rank one orthogonal with respect to $\Phi$ to all shifts and translates of $\mathcal G$.
+		Then its full orbit is free.
+		If $P$ belongs to a free full orbit, exactly two or three of
+		\[
+			P,\quad\Sigma P,\quad\Sigma^2P,\quad\Sigma^3P
+		\]
+		belong to $G$, counted with their indicated occurrences.
+	\end{proposition}
+	\begin{proof}
+		Suppose first that the full orbit of $P$ does not meet $G$.
+		Then no member of the orbit can have the position of an endpoint of one of the intervals above, since applying $\tau$ interchanges partners.
+		Every simple module in $\mathcal W$ is a quotient $Y/X$ for one of the inclusions $g$ by Proposition~\ref{np:actual-weight}.
+		If the orbit misses the interior of every $I_g$ as well,~\eqref{np:arc-formulas} and~\eqref{np:arc-quotient} give the vanishing of both $\Phi$ spaces between each member of the orbit and each such simple module on restriction.
+		The vanishing for visible simple modules already follows from the assumption on $\mathcal G$.
+		The full orbit then lies in $\mathcal F_*$ and meets $N$ by Corollary~\ref{np:four}, a contradiction.
+		Otherwise, replacing $P$ by a member of its orbit, we can suppose that $P\in I_g$.
+		By Lemma~\ref{np:disjoint-arcs}, $\Omega P$ lies in no interval and it is at no endpoint.
+		Thus the first equality of~\eqref{np:arc-quotient} gives $\Phi(M_*,P)=0$, using again the assumed vanishing for the visible simples.
+		Lemma~\ref{np:insert} gives $P\in G$, a contradiction.
+		This proves the first assertion without any prior pairing condition on $P$.
+
+		Take $P=M_X\in G$ on a free full orbit.
+		Suppose that $\Omega P,\Sigma P,\tau P$ are all absent from $G$.
+		Then $X$ cannot be simple.
+		If its position were used twice, its partner would be present.
+		In the case of a position used once with no outgoing arrow in $eCe$, Proposition~\ref{np:top-socle} gives $\Omega P\in G$.
+		If there is an outgoing arrow, the nonsplit extension of $X$ by $R_{\rho X}$ in~\eqref{np:matched-modules} gives either a partner in $G$ by Lemma~\ref{np:partners} or a nonzero $\Phi$ with a shift of a member of $G$.
+		Both are impossible.
+		For the same reasons $X$ cannot be maximal at its socle $T$.
+		Indeed in the absence of an incoming arrow and for $T\in\mathcal S_0$ the permutation in Proposition~\ref{np:top-socle} gives $\Sigma P\in G$.
+		If there is an incoming arrow, the extension of $\rho^{-1}T$ by $R_T$ gives the same two alternatives.
+		If the position of $T$ is used twice then $R_T=T$.
+
+		Choose proper inclusions $X_0\subsetneq X\subsetneq X_1$ at this socle and denote the composite by $g$.
+		For $\bar P$ the two values of $q^+$ on the successive inclusions are one and zero, respectively, by~\eqref{np:arc-formulas}.
+		Neither $M_{X_0}$ nor $M_{X_1}$ has the position of $P$, as $P$ occurs only once and $\bar P$ is absent from $G$.
+		The two cokernel dimensions add on composition because the maps of lattices are injective.
+		Hence $\bar P\in I_g$.
+		The position of $\Omega\bar P$ cannot occur in $G$, since $\Omega\bar P\cong\Sigma\nu^{-1}P$ and the two members at this position would give either $\Sigma P$ or $\Omega P$ in $G$ by $\nu$-invariance.
+		Also $\Omega\bar P$ belongs to no interval by Lemma~\ref{np:disjoint-arcs}.
+		Freeness and~\eqref{np:arc-quotient} give $\Phi(M_*,\bar P)=0$, so Lemma~\ref{np:insert} forces $\bar P\in G$, a contradiction.
+
+		The indicator of membership in $G$ is periodic with period dividing four on the successive shifts, since $\Sigma^4P\cong\nu^2P$.
+		The orbit meets $G$ and $\Sigma^2P\cong\nu\tau P$, so the preceding argument excludes exactly one occurrence among four.
+		If all four belonged to $G$, Lemma~\ref{np:syzygy-pairs} would make all four representatives simple.
+		The partners would also be in $N$, contradicting the four indicators computed in Corollary~\ref{np:four}.
+		This proves the assertion, also when some of the four shifts coincide.
+	\end{proof}

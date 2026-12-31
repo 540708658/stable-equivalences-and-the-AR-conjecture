@@ -1,0 +1,123 @@
+\section{The form on visible objects and additive equivalences}\label{sec:form}
+	We collect the numerical consequences of the preceding sections.
+	Recall that $E_i$ is the set of completion points of $\mathcal W$ in direction $i$.
+	We use the points of a finite list meeting all directions, as in Theorem~\ref{t:order}.
+	Let $\sigma$ be the permutation of the directions given by $\Sigma C$ for $C$ in direction $i$.
+	Thus $b_{\sigma i}(\Sigma X)=b_i(X)$.
+	For $C\in\mathcal U_i$ of rank $r_C$ put
+	\[
+		v_C^0(X)=v_C(X)-\frac{b_i(X)}{r_C}\mathbf 1,\qquad
+		k_i=2-|E_i|-\sum_{C\in\mathcal U_i}(1-1/r_C),
+	\]
+	where $\mathbf 1$ is the column of ones of length $r_C$.
+	All the scalar products in the formulas below are taken over the rational numbers.
+
+	\begin{theorem}\label{t:form}
+		Let the family of tubes be compatible and complete in its directions, and let $\mathcal W\ne0$.
+		The sets of directions and of nonhomogeneous chosen tubes are finite, and each $E_i$ is finite nonempty.
+		We have $k_{\sigma i}=k_i$ and, for all visible $X,Y$,
+		\begin{equation}\label{t:formeq}
+			\begin{aligned}
+				Q(X,Y)={}&\sum_i k_i b_i(X)b_i(Y)
+					+\sum_{C\in\mathcal U}(v_C^0(X),v_C^0(Y))\\
+				  &+(\lambda(M_X),\lambda(M_Y)).
+			\end{aligned}
+		\end{equation}
+		If $M_Y$ has no unpaired rank one summands and $d$ is any common multiple of two and the ranks of the nonhomogeneous chosen tubes, then for $d>0$,
+		\begin{equation}\label{t:average}
+			\frac{\epsilon(X,Y)-\epsilon(X,\tau^dY)}{d}
+			=\frac1d\sum_{j=0}^{d-1}Q(X,\tau^jY)
+			=\sum_i k_i b_i(X)b_i(Y).
+		\end{equation}
+		The condition on $M_Y$ holds for the sum of any visible labels under the hypotheses of Proposition~\ref{t:paired}.
+	\end{theorem}
+	\begin{proof}
+		The finiteness assertions follow from Theorems~\ref{t:directions}, \ref{t:order} and Proposition~\ref{t:codim}.
+		Suspension permutes the tubes with their ranks and carries the points of a direction to the points of its image.
+		This gives the equality for $k_i$.
+		For each $t\in E_i$ the ranks of $M_X,M_Y$ over $K_t$ are $b_i(X),b_i(Y)$ respectively.
+		Thus the first sum on the right of \eqref{t:Deltaeq} contributes $|E_i|b_i(X)b_i(Y)$ in this direction.
+		Substitute \eqref{t:Deltaeq} into \eqref{t:localcodim} and use
+		\[
+			v_C(X)^t v_C(Y)=(v_C^0(X),v_C^0(Y))+b_i(X)b_i(Y)/r_C .
+		\]
+		This proves \eqref{t:formeq}.
+
+		We have $Q(X,Z)=\epsilon(X,Z)-\epsilon(X,\tau Z)$ by Proposition~\ref{t:epsilon}.
+		Translation cyclically permutes the entries of the mouth vectors and preserves $b$.
+		The centered vectors have mean zero over a full period.
+		By Theorem~\ref{t:lattices} translation changes the sign of each difference of multiplicities for partners.
+		The other restriction coordinates of $M_Y$ vanish by assumption.
+		Summing now gives \eqref{t:average}, without any periodicity requirement on $Y$ itself.
+	\end{proof}
+
+\subsection{The information carried by an additive equivalence}
+	\begin{proposition}\label{t:additive}
+		Let $F\colon\mathcal T_A\to\mathcal T_B$ be an additive equivalence of connected representation-infinite self-injective blocks, one of which is tame.
+		The following data correspond.
+		\begin{enumerate}
+			\item The periodic components, their mouths, the actions of $\tau,\Sigma,\Ser,\nu$ on isomorphism classes, the functions $\chi_C,b_C$, the condition \textup{(B)}, and compatible choices of tubes, including completeness in the chosen directions and maximality.
+			\item For corresponding choices, $\mathcal V,\mathcal W$, visibility, $I,J$, the numbers $d,\epsilon$ and the mouth vectors.
+			\item When $\mathcal W\ne0$ and the choices are complete in their directions, the additive categories $\mathcal A^+,\mathcal A,\mathcal B$, finite representables, the ideal $\Phi$ and its dimensions, the points over each direction, the ranks of summands at the points, and the partner relation.
+			\item Under the assumptions of \textup{(3)}, the action of $\Ser$ on isomorphism classes of arbitrary restriction summands.
+			On indecomposable summands of total rank two and on paired rank one summands the actions of $\tau,\Sigma$ and $\nu$ correspond as well.
+		\end{enumerate}
+		In particular a finite set of nonrepresentable indecomposable summands closed under $\Sigma,\tau$ and with $\Phi$ zero internally, under the hypotheses of Proposition~\ref{t:paired}, can be compared on the two sides.
+		Its support on completion points, its detection of objects of $\mathcal W$ by evaluation and its two-sided orthogonality for $\Phi$ are preserved.
+	\end{proposition}
+	\begin{proof}
+		Both blocks are tame by Lemma~\ref{f:type}.
+		Proposition~\ref{f:stable} and preservation of the radical and of its powers give the correspondence of the translation quivers and the stated actions on classes.
+		Ranks on full layers agree for each actual stable morphism, so their slopes agree.
+		In particular equality of two functions on all morphisms, which defines equality of their directions, is preserved.
+		All choices in \textup{(1)} are determined by these data.
+		Now use \eqref{t:kerneltest} and the table \eqref{t:ideals}.
+		For $J$ use its description as $[\mathcal U]$ on $\mathcal V$ and its equality with $I$ on the other blocks, by Lemma~\ref{t:ann}.
+		The dimensions of these ideals and quotients are given by lengths over the endomorphism ring of each indecomposable source as in Proposition~\ref{f:stable}.
+
+		Regard the restrictions as additive functors to abelian groups.
+		Within either category, every additive natural transformation is automatically pointwise $k$-linear by naturality at $\lambda 1_R$ for each $R\in\mathcal W$, $\lambda\in k$.
+		The isomorphisms of abelian groups $H(R,X)\to H(FR,FX)$ are natural in $R$.
+		Thus change of variable gives the asserted equivalence of restrictions, including their idempotent summands.
+		It preserves finite representables by Yoneda, hence $\Phi$ and $\mathcal B$.
+		For an indecomposable $P$ the ring $\End P$ is local with residue field $k$ by Lemma~\ref{t:decompose}.
+		The dimension of $\Phi(P,Q)$ is its length as a right module over this ring.
+		The same applies to finite dimensional subquotients preserved by this action.
+		Add over the indecomposable sources.
+		In particular all dimensions needed here are obtained without a scalar formula for $F(\lambda1_R)$.
+
+		On a finite sum of visible restrictions take the quotient endomorphism ring and invert its regular central elements.
+		The proof of Theorem~\ref{t:order} gives the product of full matrix algebras over the $K_t$.
+		The primitive central factors are determined by the abstract ring, as is the rank of each idempotent in a factor, by the number of primitive orthogonal idempotents in a decomposition there.
+		The fraction rank of a map is equally recovered from a projection onto its image, obtained by a generalized inverse in the matrix algebra.
+		Enlarging the list and using maps supported on a single direction as in Lemma~\ref{t:poles} records the direction of each point.
+		For distinct rank one terms $P,P'$ at the same point, the colength in $\mathcal B(P,P)$ of the ideal
+		$\mathcal B(P',P)\mathcal B(P,P')$
+		is two precisely for partners, by Lemma~\ref{t:partners}.
+		This is a module length, preserved by ring isomorphisms.
+		The test can be made for every pair, so absence of a partner is preserved too.
+
+		For the Serre action on an abstract summand $P$ take it indecomposable and write $R=\End_{\mathcal A^+}P$.
+		By Yoneda and \eqref{t:phipair} we have naturally in $U\in\mathcal W$
+		\begin{equation}\label{t:serresummand}
+			(\Ser P)(U)\cong\Phi(P_U,\Ser P)\cong D_k\Phi(P,P_U).
+		\end{equation}
+		The space being dualized is a finite length right $R$-module.
+		On such modules the $k$-dual as an additive functor can be described using just the ring $R$.
+		Take the injective envelope $E$ of the unique simple right $R$-module.
+		The module $D_k({}_R R)$ is injective, since $\Hom_R(N,D_k({}_R R))\cong D_k N$ naturally.
+		Its socle is the dual of $R/\rad R$, one copy of the unique simple module.
+		Thus $E$ embeds as a summand and the complement receives no nonzero map from a finite length module since it has zero socle.
+		It follows that $D_k N\cong\Hom_R(N,E)$ on finite length modules, with one choice of $E$ working simultaneously for all $U$ in \eqref{t:serresummand}.
+		Consequently the additive equivalence preserves $\Ser P$ up to isomorphism as a functor on the orthogonal subcategory.
+
+		By Theorem~\ref{t:lattices} translation on indecomposable summands of total rank two and paired rank one terms is determined by fixing the former and interchanging each pair of the latter.
+		Both types are preserved by $\Ser$, since change of variable preserves the fraction ranks up to the corresponding permutation of points and preserves colengths.
+		Now $\Sigma=\Ser\tau^{-1}$ and $\nu=\Sigma^2\tau$ give the remaining object assertions.
+		The same actions on representables already follow from part \textup{(1)}.
+		A finite set closed under the indicated actions is $\nu$-stable.
+		Proposition~\ref{t:paired} excludes unpaired rank one terms in it before comparison.
+		The other properties follow by evaluation, the rank comparison and preservation of $\Phi$.
+	\end{proof}
+
+	We use no natural isomorphism between $F\Sigma$ and $\Sigma F$.

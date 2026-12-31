@@ -1,0 +1,1851 @@
+\IfFileExists{C:/Windows/Fonts/simsun.ttc}{\PassOptionsToClass{fontset=windows}{ctexart}}{\PassOptionsToClass{fontset=fandol}{ctexart}}
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=16pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,fancyhdr,booktabs,enumitem,xcolor,hyperref}
+\definecolor{ink}{HTML}{152F46}\definecolor{sea}{HTML}{006960}\definecolor{edge}{HTML}{94B1BE}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={从特征倾斜模研究稳定等价的单模数}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}特征倾斜模与单模计数}\fancyhead[R]{\small\color{sea}\rightmark}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}\linespread{1.22}
+\setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=2em,topsep=.15em,itemsep=.12em}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\partp}[3]{\clearpage\markright{#2}\phantomsection\pdfbookmark[1]{#1 #3}{P#1}{\Large\bfseries\color{sea}#1}\hspace{.8em}{\LARGE\bfseries\color{ink}#3}\par\smallskip}
+\newcommand{\hd}[1]{\par\smallskip{\bfseries\color{ink}#1}\quad}
+\newcommand{\ft}[1]{\par\vfill{\color{edge}\hrule height .6pt}\vspace{.55em}{\small #1\par}}
+\newcommand{\qedm}{\hfill$\square$}
+\newcommand{\op}{\mathrm{op}}\newcommand{\md}{\text{-}\mathrm{mod}}
+\newcommand{\smd}[1]{\underline{#1\md}}
+\newcommand{\CA}{\mathcal A}\newcommand{\CB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}\newcommand{\XX}{\mathcal X}\newcommand{\YY}{\mathcal Y}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\AR}{\mathsf{StAR}_{\rm M}}
+\DeclareMathOperator{\End}{End}\DeclareMathOperator{\Ext}{Ext}\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\soc}{soc}\DeclareMathOperator{\add}{add}
+\DeclareMathOperator{\pd}{pd}\DeclareMathOperator{\idim}{id}\DeclareMathOperator{\gld}{gl.dim}
+\DeclareMathOperator{\domd}{dom.dim}\DeclareMathOperator{\im}{im}\DeclareMathOperator{\tr}{tr}
+\newcommand{\uHom}{\underline{\Hom}}\newcommand{\uEnd}{\underline{\End}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Th}{\Theta}
+\newcommand{\TS}{\mathsf T}
+\newcommand{\MM}{\mathsf M}
+\DeclareMathOperator{\bas}{bas}
+\DeclareMathOperator{\topm}{top}
+\begin{document}
+\markright{问题与结论}
+\begin{center}
+{\LARGE\bfseries\color{ink}从特征倾斜模研究稳定等价的单模数}\\[5pt]
+{\large\color{sea}双边理想链、标准滤过与角代数上的扩张}\\[4pt]
+{\small 研究笔记\qquad 2026 年 12 月}
+\end{center}
+固定代数闭域 $k$。所有代数和模有限维，取左模。设 $A,B$ 是基本自入射代数，没有半单直积因子。令 $F:A\md\to B\md$ 与 $G:B\md\to A\md$ 实现 Morita 型稳定等价，取去掉投射双模直和项的代表。记 $n=n(A)$，$m=n(B)$ 为单模同构类数。
+
+\hd{要证明的等式}
+稳定 Auslander--Reiten 猜想在当前情形要求 $n=m$。本文不用 CKL 的 simple-image 问题。给 $A$ 选择一条双边理想组成列，以各理想的非零不可分解左直和项组成基本模 $X$。置
+\[
+ Y=\bas(B\oplus FX),\qquad
+ \Lambda=\End_A(X)^{\op},\quad \Gamma=\End_B(Y)^{\op}.
+\]
+$\bas$ 表示每种不可分解直和项只留一份。两自同态代数的主维数至少为二、整体维数有限。第 70 页解释这个归约的适用范围。
+
+\begin{enumerate}
+\item $\Th_X$ 是 $\Lambda$ 的特征倾斜模。它的不可分解项的组成重数矩阵单位三角。标准模的投射维数至多一。
+\item 两自同态代数间的提升将 $\Th_X$ 送为 $\Th_Y$，差别只在重复直和项。若 $\Th_Y$ 是某个拟遗传结构的特征倾斜模，则 $n=m$。
+\item $\Th_Y$ 是特征倾斜模恰当 $Y$ 来自第 3 页规定的一条双边理想链。第 8、52 页说明这个条件会失败，哪怕允许另选生成元，指定直和项仍可能无法成为特征倾斜直和项。
+\end{enumerate}
+
+\hd{两个可以分开读的结果}
+第 12--21 页证明任一所有成员至多两层的 sms 都有正确的基数。第 58--65 页给出无条件的等式。用源端标准模在另一端计算扩张，二次扩张矩阵与一次扩张增量矩阵的秩之差正好是 $n-m$。第 71 页列出其余判据的位置。
+\ft{拟遗传性的输入用 \href{https://arxiv.org/pdf/2507.16575\#page=2}{Adachi--Chan--Kimura--Tsukamoto，定理 1.3}。这里的计数论证和理想链刻画在文内证明。本文不声称已经证明一般稳定 AR 猜想。}
+
+\partp{1}{指定的倾斜模}{从投射因子化得到倾斜模}
+本节令 $R$ 为基本自入射代数，$P_j=Re_j$ 为不可分解投射模，$e_j$ 取自一组完备本原正交幂等元。设 $V=R\oplus Z$ 基本，$Z$ 无投射项，$\Sigma=\End_R(V)^{\op}$。记
+\[
+ H_V(L)=\Hom_R(V,L),\qquad
+ \TS_V(L)=\PP_R(V,L)\subseteq H_V(L),
+\]
+其中 $\PP_R(U,L)$ 是经投射 $R$-模分解的映射空间。把左 $\Sigma$-模看成 $\add V$ 上的逆变加性函子。对每个不可分解项 $U$，记 $E(U)$ 为内射包，$\Omega^{-1}U=E(U)/U$。置
+\[
+ \boxed{\qquad \Th_V=\TS_V(R\oplus\Omega^{-1}Z).\qquad}              \tag{1}
+\]
+
+\hd{全忠实性}
+$\TS_V:R\md\to\Sigma\md$ 的态射作用是后复合。任意自然变换在 $\add R$ 上由唯一的 $R$-模同态 $L\to L'$ 给出，因为 $\TS_V(L)(R)=L$。每个 $V$ 到 $L$ 的投射因子化由从投射模到 $L$ 的箭预合成得到，所以这个同态决定整个自然变换。反向，后复合保持投射因子化。于是 $\TS_V$ 全忠实。
+
+\hd{倾斜性}
+对 $Z$ 的每个不可分解项 $U$，有短正合列
+\[
+ 0\to H_V(U)\to H_V(E(U))\to \TS_V(\Omega^{-1}U)\to0 .               \tag{2}
+\]
+末箭从 $E(U)\to E(U)/U$ 得到。经任意投射模分解的箭均沿这个满射提升。对 (2) 取到 $\TS_V(L)$ 的 Hom，出现的限制
+\[
+          \Hom_R(E(U),L)\longrightarrow\PP_R(U,L)
+\]
+是满射，因为中间投射模内射。因此 $\Ext^{>0}_\Sigma(\Th_V,\Th_V)=0$，且 $\pd_\Sigma\Th_V\le1$。又 $H_V(P_j)=\TS_V(P_j)$，所以 (2) 同时给出其余不可分解投射模的倾斜余分解。由全忠实性和极小余合痕保持非投射不可分解项的同构类双射，$\Th_V$ 基本。
+\ft{以下反复使用组成重数公式。以 $H_V(U)$ 的单顶记为 $L_U$，则 $[\TS_V(L):L_U]=\dim_k\PP_R(U,L)$。这是在顶点 $U$ 求值的维数。}
+
+\partp{2}{理想链与组成重数}{一个可以双向证明的刻画}
+把 $V$ 的不可分解项作为行，$R\oplus\Omega^{-1}Z$ 的不可分解项作为列，定义
+\[
+                 \MM_V[U,L]=\dim_k\PP_R(U,L).
+\]
+\hd{定理 1}
+下列三条等价。
+\begin{enumerate}
+\item 存在 $\Sigma$ 的拟遗传结构，使 $\Th_V$ 是其特征倾斜模。
+\item 行列分别重排后，$\MM_V$ 为上单位三角矩阵。
+\item 存在严格下降的双边理想链
+\[
+                R=I_0\supsetneq I_1\supsetneq\cdots\supsetneq I_d=0,
+\]
+对每个 $0\le r<d$ 恰有一个 $j_r$ 使 $I_re_{j_r}\ne I_{r+1}e_{j_r}$，且
+\[
+     I_r\rad R\subseteq I_{r+1},\qquad
+     V\simeq\bigoplus_{0\le r<d} I_r e_{j_r}.
+\]
+\end{enumerate}
+不要求每个商 $I_r/I_{r+1}$ 在左边是单模。证明顺序为 $(1)\Leftrightarrow(2)$、$(3)\Rightarrow(2)$、$(2)\Rightarrow(3)$。
+
+\hd{$\underline{(1)\Leftrightarrow(2)}$}
+由 (1) 式 $\Th_V$ 已是基本倾斜模。把偏序取线性扩张，\href{https://arxiv.org/pdf/2507.16575\#page=16}{Adachi--Chan--Kimura--Tsukamoto，定理 3.19、命题 3.21} 的 IS 条件正是按次序删去以前各行后，当前列只在当前行取值 $1$。反向用给定行序作为全序，把第 $r$ 列标为第 $r$ 行的标号，便满足同一条件。文献用右模，换成 $\Sigma^{\op}$ 即可。
+
+\hd{$\underline{(3)\Rightarrow(2)}$}
+置 $U_r=I_r e_{j_r}$，$W_r=I_{r+1}e_{j_r}$，$D_r=P_{j_r}/W_r$。每个非零 $I_re_j$ 在 $P_j$ 内有单底，沿同一 $j$ 严格变小时维数下降。各 $P_j$ 的底互不同构。因此各 $U_r$ 无重复，而 $W_r$ 恰好跑遍所有非投射行及每条链末端的零模。这说明各 $D_r$ 恰好给出全部列。
+\ft{从左正则模的双边理想组成列就能取得满足 (3) 的一例。每个双模单商为一维，右根基作用为零，且只有一个右幂等元作用非零。}
+
+\partp{3}{逐次截断}{从第一个单模直和项开始}
+\hd{完成 $\underline{(3)\Rightarrow(2)}$}
+每个经投射分解的 $U_s\to D_r$ 都能沿 $P_{j_r}\twoheadrightarrow D_r$ 提升，再沿 $U_s\subseteq P_{j_s}$ 延拓。故所有这些箭都来自右乘
+\[
+        b\in e_{j_s}R e_{j_r},\qquad u\longmapsto ub+W_r .
+\]
+若 $s>r$，则 $ub\in I_s e_{j_r}\subseteq W_r$。若 $s=r$，根基元素作用为零，恒等元给出非零箭。故第 $r$ 列在第 $r$ 行为 $1$，之后全为零。
+
+\hd{$\underline{(2)\Rightarrow(3)}$ 的归纳条件}
+按上单位三角次序，每步同时删去当前行和列。设已删去 $r$ 对行列。在各 $P_j$ 内保持子模 $C_j$，初值为 $P_j$，并保持下列条件。
+\begin{enumerate}
+\item 各非零 $C_j$ 都是未删行的代表。任一未删行 $U$ 到 $P_j$ 的每个同态都落在 $C_j$ 中。
+\item 未删列恰为所有满足 $C_j\ne0$ 的 $P_j$，再加上所有 $\Omega^{-1}W$，其中 $W$ 跑遍其余未删行，即不属于非零 $C_j$ 的行。
+\end{enumerate}
+初值满足两条。由第一条，每个 $P_h\to P_j$ 将 $C_h$ 送入 $C_j$。因这些同态就是相应的右乘，$I_r=\bigoplus_j C_j$ 是双边理想。
+
+\hd{投射列}
+若当前列是 $P_j$，则 $C_j\ne0$，包含 $C_j\hookrightarrow P_j$ 迫使当前行为 $C_j$。其余未删行到 $P_j$ 的同态全部为零。删去当前行列，令 $C_j$ 变成零，其他 $C_h$ 不变，两个归纳条件继续成立。
+
+\hd{余合痕列}
+若当前列是 $D=\Omega^{-1}W$，取内射包 $W\hookrightarrow E=\bigoplus_j P_j^{a_j}$，商映射 $q:E\to D$。由第一条归纳条件，
+\[
+                    W\subseteq \bigoplus_j C_j^{a_j}\subseteq E.
+\]
+若 $a_j>0$，则 $C_j\ne0$，因为 $W$ 是 $E$ 的本质子模。
+\ft{归纳中允许把一行换成同构的子模代表。右乘论证只依赖第一条归纳条件，不要求事先选定全部行的嵌入。}
+
+\partp{4}{内射包的重数}{为什么每一次只会改变一列理想}
+\hd{余合痕列的重数下界}
+对每个 $a_j>0$，把 $C_j$ 嵌入 $E$ 内的第 $l$ 份 $P_j$，再复合 $q$，得到 $a_j$ 个经投射分解的同态 $C_j\to D$，其中 $1\le l\le a_j$。这些同态线性无关。
+
+若有非零线性关系，系数给出的对角嵌入 $C_j\to C_j^{a_j}$ 的像就包含在 $W$ 中。对角嵌入在 $\bigoplus_h C_h^{a_h}$ 内有左逆，限制左逆至 $W$ 便知 $C_j$ 是 $W$ 的直和项。$W$ 不可分解，且归纳条件第二条排除 $W\simeq C_j$，产生矛盾。因此
+\[
+               \sum_{j:a_j>0}\MM_V[C_j,D]\ \ge\ \sum_j a_j .
+\]
+当前列在全部未删行上总重数为 $1$，故 $E=P_j$ 对某个唯一的 $j$ 成立。当前行只能是 $C_j$，且 $W\subsetneq C_j$。其他未删行 $U$ 到 $P_j$ 的每个箭后接 $q$ 都为零，所以像都在 $W$ 内。删去当前行列，并把 $C_j$ 换成 $W$，两条归纳条件仍成立。
+
+\hd{检验右根基条件}
+两种情形都只改变 $C_j$。记新值为 $C'_j$，当前列即 $P_j/C'_j$。由当前行重数为 $1$，每个 $b\in e_j(\rad R)e_j$ 的右乘从 $C_j$ 到 $P_j/C'_j$ 等于自然商映射限制的一个标量倍。新理想 $I_{r+1}$ 双边，故 $b$ 在 $C_j/C'_j$ 上的作用是幂零标量，必为零。其他列 $C_h$ 到 $P_j$ 的箭已全部落入 $C'_j$，至其余 $P_h$ 的箭由 $I_r$ 双边性控制。于是
+\[
+                     I_r\rad R\subseteq I_{r+1}.
+\]
+归纳至没有剩余行，各 $C_j$ 同时消失，得到 (3)。\qedm
+
+\hd{局部结论}
+即使只进行若干步，已删行和当前非零 $C_j$ 也都落在这 $n(R)$ 条包含链中，且同一条链上的模有相同单底。
+\ft{这一步是从特征倾斜模的组成因子反推底代数子模结构。任意拟遗传结构的存在本身没有指定 (1) 式的倾斜模。}
+
+
+\partp{5}{标准模与提升}{在源端得到显式标准滤过}
+回到首页的双边理想组成列 $I_r$，采用定理 1 的 $U_r,W_r,D_r$。按从 $0$ 到 $d-1$ 的顺序给顶点排序，$\Delta_r$ 是 $H_X(U_r)$ 模去所有更高标号的投射模的迹。
+
+\hd{标准模的投射分解}
+若 $s>r$，则所有 $U_s\to U_r$ 的箭的像都在 $W_r$ 中。事实上，复合到 $P_{j_r}$ 后沿 $U_s\subseteq P_{j_s}$ 延拓，再用 $I_s\subseteq I_{r+1}$。反过来，若 $W_r\ne0$，则 $W_r$ 本身就是同一列中下一个更高标号的行。因此
+\[
+    0\to H_X(W_r)\to H_X(U_r)\to\Delta_r\to0,\qquad
+               \Delta_r(A)=U_r/W_r.                                  \tag{3}
+\]
+特别地，$\Delta_r(A)$ 是单模。若 $U_r=P_j$，则 $W_r=\rad P_j$，$\Delta_r$ 为 $H_X(P_j)$ 的单顶。固定 $j$，依次将
+$P_j$ 沿 $I_r e_j$ 向下过滤，在 $H_X(P_j)$ 内即得到由 (3) 给出的标准滤过。商
+\[
+      \TS_X(D_r)=H_X(P_{j_r})/H_X(W_r)
+\]
+的标准因子恰是满足 $s\le r,\ j_s=j_r$ 的 $\Delta_s$，各出现一次。
+
+\hd{提升与倾斜模}
+$F,G$ 互为左右伴随，见 \href{https://arxiv.org/pdf/1412.7301\#page=9}{Hu--Xi，引理 3.1}。因 $GF$ 是恒等函子与投射双模张量函子之和，$G(\add Y)\subseteq\add X$。在函子范畴上取
+\[
+ \widehat F(K)=K\circ G,\qquad \widehat G(L)=L\circ F .
+\]
+由伴随，$\widehat F H_X(C)\simeq H_Y(FC)$，且对应的箭经投射分解当且仅当伴随箭经投射分解。因而 $\widehat F\TS_X(C)\simeq\TS_Y(FC)$。$F$ 保投射内射，按极小余合痕去掉投射项，得 $\bas(\widehat F\Th_X)\simeq\Th_Y$。这里 $FA$ 包含每种投射模，因为 $FG B$ 包含 $B$。
+\ft{由 \href{https://www.wemath.cn/~ccxi/Papers/Articles/mstable-iii-jlms.pdf\#page=1}{Liu--Xi III，定理 1.1}，提升给出 Morita 型稳定等价。两个正合函子保投射，复合含恒等直和项，故两端整体维数相同且有限。主维数下界用生成余生成元的 Morita--Tachikawa 对应。}
+
+\partp{6}{用包含链计数}{什么时候能从特征倾斜模读出单模数}
+记 $S_i$ 为 $A$ 的单模，$1\le i\le n$，$S'_a$ 为 $B$ 的单模，$1\le a\le m$。记 $N_i$ 为 $F S_i$ 的无投射直和项代表。双边理想组成列的每个非零 $I_r e_j$ 有单底，且最后一次变为零之前必为该单底。各 $P_j$ 的底一一跑遍单模，所以 $X$ 包含每个 $S_i$，$Y$ 包含每个 $N_i$。
+
+\hd{两个稳定范畴事实}
+由稳定等价有
+\[
+ \uHom_B(N_i,N_h)\simeq k\delta_{ih},\qquad
+ \text{每个 }S'_a\text{ 都嵌入某个 }N_i .                               \tag{4}
+\]
+为证明后一句，取 $GS'_a$ 的无投射项代表 $M_a$。它非零，故满射到某个 $S_i$。从无投射项的模到单模的非零箭不能经投射模分解，否则经不可分解投射模的某个分量满，从而分裂。故 $\uHom_B(S'_a,N_i)\ne0$。从单模出发的非零箭为单射。
+
+\hd{定理 2}
+若 $\Th_Y$ 是特征倾斜模，则 $n=m$。更一般地，只要按照定理 1 的单位列规则进行部分截断后，每个 $N_i$ 已是删去的行或当前某个 $C_j$，就有 $n=m$。
+
+\hd{证明}
+第 5 页的归纳给出 $m$ 条由不可分解投射模中的子模组成的包含链。每个 $N_i$ 都有单底。若两个 $N_i,N_h$ 同属一条链，可设有包含 $N_i\hookrightarrow N_h$。这个包含在稳定范畴中非零。事实上，对从投射模 $Q$ 到无投射项的 $N_h$ 的任一箭，每个不可分解投射项的单底都被杀掉，否则该项分裂嵌入 $N_h$。故所有经 $Q$ 分解的箭 $N_i\to N_h$ 都杀掉 $\soc N_i$，与包含矛盾。
+由 (4) 每条链至多容纳一个 $N_i$，且每种单底都要出现，所以每条链恰容纳一个 $N_i$。\qedm
+
+\hd{在提升上的计数}
+若 $t$ 是 $X$ 的非投射不可分解项数，则 $Y$ 也有 $t$ 个。$\Lambda,\Gamma$ 的单模数分别为 $n+t,m+t$，并且没有投射单模，因为到生成元各项都有非零根基箭，投射项可用根基的投射覆盖。故定理 2 也给出提升上的稳定 AR 等式。
+\ft{定理 2 没有把 $N_i$ 判断成单模。只用了单底、同一投射内射模中的可比性和 (4)。}
+
+\partp{7}{两个合痕检验}{完整的特征倾斜条件确实会失败}
+设
+\[
+       A=B=k[x,y]/(x^2,y^2),\quad J=(x,y),\quad S=A/J .
+\]
+此处多项式环交换。$A$ 是四维局部对称代数，配对为取乘积的 $xy$ 系数。选取双边理想组成列
+\[
+                   A\supset J\supset(x)\supset(xy)\supset0,
+               \qquad X\simeq A\oplus J\oplus(x)\oplus S .
+\]
+
+\hd{合痕等价}
+取稳定函子 $F=\Omega_A$。它由正则双模在 $A^e=A\otimes_k A^{\op}$ 上的合痕张量给出，逆函子用余合痕。两者单侧投射，因为正则双模的分解在单侧分裂。用投射双模短正合列张量另一个双模，中项仍为投射双模。故两种次序的张量积分别稳定同构于 $A$。因 $A^e$ 自入射且 $A$ 没有投射双模项，Krull--Schmidt 消去给出 Morita 型稳定等价。
+
+\hd{第一项检验}
+$\Omega_A S=J$ 且 $\Omega_A(x)\simeq(x)$，后式由乘 $x$ 的核为 $(x)$ 得到。$J$ 的投射覆盖
+\[
+                  A^2\to J,\qquad (a,b)\longmapsto ax+by
+\]
+的核 $L=\Omega_A J$ 的维数为 $5$，且包含 $A^2$ 的整个底。因此 $\dim_k\soc L=2$。极小合痕 $L$ 不可分解且无投射项。于是 $Y\simeq A\oplus J\oplus(x)\oplus L$。由定理 1，$\Th_Y$ 不可能是特征倾斜模。这里 $N_1=J$ 仍有单底。
+
+\hd{第二项检验}
+换取 $F=\Omega_A^2$ 后，$N_1=L$ 本身就有二维底。故要求全部 $N_i$ 有单底的任何论证，都需要额外假设或预先更换等价。两个例子中 $n=m=1$，从而检验的只是证明方法的必要步骤。
+\ft{第一个例子已经否定“源端指定倾斜模为特征倾斜模就会传到另一端”。不需要在这个例子中断言 $\Gamma$ 是否存在其他拟遗传结构。}
+
+
+\partp{8}{更小的重数矩阵}{只取单模像标出的行和列}
+在 $Y$ 的全部行中选 $N_i$，在 $\Th_Y$ 中选 $\TS_Y(\Omega^{-1}N_i)$。列用对应的 $N_i$ 编号，保持相同次序。置
+\[
+ W_{ih}=\MM_Y[N_i,\Omega^{-1}N_h],\qquad
+             C_{ai}=[\soc N_i:S'_a].
+\]
+这里 $W$ 是 $n$ 阶方阵，$C$ 是 $m\times n$ 矩阵。以下不要求 $\Th_Y$ 是特征倾斜模。
+
+\hd{引理}
+逐项有
+\[
+                 \boxed{\quad C^{\mathsf T}C\le 1_n+W.\quad}          \tag{5}
+\]
+这里 $1_n$ 表示单位矩阵。对 $N_h\hookrightarrow E(N_h)$ 及其余核取 Hom，得到短正合列
+\[
+ 0\to\Hom_B(N_i,N_h)\to\Hom_B(N_i,E(N_h))
+                \to\PP_B(N_i,\Omega^{-1}N_h)\to0.
+\]
+把中间空间的同态限制到底，得到到 $\Hom_B(\soc N_i,\soc N_h)$ 的满射，因为 $E(N_h)$ 内射。从左端空间来的同态在底上的限制维数为 $\delta_{ih}$，这是由 (4) 和经投射分解的箭杀底得到的。因此右端空间满射到
+\[
+ \Hom_B(\soc N_i,\soc N_h)\big/
+           \operatorname{res}\Hom_B(N_i,N_h).
+\]
+计算维数即得 (5)。\qedm
+
+\hd{定理 3}
+以下任一条件成立都能推出 $n=m$。
+\begin{enumerate}
+\item 对每个 $i$ 都有 $W_{ii}=0$，并且对所有 $i\ne h$ 都有 $W_{ih}W_{hi}=0$。
+\item $W$ 及把 $F$ 换成 $G$ 后同法构造的矩阵都没有非对角的双向非零对，允许两端有任意对角元。
+\end{enumerate}
+若 $W$ 没有非对角双向非零对，则由 (5)，$C$ 不同列的支集两两不交，故 $n\le m$。第二条中交换两端另得 $m\le n$。第一条中由 (5) 的对角元和 $\soc N_i\ne0$，$C$ 每列恰有一个 $1$。由 (4) 没有零行，故 $C$ 为置换矩阵。\qedm
+\ft{第 8 页的第一次检验中 $W_{11}=\dim_k\PP_A(J,S)=0$，定理 3 的第一条成立。第二次检验中 $W_{11}\ge 2^2-1=3$，所以仅靠 (5) 并不能证明一般情形。}
+
+
+\partp{9}{代价在余标准滤过中出现}{单模像的每一层都能逐项计算}
+保持 $X$ 来自双边理想组成列的记号。取 $\nabla_r$ 为 $\Lambda$ 关于第 6 页顺序的余标准模。对任意 $A$-模 $L$，记
+\[
+  L[r]=\{z\in L:I_r z=0\},\qquad
+         0=L[0]\subseteq L[1]\subseteq\cdots\subseteq L[d]=L.
+\]
+因 $I_r\rad A\subseteq I_{r+1}$，每个 $L[r+1]/L[r]$ 都是半单模。因 $I_r e_h=I_{r+1}e_h$ 对 $h\ne j_r$ 成立，这一层只有 $S_{j_r}$ 一种单因子。
+
+\hd{命题}
+$\TS_X(L)$ 总有余标准滤过，而且
+\[
+ \boxed{\quad [\TS_X(L):\nabla_r]
+  =\dim_k L[r+1]/L[r]
+  =\dim_k\PP_A(U_r,L)-\dim_k\PP_A(W_r,L).\quad}                     \tag{6}
+\]
+\hd{先证存在性}
+由 (3) 求 $\Ext^1_\Lambda(\Delta_r,\TS_X(L))$，所取微分是限制
+\[
+       \PP_A(U_r,L)\longrightarrow\PP_A(W_r,L).
+\]
+每个经投射模分解的箭都沿 $W_r\subseteq U_r$ 延拓，所以微分满。由拟遗传代数的标准模与余标准模的 Ext 正交刻画，$\TS_X(L)$ 有余标准滤过。再用 $\dim\Hom_\Lambda(\Delta_r,\nabla_s)=\delta_{rs}$，(6) 左边等于上述微分的核维数。
+
+\hd{再辨认重数}
+任一 $I_r e_j\to L$ 的投射因子化都来自 $P_j\to L$ 的限制。把 $P_j\to L$ 写成 $ae_j\mapsto az$，其中 $z\in e_jL$，限制为零当且仅当 $I_r z=0$。所以
+\[
+                     \PP_A(I_r e_j,L)\simeq e_j(L/L[r]).
+\]
+取 $j=j_r$，比较 $r$ 和 $r+1$，即得 (6)。\qedm
+
+\hd{余标准模本身}
+由 (3) 得 $[H_X(U_s):\Delta_r]=1$ 恰当 $s\le r$ 且 $j_s=j_r$，其余为零。由拟遗传代数的互反律，$\nabla_r$ 的全部组成因子恰是这些 $L_{U_s}$，每个重数为一。
+\ft{(6) 对 $L$ 没有投射维数要求。取 $L=G S'_a$ 时可以直接计算提升在内侧单模上的余标准重数。}
+
+\partp{10}{相邻层间的正合列}{把稳定三角补成普通短正合列}
+对 $A$-模 $U$，写 $FU=\overline F U\oplus P'_U$，其中 $\overline F U$ 无投射项，$P'_U$ 投射。记 $\mathbf p_B(FU)$ 为 $P'_U$ 按不可分解投射模记录的重数向量。记 $p(r)$ 为 $U_r/W_r\simeq S_{p(r)}$ 的单模下标。定义 $m$ 维向量 $c_r$ 为
+\[
+        (c_r)_a=[\TS_X(GS'_a):\nabla_r].
+\]
+\hd{第一条公式}
+由伴随对应保持投射因子化，及从无投射项的模到单模的投射因子化为零，得
+\[
+\begin{aligned}
+ \dim_k\PP_A(U,GS'_a)&=\dim_k\PP_B(FU,S'_a)
+                         =\mathbf p_B(FU)_a,\\
+                  c_r&=\mathbf p_B(FU_r)-\mathbf p_B(FW_r)\ \ge0 .
+\end{aligned}                                                        \tag{7}
+\]
+记 $P'(c_r)=\bigoplus_a(Be'_a)^{(c_r)_a}$，其中 $Be'_a$ 的顶是 $S'_a$。存在短正合列
+\[
+       0\to\overline F W_r\longrightarrow
+               \overline F U_r\oplus P'(c_r)
+                   \longrightarrow FS_{p(r)}\to0.                   \tag{8}
+\]
+事实上，$F$ 正合，$P'_{W_r}$ 在 $FU_r$ 内分裂嵌入。将这个直和项从源、靶同时消去后，余下中项的投射重数正是 (7)。
+
+\hd{累计重数}
+沿第 $j$ 条链从 $P_j$ 累加至零，(7) 的差依次抵消，得到
+\[
+ \sum_{r:j_r=j}(c_r)_a
+       =\dim_k\Hom_B(FP_j,S'_a)
+       =\dim_ke_jGS'_a .                                             \tag{9}
+\]
+对链首步 $U_r=P_j$，(8) 为 $FS_j$ 的极小投射覆盖列，因为核无投射项。故 $(c_r)_a=[\topm FS_j:S'_a]$。链内其他层也可由 (6) 逐层读出。
+
+\ft{这里的非负性来自标准模投射分解中的单射及投射内射性。仅在稳定范畴中写三角会忘掉 (8) 的 $P'(c_r)$，因而看不到 (9) 中各单模像的组成重数。}
+
+
+\partp{11}{标准滤过的一个应用}{只要求一个方向的像至多两层}
+令 $\mathfrak a=\rad A$，选取经过 $\mathfrak a^2$ 的双边理想组成列，设 $I_b=\mathfrak a^2$。第 11 页的 $c_r$ 记录了每一步需要保留的投射项。
+
+\hd{定理 4}
+若 $c_r=0$ 对全部 $r\ge b$ 成立，则 $n(A)=n(B)$。等价地，以下三条中的任一条都足够。
+\begin{enumerate}
+\item 对 $r\ge b$，$\widehat F\Delta_r$ 的极小投射覆盖没有投射内射直和项。
+\item 对 $r\ge b$ 和每个 $a$，有 $[\widehat G K'_a:\nabla_r]=0$，其中 $K'_a$ 是 $H_Y(Be'_a)$ 的单顶。
+\item 对所有 $a$ 都有 $\mathfrak a^2 GS'_a=0$。
+\end{enumerate}
+更一般地，若 $M_1,\ldots,M_m$ 是 $\smd A$ 的一个 sms 且 $\mathfrak a^2M_a=0$ 对全部 $a$ 成立，则 $m=n(A)$。不要求 $\mathfrak a^3=0$，也不预设 sms 的实现。
+
+\hd{三个条件的等价}
+证明 $(1)\Leftrightarrow(2)$、$(2)\Leftrightarrow(3)$。
+
+$\underline{(1)\Leftrightarrow(2)}$\quad 对 (3) 式施 $\widehat F$，如 (8) 消去 $P'_{W_r}$，得到
+\[
+ 0\to H_Y(\overline F W_r)\to H_Y(\overline F U_r)\oplus H_Y(P'(c_r))
+                   \to\widehat F\Delta_r\to0 .
+\]
+这是极小分解，因为 $W_r,U_r$ 若都非投射且非零，其稳定像互不同构。投射内射项恰为 $H_Y(P'(c_r))$ 的各项。又 $K'_a=\TS_Y(S'_a)$，故 $\widehat G K'_a=\TS_X(GS'_a)$，得到 $c_r$ 的第二种描述。
+
+$\underline{(2)\Leftrightarrow(3)}$\quad 取 $L=GS'_a$。由 (6) 有
+\[
+          \sum_{r=b}^{d-1}(c_r)_a=\dim L-\dim\{z\in L:\mathfrak a^2 z=0\}.
+\]
+左边各项均非负，故三条等价。以下证明较一般的 sms 断言。
+\ft{取无投射项的代表只会让第三条变弱。即使所给代表含投射项，证明也能直接用于其无投射项部分。}
+
+\partp{12}{从 sms 得到上下界}{稳定 Hom 的统一维数估计}
+这里的 sms 是有限个非投射不可分解模 $M_a$，满足
+\[
+ \uHom_A(M_a,M_h)=k\delta_{ah},
+\]
+且其稳定像在有限直和、扩张和取直和项下生成整个稳定范畴。扩张按三角的中间项解释，不额外允许平移。稳定等价送来的单模满足这些条件，生成性来自组成列。记 $M=\bigoplus_a M_a$。
+
+\hd{引理}
+存在常数 $C$，使每个无投射项的模 $D_0$ 满足
+\[
+          \dim D_0\le C\dim\uHom_A(D_0,M).                              \tag{10}
+\]
+箭头反向也成立。特别地，每个 $A$-单模既是某个 $M_a$ 的子模又是某个 $M_h$ 的商。
+
+\hd{证明}
+令 $\mathcal I$ 由所有稳定箭 $f:X\to Y$ 组成，其中对每个稳定箭 $g:Y\to M$ 都有 $gf=0$。若 $Y\in\add M$，则所有终点为 $Y$ 的 $\mathcal I$ 中的箭都为零。若 $\mathcal I^u(-,U)=0$ 且 $\mathcal I^v(-,V)=0$，则在三角 $U\to Y\to V\to U[1]$ 中有 $\mathcal I^{u+v}(-,Y)=0$。因为最后 $v$ 个箭的复合再投到 $V$ 为零，故经 $U$ 分解。直和和取项也保持上述界。先对有限个单模取统一指数，再用根基滤过，得到 $\mathcal I^l=0$ 对某个固定 $l$ 成立。
+
+从 $D_0$ 开始，在稳定范畴中依次作三角
+\[
+ D_{i+1}\to D_i\xrightarrow{h_i} E_i\to D_{i+1}[1],\qquad
+ E_i=\bigoplus_a M_a^{\,\dim\uHom_A(D_i,M_a)}.
+\]
+$h_i$ 取各个 Hom 空间的一组基。由正交性，$\uHom_A(E_i,M)\to\uHom_A(D_i,M)$ 是同构。故首箭属于 $\mathcal I$，且 $\dim\uHom_A(D_{i+1},M)\le\dim\uHom_A(\Omega E_i,M)$。后者由常数乘 $\dim\uHom_A(D_i,M)$ 控制。
+
+复合 $D_l\to D_0$ 为零。由八面体公理，其锥由 $E_0,\ldots,E_{l-1}$ 依次扩张得到，并含 $D_0$ 为直和项。稳定三角中间项的无投射项代表的维数不超过两端维数之和，因为可先取短正合扩张再去掉投射项。于是 $\dim D_0\le\sum_{i<l}\dim E_i$，得到 (10)。对偶可证反向估计。\qedm
+\ft{本页只使用 sms 的定义。若已给 Morita 型稳定等价，也可直接用 $F D_0$ 无投射项部分的顶来控制其维数，再施 $G$。}
+
+\partp{13}{将根基平方置零}{分清两类箭头}
+从现在起设 $\mathfrak a^2 M=0$。令 $K=\mathfrak a^2+\soc({}_AA)$，则 $KM=0$。事实上每个无投射项的模都被 $\soc({}_AA)$ 杀掉，否则存在一个不可分解投射模到它的箭在单底上非零，产生分裂嵌入。由于没有半单直积因子，有 $K\subseteq\mathfrak a$。
+
+\hd{配对}
+基本自入射代数 $A$ 是 Frobenius 代数。固定 Frobenius 泛函 $t:A\to k$ 和自同构 $\sigma$，满足 $t(ab)=t(b\sigma(a))$。令 $J=K^\perp$ 为关于 $t(ab)$ 的正交补。$K$ 为双边理想且在 $\sigma$ 下不变，故 $J$ 是 $K$ 的左右零化子，并且 $J^\perp=K$。例如 $t(Kz)=0$ 蕴涵 $t(AKz)=0$，所以 $Kz=0$。有 $J\subseteq\mathfrak a$，因为 $J$ 杀掉正则模的底，而该底含每种单模。
+置
+\[
+ E=A/\mathfrak a,\quad V=\mathfrak a/K,\quad
+ L=(J+K)/K,\qquad V=L\oplus W
+\]
+为 $E$-双模分解。固定本原幂等元给出的 $E\hookrightarrow A$。此处 $V$ 表示箭头空间，$W$ 为任取的补空间。$A/K=E\ltimes V$ 且 $V^2=0$。在 $L$ 上，$t(ab)$ 用 $J$ 中的提升计算，良定义且非退化，因为 $J$ 内的核恰为 $J\cap K$。
+
+\hd{两份分离箭图}
+对 $D=L$ 或 $V$，记
+\[
+            H_D=\begin{pmatrix} E&0\\D&E\end{pmatrix}.
+\]
+左模写成 $X=(X^+,X^-,a_X:D\otimes_E X^+\to X^-)$。两个 $H_D$ 都有 $2n(A)$ 个单模。忘掉 $W$ 的作用给出正合函子 $R:H_V\md\to H_L\md$。另有正合函子 $P:H_V\md\to A\md$，把 $X$ 送成 $X^+\oplus X^-$，其中 $V$ 只按 $a_X$ 从上层作用到下层。$K$ 杀掉 $PX$，故 $PX$ 没有投射项。
+\ft{把 $\soc({}_AA)$ 加入 $K$ 保证最后一句，即使 $A$ 有 Loewy 长度为二的不可分解投射模也成立。$E\simeq k^{n(A)}$，因而总能选取双模补空间 $W$。}
+
+\partp{14}{跨层的同态}{投射因子化只用到部分箭头}
+若 $M_i$ 非单，令 $Q_i=\topm M_i$，$Z_i=\mathfrak a M_i=\soc M_i$。等号成立是因为 $\mathfrak a^2 M_i=0$，若底有分量在根基之外就会分裂出单直和项。取 $E$-线性分解 $M_i=Q_i\oplus Z_i$，写 $Y_i=(Q_i,Z_i,a_i)$ 为相应 $H_V$-模。此处 $a_i$ 满，且仅零向量 $q\in Q_i$ 满足 $Vq=0$。
+
+\hd{普通同态的分解}
+对 $X\in H_V\md$，有
+\[
+ \Hom_A(PX,M_i)=\Hom_{H_V}(X,Y_i)\oplus\Hom_E(X^+,Z_i).               \tag{11}
+\]
+这是因为 $X^-$ 被根基杀掉，其像必须落在 $Z_i$。写成二乘二分块后，对角块给出 $H_V$-态射，余下的一块从 $X^+$ 到 $Z_i$。
+
+\hd{投射因子化}
+取 $L$ 上的对偶基 $a_\alpha,b_\alpha$，满足 $t(a_\alpha b_\beta)=\delta_{\alpha\beta}$。对 $\lambda\in D_k(PX)=\Hom_k(PX,k)$，定义 $g_\lambda:PX\to A$ 满足
+\[
+                   t(cg_\lambda(v))=\lambda(cv)\qquad(c\in A).
+\]
+由非退化性知 $g_\lambda$ 唯一且左线性，所有到 $A$ 的箭都如此得到。像被 $K$ 杀掉，故落在 $J$ 中。$X^-$ 的像还被 $\mathfrak a$ 杀掉，故在 $\soc A$ 中。任意经投射分解的箭由 $v\mapsto g_\lambda(v)y$ 张成，其中 $y\in M_i$。它们全部落在 (11) 的第二项。写 $q$ 为 $y$ 在 $Q_i$ 的分量，全部这类箭由下式张成
+\[
+  v\longmapsto\sum_\alpha\lambda(a_\alpha v)b_\alpha q,\quad
+        v\in X^+,\quad \lambda\in D_k X^-,\quad q\in Q_i.             \tag{12}
+\]
+因为 $g_\lambda(v)$ 在 $L$ 中的坐标由 $t(a_\alpha g_\lambda(v))$ 给出。
+
+\hd{只用 $L$ 的作用}
+$LQ_i=Z_i$，且若 $Lq=0$ 则 $q=0$。对第一句，用 (10) 找到以任一指定单底为商的 $M_h$，再复合到 $M_i$ 的嵌入。所得秩一箭经投射分解，由 (12) 其像属于 $LQ_i$。对第二句，若 $q$ 非零，从 $M_i$ 投到在 $q$ 上非零的单商，再嵌入某个 $M_h$。这个箭同样经投射分解，但 (12) 会使其在 $q$ 上为零，矛盾。
+\ft{若所选的另一项是单模，秩一箭同样不是同构，故仍用稳定正交。到单模的投射因子化本来为零。}
+
+
+\partp{15}{对偶空间的表示}{第二族模与检测公式}
+对非单 $M_i$，在 $Z_i$ 中取按本原幂等元分块的基 $(z_h)_h$，写 $z_h^*$ 为对偶坐标。令
+\[
+ d_i:Q_i\to L\otimes_E Z_i,\qquad
+ d_i(q)=\sum_{\alpha,h}a_\alpha\otimes z_h\,z_h^*(b_\alpha q).
+\]
+若 $z_h\in e_j Z_i$，则 $d_i(q)$ 的第 $h$ 个坐标 $u_h$ 满足
+\[
+     t(u_h b)=z_h^*(bq)\quad(b\in L),\qquad u_h\in Le_j .
+\]
+后一句由 $z_h^*(e_j bq)=z_h^*(bq)$ 得到。第 15 页末段表明 $d_i$ 单射。对 $c\in E$，由 $t(u_h b c)=t(\sigma^{-1}(c)u_h b)$ 得 $d_i(cq)=\sigma^{-1}(c)d_i(q)$，这里 $\sigma$ 在半单商上作用。因此 $d_i(Q_i)$ 是 $E$-子模。
+
+\hd{表示正交补}
+对 $D=L,V$，把 $d_i(Q_i)$ 看成 $D\otimes_E Z_i$ 的子模，定义
+\[
+       B_i^D=\big(Z_i,\ (D\otimes_E Z_i)/d_i(Q_i),\ \text{商映射}\big).
+\]
+用普通迹配对将 $D_k\Hom_E(X^+,Z_i)$ 识别为 $\Hom_E(Z_i,X^+)$。给定 $f:Z_i\to X^+$，它与 (12) 的配对是 $\lambda(a_X(1\otimes f)d_i(q))$。故与全部 (12) 正交恰当 $a_X(1\otimes f)d_i=0$，也恰当 $f$ 能唯一延拓为 $B_i^V\to X$。于是
+\[
+ \uHom_A(PX,M_i)\simeq
+     \Hom_{H_V}(X,Y_i)\oplus D_k\Hom_{H_V}(B_i^V,X).                  \tag{13}
+\]
+
+\hd{处理单模}
+若 $M_i$ 为单模 $S$，则 $\uHom_A(PX,S)=\Hom_A(PX,S)$，等于分别到 $S^+=(S,0)$ 和 $S^-=(0,S)$ 的两个 $H_V$-同态空间之和，因为从 $X^-$ 到 $S$ 的分量必须杀掉全部箭的像。把每个非单项的 $Y_i$ 和每个单项的这两份模合记为 $\mathcal Y_V$。记 $\mathcal B_D=\{B_i^D:M_i\text{ 非单}\}$。
+\ft{此时只知道 $\mathcal Y_V$ 是半砖集，不能直接把忘掉 $W$ 作用后的 $RY_i$ 当作半砖集。下一步专门解决这个问题。}
+
+\partp{16}{两个有界心}{先证有限长度，不先数单对象}
+由 sms 的稳定正交和 (13)，$\mathcal Y_V$ 的不同成员间没有非零 Hom，每个自同态环是 $k$。单项给出的两份模也互相正交。又 $\Hom_{H_V}(\mathcal B_V,\mathcal Y_V)=0$。置 $\mathcal Y_L=R\mathcal Y_V$。因为 $B_i^V$ 的额外箭自由生成，
+\[
+          \Hom_{H_V}(B_i^V,X)=\Hom_{H_L}(B_i^L,RX).
+\]
+故 $\Hom_{H_L}(\mathcal B_L,\mathcal Y_L)=0$。
+
+\hd{共同的界}
+对 $D=V,L$，以 $\mathcal Y_D,\mathcal B_D$ 表示相应族的直和时，有
+\[
+       \dim X\le C\big(\dim\Hom_{H_D}(X,\mathcal Y_D)
+                          +\dim\Hom_{H_D}(\mathcal B_D,X)\big).        \tag{14}
+\]
+$V$ 的情形由 (10)、(13) 和单项公式得到。对 $L$ 的情形，先把 $X$ 的 $W$ 箭全部设为零。忘掉 $W$ 后第一项只可能变大，第二项由上面的等式保持不变。
+
+\hd{挠对}
+在 $H_D\md$ 中令 $\mathcal T_D$ 为 $\mathcal B_D$ 在有限直和、商和扩张下的闭包，$\mathcal F_D$ 为 $\mathcal Y_D$ 在有限直和、子模和扩张下的闭包。则
+\[
+       \mathcal T_D={}^\perp\mathcal Y_D,\qquad
+       \mathcal F_D=\mathcal B_D^\perp .
+\]
+正交只指 Hom。若 $X\in{}^\perp\mathcal Y_D$，模掉最大 $\mathcal T_D$-子模后，商仍在 $ {}^\perp\mathcal Y_D$ 中且在 $\mathcal B_D^\perp$ 中，由 (14) 商为零。对偶得第二式。因此它们组成挠对，且 $\mathcal F_V=R^{-1}(\mathcal F_L)$。
+
+\hd{心的方向}
+在 $D^b(H_D\md)$ 取 HRS 倾斜心 $\mathcal H_D=\mathcal F_D*\mathcal T_D[-1]$，采用上链次数。其对象 $C_0$ 只有第 $0,1$ 次普通上同调，分别属于 $\mathcal F_D,\mathcal T_D$，且有心内短正合列
+\[
+         0\to H^0 C_0\longrightarrow C_0\longrightarrow
+                           (H^1 C_0)[-1]\to0 .
+\]
+\ft{关于两项单心集、挠对及有界心的关系，可参见 \href{https://arxiv.org/pdf/1610.05860\#page=21}{Asai，Semibricks，§2}。有限长度由下一页单独证明。}
+
+\partp{17}{长度与单对象}{怎样识别心的两个部分}
+\hd{有限长度}
+固定 $F_0\in\mathcal F_D$，由普通上同调长正合列，其任意心内商 $Q$ 仍在 $\mathcal F_D$。故 (14) 给出 $\dim Q\le C\dim\Hom_{H_D}(F_0,\mathcal Y_D)$。对偶地，$T_0[-1]$ 的任何心内子对象为 $U[-1]$，其中 $\dim U\le C\dim\Hom_{H_D}(\mathcal B_D,T_0)$。
+
+若 $F_0$ 的子对象有无限严格升链或降链，得到单向无限的严格心内满射链，由上述界，链中普通模的维数一致有界。按任意两项间复合的普通线性秩给下标对着色。颜色有限，由无限 Ramsey 定理可取四项，使任意两项间复合的秩相同。取其中连续三项，按箭头方向写为 $Q_0\xrightarrow f Q_1\xrightarrow g Q_2$，则
+\[
+                 Q_1=\im f\oplus\ker g,\qquad\ker g\simeq\operatorname{coker}f .
+\]
+这是因为 $f,g,gf$ 秩相同。普通核在 $\mathcal F_D$ 中，普通余核在 $\mathcal T_D$ 中，故都为零。对两组三项使用，就知中间箭是同构，矛盾。对 $T_0[-1]$ 的子对象用心内单射链，普通核仍在 $\mathcal F_D$、普通余核仍在 $\mathcal T_D$，同一证明有效。因此两类对象均有限长，由前页的短正合列整个心有限长。
+
+\hd{单对象的判别}
+心内单对象或者为 $F\in\mathcal F_D$，或者为 $T[-1]$，$T\in\mathcal T_D$。非零 $F$ 为心内单对象恰当每个非零 $F\to F'$（$F'\in\mathcal F_D$）都是普通单射且余核在 $\mathcal F_D$。这是因为 $F$ 到任一心对象的箭都提升到其 $H^0$，而两模之间的箭是心内单射恰当其锥在心内。对偶地，$T[-1]$ 单恰当每个非零 $T'\to T$（$T'\in\mathcal T_D$）都是普通满射且核在 $\mathcal T_D$。
+
+\hd{数量}
+每个心都恰有 $2n(A)$ 个单对象同构类。因为有界心与导出范畴具有相同的 Grothendieck 群，逆映射由心上同调的交替和给出，有限长度又说明该群有以单对象为基的自由基。
+\ft{(14) 的维数界在这里很重要。单凭两族之间的 Hom 正交，不能直接把有关挠对的心当成长度范畴。}
+
+
+\partp{18}{把额外的箭头加回来}{两个方向分别保留单对象}
+\hd{第一种单对象}
+若 $F\in\mathcal F_L$ 在 $\mathcal H_L$ 内单，把 $W$ 箭全设为零，记所得模为 $F^0$。任一非零 $F^0\to F'$（$F'\in\mathcal F_V$）忘掉 $W$ 后仍非零，故是单射，余核在 $\mathcal F_L$ 中。由 $\mathcal F_V=R^{-1}(\mathcal F_L)$ 及 $R$ 的正合忠实性，$F^0$ 在 $\mathcal H_V$ 内单。
+
+\hd{第二种单对象}
+定义 $I:H_L\md\to H_V\md$，在上层不变，下层为
+\[
+                  (IX)^-=X^-\oplus (W\otimes_E X^+),
+\]
+$L$ 箭照旧，$W$ 箭为新项的自然包含。于是 $I$ 正合且左伴随于 $R$，$IB_i^L=B_i^V$，因此 $I\mathcal T_L\subseteq\mathcal T_V$。每个 $U\in\mathcal T_L$ 都由上层生成，因为各 $B_i^L$ 如此且该性质对商、扩张和直和封闭。故对 $U,T\in\mathcal T_L$，
+\[
+          \Hom_{H_V}(IU,IT)=\Hom_{H_L}(U,T)
+\]
+成立，因为 $RIT$ 的额外直和项集中在下层。
+
+若 $T[-1]$ 在 $\mathcal H_L$ 内单，考虑非零 $g:X\to IT$，$X\in\mathcal T_V$。先取 $X$ 为若干 $IB_i^L$ 的直和。由上式 $g=If$，而 $f$ 满且核属于 $\mathcal T_L$。所以 $g$ 满且核在 $\mathcal T_V$。若 $X$ 为上述直和的商，先复合该商映射，原核是复合的核的商，结论仍成立。对扩张 $0\to X'\to X\to X''\to0$，若 $g|_{X'}\ne0$，则限制已满，$\ker g$ 是 $\ker(g|_{X'})$ 与 $X''$ 的扩张。若限制为零，就对 $X''$ 上的箭用结论。归纳可知 $(IT)[-1]$ 在 $\mathcal H_V$ 内单。
+
+\hd{没有遗漏}
+以上两种构造各自保持不同同构类，第一种可用 $R$ 取回，第二种由所证的 Hom 同构得到。两者的上同调次数不同。两个心都有 $2n(A)$ 个单对象，故构造已经给出全部单对象。
+\ft{这里没有要求 $I$ 在整个模范畴上全忠实。第二种单对象只用到 $I$ 在 $\mathcal T_L$ 上的全忠实性。}
+
+\partp{19}{完成两层情形}{把两个半砖集的大小加起来}
+\hd{一个关于半砖集的事实}
+若 $\mathcal Y_D$ 是半砖集，它恰好给出 $\mathcal H_D$ 内属于 $\mathcal F_D$ 的全部单对象。事实上，任一 $F'\in\mathcal F_D$ 有有限滤过，层商都嵌入 $\mathcal Y_D$ 的有限直和。给定非零箭 $Y\to F'$，$Y\in\mathcal Y_D$，取首次包含箭的像的一层。投到该层商再嵌入直和，至少有一个分量是同构。故原箭单，且该层商中分裂出一份 $Y$，所以普通余核仍在 $\mathcal F_D$。由第 18 页判别，$Y$ 单。反之每个属于 $\mathcal F_D$ 的心内单对象由 (14) 有非零箭到某个 $Y$，故必与之同构。对偶地，若 $\mathcal B_D$ 是半砖集，$\mathcal B_D[-1]$ 恰好给出另一类全部单对象。
+
+\hd{去掉 $W$ 后仍是半砖集}
+$\mathcal Y_V$ 已是半砖集。由第 19 页，$\mathcal Y_V$ 每一项都同构于从 $\mathcal F_L$ 内心单对象把 $W$ 箭设为零所得的模。尤其 $W$ 在各 $M_i$ 上作用为零，并且 $\mathcal Y_L$ 是半砖集。这里不仅得到了重数相同，也得到对任意双模补空间 $W$ 都成立的消失结论。
+
+\hd{第二族也正交}
+任一 $B_i^L\to B_j^L$ 由上层箭 $p:Z_i\to Z_j$ 决定，条件是 $(1\otimes p)d_i(Q_i)\subseteq d_j(Q_j)$。由于 $d_j$ 单且各 $d_i$ 满足同一个扭转公式，这等价于存在唯一 $E$-线性箭 $h:Q_i\to Q_j$ 使 $(1\otimes p)d_i=d_j h$。分别取坐标与 $b\in L$ 配对，第 16 页公式给出 $p(bq)=b h(q)$，即 $(h,p):RY_i\to RY_j$ 的条件。因此
+\[
+      \Hom_{H_L}(B_i^L,B_j^L)\simeq\Hom_{H_L}(RY_i,RY_j).
+\]
+故 $\mathcal B_L$ 也是半砖集。
+
+\hd{计数}
+若 $c$ 个 $M_i$ 是单模，$\mathcal Y_L$ 有 $m+c$ 项，$\mathcal B_L$ 有 $m-c$ 项。由本页第一段和第 18 页，
+\[
+             2n(A)=(m+c)+(m-c)=2m .
+\]
+定理 4 得证。\qedm
+\ft{这条证明只要求给定 sms 的代表至多两层。对 Morita 型稳定等价，标准模条件只在一个方向上检验。}
+
+
+\partp{20}{允许原模更长}{只在尚未匹配的顶点上检验两层}
+仍设 $M_1,\ldots,M_m$ 为 $A$ 的 sms。令 $f$ 为其中已经是普通单模的顶点幂等元之和，$e=1-f$。假设这两组顶点对 Nakayama 置换封闭。在 Morita 型稳定等价的情形，此条件自动成立，因为双伴随保投射且与 Nakayama 函子交换。后一事实先用投射模上的 Hom 对偶，再用投射展示延拓即可。
+
+\hd{推论}
+若 $e\ne0$，令 $A'=eAe$。只需有
+\[
+            (\rad A')^2 eM_i=0\qquad(M_i\text{ 非单}),                 \tag{15}
+\]
+就能推出 $m=n(A)$。当 $e=0$ 时已经全部匹配。原 $M_i$ 在 $f$ 顶点处的组成因子数没有给定上界。
+
+\hd{为什么只保留这些顶点}
+由稳定正交，非单项的顶和底都支撑在 $e$ 上。$A'$ 自入射，因为 $e$ 对 Nakayama 置换封闭，原来 $\add Ae$ 内的投射与内射对应在角上仍然配对。也没有投射单模，因为每个 $Ae_j$（$e_j\le e$）的非零单底在根基内并被 $e$ 保留。
+
+记 $c(U)$ 为 $Ae\otimes_{A'}U\to\Hom_{A'}(eA,U)$ 的典范箭的像，箭把 $ae\otimes u$ 送为 $x\mapsto xaeu$。有 $ec(U)=U$。$c$ 全忠实，像恰为顶和底支撑在 $e$ 上的模。这是因为满足支撑条件的模既是 $\add Ae$ 内某个模的商，也是其中某个模的子模，故两个伴随箭分别为满射和单射。两个像之间的投射因子化都能经 $\add Ae$ 分解，只需将第二段沿靶的投射覆盖提升。又 $c$ 把 $A'$-投射模送到 $\add Ae$，于是
+\[
+        \uHom_{A'}(U,eM_i)\simeq\uHom_A(c(U),M_i)
+                    \qquad(M_i\text{ 非单}).
+\]
+\hd{计数}
+$U$ 无投射项时 $c(U)$ 也没有投射项。到 $f$ 上单模的 Hom 全为零。故角上的非单原像保留稳定正交与 (10) 的两个方向，因 $\dim U\le\dim c(U)$。第 14--20 页只用这两点与 (15)，故非单原像的个数为 $n(A')$。把 $f$ 对应的每个单模各加一次即得结论。\qedm
+\ft{这里没有假设中间扩张 $c$ 正合。计数所用的是稳定 Hom 的等式和统一维数界。}
+
+\partp{21}{更一般的强拟遗传结构}{只检查指定的标准滤过}
+回到第 2 页的 $R,V,\Sigma,H_V,\TS_V$。现在允许 $\Sigma$ 取任一左强拟遗传结构，即每个左标准模的投射维数至多一。取全序细化，仍用 $U$ 标记 $V$ 的不可分解项，$\Delta_U$ 表示对应标准模。
+
+\hd{从标准模读出子模链}
+对每个 $U$ 都有短正合列
+\[
+            0\to H_V(\alpha U)\to H_V(U)\to\Delta_U\to0,             \tag{16}
+\]
+其中 $\alpha U\subsetneq U$ 属于更高标号所生成的加性子范畴。事实上，核既投射，又是由更高标号的投射模生成的迹。由投射性它是这些投射模的有限直和的直和项。在 $R$ 上求值可知对应箭是单射，它的像不可能为整个 $U$，否则函子上的箭也是同构。
+
+每个不可分解投射 $P_j$ 有单底，故只要 $\alpha P_j\ne0$，$\alpha P_j$ 仍不可分解，迭代得到一条包含链。设 $\mathscr R$ 是所有这些链上非零模的同构类的并。由 (16)，$H_V(P_j)$ 的标准因子恰是第 $j$ 条链的各项标出的标准模，各一次。
+
+\hd{定理 5}
+取 $V$ 的非投射不可分解项 $U$，令 $C_U=\TS_V(\Omega^{-1}U)$。以 $[D:\Delta_U]_{\rm v}$ 表示 $[D]$ 在标准模的 Grothendieck 群基中 $\Delta_U$ 的系数，即使 $D$ 没有标准滤过也定义。则
+\[
+ [C_U:\Delta_U]_{\rm v}=
+ \begin{cases}0,&U\in\mathscr R,\\ -1,&U\notin\mathscr R .\end{cases}   \tag{17}
+\]
+$C_U$ 有标准滤过恰当 $U\in\mathscr R$，此时它是特征倾斜模的直和项。
+
+\hd{证明}
+由 (2)，$[C_U]=[H_V(E(U))]-[H_V(U)]$。后一项的指定系数等于 $1$。若 $U$ 不在任何链，前一项的指定系数为零，故没有标准滤过。若 $U$ 在第 $j$ 条链，则 $E(U)=P_j$，前一项的指定系数为一。沿 (16) 取商即给出所需标准滤过。对 (16) 取到 $C_U$ 的 Hom，投射因子化都可延拓，所以一次 Ext 为零。故 $C_U$ 同时有余标准滤过。\qedm
+\ft{(17) 只要求一项虚重数非负。一般模的所有虚重数非负也未必足以推出标准滤过。}
+
+\partp{22}{指定直和项的传递}{只需检验每个单模像的一个整数}
+仍设 $F:A\md\to B\md$ 实现原来的等价，$N_i$ 为 $FS_i$ 的无投射项代表。取基本 $B$-生成元 $V$，要求它包含每个 $U_i=\Omega_B N_i$，且 $\Sigma=\End_B(V)^{\op}$ 带有一个左强拟遗传结构。可先取 $B\oplus\bigoplus_i U_i$，再施 \href{https://arxiv.org/pdf/0912.5001\#page=3}{Iyama--Ringel 构造} 得到这样的 $V$。这里不要求 $V$ 等于前面由 $FX$ 得到的 $Y$。
+
+\hd{定理 6}
+对每个 $i$ 计算
+\[
+                    b_i=[\TS_V(N_i):\Delta_{U_i}]_{\rm v}.
+\]
+若全部 $b_i$ 非负，则 $n=m$。更一般地，令 $D_0=\{i:b_i=-1\}$，则
+\[
+     -\sum_{i\in D_0}\big(\dim_k\topm N_i-1\big)
+                \ \le\ n-m\ \le\ |D_0| .                            \tag{18}
+\]
+\hd{证明}
+各 $U_i$ 是同一族单模像整体取合痕所得，仍满足 (4)，因为 $\Omega_B$ 在稳定范畴上是三角自等价。对 $i\notin D_0$，定理 5 给出 $U_i$ 属于某条包含链。由第 7 页的包含论证，这 $n-|D_0|$ 项占据不同的链，得到右边的不等式。
+
+每个 $S'_a$ 都出现在某个 $U_i$ 的底中。尚未出现的种类数至多为 $\sum_{i\in D_0}\dim_k\soc U_i$。极小投射覆盖 $P\to N_i$ 的核为 $U_i$，每个不可分解投射项的单底都在核中，否则 $N_i$ 会有投射项。故 $\dim_k\soc U_i=\dim_k\topm N_i$，得到左边的不等式。\qedm
+
+\hd{直接用于给定提升}
+若第 1 页的 $\Gamma$ 有一个左强拟遗传结构，取 $V=Y$。$X$ 含有每个 $\rad P_i$，所以 $Y$ 含有各 $U_i$。此时 $\TS_Y(N_i)$ 就是 $\widehat F$ 作用于第 $i$ 个投射内射顶点单模后去掉投射内射项的结果。只需这些模有标准滤过，整个 $\Th_Y$ 无须是特征倾斜模。
+\ft{这里有两种不同的选取。可固定传来的 $Y$，也可在 $B$ 一侧单独构造 $V$。后一种做法无条件给出左强拟遗传结构，仍要检验 (17) 的系数。}
+
+
+\partp{23}{把所有选取一次判完}{何时能找到合适的强拟遗传结构}
+令 $R$ 为无半单因子的基本自入射代数，$U_1,\ldots,U_q$ 为满足 $\uHom_R(U_i,U_h)=k\delta_{ih}$ 的非投射不可分解模。定义非负整数矩阵
+\[
+            D_{ih}=\dim_k\PP_R(U_i,\Omega_R^{-1}U_h).
+\]
+\hd{定理 7}
+以下三条等价。
+\begin{enumerate}
+\item 存在一个包含全部 $U_i$ 的基本生成元 $V$ 和 $\End_R(V)^{\op}$ 的左强拟遗传结构，使全部 $\TS_V(\Omega^{-1}U_i)$ 有标准滤过。
+\item $D$ 在整数上幂零。即有向图 $i\to h$（当 $D_{ih}>0$）无有向圈，包括自环。
+\item 存在 $R$ 的一条双边理想组成列，使每个 $U_i$ 都同构于某个理想的一个非零不可分解列 $I e_j$。
+\end{enumerate}
+证明顺序为 $(1)\Rightarrow(2)\Rightarrow(3)\Rightarrow(1)$。
+
+\hd{$\underline{(1)\Rightarrow(2)}$}
+由定理 5，每个 $U_h$ 是从某个 $P_j$ 开始的子模链上的一项。若 $U_i$ 的标号不低于 $U_h$，任一 $U_i\to P_j$ 的箭沿该链依次分解到 $U_h$ 内，因为之前每一项的标号都严格低于 $U_i$，而 (16) 的核正是更高标号投射模的迹。因此所有 $U_i\to P_j\to P_j/U_h$ 都为零。这些复合给出全部投射因子化，所以 $D_{ih}=0$。沿标号顺序 $D$ 严格上三角。
+
+\hd{$\underline{(2)\Rightarrow(3)}$}
+因 $D$ 逐项非负，$D^l$ 的元素按带重数的长度 $l$ 有向路计数。可按拓扑顺序重排，使 $D_{ih}=0$ 当 $i\ge h$。由 (5) 的证明，$D_{hh}=0$ 蕴涵 $U_h$ 有单底。把 $U_h$ 嵌入内射包 $P_{j_h}$。记
+\[
+                 J_h=\sum_{i\ge h}\ \sum_{g:U_i\to R}\im g .
+\]
+这是双边理想。每个 $U_i\to P_{j_h}$（$i\ge h$）的像在 $U_h$ 中，因为后接到 $\Omega^{-1}U_h$ 便为零。计入 $U_h$ 自身的嵌入，即得 $J_h e_{j_h}=U_h$。把下降的 $J_h$ 去重，补上 $R,0$ 后细化成组成列即可。
+\ft{若两个 $J_h$ 相等，它们仍可在不同的列同时记录两个给定模。细化不会使已出现的列消失。}
+
+\partp{24}{有向圈给出的障碍}{标准滤过条件到底有多强}
+\hd{$\underline{(3)\Rightarrow(1)}$}
+取定理 1 中由该组成列得到的 $V$。式 (3) 说明其结构左强拟遗传，且每个给定的 $U_i$ 都出现在某条 $P_j$ 的子模链上。由定理 5 得 (1)。\qedm
+
+\hd{对 Morita 型稳定等价的应用}
+在定理 7 中取 $R=B$，$U_i=\Omega_B N_i$。由于 $N_i$ 无投射项，$\Omega_B^{-1}U_i\simeq N_i$。故定理 6 的标准滤过条件能通过某种左强拟遗传选取实现，恰当
+\[
+     \Big(\dim_k\PP_B(\Omega_B N_i,N_h)\Big)_{i,h}
+                         \quad\text{幂零}.                             \tag{19}
+\]
+这个条件只涉及原模范畴。取 $P(N_i)\to N_i$ 为投射覆盖，投射模内射给出满的限制映射，所以矩阵的 $(i,h)$ 元等于
+\[
+       \dim_k\Hom_B(P(N_i),N_h)-\dim_k\Hom_B(N_i,N_h).
+\]
+特别地，若出现有向圈，继续更换生成元或改变强拟遗传序都无法让这一整组模同时有标准滤过。
+
+\hd{最少失败多少项}
+取图 $i\to h$ 的最小删点数 $\tau$，要求删后无有向圈。要求 $V$ 包含全部 $U_i$ 时由定理 7 得 $\#\{i:b_i=-1\}\ge\tau$。若只要求 $V$ 包含实际检验的子族，则定理 7 作用于无圈诱导子图，立刻给出
+\[
+        n-m\le\tau,\qquad
+        m-n\le\min_D\ \sum_{i\in D}(\dim_k\topm N_i-1),               \tag{20}
+\]
+其中 $D$ 跑遍删后无圈的顶点集。证明用定理 6 的计数，只对保留的那些 $U_i$ 要求位于链上，其余各项用单底长度的上界。
+
+\hd{不能自动排除有向圈}
+第 8 页的第一次检验中 $N_1=J$，$\Omega N_1$ 的底为二维。因此 (19) 的唯一元素至少为 $3$。这次甚至允许自由更换 $V$ 也不能满足定理 6 的所有滤过要求。
+\ft{(19) 测的是从 $\Omega N_i$ 到 $N_h$ 的投射因子化，第 9 页则从 $N_i$ 出发到 $\Omega^{-1}N_h$。两个问题的指向不同。}
+
+
+\partp{25}{固定代数，改变拟遗传序}{能否同时保留预先指定的理想链}
+\hd{定理 8}
+设 $R$ 为基本自入射代数。任给有限多条双边理想组成列及有限多个 $R$-模，有一个基本生成元 $V$ 包含所给模的全部不可分解直和项，并有如下性质。
+
+对每条所给组成列，都能在\textbf{同一个} $\Sigma=\End_R(V)^{\op}$ 上选一个左强拟遗传结构，使 (16) 从 $P_j$ 开始得到的包含链，恰为该组成列在第 $j$ 列去掉重复所得的链。这些拟遗传序可以不同。
+
+\hd{第 1 步\quad 对所有可能出现的模预先排序}
+取 $b$ 不小于所有 $P_j$ 及所给模的不可分解直和项的长度，$\mathcal C_b$ 取长度至多 $b$ 的不可分解模的同构类代表。即使这个集合无限，\href{https://www.math.uni-bielefeld.de/~ringel/opus/rs1.pdf\#page=65}{Harada--Sai 引理} 仍保证在其中复合充分多个根基箭必为零，界只依赖 $b$。
+
+先固定一条组成列 $I_0\supset\cdots\supset I_d$，仍用第 3 页的 $U_r=I_re_{j_r}$ 和 $W_r=I_{r+1}e_{j_r}$。对 $X\in\mathcal C_b$，置
+\[
+      r(X)=\max\{r:\text{每个 }X\to R\text{ 的像都含于 } I_r\}.
+\]
+正则模是余生成元，故 $r(X)<d$。若 $r(X)=r$，则某个 $X\to U_r$ 的像不含于 $W_r$，因为 $I_r$ 到 $I_{r+1}$ 只改变这一列。又 $r(U_r)=r$，这由沿 $U_r\subseteq P_{j_r}$ 延拓箭及理想双边性可知。
+
+\hd{第 2 步\quad 给同层的模排序}
+令 $h(X)$ 为从 $X$ 到 $U_{r(X)}$ 的根基箭复合的最大长度，要求所有中间项均在 $\mathcal C_b$ 中，并且复合的像不含于 $W_{r(X)}$。允许长度为零的恒等箭。上一步保证存在且有界。特别地 $h(U_r)=0$，因每个 $U_r$ 的根基自同态都经 $W_r$，这用到延拓到 $P_{j_r}$ 后仍为根基自同态。若延拓可逆，其在 $U_r$ 上的限制必为单射，产生矛盾。
+\ft{先按 $r$ 从小到大，再按 $h$ 从大到小排序，最后任取固定全序打破平局。在每一个 $r$ 层中，$U_r$ 排在最后。每条组成列独立确定一个这样的次序。}
+
+\partp{26}{同时构造的关键}{新加入的直和项总排在原项之后}
+固定上述某个全序。任取有限集合 $\mathcal S\subseteq\mathcal C_b$，包含该组成列的所有非零列模。对 $X\in\mathcal S$，令 $A_{\mathcal S}(X)\subseteq X$ 为以下所有箭的像之和
+\[
+       Z\to X\quad(Z\in\mathcal S,\ Z>X),\qquad
+       X\to X\quad(\text{根基自同态}).
+\]
+
+\hd{第 3 步\quad 这个子模真小于 $X$}
+取 $r=r(X)$。按 $h(X)$ 的定义选择 $\varphi:X\to U_r$，为达到最大长度的复合。对任一上述生成箭 $g:Z\to X$，都有 $\im(\varphi g)\subseteq W_r$。若 $r(Z)>r$，由 $r(Z)$ 的定义得到。若 $r(Z)=r$，则 $h(Z)\le h(X)$，而 $g$ 是根基箭。若像不含在 $W_r$ 中，就会得到 $h(Z)\ge h(X)+1$。所以 $A_{\mathcal S}(X)\subseteq\varphi^{-1}(W_r)\subsetneq X$。
+
+\hd{第 4 步\quad 每个不可分解直和项 $T$ 都排在 $X$ 之后}
+由 $T\hookrightarrow X$ 及正则模内射，每个 $T\to R$ 的箭都可沿该嵌入延拓，故 $r(T)\ge r(X)$。只须考虑 $r(T)=r$。选取从 $T$ 到 $U_r$ 实现 $h(T)$ 的复合 $\psi$。把生成 $A_{\mathcal S}(X)$ 的各箭投到 $T$ 后，像之和为 $T$，故其中一个分量 $p:Z\to T$ 满足 $\im(\psi p)\not\subseteq W_r$。于是 $r(Z)=r$。
+
+若 $p$ 不是同构，则 $h(T)+1\le h(Z)\le h(X)$，故 $T>X$。若 $p$ 是同构，因 $T$ 长度严格小于 $X$，必有 $Z\ne X$，只可能是已在 $\mathcal S$ 中且排在 $X$ 后的 $Z$。结论仍成立。
+
+\hd{第 5 步\quad 指定列不变}
+取 $X=U_r$，第 3 步可以取 $\varphi=1$，故 $A_{\mathcal S}(U_r)\subseteq W_r$。反向，$W_r$ 非零时属于 $\mathcal S$ 且排在 $U_r$ 后，取包含箭即可。因此 $A_{\mathcal S}(U_r)=W_r$。
+\ft{只把当前有限集合中的模作为生成箭的源。$\mathcal C_b$ 的作用是预先确定次序，后续加入新项时不改变原有次序。}
+
+\partp{27}{终止与精确最小值}{所有检验可以放在同一个代数上}
+\hd{第 6 步\quad 同时封闭}
+以全部所给模的不可分解项和所有给定组成列的非零列模为初始有限集。每轮对每条组成列和当前每个 $X$ 都算出相应的 $A_{\mathcal S}(X)$，加入其所有不可分解直和项的同构类。
+
+对固定的 $X$ 和固定组成列，$A_{\mathcal S}(X)$ 随 $\mathcal S$ 增大只会上升。$X$ 长度有限，所以这些子模只改变有限次。第 3 步表明每次加入的项都比产生它的 $X$ 短。长度 $b$ 的项只能来自初始集合，因而只有有限个。按长度向下归纳，每种长度只会加入有限多个同构类，整个过程终止。
+
+\hd{第 7 步\quad 验证拟遗传性}
+令最终集合的直和为 $V$。对每个预定次序，$A_{\mathcal S}(X)$ 的所有直和项都已列入，且标号较高。故 $H_V(A_{\mathcal S}(X))$ 正是更高标号投射模在 $H_V(X)$ 中的迹。一个包含由生成箭的像得到，另一个包含用 $A_{\mathcal S}(X)$ 自己的各直和项。它还是投射模。商在 $X$ 处的值是一维，因为根基自同态都被除去，恒等箭未被除去。商在更高标号处取值为零。由 \href{https://arxiv.org/pdf/0912.5001\#page=4}{Ringel 的左强拟遗传判据} 得所需结构。第 5 步保证指定的链原样出现。\qedm
+
+\hd{精确最小值}
+回到第 25 页的图。对每个无圈诱导子图，用定理 7 选取相应理想组成列。再用定理 8 同时容纳所有这些列和全部 $\Omega_B N_i$。在这个固定的 $\Sigma$ 上，改变左强拟遗传序便有
+\[
+        \boxed{\quad \min\#\{i:b_i=-1\}=\tau.\quad}                  \tag{21}
+\]
+确实，每个无圈子族都能同时成功，反过来每个成功子族都无圈。最小值也适用于把每个失败位置按任意非负数加权后的相应删点问题。
+\ft{定理 8 的“同时”指同一底代数上允许多个结构。并没有断言用 $F$ 传到另一端的生成元也能同时具备同样的结构。}
+
+
+\partp{28}{自环的几何意义}{测量一个极小投射覆盖的核能怎样移动}
+令 $N_1,\ldots,N_n$ 为基本自入射代数 $B$ 上的 sms。取极小投射覆盖 $\pi_i:P_i\to N_i$，核 $U_i=\Omega_B N_i$。以下 $D$ 为 (19) 中的矩阵。令 $\mathcal G_i$ 为 $\rad P_i$ 中与 $U_i$ 有相同维数向量的子模组成的射影簇，取约化结构。以下讨论的是这个簇的点和维数。
+
+\hd{定理 9}
+$\operatorname{Aut}_B(P_i)$ 在 $\mathcal G_i$ 中经过 $U_i$ 的轨道是开集，且
+\[
+       \boxed{\quad \dim_{U_i}\mathcal G_i
+                =D_{ii}=\dim_k\PP_B(U_i,N_i).\quad}                   \tag{22}
+\]
+特别地，$U_i$ 是孤立点恰当它能作为第 24 页定理 7 中的单元素子族通过标准滤过检验。
+
+\hd{第 1 步\quad 附近的稳定 Hom}
+令 $X_C=P_i/C$，$C\in\mathcal G_i$。每个 $X_C$ 都有非投射项，因为 $C\ne0$ 且商映射是投射覆盖。对固定的 $N_h$，
+\[
+ \dim\Hom_B(X_C,N_h)\ \text{上半连续},\qquad
+ \dim\PP_B(X_C,N_h)\ \text{下半连续}.
+\]
+前者是在 Grassmann 簇的局部坐标中解线性方程。后者是复合映射
+\[
+     \Hom_B(X_C,B)\otimes_k\Hom_B(B,N_h)\longrightarrow\Hom_k(X_C,N_h)
+\]
+的秩，因 $B$ 内射，$\Hom_B(X_C,B)$ 的维数恒定，故在每个局部坐标中构成向量丛。于是稳定 Hom 的维数上半连续。
+
+由正交性，$U_i$ 的某个开邻域上，到其他 $N_h$ 的稳定 Hom 全为零，到 $N_i$ 的稳定 Hom 至多一维。由 (10)，后一空间恰为一维。缩小邻域，使普通 Hom 维数不增、投射因子化维数不减。两维数之差恒定，故两者分别恒定。
+\ft{这里只需要对每个有非投射项的模都有到某个 $N_h$ 的稳定非零箭。因而定理 9 也适用于具有此检测性质的稳定正交族。}
+
+\partp{29}{检验一个候选核}{沿另一个子模构造一族变形}
+\hd{第 2 步\quad 轨道开}
+因普通 Hom 的维数恒定，$\Hom_B(X_C,N_i)$ 在该邻域中为向量丛。恒等箭 $X_{U_i}=N_i\to N_i$ 可在局部延拓为截面。行列式非零为开条件，故附近的 $X_C$ 都同构于 $N_i$。同构沿投射覆盖提升为 $P_i$ 的自同构，把 $C$ 送至 $U_i$，因为提升在顶上可逆。轨道包含一点的开邻域，经群作用即知整个轨道开。
+
+\hd{第 3 步\quad 轨道维数}
+自同构群及 $U_i$ 的稳定子群分别在 $\End_B(P_i)$ 和其中保 $U_i$ 的线性子空间内开。故轨道维数恰是下列线性映射的秩
+\[
+       \End_B(P_i)\longrightarrow \Hom_B(U_i,N_i),\qquad
+                    g\longmapsto\pi_i g|_{U_i}.
+\]
+其像为 $\PP_B(U_i,N_i)$。任一投射因子化 $U_i\to Q\to N_i$ 的首箭可沿 $U_i\subseteq P_i$ 延拓，末箭可沿 $\pi_i$ 提升。于是 (22) 得证。\qedm
+
+\hd{推论}
+若 $D_{ii}=0$，则对任意 $L\subseteq\rad P_i$，置 $C=U_i\cap L$，有
+\[
+                   \Hom_B(U_i/C,L/C)=0 .                            \tag{23}
+\]
+事实上，若 $g:U_i/C\to L/C$ 非零，在 $(U_i+L)/C=U_i/C\oplus L/C$ 中取 $tg$ 的图，$t\in k$。沿自然商映射取原像即得 $\mathcal G_i$ 中一族互异的子模，$t=0$ 时为 $U_i$，与孤立性矛盾。
+
+\hd{同一个投射模中的两个候选}
+若 $P_i=P_h=P$ 且两个对角元都为零，在 (23) 中互取 $L=U_h,U_i$，可见两核模去交后必须双向 Hom 正交。若两核可比，包含会在稳定范畴中非零，所以不同下标时两核必须不可比。
+\ft{(22) 不把簇的局部维数换成未经约化的切空间维数。例如 $B=k[t]/(t^2)$ 的单模有非零自扩张，但相应核在固定维数的子模簇里仍是孤立点。}
+
+
+\partp{30}{分裂的限制}{哪些商映射不允许出现}
+回到基本自入射代数 $A$ 和第 13 页的 sms。取双边理想 $K$ 满足
+\[
+       \soc A\subseteq K\subseteq \operatorname{Ann}_A M,\quad
+       \sigma(K)=K,\quad J=K^\perp,\quad R=A/K,\quad L=(J+K)/K .
+\]
+若不想使用 $\sigma$，只要 $K$ 的左右零化子相同即可。以下不限制 $J$ 的幂零指数。
+
+\hd{投射因子化对哪些线性映射封闭}
+对 $R$-模 $X,Y$，选 $A$ 关于 $t$ 的一对对偶基 $a_\alpha,b_\alpha$，使一部分 $b_\alpha$ 是 $K$ 的一组基。和 (12) 的推导一样，$\PP_A(X,Y)$ 由下列箭张成
+\[
+ x\longmapsto\sum_\alpha \lambda(a_\alpha x)b_\alpha y,\qquad
+                       \lambda\in D_k X,\quad y\in Y .               \tag{24}
+\]
+凡 $b_\alpha\in K$ 的项均为零，其余 $a_\alpha$ 都在 $J$。因此若线性箭 $s:X'\to X$ 与 $L$ 的作用交换，即对 $u\in L$ 有 $s(ux')=u s(x')$，把 (24) 预合成 $s$ 时只需将 $\lambda$ 换成 $\lambda s$。从而即使 $s$ 不 $A$-线性，复合仍在 $\PP_A(X',Y)$ 中。交换对偶基两边的选择，可得后复合的对偶结论。
+
+\hd{定理 10}
+若 $p:M_i\twoheadrightarrow X$ 是到非零 $R$-模的满射，且有与 $L$ 的作用交换的线性截面，则 $p$ 是同构。对偶地，若非零子模的包含有与 $L$ 作用交换的线性左逆，则包含是同构。
+
+\hd{证明}
+$X$ 被 $K$ 杀掉，故没有投射项。由 (10) 取 $f:X\to M_h$，使 $\underline f\ne0$。若 $fp$ 经投射分解，则沿截面预合成，由 (24) 知 $f$ 也经投射分解，矛盾。因此 $\underline{fp}\ne0$。由稳定正交，$h=i$ 且 $fp$ 是非零标量乘恒等箭加上投射因子化。后者在不可分解非投射模的自同态环根基中，故 $fp$ 可逆。于是 $p$ 也可逆。对偶情形使用 (10) 的反向与后复合版本。\qedm
+\ft{这里只断言对 $A$-线性的商映射或包含成立。任意与 $L$ 作用交换的幂等线性变换的像未必是 $A$-子模。}
+
+\partp{31}{不要求 Loewy 长度界}{正次数部分的作用必须消失}
+\hd{定理 11}
+若 $R=\bigoplus_{l\ge0}R_l$ 是非负整数分次，$L\subseteq R_0$，则
+\[
+                         R_{>0}M=0.                                 \tag{25}
+\]
+尤其若 $K=\operatorname{Ann}_A M$ 且 $K$ 对 $\sigma$ 不变，这类分次只能是平凡分次。
+
+\hd{第 1 步\quad 伸缩后的模}
+给定 $M_i$，对 $u\in k^\times$ 令 $M_i(u)$ 为在同一向量空间上把 $a\in R_l$ 的作用乘 $u^l$ 得到的模。它被 $K$ 杀掉，故非投射。因 $L$ 的作用没有变化，(24) 说明 $\PP_A(M_i(u),M_h)$ 与原来的空间完全相同。普通 Hom 维数上半连续。用第 29 页的论证，在 $1$ 的某个开邻域中，到 $M_h$ 的稳定 Hom 对 $h\ne i$ 全为零。由 (10) 到 $M_i$ 的稳定 Hom 维数保持为一，普通 Hom 维数也恒定。局部延拓恒等箭，故在某个开邻域内 $M_i(u)\simeq M_i$。
+
+\hd{第 2 步\quad 只取一个伸缩因子}
+取 $d=\max\{l:R_l\ne0\}$。若 $d=0$ 已证。否则从上述开邻域选 $u$，使 $u^s\ne1$ 对 $1\le s\le d\dim M_i$ 成立，只需排除有限多个元素。取实现同构的可逆线性变换 $g$，方向选为
+\[
+                g(av)=u^l a g(v)\qquad(a\in R_l).
+\]
+故 $a$ 将 $g$ 的广义 $\lambda$-特征空间送到广义 $u^l\lambda$-特征空间。以非零广义特征空间为顶点，当某个正次齐次元在两空间间有非零作用时画有向边。由 $u$ 的选择，任何有向圈都不可能出现。
+
+\hd{第 3 步\quad 找到定理 10 的商}
+取一个没有入边的顶点。其余广义特征空间之和为 $R$-子模，因为零次元分别保持每个空间。投到选定空间的商映射有一个 $R_0$-线性截面，故有与 $L$ 作用交换的截面。由定理 10，整个 $M_i$ 只能有这一个广义特征空间。图没有自环，因而所有正次元作用均为零。\qedm
+\ft{证明允许底域是有限域的代数闭包。选择 $u$ 时没有要求存在无限阶元素。}
+
+\partp{32}{回到两层情形}{不必通过两个心比较的第二个证明}
+\hd{直接排除额外箭头}
+在第 14 页的 $K=\mathfrak a^2+\soc A$ 下，任取双模补空间 $V=L\oplus W$。因 $V^2=0$，令 $E\oplus L$ 在零次、$W$ 在一次就是 $R=A/K$ 的非负分次。由定理 11，$WM=0$。故第 17 页的 $\mathcal Y_V$ 忘掉 $W$ 后仍为半砖集，直接按第 20 页核实第二族，继而只用 $H_L$ 上的长度心即可完成计数。
+
+这还给出一个按箭头空间的限制。若对某对顶点 $u,v$ 有
+\[
+          e_u L e_v\subsetneq e_u V e_v ,
+\]
+则整个 $e_u V e_v$ 在 $M$ 上作用为零。因为任一不在 $e_u L e_v$ 中的向量都可以纳入一组补空间的基，而这些向量张成整个 $e_u V e_v$。
+
+\hd{另一个后果}
+在定理 11 的一般假设下，若 $R=R_0\ltimes W$ 是一个平方零扩张，且 $L\subseteq R_0$，则 $WM=0$，不要求 $R_0$ 半单。特别地，若 $K$ 就是整族的零化子，这种分解迫使 $W=0$。
+
+\hd{怎样利用一条一般理想链}
+若存在一条非负分次，使 $R_0$ 是 $R$ 的一个子代数、$L\subseteq R_0$ 且 $(\rad R_0)^2=0$，则仍得 $m=n(A)$。事实上，复合 $A\to R\to R_0$ 给出满射。由 (25)，所有 $M_i$ 都沿这个满射作用。故 $\mathfrak a^2 M=0$，可用定理 4。
+
+\hd{仍需留意}
+任意下降理想滤过一般只给出一个关联分次代数，未必给出 $R$ 本身的分次。定理 11 使用的是 $R$ 上真实的伸缩自同构。把 $R$ 换成关联分次代数时，单模像的稳定正交和生成性都需要另证。
+\ft{定理 10--11 没有假定给定 sms 被 Nakayama 函子置换。用到底代数对称性的地方，准确条件是所取理想 $K$ 的左右零化子一致。}
+
+
+\partp{33}{把标准因子限制到底代数}{每个标准模只留下一个单模类型}
+仍取定理 8 的 $R$ 和一条双边理想组成列 $I_0,\ldots,I_d$。对任意 $R$-模 $X$ 和 $0\le s\le d$，置
+\[
+    X\{s\}=\{x\in X:g(x)\in I_s\ \text{对每个 }g:X\to R\},\qquad
+    G_s(X)=X\{s\}/X\{s+1\}\quad(s<d).
+\]
+这是函子性的下降滤过，从 $X$ 到零。因 $R$ 内射，若 $Z\subseteq X$，则 $Z\{s\}=Z\cap X\{s\}$。取 $X\hookrightarrow R^a$，各坐标在 $I_s$ 内当且仅当 $x\in X\{s\}$，因为每个 $g$ 都能延拓到 $R^a$。故 $G_s(X)$ 嵌入 $(I_s/I_{s+1})^a$。记该单商的左模类型为 $S_{p(s)}$。
+
+\hd{定理 12}
+可以加强定理 8 的结论，使每个左标准模在正则模处的值都是某一种单模的正数份直和。具体地，对该次序中的不可分解项 $X$ 有
+\[
+       \Delta_X(R)=X/\alpha X\simeq S_{p(r(X))}^{\,b_X},
+                              \qquad b_X\ge1.                         \tag{26}
+\]
+并且对每个 $T\in\add V$ 有
+\[
+     \dim_kG_s(T)
+       =\sum_{X:r(X)=s} b_X\, [H_V(T):\Delta_X].                       \tag{27}
+\]
+
+\hd{证明}
+在第 28 页第 6 步，每轮另加入所有 $X\{r(X)+1\}$ 的不可分解直和项，对每条组成列都做一次。因为 $X\{r(X)+1\}\subsetneq X$，终止性证明原样适用。任一新项 $Z$ 满足 $r(Z)>r(X)$，故排在 $X$ 后面。于是 $X\{r(X)+1\}\subseteq\alpha X$。第 27 页已证 $\alpha X\subsetneq X$，而 $X=X\{r(X)\}$，这就给出 (26)。
+
+由交公式 $G_s(\alpha X)\hookrightarrow G_s(X)$。除了 $s=r(X)$ 的维数差为 $b_X$，其余维数差全为零。按 (16) 展开 $H_V(T)$ 的标准滤过，沿所有直和项累加这些差就得到 (27)。\qedm
+\ft{同样的加强可以对指定的有限多条组成列同时完成。$b_X$ 是一个正整数，不要求它一定等于一。对从 $P_j$ 开始的指定链，$b_X=1$。}
+
+\partp{34}{哪些层能在稳定范畴中计算}{把滤过重数写成稳定 Hom 的秩}
+令 $J_s=\{a\in R:aI_s=0\}$。Frobenius 双零化子性质给出 $I_s=\{z:J_s z=0\}$。所以 $0=J_0\subset\cdots\subset J_d=R$ 为上升的双边理想组成列，且
+\[
+ X\{s\}=\{x:J_s x=0\}.
+\]
+这也可由 $X\hookrightarrow R^a$ 的各坐标直接检验。令 $T_s=J_{s+1}/J_s$，$\iota_s:T_s\hookrightarrow R/J_s$ 为包含。$T_s$ 作为左模是单模。
+
+\hd{稳定的公式}
+对无投射项的 $X$，
+\[
+  \boxed{\quad \dim_k G_s(X)
+     =\operatorname{rank}\!\left[
+      \uHom_R(R/J_s,X)\xrightarrow{\iota_s^*}\uHom_R(T_s,X)
+                           \right].\quad}                              \tag{28}
+\]
+普通 Hom 上，右边限制的核是 $\Hom_R(R/J_{s+1},X)$，按 $1$ 的像求值便得维数差。由于从单模到无投射项的模的投射因子化为零，把两端换成稳定 Hom 不改变秩。
+
+\hd{余标准滤过}
+定义逆变函子 $C_s=D_k G_s|_{\add V}$，它是左 $\Sigma$-模。由 (16)，
+\[
+       \Ext^1_\Sigma(\Delta_X,C_s)=0,\qquad
+       \dim_k\Hom_\Sigma(\Delta_X,C_s)
+                             =b_X\,\delta_{s,r(X)} .
+\]
+这正是对 $G_s(\alpha X)\hookrightarrow G_s(X)$ 取线性对偶。故 $C_s$ 有余标准滤过，每个 $\nabla_X$ 只在一个 $C_s$ 中出现，重数为 $b_X$。这给出 (27) 的另一种解释。
+
+\hd{用在稳定等价上}
+对第 1 页的 $F$，在 (28) 中同时把 $R/J_s,T_s,X$ 与 $\iota_s$ 换成其稳定像，所得线性映射的秩完全相同。因而 (27) 右边整组加权标准重数可在另一端计算。这里保留的是传去的箭的秩，传去的 $T_s$ 本身可能不再是普通单模。
+\ft{从 $J_s$ 的定义可见，(28) 的左右两种理想次序彼此对偶。右端的单模是 $J_{s+1}/J_s$ 的左模类型，无须将其下标与 $p(s)$ 直接相等。}
+
+
+\partp{35}{把全部标准模放进指定的标准模}{标准模之间的单射}
+固定第 34 页加强后的生成元 $V$ 及左强拟遗传结构。称 $U_r=I_re_{j_r}$ 为给定组成列的列模，记 $V_0=\bigoplus_r U_r$。对每个 $Z$（可不在 $\add V$ 内）定义
+\[
+       D_r(Z)=\Hom_R(Z,U_r)/\Hom_R(Z,W_r),\qquad
+       t_r(Z)=\dim_k D_r(Z),\qquad l_r(T)=\dim_k G_r(T).
+\]
+限制到 $\add V$ 后 $D_r=\Delta_{U_r}$。这里 $D_r$ 用作函子，与第 3 页表示 $P_{j_r}/W_r$ 的临时记号不同。下文将 $D_r(Z)$ 看作 $\Hom_R(Z,S_{p(r)})$ 的子空间。
+
+\hd{定理 13}
+若 $X$ 是 $V$ 的不可分解项，$r=r(X)$，则有单射
+\[
+              0\longrightarrow\Delta_X\longrightarrow
+                 (\Delta_{U_r})^{b_X}\longrightarrow Q_X
+                                 \longrightarrow 0.                  \tag{29}
+\]
+其中 $Q_X(R)=0$。若 $X=U_r$，可取恒等箭，故 $Q_X=0$。若 $X\ne U_r$，则 $\dim Q_X(U_r)=b_X$，且 $Q_X(U_i)=0$ 对 $i>r$ 成立。
+
+\hd{证明}
+将 $X$ 嵌入若干份正则模。按第 34 页交公式，$X\{r\}/X\{r+1\}$ 嵌入若干份 $I_r/I_{r+1}$。因 $X\{r+1\}\subseteq\alpha X$，从各坐标 $X\to U_r$ 的合适线性组合，可取到 $b_X$ 个映射，合成
+\[
+            \varphi:X\to U_r^{b_X},\qquad
+            \varphi^{-1}(W_r^{b_X})=\alpha X.
+\]
+确实只需在线性空间上把 $X/\alpha X$ 的各坐标延拓，再取对应线性组合。对 $\add V$ 中的 $Z$，箭 $Z\to X$ 后接 $\varphi$ 的像在 $W_r^{b_X}$ 内恰当它经 $\alpha X$ 分解。这给出 (29)，在 $R$ 求值为同构。若 $X\ne U_r$，同层内 $U_r$ 排在 $X$ 后，故 $\Delta_X(U_r)=0$，而 $\Delta_{U_r}(U_r)=k$。对 $i>r$，$\Delta_{U_r}(U_i)=0$。\qedm
+\ft{第 34 页的 $b_X$ 一般不能去掉。单射在每个 $R$-投射模处都是同构，但在 $U_r$ 处可以有非零余核。}
+
+\partp{36}{一个有限检验}{只用指定列模测试 Hom 的上界}
+对任意 $R$-模 $Z,T$，定义
+\[
+        q(Z,T)=\sum_{r=0}^{d-1}t_r(Z)l_r(T)-\dim_k\Hom_R(Z,T).
+\]
+此数只用给定的理想组成列，与扩大生成元的方式无关。
+
+\hd{定理 14}
+总有 $q(Z,T)\ge0$。以下三条等价。
+\begin{enumerate}
+\item $T\in\add V_0$。
+\item 对任意 $Z$，有 $q(Z,T)=0$。
+\item 对每个非投射列模 $U_r$，有 $q(U_r,T)=0$。
+\end{enumerate}
+还可以定量地估计。设 $T=T_0\oplus T_1$，其中 $T_0$ 为全部列模直和项的和，$T_1$ 没有列模项。以 $\ell_\oplus(T_1)$ 表示带重数的不可分解项数，则
+\[
+         \ell_\oplus(T_1)
+                    \le\sum_{r:U_r\ \text{非投射}} q(U_r,T).
+                                                                        \tag{30}
+\]
+\hd{证明}
+用定理 8、12 把 $T,Z$ 加到同一个 $V$ 中。展开 $H_V(T)$ 的标准滤过，在 $Z$ 处求值，利用 (27)、(29)，得到
+\[
+       \boxed{\quad q(Z,T)=
+             \sum_X[H_V(T):\Delta_X]\dim_k Q_X(Z).\quad}               \tag{31}
+\]
+故每项非负。列模的投射模有只用列模标号的标准滤过，因此 $(1)\Rightarrow(2)$。$(2)\Rightarrow(3)$ 显然。
+
+对每个非列模项 $X$，令 $r=r(X)$。此时 $U_r$ 不可能投射。否则某个 $X\to U_r$ 的像不在 $\rad U_r=W_r$ 中，是到投射模的满射，迫使 $X\simeq U_r$。而 $H_V(X)$ 的标准滤过至少有它自己的 $\Delta_X$ 一次，由 (29) 在 $U_r$ 处贡献至少 $b_X\ge1$。各项相加即为 (30)，也得到 $(3)\Rightarrow(1)$。\qedm
+\ft{每个 $Z$ 的 $t_r(Z)$ 由 $Z\to U_r$ 后接 $U_r\to S_{p(r)}$ 的秩给出。只检验 (3) 需要的测试模个数为 $\dim R-n(R)$，与要检验的 $T$ 的维数无关。}
+
+\partp{37}{同一非负数的另一种解释}{投射因子化的下界}
+记 $\nu=D_k\Hom_R(-,R)$ 为 Nakayama 函子，$\mathbb S Z=\Omega\nu Z$。$Z$ 有投射项时仍按极小覆盖取合痕。用
+\[
+       a_r(Y)=\dim_k Y[r+1]/Y[r],\qquad
+       w_r(X)=\dim_k I_rX/I_{r+1}X,
+\]
+其中 $Y[r]=\{y:I_r y=0\}$。第 10 页表明 $a_r(Y)$ 是余标准重数。
+
+\hd{定理 15}
+对任意 $Z,T$，
+\[
+    q(Z,T)=\dim_k\PP_R(T,\mathbb S Z)
+                       -\sum_r l_r(T)a_r(\mathbb S Z).                 \tag{32}
+\]
+因此对任意 $X,Y$ 有
+\[
+ \boxed{\quad
+ \sum_r l_r(X)a_r(Y)\ \le\ \dim_k\PP_R(X,Y)
+ \ \le\ \dim_k\Hom_R(X,Y)\ \le\ \sum_r w_r(X)a_r(Y).\quad}             \tag{33}
+\]
+两个外侧等式的差值，分别为 $q(Z,X)$ 和 $q(Z,\Omega X)$，这里 $Y$ 去掉投射项后同构于 $\mathbb S Z$。
+
+\hd{先证 (32)}
+令 $P_1\to P_0\to Z\to0$ 为极小投射展示。自然同构
+\[
+   D_k\Hom_R(P_i,T)=\Hom_R(T,\nu P_i)
+\]
+将 $\Hom_R(Z,T)$ 的对偶写成 $\Hom_R(T,\nu P_0)$ 模去从 $\nu P_1$ 来的像。后者恰为 $\PP_R(T,\mathbb S Z)$，因为 $\nu P_1\to\mathbb S Z$ 是满射，且 $\mathbb S Z\subseteq\nu P_0$。写 $v_p(Z)=[\topm Z:S_p]$，便有
+\[
+         \dim_k\PP_R(T,\mathbb S Z)
+              =\sum_p[T:S_p]v_p(Z)-\dim_k\Hom_R(Z,T).
+\]
+分别取 $T=U_r,W_r$，作差并用 (6) 得
+\[
+                        a_r(\mathbb S Z)=v_{p(r)}(Z)-t_r(Z).
+\]
+代回去，用 $\sum_{r:p(r)=p}l_r(T)=[T:S_p]$ 即得 (32)。
+\ft{此处只用有限投射展示与 Nakayama 对偶。没有把投射因子化在稳定范畴中视为非零映射。}
+
+\partp{38}{上界与下界互换}{合痕正好给出另一半差值}
+\hd{完成定理 15 的证明}
+若 $Y$ 无投射项，取 $Z=\nu^{-1}\Omega^{-1}Y$，用 (32) 与定理 14 即知 (33) 左边成立。对于投射项 $Y=Re_j$，$a_r(Y)=1$ 当且仅当 $S_{p(r)}=\soc(Re_j)$，其余为零。事实上求 (6) 的差即为 $\dim\Hom_R(S_{p(r)},Re_j)$。故左边等号成立。对 $X$ 投射时也有等号，因为 $l_r(Re_j)$ 只在 $j_r=j$ 时为一，而 $\sum_{r:j_r=j}a_r(Y)=[Y:S_j]$。
+
+取极小投射覆盖 $P\twoheadrightarrow X$，核为 $K=\Omega X$。因 $P\{r\}=I_rP$，$K\{r\}=K\cap I_rP$，有
+\[
+    w_r(X)=l_r(P)-l_r(K),\qquad
+    \dim\Hom_R(X,Y)=\dim\Hom_R(P,Y)-\dim\PP_R(K,Y).
+\]
+第二式用内射性延拓首段。两式相减，(33) 右边的差值就是应用于 $K,Y$ 的左端差值，故等于 $q(Z,K)$。这也说明 $Y$ 的投射项对任一差值的贡献为零。\qedm
+
+\hd{在稳定范畴内看到的差}
+由 (33) 的两个外侧差值得
+\[
+ \sum_r\big(w_r(X)-l_r(X)\big)a_r(Y)
+       =\dim_k\uHom_R(X,Y)+q(Z,X)+q(Z,\Omega X).                      \tag{34}
+\]
+第 35 页取 $J_r=\{a:aI_r=0\}$。从 $R/J_r$ 到 $X$ 的箭在 $1$ 上求值给 $X\{r\}$，经投射分解的箭恰给出 $I_rX$。于是
+\[
+    w_r(X)-l_r(X)=\dim_k\uHom_R(R/J_{r+1},X)
+                         -\dim_k\uHom_R(R/J_r,X).
+\]
+对于无投射项的 $Y$，$a_r(Y)$ 也是第 35 页式 (28) 那样的秩，只需用包含 $I_r/I_{r+1}\hookrightarrow R/I_{r+1}$。所以 (34) 右边的两个非负差值的和可由稳定态射计算。
+\ft{一个差值消失相当于一个方向的投射因子化下界达到。两个同时消失，才有左边等于稳定 Hom 维数。这里没有预设两个差值仅由稳定范畴中的对象同构类决定而无需指定组成列。}
+
+\partp{39}{用稳定态射测试一端}{哪些等式足够推出单模数相等}
+在 $B$ 上固定任意双边理想组成列，用本节的 $U_r,\mathbb S,q$。仍令 $N_i$ 为 $F S_i$ 的无投射项代表。置
+\[
+         Y_r=\mathbb S U_r\qquad(U_r\ \text{非投射}).
+\]
+\hd{推论}
+下列三条等价。
+\begin{enumerate}
+\item 每个 $\Omega N_i$ 都是指定的列模。
+\item 对每个非投射列模 $U_r$ 和每个 $i$，有
+\[
+         \dim_k\Hom_B(N_i,Y_r)=\sum_s w_s(N_i)a_s(Y_r).
+\]
+\item 对每个非投射列模 $U_r$ 和每个 $i$，有
+\[
+         \dim_k\PP_B(\Omega N_i,Y_r)=\sum_s l_s(\Omega N_i)a_s(Y_r).
+\]
+\end{enumerate}
+确实，由定理 15，$(2)$ 与 $(3)$ 中每个等式的差都是 $q(U_r,\Omega N_i)$，故二者等价。由定理 14，$(3)\Leftrightarrow(1)$。
+
+\hd{允许部分等式失败}
+记 $D$ 为至少有一条等式失败的 $i$ 的集合。按定理 6，
+\[
+ -\sum_{i\in D}(\dim_k\topm N_i-1)
+          \le n-m\le |D|
+          \le \sum_{i,r:U_r\ \text{非投射}}q(U_r,\Omega N_i).         \tag{35}
+\]
+特别地，这些等式全部成立即得 $n=m$。若只用稳定 Hom，也可用 (34) 的左边等于稳定 Hom 维数逐项检验，这会同时要求 $N_i$ 与 $\Omega N_i$ 位于列模之中，条件更强。
+
+\hd{与第 25 页的区别}
+这里只检查指定的理想组成列是否可行。允许改变组成列时，定理 7 已知成功的充要条件是 (19) 的幂零性。因此 (35) 给的是固定组成列上的数值估计，尚不能消去一般情形的有向圈。
+\ft{若将 (35) 中的 $q$ 取成仅检查其是否为正，并对每个 $i$ 取最大值，再在组成列间取最小值，就得到第 28 页的 $\tau$。}
+
+
+\partp{40}{不要求每个像都是列模}{两两比较达到上界时的计数}
+固定 $B$ 的一条理想组成列，要求它经过 $\soc B$。用 $r(X)=\max\{s:X=X\{s\}\}$ 记录非零模 $X$ 第一次出现非零层的位置。对 $B$ 的一族两两不同构的非投射不可分解模 $\mathcal X$，置
+\[
+ k_s=\#\{X\in\mathcal X:r(X)=s\},\qquad
+ h_s=\sum_{X:r(X)=s}l_s(X).
+\]
+定理 14 的 $q$ 在本节取 $B$ 上的值。
+
+\hd{引理}
+同一位置的一组模必有
+\[
+       \sum_{Z,T\in\mathcal X:\,r(Z)=r(T)=s}q(Z,T)
+          \ \ge\ \frac{h_s(h_s+1)}2-k_s
+          \ \ge\ \binom{k_s}{2}.                                   \tag{36}
+\]
+若 $Z,T$ 不同且 $r(Z)=r(T)$，即使不计对角项，也必有 $q(Z,T)+q(T,Z)\ge1$。
+
+\hd{证明}
+将 $\Hom_B(Z,T)$ 按 $\Hom_B(Z,T\{u\})$ 过滤。在 $T\subseteq B^a$ 的坐标中取基，和 (29) 的证明一样，把 $G_u(T)$ 的各坐标写成从 $T\{u\}$ 到 $U_u$ 再模 $W_u$ 的映射。故第 $u$ 步的层商嵌入 $D_u(Z)^{l_u(T)}$。各步余维之和就是 $q(Z,T)$。
+
+当 $r(Z)=r(T)=s$ 时，$D_s(Z)=\Hom_B(G_s(Z),S_{p(s)})$，因为 $Z$ 的坐标投影给出全部线性泛函。所以第 $s$ 步余维是 $\Hom_B(Z,T)$ 在两者首层间的像与全部线性箭空间的维数差。将同一位置的项直和成 $D$，则 $\End_B(D)$ 在 $G_s(D)$ 上的作用可按组成列同时上三角化。其半单商为 $k^{k_s}$，对角部分维数至多 $k_s$，严格上三角部分至多 $h_s(h_s-1)/2$。从 $h_s^2$ 减去即得 (36)。
+\ft{对两个不同项，若两个方向的首层映射都可任意指定，可令复合在首层上有特征值 $1$。但此复合是不可分解模的根基自同态，必幂零。故去掉对角项后的断言也成立。}
+
+\partp{41}{单侧的充分条件}{用较多的非投射列模去填另一侧的位置}
+对两端各取一条双边理想组成列，要求 $B$ 的经过 $\soc B$。置
+\[
+ d_A=\dim_k A,\quad d_B=\dim_k B,\qquad
+ b_A=d_A-n,\quad b_B=d_B-m .
+\]
+令 $\mathcal X$ 为 $A$ 上全部非投射列模经过 $F$ 后去掉投射项所得的族。它有 $b_A$ 项，且两两不同构。记
+\[
+    c=\sum_{s:k_s>0}(k_s-1),\qquad
+    E_F=\sum_{\{Z,T\}\subseteq\mathcal X,\ Z\ne T}
+                     \big(q(Z,T)+q(T,Z)\big).
+\]
+这里每一无序对只计一次。由第 41 页，$c\le\sum_s\binom{k_s}2\le E_F$。
+
+\hd{定理 16}
+设 $D$ 为不在 $\mathcal X$ 中的 $B$-单模下标集，$M_a$ 为 $GS'_a$ 的无投射项部分。则
+\[
+    \boxed{\quad m-n\le |D|\le b_B-b_A+c\le b_B-b_A+E_F,\qquad
+        n-m\le\sum_{a\in D}(\dim_k\soc M_a-1).\quad}                \tag{37}
+\]
+因此若 $E_F\le b_A-b_B$ 就有 $n=m$。特别地，可先交换两端使 $b_A\ge b_B$，再只检验不同成员间的 Hom 上界是否达到。
+
+\hd{证明}
+每项的首层位置必是非投射列模的位置，第 37 页已证。因此 $b_B$ 个位置中，有 $b_A-c$ 个确实出现。由于经过 $\soc B$，最后 $m$ 步的各列恰是不同的单模。凡首层在这段的不可分解模都嵌入 $(\soc B)^l$，故本身是单模，且首层位置决定单模类型。于是 $|D|$ 至多是未出现的位置数。
+
+每个实际上出现的 $S'_a$ 反向送回某个 $A$-列模。这些模稳定正交，按第 7 页在每条包含链中至多一个，故 $m-|D|\le n$。又每个 $A$-单模都嵌入某个 $M_a$，所以 $n\le m-|D|+\sum_{a\in D}\dim\soc M_a$。\qedm
+\ft{这个判据只用 $\mathcal X$ 内部不同成员之间的数值，既没有拿它们逐个对全部 $B$-列模作测试，也不要求全部 $\mathcal X$ 本身是 $B$-列模。}
+
+
+\partp{42}{两端的理想链}{把提升的重数放进一张非负表}
+在 $A,B$ 两端分别取任意一条双边理想组成列。用上标区分底代数。先对其中任意一个 $R$ 记
+\[
+    U_r=I_re_{j_r},\quad W_r=I_{r+1}e_{j_r},\qquad
+    V_r=(R/J_r)e_{p(r)},\quad V'_r=(R/J_{r+1})e_{p(r)} .
+\]
+这里 $J_r$ 如第 35 页，$p(r)$ 是 $I_r/I_{r+1}$ 的左标号。由 Frobenius 配对，$J_{r+1}/J_r$ 的右标号正是 $p(r)$。事实上配对
+$(J_{r+1}/J_r)\times (I_r/I_{r+1})\to k$ 非退化，左边第一个变量的右乘与第二个变量的左乘相配。因此
+\[
+      l_r(T)=\dim\Hom_R(V_r,T)-\dim\Hom_R(V'_r,T).
+\]
+沿相同右标号的各步，$W_r$ 是下一个 $U$ 或零。沿相同左标号的各步，$V'_r$ 是下一个 $V$ 或零。每条链都从不可分解投射模开始。
+
+\hd{表的定义}
+以 $s$ 标记 $B$ 上的步，$r$ 标记 $A$ 上的步。置
+\[
+     (K_F)_{sr}=l_s^B(FU^A_r)-l_s^B(FW^A_r)
+                =t_r^A(GV^B_s)-t_r^A(G(V^B_s)') .                    \tag{38}
+\]
+第二式用伴随。由第 34 页交公式，$K_F$ 逐项非负。将 $FU_r^A,FW_r^A$ 加入 $B$ 上定理 12 的生成元，记其 Hom 函子为 $H$。则 $K_F$ 的第 $(s,r)$ 元还等于
+\[
+ \dim\Hom_{\Sigma_B}\left(
+    \operatorname{coker}\big(H(FW_r^A)\to H(FU_r^A)\big),\, C^B_s\right).
+\]
+确实，$G_s^B(FW_r^A)\to G_s^B(FU_r^A)$ 单，在第 35 页的余标准滤过模 $C_s^B$ 上计算即得。此处 $G_s^B$ 表示层函子，与逆向等价 $G$ 区分。
+\ft{允许在 $B$ 一端单独扩大生成元。此式只在该端的函子范畴内取余核，不假设两端扩大后的代数仍由同一个稳定等价联系。}
+
+\partp{43}{从双模直接计算}{两条滤过的交与相邻差}
+若 $F=N\otimes_A-$，则 (38) 还有一个完全不用选择扩大生成元的表达式
+\[
+    (K_F)_{sr}
+       =\dim_k\frac{I_s^B N\cap N I_r^A}
+           {(I_{s+1}^B N\cap N I_r^A)+(I_s^B N\cap N I_{r+1}^A)} .   \tag{39}
+\]
+确实 $N$ 两侧投射，$F(I_r^A)=NI_r^A$，$N\{s\}=I_s^B N$。在 $N$ 内取交，比较相邻两次 $l_s^B$，得到 (39)。其中右端只有 $j_r$ 这一列改变，与 (38) 一致。
+
+\hd{两个边界}
+对 $R=A,B$，令 $P_R,Q_R$ 为 $d_R\times n(R)$ 的零一矩阵，第 $r$ 行分别在 $p(r),j_r$ 处为一。它们表示左、右两种标号。若 $D_F$ 是 $F$ 在单模组成因子上的矩阵，$D_G$ 同理，则
+\[
+               P_B^{\mathsf T}K_F=D_F P_A^{\mathsf T},\qquad
+               K_F Q_A=Q_B D_G^{\mathsf T}.                            \tag{40}
+\]
+前式按左标号把 $l_s^B$ 相加，后式沿右标号把 (38) 依次相加，再用 $FP_j$ 的投射重数由伴随给出。
+
+\hd{复合本身的表}
+若 $GF$ 对应 $A\oplus \bigoplus_{i,j}(Ae_i\otimes_k e_jA)^{u_{ij}}$，记 $U=(u_{ij})$，则
+\[
+                       K_{GF}=1_{d_A}+Q_A U P_A^{\mathsf T}.           \tag{41}
+\]
+恒等双模中两条滤过相同，其表是单位阵。对投射双模 $Ae_i\otimes e_j A$，两条滤过分别在两个张量因子上，故该表正是 $Q_A$ 的第 $i$ 列与 $P_A$ 的第 $j$ 列的外积。
+\ft{一般不能将 (41) 的左边直接换为 $K_G K_F$。投射双模余项已经在 (41) 中计入，另一个误差来自两次取层的顺序。}
+
+\partp{44}{重数表的复合公式}{误差的每个累计值都非负}
+对 $R=A,B$，用 $\epsilon_r$ 表示 $k^{d_R}$ 中编号 $r$ 的坐标向量，以下矩阵都看作整数矩阵。令 $D_R^L$ 的列为
+$\epsilon_r-\epsilon_{r^-}$，其中 $r^-$ 是同一左标号的上一步，没有上一步的标号不取。类似地用右标号得到 $D_R^R$。两者都具有 $b_R=d_R-n(R)$ 列，分别是 $\ker P_R^{\mathsf T},\ker Q_R^{\mathsf T}$ 的整基。
+
+\hd{定理 17}
+置
+\[
+       (\mathcal E_F)_{ij}=q_B(FV_i^A,FU_j^A)
+        \qquad(V_i^A,U_j^A\ \text{非投射}).
+\]
+则 $\mathcal E_F\ge0$，且
+\[
+    \boxed{\quad K_G K_F-K_{GF}
+             =D_A^L\,\mathcal E_F\,(D_A^R)^{\mathsf T}.\quad}         \tag{42}
+\]
+特别地，$K_G K_F=K_{GF}$ 恰当 $\mathcal E_F=0$。对固定左标号和右标号，把左端矩阵相应子表从某行、某列向右下方累加，就得到 $\mathcal E_F$ 的对应值，若某个标号从第一步开始则为零。
+
+\hd{证明}
+暂把非投射条件去掉，记
+\[
+  f(V,T)=\sum_s t_s^B(FV)l_s^B(FT)-\dim_k\Hom_B(FV,FT).
+\]
+由定理 14，$f$ 非负。若 $T$ 投射，则为零。若 $V$ 投射也为零，因为 $t_s^B(Be_a)=\delta_{a,p(s)}$。由 (38)，$K_G K_F$ 的 $(i,j)$ 元即为第一项对两对变量 $V_i,V'_i$ 与 $U_j,W_j$ 同时作差。伴随给出 $\Hom_B(FV,FT)\simeq\Hom_A(V,GFT)$，故对第二项同样作差得到 $K_{GF}$。删去这些零行、零列，双重差分正好是 (42)。两端的差分矩阵满列秩，反向累加便恢复 $\mathcal E_F$。\qedm
+\ft{逐项非负的是累计值。单个位置的误差既可能为正也可能为负。测试族的第一变量为 $V_i$，第 42 页则用 $U_i$，两种测试不能直接混用。}
+
+\partp{45}{一个秩障碍}{两端的非投射列数怎样限制误差}
+由 (40) 存在唯一整矩阵 $X_F,Y_F$，使
+\[
+       K_F D_A^L=D_B^L X_F,\qquad
+       (D_B^R)^{\mathsf T}K_F=Y_F(D_A^R)^{\mathsf T}.
+\]
+整数性用上页的整基。二者都是 $b_B\times b_A$ 矩阵。令 $Z_R=(D_R^R)^{\mathsf T}D_R^L$，则 $Z_B X_F=Y_F Z_A$。
+
+\hd{推论}
+由 (41)、(42) 及两边的差分矩阵满列秩，有
+\[
+       X_G X_F=1_{b_A}+\mathcal E_F Z_A,\qquad
+       Y_G Y_F=1_{b_A}+Z_A\mathcal E_F .                              \tag{43}
+\]
+因而
+\[
+ \boxed{\quad b_A-b_B\le\operatorname{rank}\mathcal E_F,\qquad
+          b_B-b_A\le\operatorname{rank}\mathcal E_G .\quad}            \tag{44}
+\]
+这两个不等式在任意域计算矩阵秩都成立。事实上，(43) 右边的秩至少为 $b_A-\operatorname{rank}\mathcal E_F$，左边的秩至多为 $b_B$。交换两端即得第二式。
+
+\hd{解释 $Y_F$}
+沿同一右标号将 (38) 的列向后累加，得 $l_s^B(FU_i^A)$。按定义，$(Y_F)_{si}$ 恰是这组数沿 $B$ 的同一右标号取相邻差
+\[
+           (Y_F)_{si}=l_s^B(FU_i^A)-l_{s^-}^B(FU_i^A) .               \tag{45}
+\]
+对投射项该差为零。故也可将 $FU_i^A$ 换成 $\overline F U_i^A$。沿每条链把 (45) 从开头加到第 $s$ 步得到非负整数 $l_s^B(\overline F U_i^A)$，因为无投射项时第一步的值为零。
+\ft{(44) 限制的是 $d_A-n$ 与 $d_B-m$ 的差。即使 $n=m$，两端代数维数也未必相等。故一般不能以消去所有 $\mathcal E$ 为目标。}
+
+\partp{46}{从复合到计数}{把两种测试联系起来}
+继续假定 $B$ 的组成列经过 $\soc B$。在 $A$ 的非投射列模上取行标号 $i$。定义
+\[
+\begin{aligned}
+  H_{ij}&=q_B(FU_i^A,FU_j^A),&
+  C_{is}&=q_A(U_i^A,GU_s^B),\\
+  T_{ir}&=t_r^A(U_i^A),&
+  L&=T D_A^L .
+\end{aligned}
+\]
+$H,C$ 只取非投射列模的列标号，$T$ 保留全部 $r$。由定理 14，$H,C$ 均逐项非负。
+
+\hd{定理 18}
+有
+\[
+                \boxed{\quad H+C Y_F=L\mathcal E_F .\quad}            \tag{46}
+\]
+若 $b_A\ge b_B$，$K_G K_F=K_{GF}$，且存在实向量 $x>0$ 使 $Y_Fx\ge0$，则 $n=m$。
+
+\hd{证明}
+对 $B$-模 $W$ 按 $q_A$ 的定义写
+\[
+ \dim\Hom_B(FU_i^A,W)=\sum_r T_{ir}\,l_r^A(GW)-q_A(U_i^A,GW).
+\]
+在 $W=U_s^B,W_s^B$ 两处作差，得到 $t_s^B(FU_i^A)$。把它乘以 $l_s^B(FU_j^A)$ 再求和。含 $q_A$ 的项按右标号合并，恰为 $-(CY_F)_{ij}$，因为 $U_s^B$ 为投射模时 $q_A$ 项为零。含 $T$ 的项为 $T K_G$ 乘列向量 $(l_s^B(FU_j^A))_s$ 的第 $i$ 项。再减去 $\dim\Hom_B(FU_i^A,FU_j^A)$。因 $GFU_j^A$ 是 $U_j^A$ 加投射项，$q_A(U_i^A,GFU_j^A)=0$。于是只剩 $T(K_G K_F-K_{GF})$ 沿 $j$ 的右标号向后累加，和 $-(C Y_F)_{ij}$。由 (42) 即得 (46)。
+
+假设中间的乘法等式成立，则 $\mathcal E_F=0$，故 $Hx=-CY_Fx\le0$。又 $H\ge0$，$x>0$，必有 $H=0$。此时第 42 页 $E_F=0$，定理 16 给出结论。\qedm
+\ft{这里 $E_F$ 是第 42 页的非对角项总和，$\mathcal E_F$ 是第 45 页的另一张矩阵。条件 $Y_Fx\ge0$ 只需在正权重加总之后成立，未要求 (45) 的每一项都非负。}
+
+
+\partp{47}{改用另一侧的强拟遗传性}{标准滤过本身能够自动实现}
+仍令 $R$ 基本自入射，$V=R\oplus Z$ 为基本生成元，$\Sigma=\End_R(V)^{\op}$。称一个拟遗传结构为右强，是指对立代数上的对偶结构左强。左模记号下，这也就是说左余标准模的内射维数至多一。
+
+\hd{两条对偶公式}
+对 $R$-模 $X,L$ 有自然同构
+\[
+        D_k\PP_R(X,L)\simeq \PP_R(L,\nu_R X),\qquad
+        D_k\TS_V(L)\simeq\TS_{D_k V}(D_k\nu_R^{-1}L).                \tag{47}
+\]
+后式在右边使用 $R^{\op}$。为证第一式，取投射模 $P,Q$，满射 $P\to X$ 与单射 $X\to Q$，记复合为 $u:P\to Q$。则 $\PP_R(X,L)$ 识别为
+$\Hom_R(Q,L)\to\Hom_R(P,L)$ 的像。因为投射模内射，任何从 $X$ 出发的投射因子化都能沿 $X\to Q$ 延拓。取对偶后就是 $\Hom_R(L,\nu_R P)\to\Hom_R(L,\nu_R Q)$ 的像，即 $\PP_R(L,\nu_R X)$。对 $X\to X'$，在投射满射之间提升，在内射包含之间延拓，所得像上的映射只由 $X\to X'$ 决定，故同构自然。再用 $\nu_R^{-1}$ 与 $D_k$ 变换两个变量，得到第二式。
+
+\hd{定理 19}
+对任意指定的有限族 $R$-模，有一个包含它们的不可分解项的基本生成元 $V$，使 $\Sigma$ 右强拟遗传，且\textbf{每个} $R$-模 $L$ 的 $\TS_V(L)$ 都有标准滤过。
+
+\hd{证明}
+在 $R^{\op}$ 上对指定模的对偶用定理 8，得到左强拟遗传结构，生成元写成 $D_k V$。由 (16)，对任何左强拟遗传结构，投射因子化总能沿 $\alpha X\subset X$ 延拓，故每个 $\TS_{D_k V}(D_k\nu_R^{-1}L)$ 都有余标准滤过。对偶并用 (47) 即得结论。\qedm
+\ft{第 23 页要求左强。若允许任意右强结构，只要求标准滤过就没有对单模像施加额外限制。下一页改查特征倾斜直和项。}
+
+\partp{48}{对偶的有向图}{右强情形也能给出充要条件}
+设 $N_i$ 为 $B$ 上的非投射不可分解模，满足 $\uHom_B(N_i,N_h)=k\delta_{ih}$。在 $B^{\op}$ 上置
+\[
+       L_i=D_k\nu_B^{-1}N_i,\qquad Z_i=\Omega_{B^{\op}} L_i,\qquad
+       D'_{ih}=\dim_k\PP_{B^{\op}}(Z_i,L_h).
+\]
+\hd{定理 20}
+以下三条等价。
+\begin{enumerate}
+ \item 存在 $B$ 的基本生成元 $V$ 及 $\End_B(V)^{\op}$ 的右强拟遗传结构，使所有 $\TS_V(N_i)$ 都是特征倾斜模的直和项。
+ \item 存在 $B^{\op}$ 上的双边理想组成列，使所有 $Z_i$ 都是其列模。
+ \item $D'$ 在整数上幂零。
+\end{enumerate}
+若 $N_i=\overline F S_i$，这些条件都蕴涵 $n=m$。证明顺序为 $(1)\Rightarrow(2)$、$(2)\Rightarrow(1)$、$(2)\Leftrightarrow(3)$。
+
+\hd{$\underline{(1)\Rightarrow(2)}$}
+由 (47) 对偶，$\TS_{D_k V}(L_i)$ 是左强结构的特征倾斜直和项，故有标准滤过，投射维数至多一。取 $P_i\to L_i$ 的投射覆盖。由第 2 页的论证，
+\[
+   0\to H_{D_k V}(Z_i)\to H_{D_k V}(P_i)\to\TS_{D_k V}(L_i)\to0
+\]
+正合，故首项投射。在正则模上求值即知 $Z_i\in\add D_k V$。由定理 7 的 $(1)\Rightarrow(3)$ 即得所需理想组成列。
+
+\hd{$\underline{(2)\Rightarrow(1)}$}
+取该组成列的全部非零列模为 $D_k V$。定理 1 给出左强结构的特征倾斜模 $\Theta_{D_k V}$，它包含全部 $\TS_{D_k V}(L_i)$。用 (47) 对偶得到 (1)。
+
+\hd{$\underline{(2)\Leftrightarrow(3)}$}
+$Z_i$ 仍稳定正交，且 $\Omega^{-1}Z_i\simeq L_i$，正是定理 7 的理想链与幂零性的双向结论。若原族来自单模像，则 $Z_i$ 仍是 sms，故第 7 页的包含与单底计数给出 $n=m$。\qedm
+\ft{例如第 8 页的 $N_1=J$，左强的指定检验失败。右强则因 $\Omega_{B^{\op}}D_k J\simeq D_k S$ 而成功。此例的 $B$ 对称，$\nu_B$ 可省略。}
+
+\partp{49}{允许任意拟遗传结构}{不依赖强拟遗传性的必要条件}
+现在只假定 $\Sigma=\End_R(V)^{\op}$ 拟遗传。取一个线性细化的次序，按从小到大写 $V=\bigoplus_{a=1}^b V_a$。记 $H_a=H_V(V_a)$。置
+\[
+        I_a=\sum_{c\ge a}\sum_{g:V_c\to R}\im g,\quad I_{b+1}=0 .
+\]
+这些都是双边理想。对任意左 $\Sigma$-模 $E$，记 $E_{\ge a}$ 为所有 $H_c\to E$（$c\ge a$）的像之和。
+
+\hd{标准滤过的相容性}
+若 $U\in\add V$ 无投射项，且 $\TS_V(\Omega^{-1}U)$ 有标准滤过，则在 $U\subset E_R(U)$ 内对每个 $a$ 都有
+\[
+       U\cap I_a E_R(U)
+                    =\sum_{c\ge a}\sum_{g:V_c\to U}\im g .            \tag{48}
+\]
+事实上，取标准滤过模的短正合列时，取上述迹 $E_{\ge a}$ 保持正合。先将滤过中高标号的标准因子放在子模端，这可由标准模间的一次 Ext 消失逐项交换得到。高标号部分由相应投射模生成，商没有相应单因子，所以高标号部分就是迹。满射对迹为满由投射性得到。三项的各标准重数可加，故迹的维数也可加，从而核处正合。在 (2) 上应用此点，再在 $R$ 求值即得 (48)。
+
+\hd{定理 21}
+设 $N\ne0$ 且 $\TS_V(N)$ 是标号 $a$ 的特征倾斜直和项。则 $I_{a+1}N=0$，且存在非零子模 $X\subseteq N$ 和非零商模 $Y=N/N[I_a]$，其中 $N[I_a]=\{n:I_a n=0\}$，使
+\[
+        X=I_a N,\qquad
+        \rho_N(I_a)=\Hom_k(Y,X)\subseteq \End_k(N).                  \tag{49}
+\]
+这里 $\rho_N$ 是 $R$ 的作用，线性箭 $Y\to X$ 先接商 $N\to Y$、再接包含 $X\to N$。特别地，某个 $R$ 的元素在 $N$ 上的作用秩为一。
+\ft{这条条件只用拟遗传结构的特征倾斜模所满足的单位三角性。没有要求 $N$ 对应的合痕或余合痕属于 $\add V$。}
+
+\partp{50}{秩一元的来源}{特征倾斜模的一列给出一个矩形线性空间}
+\hd{证明定理 21}
+由特征倾斜模的组成重数，在 $c>a$ 和 $c=a$ 处分别有
+\[
+      \PP_R(V_c,N)=0\quad(c>a),\qquad \PP_R(V_a,N)=k\varphi
+                 \quad(\varphi\ne0).
+\]
+对每个 $g:V_c\to R$ 和每个 $y\in N$，映射 $v\mapsto g(v)y$ 经投射模分解。故 $I_{a+1}N=0$。当 $c=a$ 时，有唯一线性泛函 $\lambda_g:N\to k$ 使
+\[
+                  g(v)y=\lambda_g(y)\varphi(v).
+\]
+而且 $g\mapsto\lambda_g$ 线性。它的像 $L$ 非零，因为全部投射因子化都由这种复合张成。于是 $I_aN=\im\varphi=X$，$N[I_a]=\bigcap_{\lambda\in L}\ker\lambda$。有限维对偶性给 $L=D_k Y$。允许 $v$ 与 $g$ 独立变化，就得到 $X\otimes_k D_kY$ 的全部纯张量。取线性包即得 (49)。\qedm
+
+\hd{同时检查多个标号}
+若 $\TS_V(N_1),\ldots,\TS_V(N_h)$ 两两不同构，且同时为特征倾斜直和项，按它们的标号从小到大排列。对每个 $i$ 都存在 $b_i\in R$，使
+\[
+       \operatorname{rank}_k(\rho_{N_i}(b_i))=1,\qquad
+                             b_i N_j=0\quad(j<i).
+\]
+只需在相应的 $I_a$ 内取秩一作用元。特别地，按这个次序有严格下降的理想链
+\[
+ R\supsetneq\operatorname{Ann}_R N_1
+  \supsetneq\operatorname{Ann}_R(N_1\oplus N_2)\supsetneq\cdots
+  \supsetneq\operatorname{Ann}_R\left(\bigoplus_{i=1}^hN_i\right).
+\]
+
+\hd{如何排除一种证明策略}
+若某个 $N_i$ 上不存在秩一作用元，则任意扩大 $V$、改变次序、允许并非左强或右强的拟遗传结构，都无法将该 $\TS_V(N_i)$ 变成特征倾斜直和项。这个结论只针对指定的模及指定的构造 $\TS_V$。
+\ft{(49) 说的是线性空间相等。没有把 $X\otimes_k D_kY$ 当成带单位的矩阵代数，也没有要求 $X$ 或 $Y$ 是单模。}
+
+\partp{51}{合痕自等价的无限族}{任意拟遗传结构也会失败}
+令 $R=k[x,y]/(x^2,y^2)$，$S=R/(x,y)$。对 $u\ge0$，定义左 $R$-模 $E_u$，基为
+\[
+          a_0,\ldots,a_u,\quad b_1,\ldots,b_u .
+\]
+令 $x,y$ 杀掉全部 $b_j$，并规定
+\[
+ x a_j=\begin{cases}b_{j+1}&j<u,\\0&j=u,\end{cases}
+ \qquad y a_j=\begin{cases}0&j=0,\\b_j&j\ge1.\end{cases}
+\]
+显然 $E_0=S$。
+
+\hd{辨认合痕}
+取投射覆盖 $R^{u+1}\to E_u$，将第 $j$ 个基向量 $e_j$ 送到 $a_j$，下标从零开始。置
+\[
+ c_0=y e_0,\qquad c_j=y e_j-x e_{j-1}\ (1\le j\le u),\qquad
+ c_{u+1}=-x e_u .
+\]
+$(-1)^j c_j$（$0\le j\le u+1$）和 $(-1)^j xy e_j$（$0\le j\le u$）都在核中，线性无关，共 $2u+3$ 个，恰为核的维数。以这两组元素分别作为下一步的 $a_j,b_{j+1}$，直接左右计算 $x,y$ 的作用就得 $E_{u+1}$。故 $E_u\simeq\Omega^u S$。
+
+\hd{作用的秩}
+若 $u\ge1$，常数项非零的元素作用可逆。常数项为零的元素按 $\lambda x+\mu y$ 作用。当 $(\lambda,\mu)\ne(0,0)$ 时，从 $a_j$ 到 $b_j$ 的矩阵有一个 $u$ 阶子式等于 $\lambda^u$，另一个等于 $\mu^u$，故秩为 $u$。其余情形秩为零。
+
+于是当 $u\ge2$ 时，第 50 页的秩一必要条件失败。对偶模 $D_k E_u\simeq\Omega^{-u}S$ 的作用矩阵只是转置，结论相同。亦即对全部 $|u|\ge2$，Morita 型稳定自等价 $\Omega^u$ 的单模像都无法通过定理 21 的检验。
+\ft{第 8 页只排除了传递整个指定倾斜模的做法。这里即使只保留一个指定直和项，并允许另选任意生成元和任意拟遗传结构，也会失败。这些自等价本身当然满足计数等式。}
+
+
+\partp{52}{只查支集}{从标准分层回到理想链}
+沿用第 2--3 页的 $R,V,\Sigma,\Th_V$ 和 $\MM_V$。把矩阵中的每个正整数换成 $1$，记为 $\operatorname{supp}\MM_V$。
+
+\hd{定理 22}
+下列条件等价。
+\begin{enumerate}
+\item $\Th_V$ 是某个标准分层结构的特征倾斜模。
+\item 分别重排行、列后，$\operatorname{supp}\MM_V$ 是上单位三角阵。
+\item 有严格下降的双边理想链 $R=I_0\supset\cdots\supset I_d=0$，每一步只改变一个右标号 $j_r$ 的列，且 $V\simeq\bigoplus_r I_r e_{j_r}$。
+\end{enumerate}
+与定理 1 相比，(3) 中去掉了 $I_r\rad R\subseteq I_{r+1}$。证明顺序为 $(1)\Leftrightarrow(2)$、$(3)\Rightarrow(2)$、$(2)\Rightarrow(3)$。
+
+\hd{$\underline{(1)\Leftrightarrow(2)}$}
+这里的标准分层及特征倾斜模按 \href{https://arxiv.org/pdf/2610.39805\#page=2}{Mayu Tsukamoto，定理 1.2} 的约定使用，文献中的三角条件正是 (2)。将模的左右约定相应转换即可。
+
+\hd{$\underline{(3)\Rightarrow(2)}$}
+按第 3 页定义 $U_r,W_r,D_r$，它们仍给出全部行和列。第 4 页的右乘证明只用双边性就给出 $s>r$ 时的零，恒等元保证对角非零。更精确地，对角元是
+\[
+   \MM_V[U_r,D_r]=\dim_k\im\!\left(
+          e_{j_r}Re_{j_r}\longrightarrow
+                  \End_k(U_r/W_r)^{\op}\right),                       \tag{50}
+\]
+因为全部投射因子化来自该角的右乘，$U_r,W_r$ 都受该角保持。
+
+\hd{$\underline{(2)\Rightarrow(3)}$ 的准备}
+沿用第 4 页两个归纳条件。当前列若为 $P_j$，则只有 $C_j$ 对它取非零值。删去该对并令 $C_j=0$ 的处理完全相同。现在考虑列 $D=E/W$，其中 $W$ 为尚未删除且不属于当前各非零 $C_j$ 的行，$E=E_R(W)$。
+\ft{整个推导仍使用指定的倾斜模 $\Th_V$。若只知道 $\Sigma$ 有某个标准分层结构，不能替换掉这项指定。}
+
+\partp{53}{删列时不再要求重数为一}{利用尚未删除的核本身}
+写 $E=\bigoplus_jP_j^{a_j}$，令 $q:E\to D$ 为商。按第 5 页的对角嵌入论证，只要 $a_j>0$，从 $C_j$ 嵌入第一个 $P_j$ 坐标再接 $q$ 就非零。故只可能有一个这样的 $j$，当前行为 $C_j$。暂记 $E=P_j^a$。
+
+\hd{关键一步}
+$W$ 本身仍是一行，且它不同于 $C_j$。所以 $\PP_R(W,D)=0$。对任一坐标投影 $g_l:W\to P_j$ 及任一坐标嵌入 $u_t:P_j\to E$，都有
+\[
+             q u_t g_l=0\qquad(1\le l,t\le a).
+\]
+置 $W_*=\sum_l\im g_l\subseteq P_j$。上式给 $W_*^a\subseteq W$。反向包含由 $W_*$ 的定义得到。因 $W$ 非零不可分解，$a=1$。故 $W\subsetneq C_j$，其他未删行到 $P_j$ 的箭都落入 $W$，仍可删去当前行列并令 $C_j$ 变为 $W$。归纳到底，各步的 $I_r=\bigoplus_j C_j$ 给出 (3)。\qedm
+
+\hd{进一步的结论}
+若 $\Th_V$ 标准分层意义下为特征倾斜模，则存在一个含 $V$ 为直和项的基本生成元 $V'$，使 $\Th_{V'}$ 成为拟遗传意义下的特征倾斜模。只要把理想链细化为双边组成列即可。若 $\Sigma$ 本身整体维数有限，甚至不必扩大。事实上倾斜模的各项在投射模的 Grothendieck 群里给出整基，而有限整体维数时投射模类也给出模范畴的整基。因此 $\det\MM_V=\pm1$，所有非零对角元均为一。
+
+\hd{区别在哪里}
+取 $R=k[x]/(x^4)$，理想链为 $R\supset(x)\supset(x^3)\supset0$。按 (50)，对角元依次为 $1,2,1$。故 $\Th_V$ 可作标准分层结构的特征倾斜模，却无法作拟遗传结构的特征倾斜模。补入 $(x^2)$ 后就可以。
+\ft{在第 7 页的计数中，能反推出包含链已经足够。对第 1 页的完整提升，因整体维数有限，两种三角性等价。对单独选取的行列则有差别。}
+
+
+
+\partp{54}{只指定若干倾斜直和项}{哪些列能够同时排成三角}
+设 $N_1,\ldots,N_q$ 为两两不同构的非投射不可分解 $R$-模，不预设稳定正交。固定正整数 $d_1,\ldots,d_q$。对行作全序，指定的各列只要求有\textbf{不同的末个非零行}，且第 $i$ 列在该行的数值至多为 $d_i$。按末个非零行从小到大排列这些列，即得到一个上三角子矩阵。允许行数大于指定列数。
+
+\hd{定理 23}
+下列三条等价。
+\begin{enumerate}
+\item 存在 $V$ 使各 $\Omega N_i\in\add V$，且 $\MM_V$ 的 $N_i$ 各列满足上述要求。
+\item 可以重排给定族及相应上界，使每个 $i$ 都存在 $z_i\in R$ 满足
+\[
+       z_iN_j=0\ (j<i),\qquad
+                  1\le\operatorname{rank}_k(z_i|_{N_i})\le d_i .     \tag{51}
+\]
+\item 对任意非空下标集 $D$，总有 $i\in D$ 和 $z\in R$ 在 $D\setminus\{i\}$ 的所有模上作用为零，且在 $N_i$ 上的作用秩介于 $1$ 和 $d_i$ 之间。
+\end{enumerate}
+在 (1) 中还可要求 $\Sigma$ 左强拟遗传，行序正是该拟遗传序，且再加入所有投射列 $P_j$，它们的末个非零行数值皆为一，且排在已给各列的末个非零行之后。还可让 $V$ 包含任意预先指定的有限多个模的直和项。
+
+\hd{$\underline{(1)\Rightarrow(2)}$}
+按末个非零行排序。令 $X$ 为第 $i$ 列的末个非零行。对任意 $g:X\to R$ 和 $x\in X$，$g(x)$ 在 $N_j$（$j<i$）上作用为零，因为 $\PP_R(X,N_j)=0$。在 $N_i$ 上，$g(x)$ 的像属于
+\[
+          \{\varphi(x):\varphi\in\PP_R(X,N_i)\},
+\]
+所以秩至多 $d_i$。存在 $g,x$ 使秩非零，否则经投射分解的箭全为零。
+\ft{特别取 $d_i=1$ 即为单位三角的局部要求。取 $d_i=\dim N_i$ 则只检验支集。}
+
+\partp{55}{从作用秩构造拟遗传序}{把指定的末行放进同一条组成列}
+\hd{$\underline{(2)\Rightarrow(1)}$}
+置 $K_i=\operatorname{Ann}_R(\bigoplus_{j\le i}N_j)$，$K_0=R$。由 (51)，$z_i\in K_{i-1}\setminus K_i$。在 $K_{i-1}/K_i$ 中用根基从左右乘 $z_i$，选取总次数最大的非零乘积，再在左右乘合适的本原幂等元。得 $z'_i$ 满足
+\[
+   z'_i=e_a z'_i e_b,\quad z'_i\notin K_i,\quad
+   (\rad R)z'_i+z'_i(\rad R)\subseteq K_i .
+\]
+其作用秩仍在 $1$ 与 $d_i$ 之间。于是 $K_i+kz'_i$ 为双边理想。取一条经过全部 $K_i+kz'_i\supset K_i$ 的双边理想组成列，并让它在 $K_q$ 以下经过 $\soc R$。后者可行，因为非投射不可分解模都被 $\soc R$ 杀掉。
+
+用定理 8 的次序，并在初始集合中放入所有 $\Omega N_i$ 的不可分解项及预先指定的模。设 $s$ 是 $I_s=K_i+kz'_i,\ I_{s+1}=K_i$ 的位置，$U_s=I_se_b$。在 $U_s$ 后的每个 $X$ 都有 $r(X)>s$，所以从它到 $R$ 的箭的像全落在 $K_i$ 中，第 $i$ 列取零。另一方面
+\[
+ \PP_R(U_s,N_i)=\{[u\mapsto uy]:y\in N_i\},\qquad
+                 \dim_k\PP_R(U_s,N_i)=\operatorname{rank}(z'_i|_{N_i}).
+\]
+首式因箭可沿 $U_s\subset Re_b$ 延拓，次式因 $K_i$ 的作用为零。故 $U_s$ 就是所需末行。最后 $\soc R$ 内的每一步都是不同的单底，向相应投射内射模有唯一的非零包含，给出投射列所需的末行。
+
+\hd{$\underline{(2)\Leftrightarrow(3)}$}
+$(2)\Rightarrow(3)$ 取 $D$ 在给定次序中的最后一项。$(3)\Rightarrow(2)$ 每次将任一满足要求的项放到剩余位置的最后一位，继续处理其余项即可。\qedm
+\ft{这个检验无需遍历全序。若在某一步没有可选的项，则剩余集合直接否定 (3)。反之，成功排完即给出 (2) 的见证。}
+
+\partp{56}{局部三角与整体特征倾斜}{检验能做什么，不能做什么}
+\hd{只看支集}
+对 $d_i=\dim N_i$，定理 23 等价于能将这些模排序，使共同零化子每加入一项就严格变小。对于 $d_i=1$，则要求每一步还可找到一个秩一作用元。两种检验中，$(1)\Rightarrow(2)$ 均不要求 $V$ 有任何特殊构造，只要求对应列确实非零。因此第 51 页得到的局部必要条件已经充分描述了这组列的单位三角性。
+
+\hd{为什么这没有补上整个倾斜模}
+第 56 页构造的 $\Sigma$ 有自己的特征倾斜模。该构造给定的列属于 $\Th_V$，但未证明它们是这个特征倾斜模的列。即使在同一个左强拟遗传序上，这两个要求也可能不同。
+
+以第 8 页的 $R$ 为例，取 $N=(x,y)$。乘 $x$ 在 $N$ 上秩一，故定理 23 保证在某个左强拟遗传结构中，这一列和全部投射列同时满足单位三角要求。另一方面 $\Omega N$ 有二维底，第 22--24 页表明只要 $\Omega N\in\add V$，$\TS_V(N)$ 在任何左强拟遗传结构中都没有标准滤过。取 $N=\Omega^2 S$，它连局部的单位三角条件都不满足，但单列的支集条件始终满足。
+
+\hd{对比三个检验}
+\begin{enumerate}
+ \item 要求整个 $\Th_V$ 为特征倾斜模，由定理 1 精确刻画。只要求标准分层时用定理 22。
+ \item 要求稳定正交的一族 $\Omega N_i$ 对应的 $\TS_V(N_i)$ 在某个左强结构中全有标准滤过，由定理 7 精确刻画。
+ \item 要求指定各列的支集或重数呈三角形状，由定理 23 精确刻画。
+\end{enumerate}
+这里第二条的“某个”允许改变生成元。第二条能推出单模像族的计数等式。第三条独立给出了判断方法，尚未从它推出同样的计数结论。
+\ft{若放弃左强和右强，只假定某个拟遗传结构包含这些特征倾斜直和项，还要用到该结构的其他约束。不能对未给出的其余列套用完整倾斜模的判据。}
+
+
+
+\partp{57}{到非投射顶点构成的角}{让标准模先经过稳定范畴}
+以下改变第 1 页的选取。先在 $A$ 上取一条经过根基和底的双边理想组成列，在定理 8、12 的初始集合内另加有限多个指定模，得到 $V=A\oplus Z$。至少要求包含
+\[
+       U_a^*=\rad P_a,\quad V_a^*=P_a/\soc P_a,\quad S_a=\topm P_a
+\]
+以及 $B$ 端相应三组模在 $G$ 下的无投射项代表。星号指顶点 $a$ 的两个模，与理想链的步数区分。设 $V'=B\oplus Z'$ 为 $\bas(B\oplus F V)$。令
+\[
+ \Lambda=\End_A(V)^{\op},\quad\Gamma=\End_B(V')^{\op},\qquad
+ C_A=\End_A(Z)^{\op},\quad C_B=\End_B(Z')^{\op}.
+\]
+用同一组标号 $X$ 表示 $Z$ 的不可分解项和它在另一端的代表 $X'=\overline F X$。写 $H^0(X)=\Hom_A(Z,X)$，另一端用 $H^{0\prime}$。两角有共同的商
+\[
+             E=\uEnd_A(Z)^{\op}\simeq\uEnd_B(Z')^{\op}.
+\]
+给定 $E$-模在两角上看作模时，用加撇区分。$L_X$ 表示角的单模，它也通过 $E$ 作用。对非投射 $X$ 仍用 (16)、(26) 的 $\alpha X,b_X$，简记 $p(X)=p(r(X))$。
+
+\hd{定理 24}
+$C_A$ 左强拟遗传，标准模 $D_X$ 为 $\Delta_X$ 限制到 $\add Z$，并且都通过 $E$ 作用。在同一标号顺序下，它们也是 $E$ 的标准模，即投射模模去高标号的迹。这里未假定 $E$ 拟遗传。记
+\[
+        W_{XY}=\dim_k D_X(Y),\qquad A_{XY}=[\alpha X:Y]_{\oplus}.
+\]
+则 $W$ 为下单位三角阵，$A_{\bullet\bullet}$ 为严格上三角阵，而且
+\[
+                W_{X,V_a^*}=b_X\,\delta_{a,p(X)} .                     \tag{52}
+\]
+\ft{为减轻符号，$A_{XY}$ 只在有两个下标时表示直和项重数，$A$ 单独出现仍是底代数。此处没有要求 $C_B$ 也左强拟遗传。}
+
+\partp{58}{公共商的标准模}{为什么本端的顶点可以读出另一端的重数}
+\hd{证明定理 24}
+非投射 $X$ 的 $\alpha X\subseteq X$ 不含投射项，因为这样的项会分裂。限制 (16) 给出
+\[
+    0\to H^0(\alpha X)\to H^0(X)\to D_X\to0 .                         \tag{53}
+\]
+核投射、各项标号严格较高，商的组成因子不高于 $X$，在 $X$ 处一维。因此仍是左强拟遗传结构。记 $a=p(X)$，取 $\pi_X:X\to X/\alpha X=S_a^{b_X}$。由 (53) 逐点得
+\[
+        D_X(Y)=\im\!\left[\Hom_A(Y,X)\longrightarrow
+                                       \Hom_A(Y,S_a^{b_X})\right].
+\]
+$Y$ 无投射项，故右边可将两处 Hom 同时换为稳定 Hom。这证明经投射分解的箭对 $D_X$ 的作用为零。把投射模模去高标号的迹，再模去经投射分解的箭，和先模去这些箭再取相同的商，得到相同的 $D_X$。二者同为把两类像的和除去。
+
+对 $Y=V_c^*$，因 $X,S_a$ 都被 $\soc A$ 杀掉，此处原来的 Hom 映射就是 $e_cX\to e_cS_a^{b_X}$，是满射。这证明 (52)。\qedm
+
+\hd{两个特殊位置}
+在 $E$ 的模范畴有
+\[
+          D_{V_a^*}=L_{V_a^*},\qquad
+          D_{S_a}=\uHom_A(Z,S_a).
+\]
+事实上 $V_a^*$ 有单顶，故 $\pi_{V_a^*}$ 是顶商。无投射项的不可分解 $Y$ 若映到 $V_a^*$ 且在顶上非零，此映射为满射，并在 $A/\soc A$ 上分裂。故 $Y\simeq V_a^*$。第二式由 $\alpha S_a=0$ 得到。
+
+\hd{支集的反向判断}
+$D_X$ 单必有 $X=V_a^*$，因为它的顶在 $X$ 处而 (52) 表明它还在 $V_a^*$ 处非零。若 $D_X$ 是 $E$-投射，则 $\uHom_A(Z,X)\to D_X$ 是同构。若 $\alpha X\ne0$，从其中一个不可分解项到 $X$ 的包含在稳定范畴中非零，因为它不杀底。这个包含却在上述满射的核中，矛盾。故 $\alpha X=0$，由 (26) 即 $X$ 单。
+\ft{所以 $E$ 的这组标准模里，恰有 $n$ 个为普通单模，恰有 $n$ 个为投射模。这两部分允许有交。}
+
+\partp{59}{一个独立的二阶计算}{将同一组标准模放到另一端}
+记 $N_a=\overline F S_a$，$P'_b$ 为 $B$ 上顶为 $S'_b$ 的投射覆盖。置 $U_b^{*\prime}=\rad P'_b,\ V_b^{*\prime}=P'_b/\soc P'_b$。以下说 $a,b$ 匹配，指 $N_a\simeq S'_b$。设匹配数为 $c$。令
+\[
+ d_{Xb}=\dim_k D'_X(V_b^{*\prime}),\qquad
+ (\alpha X)'=\bigoplus_Y(Y')^{A_{XY}},\qquad a=p(X).
+\]
+$V_b^{*\prime}$ 的下标使用 $B$ 自身的顶点，故不表示 $V_b^*$ 的稳定像。
+
+\hd{定理 25}
+若 $a$ 未匹配，则 $D'_X$ 作为 $C_B$-模的极小投射分解为
+\[
+\begin{split}
+0\to H^{0\prime}(\Omega_B N_a)^{b_X}
+ &\longrightarrow H^{0\prime}((\alpha X)')\ \oplus\
+                    \bigoplus_b H^{0\prime}(U_b^{*\prime})^{d_{Xb}}\\
+ &\longrightarrow H^{0\prime}(X')\longrightarrow D'_X\to0 .
+\end{split}                                                             \tag{54}
+\]
+若 $a$ 已匹配，极小投射分解恰是 (53) 中的不可分解投射标号逐个移到另一端，即 (54) 去掉最左的非零项和中间的整个直和号后项。
+
+\hd{先在 $\Lambda$ 上作分解}
+在 $V$ 上把 $D_X$ 延为在全部 $P_j$ 处取值零的函子。仍记此模为 $D_X$。用 $H=H_V$。有极小投射分解
+\[
+ 0\to H(U_a^*)^{b_X}\to H(\alpha X)\oplus H(P_a)^{b_X}
+                         \to H(X)\to D_X\to0.                        \tag{55}
+\]
+将 $P_a^{b_X}\to S_a^{b_X}$ 沿 $\pi_X$ 提升到 $X$，与 $\alpha X\subset X$ 并列。这是满射，核同构于 $(U_a^*)^{b_X}$。施 $H$ 后，在非投射点余核是 (53) 的余核，因为任何经投射模到 $X$ 的箭后接 $\pi_X$ 均为零。在投射点余核为零。
+\ft{此处 $\Omega_B N_a$ 的标号就是 $U_a^*$ 在稳定等价下的标号。用 $F$ 对投射覆盖列作用再去掉投射项即可。}
+
+\partp{60}{极小投射分解}{先在含投射内射顶点的代数上计算}
+\hd{(55) 的极小性}
+中间到 $H(X)$ 的箭是根基箭。若首箭在某个 $H(U_a^*)\to H(\alpha X)$ 分量上有分裂单射，则在模范畴中，$(U_a^*)^{b_X}$ 的该直和项映入 $\alpha X$ 后有左逆 $h:\alpha X\to U_a^*$。将 $h$ 沿 $\alpha X\subset X$ 延拓为到 $P_a$ 的箭 $g:X\to P_a$。复合相应的提升 $P_a\to X$ 后，在 $U_a^*$ 上限制为正或负恒等。故 $P_a\to X\to P_a$ 单射，因为 $U_a^*$ 包含单底。于是 $P_a$ 是 $X$ 的直和项，矛盾。因此首箭也是根基箭。
+
+\hd{转到 $\Gamma$}
+第 6 页的 $\widehat F$ 保持投射，把 $D_X$ 送为通过公共商作用的 $D'_X$，仍在投射内射点取零。将 (55) 送过去再极小化。非投射标号之间的分量仍为根基箭，因为其稳定像是根基箭。消去投射内射项不改变这个结论，消去时产生的修正箭经投射内射项分解。
+
+记 $H'=H_{V'}$，$K'_b$ 为 $H'(P'_b)$ 的单顶。有内射分解
+\[
+ 0\to K'_b\longrightarrow D_k\Hom_B(P'_b,V')
+                 \longrightarrow D_k\Hom_B(V_b^{*\prime},V')\to0.     \tag{56}
+\]
+这是把从 $P'_b$ 出发的全部根基箭都杀掉单底的事实对偶化。具体说，$P'_b$ 到不可分解项的非同构若在底上非零，就是分裂单射，不可能。对偶前的商因此是右单模。由 (56) 有
+\[
+  \dim\Ext^1_\Gamma(D'_X,K'_b)=d_{Xb},\qquad
+        \Ext^2_\Gamma(D'_X,K'_b)=0 .
+\]
+同时 $\Hom_\Gamma(D'_X,K'_b)=0$，故极小投射分解中 $H'(P'_b)$ 只在中间出现，重数恰是 $d_{Xb}$。
+\ft{上述极小化可按不可分解投射项之间的同构逐对消去。投射内射项与非投射标号项不同构，这也说明非投射部分的重数不变。}
+
+\partp{61}{限制后哪些项消失}{匹配与否的两种情况}
+\hd{未匹配时}
+在上页所得极小分解中，只对 $\add Z'$ 求值。对其中任一不可分解项 $Y'$，$Y'\to P'_b$ 必落入根基，否则是分裂满射。因此
+\[
+           H^{0\prime}(P'_b)=H^{0\prime}(U_b^{*\prime}) .
+\]
+于是得到 (54)。从这些新项到 $H^{0\prime}(X')$ 的箭仍为根基箭，因为在底代数上经 $P'_b$ 分解。首箭到这些新项的分量也不会成为同构，因为 $\Omega_B N_a\simeq U_b^{*\prime}$ 将推出 $N_a\simeq S'_b$。其他分量原来已经是根基箭。故 (54) 极小。
+
+\hd{已匹配时}
+若 $N_a\simeq S'_b$，借稳定等价把第 59 页的像公式写成
+\[
+ D'_X(Y')=\im\!\left[\Hom_B(Y',X')\xrightarrow{\,h\circ -\,}
+                                    \Hom_B(Y',(S'_b)^{b_X})\right],
+\]
+其中 $h:X'\to (S'_b)^{b_X}$ 是 $\pi_X$ 稳定像的代表。这里到单模的稳定 Hom 就是普通 Hom。$h$ 的各分量线性无关，因为原来 $\pi_X$ 的分量在稳定范畴中线性无关。因此 $h$ 是满射。
+
+在 $FX=X'\oplus Q,\ F(S_a^{b_X})=(S'_b)^{b_X}\oplus Q'$ 中先消去靶投射项 $Q'$ 及其在源中分裂的同构项。剩余投射项到 $(S'_b)^{b_X}$ 的分量可沿 $h$ 提升而消去。这里可按消去后的无投射项识别稳定像，允许在 $X'$ 上作同构变换。故 $\ker h$ 的无投射项部分是 $(\alpha X)'$。$\ker h\subset X'$ 不含投射项，所以就是 $(\alpha X)'$。应用像公式，得到所称的极小分解。\qedm
+
+\hd{关于 $d_{Xb}$}
+若 $b$ 已匹配，则取其对应的 $a_0$。因 $V_b^{*\prime}=\Omega_B^{-1}\soc P'_b$，且等价与 Nakayama 函子、合痕交换，$V_b^{*\prime}$ 正是 $V_{a_0}^*$ 的稳定像。故 (52) 给出 $d_{Xb}=b_X\delta_{a_0,p(X)}$。
+\ft{匹配行的分解也说明未匹配的列 $b$ 在这些行的 $d_{Xb}$ 全为零，因 $V_b^{*\prime}$ 的单顶是 $S'_b$。}
+
+
+
+\partp{62}{从标准模的分解读出两个数}{在一张表上分开计数差的两边}
+令 $B_j(X,Y)=\dim_k\Ext^j_{C_B}(D'_X,L'_Y)$。仍以 $Y$ 同时标记对应的两端不可分解项。置
+\[
+           T_2=B_2,\qquad T_1=B_1-A_{\bullet\bullet}.
+\]
+这两张表的行都来自\textbf{源端一组固定的标准模}。$A_{XY}$ 由 (53) 得到，等于 $\dim_k\Ext^1_{C_A}(D_X,L_Y)$。
+
+\hd{定理 26}
+$T_2,T_1$ 都逐项非负，且没有共同的非零列。在任意域上计算整数矩阵的秩均有
+\[
+  \begin{aligned}
+       \operatorname{rank}T_2&=\#\{\text{$T_2$ 的非零列}\}=n-c,\\
+       \operatorname{rank}T_1&=\#\{\text{$T_1$ 的非零列}\}=m-c.
+  \end{aligned}                                                       \tag{57}
+\]
+从而 $n-m=\operatorname{rank}T_2-\operatorname{rank}T_1$。对 $T=T_2-T_1$，非零列分别全为非负或全为非正，计数差也等于两种非零列数之差。
+
+\hd{证明}
+由定理 25，$T_2$ 仅在未匹配标号 $\Omega_B N_a$ 处有非零列，列向量正是 $(b_X\delta_{a,p(X)})_X$。$T_1$ 仅在未匹配的 $U_b^{*\prime}$ 处有非零列，列向量正是 $(d_{Xb})_X$。两组标号不相交。由 (52) 及 $d_{Xb}$ 的定义，这些列合在一起是 $W$ 中对应于
+\[
+    \{V_a^*:a\text{ 未匹配}\}\quad\text{和}\quad
+    \{\overline G V_b^{*\prime}:b\text{ 未匹配}\}
+\]
+的各列。两组仍不相交，因为在稳定范畴中 $V_a^*=\Omega^{-1}\nu_A^{-1}S_a$，且 $\overline F$ 与两个函子交换。由 $W$ 下单位三角，全部这些列在任意域上线性无关。\qedm
+\ft{(57) 体现了为什么只要求第二次扩张全部消失过强。这会使每个单模像都成为普通单模。原计数问题只要求新增的两组列等多。}
+
+\partp{63}{有限阶数值检验}{一般的目标端无需拟遗传}
+令 $\mathcal B$ 为未匹配的 $B$ 顶点集。对每个未匹配的 $a$，取 $T_1$ 的 $p(X)=a$ 各行，并只保留标号 $U_b^{*\prime}$（$b\in\mathcal B$）的列，记此矩阵为 $D_a$。令 $r_a=\operatorname{rank}_{\mathbb Q}D_a$。可直接由 $E$ 的标准模在若干顶点的维数算出 $D_a$。
+
+\hd{推论}
+有
+\[
+          1\le r_a\le\#\operatorname{supp}\topm N_a,\qquad
+                  m-n\le\sum_{a\text{ 未匹配}}(r_a-1).                \tag{58}
+\]
+特别地，若两端分别取这样的左强拟遗传生成元，每一方向的各个 $D_a$ 均至多秩一，就有 $n=m$。两次选取不要求相同。
+
+\hd{证明}
+第 59 页的像公式给
+\[
+    d_{Xb}\le b_X\dim_k\uHom_B(V_b^{*\prime},N_a)
+                 =b_X[\topm N_a:S'_b]\qquad(p(X)=a).
+\]
+末式由 $N_a$ 无投射项得到。实际上普通 Hom 由 $e'_b N_a$ 参数化，经投射分解的箭对应 $e'_b(\rad B)N_a$，因为 $V_b^{*\prime}$ 到任何投射模的箭由 $P'_b$ 到该投射模的根基箭给出。$X=S_a$ 时取等号。未匹配 $N_a$ 的单商都在 $\mathcal B$ 上，否则违反稳定正交。故 $D_a$ 有非零行，非零列的个数就是右边所给的支集大小。由 (57)，$m-c\le\sum_a r_a$，得 (58)。分别应用于两个方向即得计数等式。\qedm
+
+\hd{何时这个条件太强}
+若 $V$ 也包含全部 $\overline G V_b^{*\prime}$，(57) 中 $T_1$ 的全部非零列彼此独立，但限制到某个 $p(X)=a$ 后不必仍独立。(58) 只使用限制后的秩。若单模像有单顶，则该方向自动满足 $r_a=1$，此时 $m\le n$ 也可从所有简单顶的覆盖直接看出。
+\ft{秩一检验允许同一顶内有多种简单成分。反方向若直接已知 $n\le m$，只需在所述方向检查一次。}
+
+\partp{64}{更精确的正合列}{高标号的标准模向低标号映射}
+设 $X\ge Y$，$a=p(X)$。置 $d_{Xb}$ 如第 60 页。有正合列
+\[
+\begin{aligned}
+0&\longrightarrow \Ext^1_{C_B}(D'_X,D'_Y)\\
+ &\longrightarrow\bigoplus_b D'_Y(U_b^{*\prime})^{d_{Xb}}
+    \xrightarrow{\ \Phi_{XY}\ }D_Y(U_a^*)^{b_X}\\
+ &\longrightarrow\Ext^2_{C_B}(D'_X,D'_Y)\longrightarrow0 .
+\end{aligned}                                                        \tag{59}
+\]
+此处 $b$ 遍历 $B$ 的全部顶点。若 $a$ 已匹配，两端 Ext 均为零。
+
+\hd{证明}
+先用第 61 页 $\Gamma$ 的极小分解，限制到 $\add Z'$。即使限制后不再极小也仍是投射分解。对 $D'_Y$ 取 Hom。$D_Y(\alpha X)=0$，因为所有 $\alpha X$ 的不可分解项标号都严格大于 $X$，而 $D_Y$ 没有此类组成因子。其余中间项到 $H^{0\prime}(X')$ 的映射来自 $U_b^{*\prime}\to P'_b\to X'$，在 $D'_Y$ 上作用为零，因为它经稳定商作用。故 Hom 复形中第一次微分为零，第二次微分即为 $\Phi_{XY}$。当 $a$ 已匹配时直接用第 62 页的极小分解计算。
+
+\hd{只剩源代数的箭}
+再用第 59 页的像公式，有
+\[
+   \dim\Ext^2_{C_B}(D'_X,D'_Y)
+   \le b_X\dim D_Y(U_a^*)
+   \le b_Xb_Y\dim\Ext^1_A(S_a,S_{p(Y)}) .                            \tag{60}
+\]
+因此若从 $a$ 到 $p(Y)$ 的一次扩张消失，(59) 的中间第一项就等于一次扩张空间。若 $A$ 无环箭，即各 $\Ext^1_A(S_a,S_a)=0$，则每个 $D'_X$ 的二次自扩张都消失。其一次自扩张维数是 $\sum_b d_{Xb}\dim D'_X(U_b^{*\prime})$，并不由此强行归零。
+\ft{(59) 比较的是目标角上的普通 Ext。公共稳定商保持了两端作用在这些模上的 Hom，但未必保持角上的一次 Ext。}
+
+
+
+\partp{65}{把标准模沿单顶作变换}{在不含投射内射点的部分找到例外对象}
+继续第 58 页设置。对每个非投射、非单的 $X$，记 $a=p(X)$。第 59 页的像公式给出
+\[
+          0\to D_X\to D_{S_a}^{b_X}\to R_X\to0 .                    \tag{61}
+\]
+与 (29) 相比，这里统一使用 $S_a$ 的标号。由 (52)，$R_X(V_j^*)=0$ 对所有 $j$ 成立。作为 $\Lambda$-模，将 $R_X$ 在全部投射内射点上的取值置零。此时也有
+\[
+      0\to\Delta_X\longrightarrow H_V(S_a)^{b_X}\to R_X\to0,        \tag{62}
+\]
+因为在非投射点两条列一致，在投射点首箭为同构。故 $R_X$ 的投射分解为
+\[
+       0\to H_V(\alpha X)\to H_V(X)\to H_V(S_a)^{b_X}
+                                     \to R_X\to0.                    \tag{63}
+\]
+全部投射项的标号都不对应底代数上的投射模。
+
+\hd{定理 27}
+在 $C_A$ 上，若 $\Ext_A^1(S_a,S_a)=0$，所有 $p(X)=a$ 的 $R_X$ 按原次序构成例外序列。在 $\Lambda$ 及经 $\widehat F$ 得到的 $\Gamma$ 上也如此。这里例外序列指各项的自同态环为 $k$、正次自扩张全消失，且从较后项到较前项的所有非负次 Ext 为零。
+
+\hd{证明的准备}
+对 (16) 取到 $H_V(S_a)$ 的 Hom。因 $H_V(S_a)=\Delta_{S_a}$，得
+\[
+\begin{aligned}
+   \Hom_\Lambda(\Delta_X,\Delta_{S_a})
+                         &\simeq\Hom_A(S_a^{b_X},S_a),\\
+   \Ext^1_\Lambda(\Delta_X,\Delta_{S_a})
+                         &\hookrightarrow\Ext^1_A(S_a^{b_X},S_a)=0 .
+\end{aligned}
+\]
+前一式的全部基向量正是 (62) 首箭的各分量。对 $C_A$ 也得到相同公式，因为 (16) 涉及的各项都来自 $Z$。
+\ft{例外性本身只要求这个单模没有自扩张。不同 $a$ 的序列之间仍可能存在扩张。}
+
+\partp{66}{验证例外性}{同一个标号上的右变异}
+先在 $\Lambda$ 上证明。令 $T=\Delta_{S_a}$，$E_X=\Delta_X$。非单项 $X$ 排在 $S_a$ 前面，因为 $X$ 不可能嵌入底的直和，而 $S_a$ 是组成列经过底以后的列模。利用标准模的次序，$\Ext^{\ge0}_\Lambda(T,E_X)=0$。这是由于 $T$ 投射且 $E_X(S_a)=0$。又由第 66 页的计算和 $\pd E_X\le1$，对 (62) 取到 $T$ 的 Hom 给出
+\[
+                           \Ext^{\ge0}_\Lambda(R_X,T)=0 .
+\]
+理由是 $\Hom_\Lambda(T^{b_X},T)\to\Hom_\Lambda(E_X,T)$ 为同构。对于 $a=p(X)=p(Y)$，分别对 $Y$ 的 (62) 用 $\Hom_\Lambda(R_X,-)$，再对 $X$ 的 (62) 用 $\Hom_\Lambda(-,E_Y)$。两条长正合列合并得
+\[
+             \Ext^j_\Lambda(R_X,R_Y)
+                        \simeq \Ext^j_\Lambda(E_X,E_Y)
+                              \qquad(j\ge0).                          \tag{64}
+\]
+$E_X$ 构成的子序列为例外序列，因为其标准模分解 (16) 的首项只含更高标号，且 $\Delta_X(X)=k$。这就证明了 $\Lambda$ 上的断言。用 (63) 算 Ext 时三项均只对非投射标号求值，因此在 $C_A$ 上结论相同。
+
+\hd{移到 $\Gamma$}
+凡在投射标号取值为零的两个 $\Lambda$-模 $D,L$，有
+\[
+        \Ext^j_\Gamma(\widehat F D,\widehat F L)
+                          \simeq\Ext^j_\Lambda(D,L)\qquad(j\ge0).
+\]
+事实上，$\widehat F$ 把投射分解送到投射分解，且 $\widehat F\dashv\widehat G$，后者在可表函子上由第 6 页公式和 Yoneda 引理得到，再用投射展示延拓。另一方面 $\widehat G\widehat F L\simeq L$，因为 $GF$ 中投射双模给出的项在 $L$ 下取零。取 $D=R_X,L=R_Y$ 即得结论。\qedm
+\ft{(62) 的余核实现了例外对的右变异，至多相差统一的平移约定。证明只用到了两次长正合列。注意 $\Gamma$ 与 $C_B$ 是不同的代数。}
+
+\partp{67}{例外性如何在限制时丢失}{一个可以完全计算的式子}
+对任意 $p(X)=p(Y)=a$，假定 $\Ext^1_A(S_a,S_a)=0$ 且 $X\ge Y$。把 $R_X$ 在公共商另一侧对应的模记为 $R'_X$。则
+\[
+ \boxed{\begin{aligned}
+     \dim_k\Ext^1_{C_B}(R'_X,R'_Y)
+          &=\sum_b\dim_k R'_X(V_b^{*\prime})\,\dim_k R'_Y(U_b^{*\prime}),\\
+     \Ext^{j}_{C_B}(R'_X,R'_Y)&=0\quad(j\ge2).
+ \end{aligned}}                                                       \tag{65}
+\]
+右端第一类因子正是 $b_X[\topm N_a:S'_b]-d_{Xb}$。因此 $R'_X$ 在目标角上仍例外恰当每个 $b$ 的两个取值中至少一个为零。
+
+\hd{证明}
+由 (63)、$\widehat F$ 的正合性及第 67 页的比较，$R'_X$ 在 $\Gamma$ 上有长度至多二的投射分解，到 $R'_Y$ 的正次 Ext 全为零。在极小分解中，(56) 表明投射内射标号只可能在第一次出现，重数为 $\dim R'_X(V_b^{*\prime})$。限制到 $\add Z'$ 后仍为投射分解，且只将这些项换成 $H^{0\prime}(U_b^{*\prime})$。
+
+取到 $R'_Y$ 的 Hom。原 Hom 复形自然嵌入新的 Hom 复形，商复形只在次数一非零，为
+\[
+          \bigoplus_b R'_Y(U_b^{*\prime})^{\dim_k R'_X(V_b^{*\prime})}.
+\]
+这是因为新增坐标的前一个微分分量通过 $P'_b$，在 $R'_Y$ 上取零，而原有坐标的微分不变。取上同调即得 (65)。第一个因子的描述由 (61) 和第 64 页的计算得到。
+
+\hd{两个有限检验}
+若 $b_X[\topm N_a:S'_b]=d_{Xb}$ 对所有这类 $X,b$ 成立，则 $D_a$ 的所有行均为其 $S_a$ 行的倍数，满足 (58) 的秩一条件。仅用 (65) 检查自扩张时，还可能是第二个因子消失。下一页给出不要求无环箭的整体秩公式。
+\ft{第 64 页的秩一要求允许一部分行全为零。本页逐一要求第一因子消失更强。}
+
+\partp{68}{从两组合痕看到的交集}{例外对象计算的整体版本}
+在所有非投射、非单标号上取 $X,Y$，不要求次序关系，也允许环箭。记 $\chi_C(M,N)=\sum_{j\ge0}(-1)^j\dim\Ext_C^j(M,N)$，这里只用投射维数至多二的首变量。由 (63) 及上页同一 Hom 复形比较，得到
+\[
+ \Xi_{XY}:=\chi_{C_A}(R_X,R_Y)-\chi_{C_B}(R'_X,R'_Y)
+       =\sum_b\dim R'_X(V_b^{*\prime})\,\dim R'_Y(U_b^{*\prime}).       \tag{66}
+\]
+确实源端 (63) 没有投射内射项，所以在 $\Lambda$ 和 $C_A$ 上 Euler 值相同。再用第 67 页的 $\Gamma$ 比较，商复形在次数一的维数就是 (66) 右端。这个论证无需例外性。
+
+\hd{定理 28}
+矩阵 $\Xi$ 在任意域上的秩等于下列顶点数
+\[
+ \#\{b:\ S'_b\notin\{N_i\}_i,\qquad
+                   \Omega_B^2\nu_B S'_b\notin\{N_i\}_i\}.             \tag{67}
+\]
+属于号按无投射项代表的同构类理解。
+
+\hd{证明}
+由 (61)，$R_X$ 的组成向量为 $b_X[D_{S_{p(X)}}]-[D_X]$，它们对任意域都线性无关，因为全部 $D_X$ 的组成向量为整基。又在各 $V_a^*$ 处为零，且恰有 $|Z|_{\oplus}-n$ 行，其中 $|Z|_{\oplus}$ 表示基本模 $Z$ 的不可分解项数。所以删去 $V_a^*$ 的列后恰为可逆矩阵。
+
+(66) 是两张取值表的乘积，任一表的非零列均线性无关，因为这些列都是上述可逆矩阵的不同列。去掉任何一侧为零的列后，乘积的秩就是剩余列数。第一张表的第 $b$ 列为零等价于 $V_b^{*\prime}$ 是某个 $V_a^*$ 的稳定像，即 $S'_b\simeq N_a$。第二张表的相应条件是
+$U_b^{*\prime}\simeq\Omega_B^{-1}\nu_B^{-1}N_a$，即 $\Omega_B^2\nu_B S'_b\simeq N_a$。这就证明了 (67)。\qedm
+\ft{这一步只说明同时被两种匹配漏掉多少顶点。即使右边为零，仍要处理两种匹配之间可能的重叠。}
+
+
+
+\partp{69}{归约的范围}{为什么可以只要求一端拟遗传}
+本页不假定起初的 $A,B$ 自入射。用 $s(A)$ 表示非投射单模同构类数。若 $F,G$ 由两个单侧均投射的双模给出，且其双向张量复合分别为正则双模与投射双模之直和，则存在同为 Morita 型稳定等价的一对 $\Lambda,\Gamma$，满足
+\[
+ \begin{gathered}
+     \Lambda\ \text{左强拟遗传},\qquad
+     \gld\Lambda=\gld\Gamma<\infty,\qquad
+     \min(\domd\Lambda,\domd\Gamma)\ge2,\\
+             s(\Lambda)-s(\Gamma)=s(A)-s(B).
+ \end{gathered}
+\]
+
+\hd{构造}
+在 $A\oplus D_k A\oplus G(B\oplus D_k B)$ 上用
+\href{https://arxiv.org/pdf/0912.5001\#page=3}{Ringel 的强拟遗传构造}，必要时对偶并换到对立代数，使所取基本模 $X$ 包含其全部不可分解项且 $\Lambda=\End_A(X)^{\op}$ 左强拟遗传。置 $Y=\bas(FX)$，$\Gamma=\End_B(Y)^{\op}$。因为 $FG$ 含恒等函子，$Y$ 也为生成余生成元。用 \href{https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/blms.13090}{Morita--Tachikawa 对应} 得主维数下界。
+
+\href{https://www.wemath.cn/~ccxi/Papers/Articles/mstable-iii-jlms.pdf\#page=1}{Liu--Xi III，定理 1.1} 给出提升的 Morita 型稳定等价，换取对立代数和基本代表均不影响结论。双向张量函子正合、保投射，且复合含恒等项，故保持投射维数。由此得整体维数等式。
+
+\hd{核对计数}
+$X,Y$ 非投射不可分解项数相同，记为 $t$。对 $X$ 的每个不可分解项 $U$，$\Hom_A(X,U)$ 是单模恰当 $U$ 是投射单模。若 $U$ 非投射，取其投射覆盖。若 $U$ 投射非单，取根基的投射覆盖再接包含。两者都给出从 $\add X$ 到 $U$ 的非零根基箭。反向，到投射单模的非零箭总分裂满。因此 $s(\Lambda)=s(A)+t$，同理 $s(\Gamma)=s(B)+t$。\qedm
+\ft{这里用的是已有的构造定理。需要区别只要求一端拟遗传与要求两端都拟遗传，后者不能从此归约直接推出。可参见 \href{https://www.wemath.cn/~ccxi/Papers/Articles/mstable1.pdf\#page=21}{Liu--Xi I，例 1 后的说明}。}
+
+\partp{70}{阅读索引}{哪些假设已经够用}
+第 70 页针对一般 Morita 型稳定等价给出归约。第 1--69 页在自入射底代数上使用指定的生成元，从而可以写出标准模和倾斜模。对 Morita 型问题归约到自入射部分的已有结果，见 \href{https://arxiv.org/pdf/1412.7301\#page=18}{Hu--Xi，推论 4.4 之前的讨论}。
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.17\linewidth}p{.77\linewidth}@{}}
+\toprule
+页码 & 可独立查阅的结论\\
+\midrule
+2--9 & 指定倾斜模的单位三角性与双边理想链等价。第 9 页只查小矩阵的自环及双向非零对。\\[4pt]
+10--21 & 余标准重数、提升后投射项的代价、两层 sms 的计数。第 21 页允许先删去已经匹配的单模。\\[4pt]
+22--30 & 左强情形下指定项的虚标准重数、存在标准滤过的有向图判据、同一生成元上的多个次序和核的开轨道。\\[4pt]
+31--35 & 零化子对分次的限制。扩大生成元后每个标准模在正则模上的值只含一种单因子。\\[4pt]
+36--47 & 两个 Hom 上下界、计数误差、两端双边理想组成列之间的非负矩阵和复合误差。\\[4pt]
+48--57 & 右强结构、任意拟遗传结构中的秩一必要条件、只查支集的标准分层版本，以及只指定若干列的充要条件。\\[4pt]
+58--65 & 在保留非投射标号的角上比较标准模的极小分解。两种秩的等式见第 63 页，充分条件见第 64 页。\\[4pt]
+66--69 & 以单模标出的标准模作右变异，求出例外性丢失的扩张空间及同时漏掉的顶点数。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{尚缺的一步}
+一般情形仍需证明 (57) 中两个秩相等，或者给出另一个总能成立的计数机制。不能假设指定的倾斜模总会传成特征倾斜模，也不能把第 58 页的公共商当成已经拟遗传。
+\ft{本文中的“稳定 AR”始终指稳定等价下非投射单模数问题。没有使用一般 sms 均能实现为等价下单模像的假设。}
+
+
+\end{document}

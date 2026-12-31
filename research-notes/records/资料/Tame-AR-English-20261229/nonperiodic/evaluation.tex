@@ -1,0 +1,276 @@
+\section{Evaluation at the mouth of a tube}\label{np:mouth-section}
+	We first give the calculation for a fixed tube.
+	This calculation will also be used when every module is periodic.
+	For this purpose take a nonempty compatible family of tubes complete in its directions and closed under suspension and its inverse, with the notation of Definition~\ref{t:visible}.
+	We assume $\mathcal W\ne0$ for all statements involving the description of the restrictions by lattices.
+	In particular, the statements concerning visible objects in the next two propositions do not require the existence of nonperiodic objects.
+
+	For a set $D$ of directions and visible objects $X,Y$, put
+	\[
+		\begin{aligned}
+			K_D(X,Y)&=\{f\in H(X,Y):\chi_j(f)=0\text{ for all }j\in D\},\\
+			d_D(X,Y)&=\dim_k H(X,Y)/K_D(X,Y),\\
+			\epsilon_D(X,Y)&=d_D(X,Y)-d_D(Y,\tau X).
+		\end{aligned}
+	\]
+	For a singleton we write $d_i,\epsilon_i$, and for the set of all directions we write $d,\epsilon$.
+	Thus $d_D$ is the dimension over $k$ of the simultaneous image of the morphism space.
+	In general we must take the intersection of the kernels before computing this dimension.
+	For a tube $C$ in the family write $\partial C$ for the set of its mouth objects, $r_C$ for its rank, $v_U(X)=h(U,X)$ and
+	\[
+		t_C(X,Y)=\rk\left(H(X,Y)\longrightarrow
+		\bigoplus_{U\in\partial C}\Hom_k(H(U,X),H(U,Y))\right).
+	\]
+	We use $[E]$ for $1$ or $0$ according as the condition $E$ holds or fails.
+
+	\begin{proposition}\label{np:evaluation}
+		For a visible object $X$ take the triangle
+		\begin{equation}\label{np:mouth-triangle}
+			L_X=\bigoplus_{U\in\partial C}U^{v_U(X)}
+			\xrightarrow{\alpha_X}X\xrightarrow{q_X}T_C X
+			\xrightarrow{\delta_X}\Sigma L_X,
+		\end{equation}
+		where the components of $\alpha_X$ at each $U$ form a basis of $H(U,X)$.
+		Then $T_C$ induces a bijection of the isomorphism classes of visible objects, preserving direct sums and commuting with $\tau$.
+		The morphism $q_X$ is invertible on every general fiber and induces an isomorphism $M_X\to M_{T_C X}$.
+		For every mouth object $W$ in the family we have
+		\[
+			v_W(T_C X)=
+			\begin{cases}
+				v_{\tau W}(X)&\text{if }W\in\partial C,\\
+				v_W(X)&\text{otherwise}.
+			\end{cases}
+		\]
+		Suppose that the direction $i$ of $C$ belongs to $D$.
+		Then
+		\begin{equation}\label{np:mouth-differences}
+			\begin{aligned}
+				d_D(T_C X,Y)&=d_D(X,Y)-t_C(X,Y),\\
+				d_D(X,T_CY)&=d_D(X,Y)+\sum_{U\in\partial C} v_{\tau^{-1}U}(X)v_U(Y)-t_C(Y,\tau X),\\
+				\epsilon_D(T_C X,Y)&=\epsilon_D(X,Y)-\sum_{U\in\partial C}v_U(X)v_U(Y),\\
+				\epsilon_D(X,T_C Y)&=\epsilon_D(X,Y)+\sum_{U\in\partial C}v_{\tau^{-1}U}(X)v_U(Y).
+			\end{aligned}
+		\end{equation}
+		For arbitrary $D$ we have $d_D(T_C X,T_C Y)=d_D(X,Y)$.
+	\end{proposition}
+
+	\begin{proof}
+		By~\eqref{t:homlayers},
+		\[
+			h(W,U)=[W\cong U]+[\Ser W\cong U]
+		\]
+		for mouth objects $W,U$ in the family.
+		The two contributions are the identity and the almost vanishing morphism, even when they occur in the same space.
+		The latter is killed on composing with any morphism from $U$ to $X$.
+		Consequently $H(W,\alpha_X)$ has rank $[W\in\partial C]v_W(X)$, and the kernel of $H(W,\Sigma\alpha_X)$ is precisely the part given by almost vanishing morphisms, of dimension $[W\in\partial C]v_{\tau W}(X)$.
+		This proves the mouth formula.
+		Both $L_X$ and $\Sigma L_X$ vanish on the general fibers and on restriction to $\mathcal W$, which proves the two assertions about $q_X$.
+
+		In each chosen tube the sum of the mouth values of $T_C X$ is its general rank in that direction.
+		The correction terms in~\eqref{t:homlayers} therefore exclude all summands in the chosen tubes.
+		A summand in $\mathcal W$ would have zero composite with $\delta_X$ and hence split off $X$.
+		Thus $T_C X$ is visible.
+
+		For $U\in\partial C$ take $W=\tau^{-1}U$.
+		The map $H(W,\delta_X)$ is an isomorphism onto the almost vanishing part just computed.
+		Since $\Sigma U=\Ser W$, Serre duality shows that the components of $\delta_X$ going to $\Sigma U$ form a basis of $H(T_C X,\Sigma U)$.
+		Hence the triangle can be recovered from the coevaluation at the objects $\Sigma U$.
+		Conversely the dual calculation, starting with this coevaluation, recovers the evaluation.
+		This proves bijectivity.
+		The construction respects direct sums and $\tau$, since a change of bases gives an isomorphic triangle and $\tau$ permutes the mouth objects of $C$.
+
+		For a morphism $f$ between visible objects, Lemma~\ref{t:rank} gives the following formula on the entire layer of quasi-length $l$ in $C$.
+		\[
+			r_f(N_l(C))=l\chi_i(f)-
+			\sum_{j\ge1}\min(l,j)[\Omega\cone(f):C_j]_\oplus ,
+		\]
+		where the last multiplicity counts all summands in layer $j$.
+		Thus $\chi_i(f)=0$ implies $H(U,f)=0$ for every $U$ in $C$.
+		The converse follows by division by $l$.
+		Precomposition by $q_X$ takes $H(T_C X,Y)$ onto the kernel of the simultaneous evaluation at $\partial C$.
+		This kernel contains $K_D(X,Y)$ if $i\in D$.
+		Moreover $q_X$ is generically invertible, so precomposition induces an injection on the general images.
+		This gives the first equality in~\eqref{np:mouth-differences}.
+
+		Postcomposition by $q_Y$ is also injective on the general images.
+		For $f\in K_D(X,T_C Y)$ the composite $\delta_Y f$ vanishes.
+		Indeed, each component going to $\Sigma U=\Ser\tau^{-1}U$ pairs to zero with every morphism $\tau^{-1}U\to X$, since $H(\tau^{-1}U,f)=0$.
+		Thus the dimension of the cokernel on the general images is the rank of
+		\[
+			H(X,T_C Y)\longrightarrow H(X,\Sigma L_Y).
+		\]
+		The target has dimension $\sum_U v_{\tau^{-1}U}(X)v_U(Y)$.
+		The next map, induced by $\Sigma\alpha_Y$, has rank $t_C(Y,\tau X)$ by Serre duality.
+		This gives the second equality.
+		Subtracting the appropriate equalities, using the simultaneous $\tau$-invariance of $d_D$, gives the two formulas for $\epsilon_D$.
+
+		Finally any morphism $f\colon X\to Y$ extends to a morphism of the evaluation triangles, since $f\alpha_X$ factors through $\alpha_Y$.
+		Conversely, given $g\colon T_C X\to T_C Y$, we have $\delta_Y gq_X=0$.
+		Indeed $H(\tau^{-1}U,q_X)=0$ for each $U\in\partial C$, so the same Serre pairing applies.
+		Hence $gq_X=q_Y f$ for some $f\colon X\to Y$.
+		The general isomorphisms induced by $q_X,q_Y$ now give equality of the dimensions of the simultaneous images for any $D$.
+	\end{proof}
+
+	In particular, for $i\in D$ one full turn around $C$ gives
+	\begin{equation}\label{np:turn}
+		\begin{aligned}
+			\epsilon_D(T_C^{r_C}X,Y)&=\epsilon_D(X,Y)-b_i(X)b_i(Y),\\
+			\epsilon_D(X,T_C^{r_C}Y)&=\epsilon_D(X,Y)+b_i(X)b_i(Y).
+		\end{aligned}
+	\end{equation}
+	Here we used $\sum_{U\in\partial C}v_U(X)=b_i(X)$.
+
+	Call a visible object $L$ a \emph{unit in direction $i$} if $b_i(L)=1$ and $b_j(L)=0$ for $j\ne i$.
+	It is indecomposable, since every nonzero visible object has positive rank in some direction.
+	At each tube in direction $i$ it has value one at precisely one mouth object.
+	The data of a unit consist of its restriction $M_L$ up to isomorphism and all its mouth values.
+
+	\begin{proposition}\label{np:units}
+		Suppose that direction $i$ has one completion point, and let $L,Z$ be units in that direction.
+		Then
+		\[
+			d(L,L)=1,\qquad d(L,\tau L)=0,\qquad
+			d(L,Z)=\max\{\epsilon(L,Z),0\}.
+		\]
+		If $L,Z$ have the same data, then $\epsilon(L,Z)=1$ if and only if $L\cong Z$.
+		For a fixed unit $L$, the map $Z\mapsto\epsilon(Z,L)$ gives a bijection from the isomorphism classes of units with the data of $L$ to $\Z$.
+		A full turn around any of the tubes in direction $i$ acts on these integers by subtracting one.
+		If $\nu^l$ preserves the data of $L$ for some $l>0$, then $\nu^l L\cong L$.
+		If $L$ is periodic and $\tau^2$ preserves its data, then $\tau^2 L\cong L$.
+	\end{proposition}
+	\begin{proof}
+		The radical of the local stable endomorphism ring acts by zero on the one-dimensional general fiber.
+		The residue field is $k$, so $d(L,L)=1$.
+		By~\eqref{t:localcodim} and~\eqref{t:Deltaeq}, two units with the same mouth values have
+		\[
+			Q(L,Z)=1+(\lambda(M_L),\lambda(M_Z)).
+		\]
+		Indeed each summand $b_i(L)b_i(Z)-v_C(L)^t v_C(Z)$ in~\eqref{t:localcodim} is zero, and the product of the ranks at the unique completion point is one.
+		Thus $Q(L,L)=2$ and $d(L,\tau L)=0$.
+		If $d(L,Z)$ and $d(Z,\tau L)$ were both positive, we could compose two morphisms having nonzero general values in direction $i$.
+		The intermediate space is one-dimensional, so the composite would have a nonzero general value, a contradiction.
+		This proves the maximum formula.
+
+		For units with the same data we have $Q(L,Z)=2$.
+		If $\epsilon(L,Z)=1$, then $\epsilon(Z,L)=1$ as well.
+		A composite of morphisms with nonzero general values in the two directions is a nonnilpotent endomorphism of $L$, hence invertible.
+		It follows that $L\cong Z$.
+		By~\eqref{np:turn}, a power of a full turn applied to $Z$ will give the value one, without changing its data.
+		All the powers applied to $L$ have distinct values.
+		This proves the assertion on isomorphism classes, including independence of the tube used for the full turn.
+
+		The action of $\nu^l$ on the given set of isomorphism classes commutes with a full turn, even when it interchanges two tubes, since their full turns agree on the set.
+		It therefore acts as a translation of $\Z$.
+		The unit $L$ is not fixed by $\tau$, as $d(L,\tau L)=0$.
+		Since $\nu$ preserves dimension and commutes with $\tau$, Lemma~\ref{f:tame} gives a finite $\nu$-orbit.
+		The translation must be zero.
+		If $L$ is periodic and $\tau^2$ preserves its data, the same argument applies to $\tau^2$.
+		Its action is a translation of finite order and hence fixes $L$.
+	\end{proof}
+
+\subsection{Evaluation at general homogeneous mouths}
+	We return to the assumptions of Theorem~\ref{np:comparison}, with $\mathcal U$ the family of all tubes satisfying \textup{(B)} and $\mathcal W\ne0$.
+	The evaluation at a general homogeneous mouth of direction $i$ gives a well-defined operation $\Theta_i$ on isomorphism classes in $\mathcal N$.
+	We give the details, since the choice of a general mouth need only be made for finitely many objects at a time.
+
+	\begin{lemma}\label{np:general-evaluation}
+		The operations $\Theta_i$ are bijective, preserve direct sums, commute with one another and with the evaluations at any fixed chosen tube, and satisfy
+		\[
+			\tau\Theta_i=\Theta_i\tau,\qquad
+			\Omega\Theta_i=\Theta_{\sigma^{-1}i}\Omega .
+		\]
+		For a $\sigma$-orbit $o$, put $\Theta_o=\prod_{i\in o}\Theta_i$ and extend this operation to all objects by letting it act as the identity on the periodic summands.
+		Then $\Theta_o$ commutes with $\Omega,\Sigma,\tau,\nu$ and
+		\[
+			h(\Theta_o X,\Theta_o Y)=h(X,Y)
+		\]
+		for all objects $X,Y$.
+		For fixed $X,Y$ and $l\ge0$ we have
+		\begin{equation}\label{np:linear-evaluation}
+			\begin{aligned}
+				h(\Theta_o^l X,Y)&=l\sum_{i\in o}b_i(X)b_i(\Omega Y)+O_{X,Y}(1),\\
+				h(X,\Theta_o^l Y)&=l\sum_{i\in o}b_i(X)b_i(Y)+O_{X,Y}(1).
+			\end{aligned}
+		\end{equation}
+	\end{lemma}
+	\begin{proof}
+		For a general mouth of state $y_i$ the dimension of a representative of the third term of~\eqref{np:mouth-triangle} is bounded in terms of $X$ and $y_i$.
+		That term has no periodic summand.
+		Lemma~\ref{f:tame} therefore gives only finitely many possibilities up to isomorphism.
+		Each possibility gives a constructible condition.
+		Indeed, we can choose representatives of bases of the stable Hom spaces by elimination on rank strata, add an injective embedding to the first map to take the ordinary cokernel, and test isomorphism after removing projective summands.
+		All these conditions are given by matrix equations and rank conditions.
+		Since the open set of presentations of state $y_i$ is irreducible, precisely one isomorphism class occurs on a dense open set.
+		This defines $\Theta_i X$.
+		The same argument for the coevaluation gives the inverse.
+		For example, we may choose the mouth in both the open set for evaluating $X$ and that for the inverse operation on the resulting general isomorphism class.
+		The assertion on direct sums follows by the same simultaneous choice.
+		Commutation with $\tau$ follows from Proposition~\ref{np:evaluation}.
+		By Lemma~\ref{np:periodic-state}, the isomorphism classes of the syzygies of general mouths of state $y_i$ are general of state $y_{\sigma^{-1}i}$.
+		Applying $\Omega$ to~\eqref{np:mouth-triangle} gives the formula involving $\sigma$.
+
+		For two evaluations choose the general mouths so as to avoid the tubes used for the other evaluation and their adjacent shifts.
+		This is also possible if one of the two tubes is prescribed.
+		The two sets of mouths are then orthogonal in both directions in degrees zero and one.
+		Consequently the first evaluation induces isomorphisms on Hom from all mouths used in the second.
+		By the octahedral axiom the composite of the two maps $q$ occurs in the triangle with first term an extension of the second evaluation source by the first.
+		The extension splits.
+		The maps from the two summands are the original first evaluation and a lift of the second, respectively.
+		They are full evaluations at the two sets of mouths, so changing the order has no effect on the isomorphism class.
+		The same argument applies to any prescribed finite number of operations.
+		In particular $\Theta_o^l$ can be computed by a single evaluation using $l$ general mouths in each direction of $o$.
+
+		The commutation relations now show that $\Theta_o$ commutes with the four stated operations.
+		For $X,Y\in\mathcal N$ use Propositions~\ref{t:epsilon} and~\ref{t:restrictions} to write
+		\begin{equation}\label{np:three-terms}
+			h(X,Y)=d(X,Y)+d(Y,\Ser X)+\phi(M_X,M_Y),
+			\qquad \phi(P,T)=\dim_k \Phi(P,T).
+		\end{equation}
+		The first two summands are unchanged under simultaneous evaluation by Proposition~\ref{np:evaluation} and commutation with $\Ser$.
+		The last summand is unchanged since both restriction functors are unchanged up to isomorphism.
+		If one of the two objects is periodic, the evaluation mouths can be chosen orthogonal to it and its adjacent shifts.
+		This proves the assertion for arbitrary $X,Y$.
+
+		Let $\Gamma$ consist of the $l$ mouths in each direction of $o$ used for a simultaneous evaluation.
+		Write $t_\Gamma(X,Y)$ for the rank of simultaneous evaluation of $H(X,Y)$ at these mouths.
+		For $X,Y\in\mathcal N$, applying $H(-,Y)$ to the triangle gives
+		\[
+			\begin{aligned}
+				h(\Theta_o^l X,Y)-h(X,Y)
+				&=l\sum_{i\in o}b_i(X)b_i(\Omega Y)\\
+				&\quad-t_\Gamma(X,Y)-t_\Gamma(X,\Omega Y).
+			\end{aligned}
+		\]
+		Indeed the two ranks subtracted are the ranks of the first and last maps in
+		\[
+			H(\Sigma X,Y)\to H(\Sigma L_X,Y)\to H(\Theta_o^l X,Y)
+			\to H(X,Y)\to H(L_X,Y).
+		\]
+		Similarly, applying $H(X,-)$ to the evaluation of $Y$ and using Serre duality for the two end maps gives
+		\[
+			\begin{aligned}
+				h(X,\Theta_o^l Y)-h(X,Y)
+				&=l\sum_{i\in o}b_i(X)b_i(Y)\\
+				&\quad-t_\Gamma(Y,\Ser X)-t_\Gamma(Y,\tau X).
+			\end{aligned}
+		\]
+		Each rank is bounded by the dimension of a fixed Hom space, independently of $l$.
+		Periodic summands contribute only bounded terms, since $b_i$ vanishes on them.
+		This proves~\eqref{np:linear-evaluation}.
+	\end{proof}
+
+	For later use, a general evaluation gives, if $b_i(X)=b_i(Y)=1$,
+	\begin{equation}\label{np:one-step}
+		\begin{aligned}
+			d_i(\Theta_i X,Y)&=\max\{d_i(X,Y)-1,0\},\\
+			d_i(X,\Theta_iY)&=d_i(X,Y)+1-[d_i(Y,\tau X)>0].
+		\end{aligned}
+	\end{equation}
+	In fact the rank of evaluation at one general mouth is one if $d_i(X,Y)>0$ and zero otherwise.
+	Proposition~\ref{np:evaluation} now gives both formulas.
+	For units in direction $i$, the general operation changes no mouth value and has the effect of a full turn on $\epsilon(-,Y)$.
+	Once $i$ has just one completion point, Proposition~\ref{np:units} therefore gives
+	\[
+		T_C^{r_C}X\cong\Theta_i X
+	\]
+	for every chosen tube $C$ of direction $i$.

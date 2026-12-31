@@ -1,0 +1,1053 @@
+% ARS §5 only; fragment. Source line numbering preserved.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Stable equivalence and the number of simple modules}\label{ars:5}
+
+\begin{dfn}
+For $M,N\in\mA$, let $\mathcal P_A(M,N)$ be the subgroup of maps
+factoring through a finitely generated projective. The stable category
+$\smod\,A$ has the objects of $\mA$ and morphism groups
+$\sHom_A(M,N)=\Hom_A(M,N)/\mathcal P_A(M,N)$.
+A stable equivalence is an additive equivalence of stable categories.
+Write $s(A)$ for the number of isomorphism classes of nonprojective
+simple right $A$-modules.
+\end{dfn}
+
+\begin{ars}{5}
+If $A$ and $B$ are stably equivalent Artin algebras, then $s(A)=s(B)$.
+\end{ars}
+
+The question \src[p.~409]{ARS95} remains open. A stable equivalence gives
+a bijection on the nonprojective indecomposables. The bijection need
+not preserve simplicity. Over $k[t]/(t^3)$ the syzygy functor is a
+stable autoequivalence \src[IV, Proposition~3.5]{ARS95} and sends the
+simple module to the indecomposable of length two.
+
+\defn{A $k$-algebra is split if $A/J$ is a product of full matrix
+algebras over $k$. A module is uniserial if it has a unique composition
+series. An algebra is biserial if the radical of each indecomposable
+projective on either side is a sum of at most two uniserial submodules
+whose intersection is zero or simple.}
+
+\parhead{Counting simple modules}
+In the stable category of a self-injective algebra we use the
+following terminology \src[Definition~2.3]{CXZ26}.
+\defn{A weakly simple-minded system in $\smod\,A$ is a set
+$\mathcal S$ of objects with division endomorphism rings, no nonzero
+maps between distinct members, and a nonzero map from each nonzero
+object to some member of $\mathcal S$. It is simple-minded if it
+generates $\smod\,A$ under extensions.}
+All maps here are stable maps.
+
+Let $F\colon\smod\,B\to\smod\,A$ be a stable equivalence.
+The images of the nonprojective simple $B$-modules form a finite
+weakly simple-minded system. Indeed, take a nonzero $B$-module $X$
+without projective summands and a simple quotient $X\surj S$.
+If the map factored through a projective, it would lift to a surjection
+onto the projective cover of $S$, a contradiction. For the stronger
+assertion about simple-minded systems see
+\src[preprint, Lemma~2.3(2) and Theorem~3.2]{KL12}.
+
+For $A$ split self-injective biserial, Chen, Xing and Zhang prove
+that every finite weakly simple-minded system is simple-minded and
+has $s(A)$ members \src[Theorems~5.5 and 6.5]{CXZ26}. Applied to the
+system above this gives $s(B)=s(A)$. The result includes Brauer graph
+algebras over an algebraically closed field without a domesticity
+assumption. For earlier results on the cardinality of a simple-minded
+system over such a field, see \src[preprint, Corollary~4.6]{CKL15}
+for representation-finite self-injective algebras, \src[Corollary~5.16]{Zha25}
+for $2$-domestic and \src[Corollaries~3.3 and 3.4]{Zha26}
+for $1$-domestic Brauer graph algebras.
+For a non-self-injective string algebra a finite weakly simple-minded
+system can fail to be simple-minded \src[Example~5.6]{CXZ26}.
+
+\defn{Put $\nu=D\Hom_A(-,A)$. Let $P$ be the sum of the indecomposable
+projectives $Q$, one of each isomorphism class, for which $\nu^iQ$ is
+projective for all $i\geq0$. The algebra $\End_A(P)$ is the Frobenius
+part of $A$. We call $A$ Frobenius-finite if this part is
+representation-finite, allowing $P=0$.} See
+\src[Definitions~2.5 and 5.1]{HX18}.
+
+\parhead{Reduction to self-injective algebras}
+The reduction of Mart{\'{\i}}nez-Villa \src{MV90}, in the form given by Xi
+and Zhang, yields a further case of \ARS{5}.
+
+\begin{cor}\label{bisred}
+Let $A$ and $B$ be $k$-algebras with a $k$-linear stable equivalence.
+If the Frobenius part of $A$ is split biserial, then $s(A)=s(B)$. In particular, this
+holds if $A$ is split biserial.
+\end{cor}
+\begin{proof}
+Corners of split biserial algebras are split biserial. Indeed, for a
+primitive summand $f$ of $e$ we have $\rad(fAe)=(fJ)e$. Also
+$eAe/eJe\simeq e(A/J)e$ is split. Each submodule $Y$ of $Xe$ over
+$eAe$ satisfies $Y=(YA)e$. Hence
+$X\mapsto Xe$ preserves uniseriality and intersections. It takes
+simples to simples or zero. Apply the same argument on the
+left. For algebraically closed fields see also
+\src[preprint, Theorem~3.2(i)]{Kul11}.
+
+Removing nodes preserves $s$ and replaces the Frobenius part by a
+corner \src[Lemma~3.12(1)--(3) and the proof of (4)]{XZ26}. By \src[Lemma~5.1(2)]{XZ26} the new
+Frobenius parts are self-injective and stably equivalent. Thus
+\src[Corollary~6.6]{CXZ26} gives equality for these parts, and the
+same lemma gives equality for $A$ and $B$. The last assertion follows
+since the Frobenius part is itself a corner.
+\end{proof}
+
+In \Tb{5} we take $k$-linear equivalences over a common field $k$
+unless stated otherwise.
+\defn{A stable equivalence of Morita type is induced by bimodules
+$\,_AM_B$ and $\,_BN_A$, finitely generated projective on both sides,
+with $M\otimes_B N\simeq A\oplus U$ and $N\otimes_A M\simeq B\oplus V$
+for projective bimodules $U,V$.}
+
+\Cases{5}{Classes for which $s(A)=s(B)$}{Class}{Additional hypotheses}{%
+\casehead{Additive stable equivalence}
+\Case{$A$ hereditary}{Artin algebras.}{\src{AR75c}, \src[\S1]{XZ26}}
+\RowSep
+\Case{$J^2=0$}{Artin algebras. Pass to a stably equivalent hereditary algebra.}{\src[X, Thm.~2.4]{ARS95}, \src{AR75c}}
+\RowSep
+\Case{$A$ representation-finite}{$k$ algebraically closed.}{\src{MV85}, \src[\S5.1]{XZ26}}
+\RowSep
+\Case{$A$ triangular}{$A=kQ/I$ with $Q$ acyclic. The equivalence matches the nonprojective simples.}{\src[preprint, Cor.~4.2]{KL12}}
+\RowSep
+\Case{$A$ Nakayama}{Artin algebras.}{\src[preprint, Thm.~3.2, Prop.~6.2]{KL12}}
+\RowSep
+\Case{$A$ quadratic monomial}{$k$ algebraically closed. The equivalence matches the nonprojective simples.\ppmark}{\src[Lem.~4.11]{CX26c}}
+\RowSep
+\Case{$A$ special biserial}{$k$ algebraically closed.}{\src[Thm.~2]{AZ19}}
+\RowSep
+\Case{$A$ split self-injective biserial}{Any field. $B$ can be any Artin algebra and the equivalence need only be additive.\ppmark}{\src[Cor.~6.6]{CXZ26}}
+\RowSep
+\Case{$A$ has split biserial Frobenius part}{Any field. This includes every split biserial $A$.\ppmark}{Corollary~\ref{bisred}, \src{XZ26}, \src{CXZ26}}
+\RowSep
+\Case{$A$ Frobenius-finite}{$k$ algebraically closed. No finiteness assumption on the Frobenius part of $B$.}{\src[Thm.~1.4(2)]{XZ26}}
+\RowSep
+\Case{$A$ the centralizer of a single matrix over $k$}{Any field $k$. For two such centralizers see also \src[Thm.~1.4(1)]{XZ26}.}{\src[Thm.~1.1(2)]{LX26}}
+\midrule
+\casehead{Stable equivalence of Morita type, $A,B$ indecomposable and $k$ algebraically closed}
+\Case{Dihedral, semidihedral or quaternion type}{One of $A,B$ is of one of these types.}{\src[authors' version, Thm.~7.1]{ZZ11}}
+\RowSep
+\Case{Symmetric of polynomial growth}{One is symmetric, non-domestic and of polynomial growth.}{\src[preprint, Thm.~3.8(1)]{ZZ12}}
+\RowSep
+\Case{Two further cases of polynomial growth}{Both are non-domestic weakly symmetric, or both are nonstandard self-injective.}{\src[preprint, Thm.~3.8(2)]{ZZ12}}}
+
+For a matrix $c\in M_n(k)$ its centralizer is the endomorphism algebra
+of the $k[t]$-module $k^n$ on which $t$ acts as $c$. This description
+will also be useful for the homological conjectures.
+
+\parhead{Equivalences of Morita type}
+For a stable equivalence of Morita type over an algebraically closed
+field, assume that neither algebra has a nonzero semisimple direct
+summand. Then \src[Theorem~1.1 and Corollary~1.2]{LZZ12} gives
+\[
+  s(A)=s(B)\quad\Longleftrightarrow\quad
+  \dim_k A/[A,A]=\dim_k B/[B,B],
+\]
+where $[A,A]$ is the span of the commutators. If one algebra is
+symmetric, one can equivalently compare the dimensions of the centres.
+If $A$ is Frobenius-finite, Hu and Xi obtain a lift to a derived
+equivalence \src[Theorem~1.1]{HX18}. The general case of Morita type
+remains open.
+
+\LocalRefs{AZ19,AR75c,ARS95,CKL15,CXZ26,CX26c,HX18,KL12,Kul11,LX26,LZZ12,MV85,MV90,XZ26,Zha25,Zha26,ZZ11,ZZ12}
+

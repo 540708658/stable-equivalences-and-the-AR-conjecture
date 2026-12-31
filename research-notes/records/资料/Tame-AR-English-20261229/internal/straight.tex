@@ -1,0 +1,300 @@
+\section{Paths obtained by following a permutation of the arrows}\label{int:straight}
+
+	As before, each vertex has two outgoing and two incoming arrows.
+	Let $g$ be a permutation of the arrows such that $g\alpha$ starts at the endpoint of $\alpha$.
+	Denote by $\bar\alpha$ the other arrow starting at the source of $\alpha$, and let $f\alpha=\overline{g\alpha}$.
+	We call $U_\alpha(j)=\alpha(g\alpha)\cdots(g^{j-1}\alpha)$ a straight path, and $\alpha(f\alpha)$ a turn.
+
+\subsection{The lengths of the nonzero straight paths}
+
+	We will use the following three possibilities for the multiplication modulo $J^3$.
+	In each of them the images of the paths $\alpha(g\alpha)$ form a basis of $J^2/J^3$.
+	In (2) and (3) the vertices are given up to $\pi$, and each arrow displayed means one arrow at each source, giving a bijection onto the vertices of its target orbit.
+	A word denotes the corresponding path at any admissible starting vertex.
+	All coefficients may depend on the starting vertex and are zero if the endpoints do not agree.
+	\begin{enumerate}
+		\item All turns are zero modulo $J^3$.
+		\item There are two orbits, with arrows and successors
+		\[
+			u:U\to U,\quad v:U\to V,\quad w:V\to U,\quad x:V\to V,\qquad
+			g=(u\,v\,w)(x)
+		\]
+		on the orbits.
+		We have $wv\in k^\times x^2$ modulo $J^3$, the other turns are zero modulo $J^3$, and $J^4\ne0$.
+		\item There are three orbits, with arrows
+		\[
+			x:E\to E,\quad a:E\to Y,\quad b:Y\to E,\qquad
+			y:T\to T,\quad c:T\to Y,\quad d:Y\to T .
+		\]
+		Here $g=(x)(y)(a\,d\,c\,b)$ on the orbits, $ab\in kx^2$ and $cd\in ky^2$ modulo $J^3$, and the other turns are zero modulo $J^3$.
+	\end{enumerate}
+
+	\begin{lemma}\label{int:prefix}
+		In each of \textup{(1)}--\textup{(3)}, choose representatives of the given arrows so that $\alpha J^{L_\alpha}=0$ with $L_\alpha$ as small as possible.
+		Then $\sigma$ induces a permutation $\sigma_0$ of the arrow lines in $J/J^2$, commuting with $g$ and $f$.
+		The length $L_\alpha\geq3$ is constant along each cycle of $g$ and
+		\[
+			B_\alpha:=U_\alpha(L_\alpha)\in Z\setminus\{0\},\qquad
+			g^{L_\alpha}\alpha=\sigma_0\alpha .
+		\]
+		The images of $U_\alpha(j)$ for $1\leq j<L_\alpha$ form a basis of $J/Z$, compatible with its radical filtration.
+		The path $A_\alpha:=U_\alpha(L_\alpha-1)$ can be extended to a nonzero path on either side only along $g$.
+		In \textup{(2)} we have $L_x=3$ and $L_u=L_v=L_w=3a$ for some $a\geq2$.
+		In \textup{(3)} we have $L_a=L_b=L_c=L_d=4m$ for some $m\geq1$.
+	\end{lemma}
+
+	\begin{proof}
+		In (1) an arrow line at a given source is characterized by having a one-dimensional image on multiplication by $J/J^2$ on the right.
+		Indeed, the two straight products are independent and have distinct second arrows, including when the two first arrows are parallel.
+		Hence $\sigma$ permutes the two lines at one source onto those at its image.
+		It preserves the straight products, so $\sigma_0$ commutes with $g$ and then with $f$.
+		In (2) and (3) each arrow line is determined by its endpoints, and the successors are determined by the orbits.
+		In particular $\sigma_0$ preserves each of the displayed types of arrows.
+		In all cases $L_{\sigma_0\alpha}=L_\alpha$.
+		Since each $e_iJ^2/e_iJ^3$ has dimension two, $Z\subseteq J^3$.
+		Thus $\alpha(g\alpha)\notin J^3$ implies $L_\alpha\geq3$.
+
+		A path of length at least three containing a turn lies in the next radical power.
+		For an ordinary zero relation modulo $J^3$ we can increase the length by replacing the two arrows in the turn.
+		In (3), if the turn is $ab$, an adjacent $x$ gives the zero relation $xa$ or $bx$ modulo $J^3$.
+		Otherwise the three adjacent arrows are $bab$ or $aba$.
+		Replacing $ab$ by a multiple of $x^2$ modulo $J^3$ again gives an ordinary zero relation.
+		The same applies to $cd$ and, in (2), to $wv$ with the triples $vwv,wvw$.
+		Thus one can use either available neighbor at a turn of these exceptional types and replace at most three adjacent arrows by terms of greater length.
+		The triples requiring all three arrows have their ends in different orbits.
+
+		We prove the assertions on the full paths by descending induction on $l=L_\alpha$.
+		First choose $z\in J^{l-1}$ with
+		\[
+			J^2z=zJ^2=0,\qquad \lambda(\alpha z)\ne0 .
+		\]
+		In fact, the common kernel on $J^{l-1}$ of $\lambda(y(-))$ for $y\in J^2$ consists of the elements killed by $J^2$ on the left, equivalently on the right, by the Frobenius pairing.
+		If $\lambda(\alpha(-))$ vanished on it, this functional would agree on $J^{l-1}$ with $\lambda(y(-))$ for some $y\in J^2$.
+		Then $(\alpha-y)J^{l-1}=0$, and taking the component with the endpoints of $\alpha$ contradicts minimality.
+
+		Suppose the arrows with assigned length greater than $l$ have already been shown to form whole $g$-cycles with the asserted full paths.
+		Write $z$ modulo $J^l$ as a linear combination of straight paths $U_\beta(l-1)$.
+		If $D=L_\beta>l$, multiply on the right by the remaining part of $B_\beta$, of length $D-l+1\geq2$.
+		This kills $z$, as well as the error in $J^l$, by \eqref{int:eq-kill} applied to an arrow of the remaining part.
+		Any other term which can be followed by this part has a turn at the join, since $g$ is a permutation.
+		To increase the length at an exceptional turn we use the preceding arrow in the prefix, which is available as $l-1\geq2$.
+		At least one arrow of assigned length $D$ in the remaining part is retained, and so the term is zero.
+		Only the specified path can give a nonzero product, namely $B_\beta$.
+		Its coefficient must therefore be zero.
+
+		It follows that $\lambda(\alpha U_\beta(l-1))\ne0$ for some path all of whose arrows have assigned length at most $l$.
+		By \eqref{int:eq-kill} they all have assigned length exactly $l$.
+		Any turn would increase the length while retaining at least one of these arrows if $l\geq4$.
+		For $l=3$ the same holds for an ordinary zero relation, and the exceptional triples above have zero value under $\lambda$ by their endpoints.
+		The path must therefore be $B_\alpha$, and it belongs to $Z$ by the choice of representative.
+		Moving $\alpha$ to the end under $\lambda$, we can replace $\sigma(\alpha)$ by a nonzero multiple of $\sigma_0\alpha$, since the error in $J^2$ gives zero.
+		The rotated path is again straight by the same argument, giving $g^l\alpha=\sigma_0\alpha$.
+		Repeating the rotation proves the assertion for a whole cycle and completes the induction.
+
+		In (3) the length assigned to $a,b,c,d$ is consequently a multiple of four, the same at all sources since $\pi$ acts transitively on each orbit.
+		In (2) we have $x^3\in J^4$ by the relations for $wv$ and $vx$.
+		If $L_x>3$, replacing $x^3$ in $B_x$ increases the length while retaining an $x$, which is impossible.
+		Thus $L_x=3$.
+		The other three types have the same assigned length divisible by three, and it is greater than three since $J^4\ne0$.
+
+		Finally the indicated proper prefixes span layer by layer, by the quadratic relations and the preceding observation on turns in longer paths.
+		Given a relation in one layer modulo $Z$, choose a term with nonzero coefficient of largest assigned length $D$ and multiply on the right by its straight complement to length $D$.
+		The socle and higher terms give zero.
+		Each other term has a turn at the join if the product is defined.
+		For $D\geq4$ increasing the length retains an arrow of assigned length at most $D$.
+		For $D=3$ the join cannot be exceptional, since in (2) and (3) the complement then follows $x$ or $y$.
+		Thus only the chosen term gives a nonzero product, a contradiction.
+		The same argument at the final or initial join of $A_\alpha$ proves the assertion about its extensions.
+	\end{proof}
+
+\subsection{Quadratic relations and products of extensions}
+
+	\begin{lemma}\label{int:rotation}
+		Suppose that $\tau^2$ fixes each simple module, each vertex has two incoming and two outgoing arrows and there are no parallel arrows.
+		Then $D_{ij}=Q_{j,\pi i}$ for all $i,j$.
+		A path of length two occurs with nonzero coefficient in a quadratic relation if and only if its two dual arrows have a nonzero Yoneda product.
+		In this case it can be completed by an arrow to a path of length three from $i$ to $\pi i$ with nonzero triple product.
+		This last property is preserved by moving the first arrow to the end and applying $\pi$ to it.
+	\end{lemma}
+
+	\begin{proof}
+		The equality argument in the proof of Lemma~\ref{int:quadratic} uses only the two valencies and the hypothesis on $\tau^2$.
+		The assertion about the coefficients follows from the last paragraph of the proof of Lemma~\ref{int:three}.
+		For the final assertion use the Serre pairing and $\Ser S_i\cong\Sigma^3S_{\pi i}$.
+		An extension from $S_i$ to $\Sigma^2S_j$ pairs perfectly with the maps from $\Sigma^2S_j$ to $\Sigma^3S_{\pi i}$.
+		Thus a nonzero product extends to a nonzero trace.
+		Conversely the space $H(S_i,\Ser S_i)$ has dimension one, and the trace is nonzero on any nonzero element.
+		By naturality of the Serre pairing the trace remains nonzero on cycling the first map to the end and applying $\Ser$ to it.
+		After shifting by $-1$ the new final map represents a nonzero element of the first extension space of the two translated simples.
+		This space is one-dimensional, so any choice of the new arrow generator gives the same nonvanishing assertion.
+	\end{proof}
+
+	For the Cartan matrix folded by $\pi$ we take one projective with top in each orbit and add the composition multiplicities in each target orbit.
+	We write $G_A$ for this matrix, with the projectives indexing the rows.
+	When the orbit lengths are equal this is the matrix on orbit sums as well.
+
+	\begin{corollary}\label{int:leaf-weights}
+		Suppose that $\tau^2$ fixes the simple modules and that the quiver on the orbits is as in \textup{(3)} above, with each arrow acting bijectively on the vertices of its source orbit.
+		Then in the order $E,Y,T$ we have
+		\[
+			G_A=
+			\begin{pmatrix}
+				m+L_x&2m&m\\
+				2m&4m&2m\\
+				m&2m&m+L_y
+			\end{pmatrix}
+			\qquad(m\geq1,\ L_x,L_y\geq3).
+		\]
+	\end{corollary}
+
+	\begin{proof}
+		Apply Lemma~\ref{int:rotation}.
+		Summing $D_{ij}=Q_{j,\pi i}$ over the target orbit shows that $ad,cb$ and both paths $ba,dc$ are independent modulo $J^3$ at their respective sources.
+		Each path between a leaf and the middle orbit of length two is the only such path at its source and is zero modulo $J^3$.
+		In particular $bx$ occurs in a relation.
+		Complete its dual extension product by $a$ and rotate.
+		Thus $ab$ occurs with nonzero coefficient in the single quadratic relation from $E$ to $E$ at each source, using $\nu$ to translate the nonvanishing to all sources.
+		This leaves $x^2$ as a basis element.
+		The argument with $dy$ gives the same result for $y^2$.
+		We now have (3), so Lemma~\ref{int:prefix} applies.
+		Counting the endpoints of the proper prefixes and adding the top and socle at each source gives the displayed matrix.
+	\end{proof}
+
+\subsection{Changing the representatives of the arrows}
+
+	We return to case (1) of Lemma~\ref{int:prefix}.
+	The following reduction of the products is carried out on the original algebra.
+	In particular, it also gives information about paths in the original algebra which vanish modulo $Z$.
+
+	\begin{lemma}\label{int:turns}
+		Suppose that the images of the paths $\alpha(g\alpha)$ form a basis of $J^2/J^3$ and that every turn lies in $J^3$.
+		One can choose the representatives in Lemma~\ref{int:prefix} so that
+		\begin{equation}\label{int:eq-turn}
+			\alpha(f\alpha)=c_\alpha A_{\bar\alpha}\pmod Z,\qquad
+			c_\alpha\ne0\ \Longrightarrow\ f^3\alpha=\sigma_0\alpha .
+		\end{equation}
+		The arrows with $c_\alpha\ne0$ form a union of $f$-cycles.
+		For these arrows $\alpha(f\alpha)(f^2\alpha)$ is nonzero in $Z$.
+		Every path of length three containing both a straight pair and a turn is zero in $A$.
+	\end{lemma}
+
+	\begin{proof}
+		Expand each $\alpha\beta$, $\beta=f\alpha$, modulo $Z$ in the basis of proper prefixes.
+		The terms have length at least three.
+		We proceed in order of increasing length $m\geq3$, assuming all terms of smaller length have the asserted form.
+		In this proof we call $A_\gamma$ the last proper prefix starting with $\gamma$.
+
+		First consider a term $\alpha W$ of length $m$ with nonzero coefficient in the expansion of $\alpha\beta$.
+		To subtract a multiple of $W$ from $\beta$ while preserving $\beta J^{L_\beta}=0$, it suffices that
+		\[
+			D-m+2\leq L_\beta,\qquad D=L_\alpha .
+		\]
+		Indeed, $W$ has length $m-1$ and all its arrows have assigned length $D$.
+		If $m=D-1$, the inequality follows from $L_\beta\geq3$.
+		Otherwise multiply $\alpha\beta$ by the remaining straight part after $\alpha W$ in $B_\alpha$, of length $D-m\geq2$.
+		All shorter terms are last proper prefixes and give zero.
+		Other terms of length $m$ have a turn at the join, so increasing the length retains at least one arrow from the complement, and the product is zero.
+		Longer terms likewise give zero.
+		Thus the product is nonzero and has length $D-m+2$ as written with $\alpha\beta$, proving the inequality by \eqref{int:eq-kill}.
+		The left-handed argument applies to a term $W\beta$.
+		These changes preserve the arrow lines and the minimal annihilating powers.
+		Changing an arrow by a term of length $m-1$ changes a previously retained term of length $j\geq3$ only in $J^{j+m-2}\subseteq J^{m+1}$.
+
+		Put $\xi=f\beta$.
+		Compare
+		\begin{equation}\label{int:eq-assoc}
+			(\alpha\beta)\xi=\alpha(\beta\xi).
+		\end{equation}
+		We distinguish the possibilities according to the first and last arrows of a term $U$ of length $m$ in $\alpha\beta$.
+		If its last arrow is different from $\beta$, its straight successor is $\xi$, since $g\beta$ has only one straight predecessor.
+
+		If $U$ neither starts with $\alpha$ nor ends with $\beta$ and is not a last proper prefix, $U\xi$ is a nonzero proper prefix in the layer of degree $m+1$ modulo $Z$.
+		No other term gives this prefix on the left of \eqref{int:eq-assoc}, and every surviving term on the right in that layer starts with $\alpha$.
+		Here the shorter retained terms on both sides are killed modulo $Z$.
+		This is impossible.
+		If $U$ is a last proper prefix, then $U=A_{\bar\alpha}$ and $g\xi=\sigma_0\bar\alpha$.
+		Consequently $f^3\alpha=\sigma_0\alpha$ and we retain this term.
+
+		If $U$ starts with $\alpha$ and ends with $\beta$, write it as $W\beta$.
+		Subtract the corresponding multiple of $W$ from $\alpha$.
+		In the preceding turn the join with $W$ is still a turn, since $W$ starts with $\alpha$.
+		Thus this change has no further effect in degree $m$.
+
+		Suppose next that $U=\alpha W$ ends in an arrow different from $\beta$ and is not a last proper prefix.
+		Comparing $U\xi$ in degree $m+1$ modulo $Z$ in \eqref{int:eq-assoc}, we find $W\xi$ with the same coefficient in $\beta\xi$.
+		Subtracting the corresponding multiple of $W$ from $\beta$ cancels both terms.
+		A term ending with $\beta$ and beginning in an arrow different from $\alpha$ occurs in just this comparison for the preceding turn.
+
+		It remains to make the same comparison for a last proper prefix $U=\alpha W$ not ending with $\beta$.
+		First remove the preceding types of terms of length $m$ which are to be canceled.
+		Now $L_\alpha=L_\xi=m+1$.
+		Use \eqref{int:eq-assoc} in $A$.
+		Terms of length greater than $m$ vanish on multiplying by $\xi$ on the right or $\alpha$ on the left by \eqref{int:eq-kill}.
+		Of all last proper prefixes only $\alpha W$ on the left and $W\xi$ on the right can contribute.
+		Indeed, the completing arrow determines the $g$-cycle and the entire prefix.
+		They give the same nonzero path $\alpha W\xi$ in $Z$, so their coefficients agree.
+		They can again be removed by one change of $\beta$.
+		This comparison would give no information modulo $Z$.
+
+		For clarity, a correction to an arrow $\eta$ can affect degree $m$ only at the positions $f^{-1}\eta\cdot\eta$ and $\eta\cdot f\eta$.
+		If it contributes at both positions, the terms just compared form one pair and we make the correction only once.
+		If $\eta=f\eta$, the positions are in the same square and the two contributions, when both occur, start with different arrows.
+		Products of two corrections have length at least $2m-2\geq m+1$.
+		Thus the procedure works in every characteristic.
+		This finishes the induction, since $J$ is nilpotent.
+
+		If $c_\alpha\ne0$, right multiplication by $f^2\alpha$ completes $A_{\bar\alpha}$ to its nonzero full path.
+		Equation~\eqref{int:eq-assoc} then implies $c_{f\alpha}\ne0$.
+		The final vanishing follows from the uniqueness of the left and right extensions of the last proper prefixes in Lemma~\ref{int:prefix}.
+	\end{proof}
+
+\subsection{Gradings obtained from the two permutations}
+
+	We collect the properties which we shall also obtain in some cases where turns can be nonzero in $J^2/J^3$.
+	The following conditions concern the given algebra and a choice of representatives of its arrows.
+	\begin{enumerate}
+		\item There is a permutation $\sigma_0$ of the arrows over $\pi$ commuting with $g$ and $f$.
+		The integers $L_\alpha\geq3$ are constant on the $g$-cycles and $g^{L_\alpha}\alpha=\sigma_0\alpha$.
+		The $B_\alpha$ are nonzero socle elements, and the proper prefixes $U_\alpha(j)$, $1\leq j<L_\alpha$, give a basis of $J/Z$.
+		\item Equation~\eqref{int:eq-turn} holds.
+		The set of arrows with $c_\alpha\ne0$ is a union of $f$-cycles.
+		For these arrows the path $\alpha(f\alpha)(f^2\alpha)$ is a nonzero socle element.
+		\item A path of length three containing both a turn and a straight pair is zero.
+	\end{enumerate}
+	In referring to the products \eqref{int:eq-paths} below, we always include these three conditions, in particular the basis assertion.
+	For this purpose we may remove the additional socle terms in \eqref{int:eq-turn} by Lemma~\ref{int:socle-change}, since $W_2=0$ in these applications.
+	We obtain
+	\begin{equation}\label{int:eq-paths}
+		\begin{gathered}
+			\alpha(f\alpha)=c_\alpha A_{\bar\alpha},\qquad
+			B_\alpha\in e_{s(\alpha)}Z\setminus\{0\},\\
+			\alpha(f\alpha)(gf\alpha)=0,\qquad
+			\alpha(g\alpha)(fg\alpha)=0.
+		\end{gathered}
+	\end{equation}
+	In particular, every path containing a turn is zero or is described by the first equality or by the corresponding product of three arrows in the socle.
+	These products, the straight paths and the idempotents determine the multiplication, since the proper prefixes together with one socle element and one idempotent per vertex give a basis.
+	For a grading with values in a group it thus suffices to give degrees to the arrows so that the full straight paths and the nonzero products of three consecutive arrows along $f$ at each source have the same degree.
+	Indeed, for $c_\alpha\ne0$ the two sides of the first equality become nonzero socle elements on adjoining the same arrow $f^2\alpha$ on the right, so cancellation in the group gives equality of their degrees.
+
+	\begin{lemma}\label{int:inactive}
+		Under the above conditions, if at least one $c_\alpha$ is zero, then $s(A)=s(B)$.
+	\end{lemma}
+
+	\begin{proof}
+		Pass to the arrows modulo $\sigma_0$.
+		Form a bipartite graph with the cycles of $g$ and the cycles of $f$ on this quotient as its two sets of vertices.
+		An arrow class gives an edge joining its two cycles.
+		The graph is connected, since $g,f$ generate the interchange of the two arrows at each source, and the quiver is connected.
+		For a $g$-cycle of size $n$ and assigned length $L$, we have $n\mid L$ since $g^L=\sigma_0$ there.
+		For an $f$-cycle on which the coefficients are nonzero, the size $n'$ divides three by \eqref{int:eq-turn}.
+		This is well defined on the quotient, since the nonzero set is a union of $f$-cycles on which $\sigma_0=f^3$.
+
+		Assign rational weights to the edges, prescribing the sum at each $g$-cycle to be $n/L$ and at each $f$-cycle with nonzero coefficients to be $n'/3$.
+		There is at least one remaining $f$-cycle.
+		Choose the missing sums so that the totals on the two sides agree.
+		These data have a rational solution, obtained by putting zero on the edges outside a spanning tree and successively removing the leaves of the tree.
+		On pulling back to the arrows, all the required socle paths have degree one.
+		Clearing denominators gives an integral grading of the algebra with products \eqref{int:eq-paths} and with a common nonzero socle degree.
+		Theorem~\ref{f:degree} gives the result.
+	\end{proof}

@@ -1,0 +1,43 @@
+\section{Algebras with representation-finite proper corners}\label{int:corners}
+
+	\begin{theorem}\label{int:finite-corners}
+		Let $A$ and $B$ be basic connected representation-infinite tame self-injective algebras over the algebraically closed field $k$ with additively equivalent stable categories.
+		Suppose that on each side every nonzero proper corner given by a union of Nakayama orbits is representation-finite.
+		Then $s(A)=s(B)$.
+	\end{theorem}
+
+	\begin{proof}
+		If a rigid orbit exists on either side, it is proper since the algebra is connected and representation-infinite.
+		Lemma~\ref{f:finite-corner} gives the equality.
+		Otherwise apply Proposition~\ref{int:finite-types} on each side, followed by Proposition~\ref{int:finite-gradings} in the one-orbit case with two arrow orbits and assigned length at least six.
+		We record the remaining possibilities in the table.
+		Here $q$ is the common orbit length on the side under consideration.
+		The third column gives the possible lengths of individual orbits on the opposite side.
+		\[
+			\begin{array}{lccc}
+				\toprule
+				\text{Multiplication}&\text{Orbit lengths}&\text{Opposite lengths}&\det G\\
+				\midrule
+				\eqref{int:eq-two},\ a=1 &q,q&q&4b\\
+				\eqref{int:eq-matrix},\ q=h&q,q&q&4b\\
+				\eqref{int:eq-matrix},\ q=2h&2h&h,\ 2h&2b\\
+				\eqref{int:eq-paths},\ \text{two arrow orbits},\ L=4&1&1&8\\
+				\eqref{int:eq-paths},\ \text{one arrow orbit}&q\ \text{even}&q,\ 2q&2L\\
+				\bottomrule
+			\end{array}
+		\]
+		In the first three rows $b\geq4$.
+		The table follows from Proposition~\ref{int:matrix-form}, Corollary~\ref{int:matrix-periods} and Proposition~\ref{int:straight-periods}.
+		In the fourth row $q\mid L-3$ forces $q=1$.
+		All the orbit lengths on a given side are equal by Lemma~\ref{int:two-in-out}.
+
+		If both sides have two orbits, the first two rows give the same $q$ on both sides.
+		If both have one orbit, the lengths can differ only by a factor of two.
+		Such a difference violates the parity assertion for positive $2$-adic valuations in Proposition~\ref{f:pairing}.
+		If there is one orbit on one side and two on the other, that same assertion forces the single orbit to have odd length.
+		Only the fourth row is possible.
+		Its determinant eight cannot equal either determinant $4b\geq16$ of the two-orbit rows, contrary to the isomorphism of cokernels in Proposition~\ref{f:pairing}.
+	\end{proof}
+
+	In particular, if neither stable category has a nonempty compatible family, Proposition~\ref{f:corner-tubes} gives the corner hypothesis on both sides and hence the equality of the two counts.
+	The proof of Theorem~\ref{int:finite-corners} does not require a condition on $\tau^2$ for the ordinary simple modules on either side.\par

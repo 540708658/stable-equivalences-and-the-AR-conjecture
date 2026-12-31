@@ -1,0 +1,101 @@
+"""Check the cyclic-cover compression example with exact integer matrices.
+
+Python standard library only. The divisions are exact. No module
+decomposition or precomputed Fourier formula is used in the check of
+the polynomial identities. Full projective columns are computed by a
+subset and multiset recurrence on Z/p.
+"""
+from math import isqrt
+
+
+def multiplicity(p):
+    # Lift m*r^2 == -1 modulo 2^(p-1).
+    r = 1
+    for k in range(3, p-1):
+        if (p*r*r+1) % (1 << (k+1)):
+            r += 1 << (k-1)
+    if r < 5:
+        r = (1 << (p-2))-r
+    assert (p*r*r+1) % (1 << (p-1)) == 0
+    return r
+
+
+def determinant(rows):
+    a = [v[:] for v in rows]
+    old = 1
+    for k in range(len(a)-1):
+        pivot = a[k][k]
+        assert pivot
+        for i in range(k+1, len(a)):
+            for j in range(k+1, len(a)):
+                a[i][j], rem = divmod(a[i][j]*pivot-a[i][k]*a[k][j], old)
+                assert rem == 0
+        old = pivot
+    return a[-1][-1]
+
+
+def conv(f, g):
+    p = len(f)
+    return [sum(x*g[(j-i) % p] for i, x in enumerate(f)) for j in range(p)]
+
+
+def check(p, r=None):
+    assert p % 8 == 7 and all(p % i for i in range(2, isqrt(p)+1))
+    d, s = p-1, (p-1)//2
+    if r is None:
+        r = multiplicity(p)
+    hubdim, rem = divmod(p*r*r+1, 1 << d)
+    assert rem == 0 and r >= 5 and hubdim >= 7
+    subset = [[0]*p for _ in range(d+1)]
+    multi = [[0]*p for _ in range(s+3)]
+    subset[0][0] = multi[0][0] = 1
+    for i in range(1, p):
+        for length in range(d, 0, -1):
+            for j in range(p):
+                subset[length][j] += subset[length-1][(j-i) % p]
+        for length in range(1, s+3):
+            for j in range(p):
+                multi[length][j] += multi[length-1][(j-i) % p]
+    c = list(map(sum, zip(*subset)))
+    matrix = [[c[(i-j) % p] for j in range(p)] + [r] for i in range(p)]
+    matrix.append([r]*p + [hubdim])
+    assert determinant(matrix) == 1
+    # For an arbitrary translated generator, collect all the radical layers.
+    z = [subset[0]]+[[0]*p for _ in range(d)]
+    kernels = {}
+    for u in range(1, s+3):
+        nxt = []
+        for q in range(d+1):
+            layer = [a-b for a, b in zip(conv(subset[q], multi[u-1]), z[q])]
+            assert min(layer) >= 0
+            if q:
+                nxt.append(layer)
+            else:
+                assert not any(layer)
+        assert nxt[-1] == multi[u-1]
+        assert nxt[0] == multi[u]
+        z = nxt+[[0]*p]
+        if u in (s+1, s+2):
+            kernels[u] = nxt[:-1]
+    for u in range(s-1, s+3):
+        assert len(set(multi[u])) == 1
+    # Differences of consecutive labels span the integral augmentation lattice.
+    for i in range(1, p):
+        v = [int(j == 0)-int(j == i) for j in range(p)]
+        w = [conv(x, v) for x in multi]
+        assert w[0] == v and w[1] == [-x for x in v]
+        assert not any(x for vec in w[2:] for x in vec)
+        for u in (s+1, s+2):
+            layers = [conv(x, v) for x in kernels[u]]
+            assert len(layers) == d-1
+            for q, vec in enumerate(layers):
+                expected = (-1)**(u-1) if q == d-u+1 else 0
+                assert vec == [expected*x for x in v]
+    print(f"p={p}, s={s}, r={r}, loops={hubdim-2}, det=1, "
+          f"hidden layers {s-1},{s} (zero-based), {p-1} relations checked")
+
+
+if __name__ == "__main__":
+    check(7, 29)
+    for prime in (23, 31, 47):
+        check(prime)

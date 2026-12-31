@@ -1,0 +1,150 @@
+\section{The possibilities with one or two orbits}\label{int:mixed}
+
+	Throughout this section suppose that $A$ has no rigid orbit.
+	By Lemma~\ref{int:two-in-out}, all orbits have length $q$.
+	For two orbits we use the notation
+	\begin{equation}\label{int:eq-uvwx}
+		u:U\to U,\quad v:U\to V,\quad w:V\to U,\quad x:V\to V
+	\end{equation}
+	as in case (2) of Lemma~\ref{int:prefix}, without assuming the quadratic relations there.
+	Each of the four types has constant assigned length, since its arrow lines are determined by their endpoints.
+	In this notation $\sigma_0$ takes the arrow of a given type at $i$ to the arrow of the same type at $\pi i$.
+	By Lemma~\ref{int:chains}, $L_v=L_w$.
+	We can number the vertices in each orbit by $\Z/q\Z$ so that $\pi$ adds one.
+	Each arrow of a given type then has the same displacement, namely the difference of the indices of its target and source.
+	We use this convention also for arrows acting bijectively on a single orbit.
+
+\subsection{One long arrow and one arrow of length three}
+
+	\begin{lemma}\label{int:one-short}
+		Suppose that there are one or two orbits.
+		At each vertex suppose that one outgoing arrow $X$ is long and internal, and that the other outgoing arrow $Y$ has assigned length three.
+		Then there is just one orbit and $s(A)=s(B)$.
+	\end{lemma}
+
+	\begin{proof}
+		By Proposition~\ref{int:long-types} and Lemma~\ref{int:long-words}, the powers of $X$ at each vertex give the full straight path in the socle and all the long proper prefixes.
+		In particular $Z\subseteq J^3$.
+		The endpoints of $X$ and $Y$ define permutations $p,d$ of the vertices, respectively, commuting with $\pi$.
+		This follows from Lemma~\ref{int:chains} and the invariance of the filtration, even if $X$ and $Y$ are parallel.
+		A triple product containing $Y$ lies in the socle by \eqref{int:eq-kill}.
+		We first consider products containing at least two $Y$'s, for which the value depends only on the arrow classes with the chosen annihilating powers.
+
+		If there are two orbits, $Y^3=0$ by its endpoints.
+		If there is one orbit, the products $Y^3$ are either all zero or all nonzero since $\sigma$ preserves the line of $Y$ in the first layer.
+		Suppose they are all zero.
+		Then $XYY$ is nonzero at every source by the pairing \eqref{int:eq-short-pair}, since there is just one incoming and one outgoing $Y$ at each vertex.
+		Rotating under $\lambda$ gives nonzero $YYX$ and $YXY$ as well.
+		The possible extra multiple of $Y$ in the first layer of $\sigma(X)$ gives zero here.
+		Thus $d^2p=\pi$, so $p$ and $d$ commute.
+		The products $YY,XY,YX$ modulo $Z$ lie in $K_1\cap\mathfrak r^2$.
+		Their images modulo $K_1\cap\mathfrak r^3$ are determined by pairing with $Y$ by Lemma~\ref{int:short-pair}.
+		Hence in $J^2/J^3$ we have $YY=0$ and $XY,YX$ are nonzero proportional elements at each source.
+		The products $XX$ are independent of these, since they give the basis of $V_2(4)$.
+		By Lemma~\ref{int:chains} these are all the quadratic relations.
+		Proposition~\ref{int:square-zero}, with $r_0=p^{-1}d$, gives a contradiction.
+
+		We therefore have one orbit and $Y^3\ne0$ at every source.
+		Let $L$ be the common assigned length of the $X$'s.
+		First choose the line of $X$ in the first layer so that $XYY=0$.
+		Indeed, if $XYY\ne0$, then $X,Y$ at its source have the same endpoint, since $Y^3$ has the same final vertex and $d$ is bijective.
+		Subtract the unique multiple of $Y$ which makes $XYY$ zero.
+		This choice of line is preserved by $\sigma$ and gives $YYX=YXY=0$ by rotation.
+		The powers of the new $X$ still give the same long directions and a nonzero full path, by \eqref{int:eq-kill}.
+
+		If $YXX$ is nonzero at a source, the path $X^{L-2}$ there is parallel to $Y$, since $X^L$ is a nonzero socle element and $p$ is bijective.
+		Subtract a multiple of this path from $Y$ to make $YXX=0$.
+		Since $X^{L-2}J^3=0$, the new representative has the required annihilating power.
+		All triple products with two $Y$'s are unchanged.
+		Rotating the initial $X$ in $XYX$ and then in $XXY$ shows that both products vanish.
+		Only the first layer of $\sigma(X)$ matters in these rotations since one $Y$ remains.
+		As there are no arrows of assigned length two, $K_1\cap\mathfrak r^2$ pairs perfectly with the entire arrow space by Lemma~\ref{int:short-pair}.
+		Thus $XY=YX=0$ modulo $Z$.
+		After deleting these extra socle terms, the only nonzero paths are powers of the two arrows, with full lengths $L$ and three.
+		The proper powers are independent modulo $Z$ by Lemmas~\ref{int:long-words} and~\ref{int:short-pair}, and their number is $\dim_k\mathfrak r$ by Lemma~\ref{int:chains}.
+		Giving $X,Y$ weights $1/L,1/3$ and clearing denominators yields the result by Theorem~\ref{f:degree}.
+	\end{proof}
+
+\subsection{Finite proper corners}
+
+	\begin{proposition}\label{int:finite-types}
+		Suppose that every nonzero proper Nakayama-stable corner of $A$ is representation-finite.
+		Then $s(A)=s(B)$ or one of the following holds.
+		\begin{enumerate}
+			\item The products are given by \eqref{int:eq-matrix} with all $s_a\ne0$ as in Proposition~\ref{int:matrix-form}.
+			\item There is one orbit and the products are as in \eqref{int:eq-paths} with all $c_\alpha\ne0$ and all $L_\alpha\geq4$.
+			\item There are two orbits and the products are as in \eqref{int:eq-paths} with all $c_\alpha\ne0$ and
+			\[
+				g=(u\,v\,w)(x),\quad f=(u)(v\,x\,w),\quad
+				L_u=L_v=L_w=3,\quad L_x=b\geq4 .
+			\]
+		\end{enumerate}
+		Here and below, in describing the products as in \eqref{int:eq-paths}, the equalities for the turns hold modulo the socle on the original algebra.
+	\end{proposition}
+
+	\begin{proof}
+		By Lemma~\ref{int:finite-rank}, there are at most two orbits.
+		We may suppose that there is a long arrow by Corollary~\ref{int:all-short}.
+		By Propositions~\ref{int:long-types}, \ref{int:square-zero} and~\ref{int:matrix-form}, it remains to treat the case where $E_4$ is a product of copies of $k$.
+		Use the long arrows of Lemma~\ref{int:long-words}.
+
+		We first make an observation for two orbits when $v,w$ are long.
+		If $gv=w$ at one source, it holds at all sources in $U$ by the action of $\sigma_0$.
+		In the corner on $U$ the path $vw$ then gives an arrow independent of $u$.
+		Indeed, the only possible contribution of the radical square of the corner to $V_2(4)$ at this source is from $u^2$, which gives zero or another basis vector.
+		Both $u$ and $vw$ act bijectively on $U$.
+		Thus the separated quiver of the corner contains a cycle, contradicting representation-finiteness as in Lemma~\ref{int:finite-rank}.
+		Similarly $gw\ne v$.
+		So $gv=x$, $gw=u$ and all four types are long.
+
+		If all arrows are long, the projection $J^2/J^3\to V_2(4)$ is an isomorphism by Lemma~\ref{int:chains}.
+		Apply Lemmas~\ref{int:prefix}, \ref{int:turns} and~\ref{int:inactive}.
+		When all coefficients are nonzero we have $f^3=\sigma_0$.
+		With two orbits the preceding observation gives $fv=w$ and $fw=v$ on arrow types, contrary to this equality.
+		Thus we obtain (2).
+
+		Assume now that some arrows have assigned length two or three.
+		For one orbit there is precisely one long outgoing arrow at every vertex.
+		For two orbits the arrows $v,w$ are short by the preceding observation, and the long arrows are internal.
+		Suppose that the other arrow in the one-orbit case, or $v,w$ in the two-orbit case, has assigned length two.
+		Every triple containing an arrow of length two is zero.
+		All its products with arrows of greater length can be set equal to zero by Lemma~\ref{int:socle-change}.
+		The remaining paths follow the internal arrows separately in each orbit.
+		An internal arrow of length three in this situation has a nonzero third power by \eqref{int:eq-short-pair}, since only this arrow can complete the pair.
+		The proper powers of the arrows of length at least three, together with the arrows of length two, give a basis modulo $Z$ by the same pairings and chain count as in the preceding lemma.
+		Giving each arrow the reciprocal of its assigned length as weight makes all nonzero socle paths have weight one.
+		This includes products of two arrows of length two, even if all outgoing arrows at a vertex have length two.
+		Clearing denominators yields the count.
+
+		The one-orbit case and the case of two long internal types with $L_v=L_w=3$ are now covered by Lemma~\ref{int:one-short}.
+		The only remaining possibility, up to exchanging $U,V$, is
+		\[
+			L_x=b\geq4,\qquad L_u\leq3,\qquad L_v=L_w=3 .
+		\]
+		At a vertex in $V$ there is only one incoming and one outgoing arrow of length three.
+		By \eqref{int:eq-short-pair}, $vw$ must be preceded by an arrow giving a nonzero trace.
+		This can only be $u$ by the endpoints, so $uvw\ne0$ and $L_u=3$.
+		The products $vwu,wuv$ are nonzero by rotation.
+		Up to rotation, the only other possible nonzero triples involving a short arrow are $u^3$ and $vxw$.
+		Each contains at least two short arrows, so its vanishing depends only on the arrow classes and is constant on each source orbit.
+
+		Modulo $Z$ a basis of $J$, with all possible sources understood, is
+		\[
+			u,v,w,\quad uv,vw,wu,\quad x,x^2,\ldots,x^{b-1}.
+		\]
+		Indeed, $uv,vw,wu,x^{b-1}$ can be completed on the right only by $w,u,v,x$, respectively, by their endpoints and \eqref{int:eq-kill}.
+		They are independent in $K_1\cap\mathfrak r^2$ by the nonzero products just established and Lemma~\ref{int:long-words}.
+		The shorter powers of $x$ are independent successively in the quotient by this space, by multiplying by powers of $x$.
+		The count follows from Lemma~\ref{int:chains}.
+
+		Put $g=(u\,v\,w)(x)$ on the types of arrows.
+		Every product of two arrows including a short one belongs to $K_1\cap\mathfrak r^2$ modulo $Z$.
+		The four completing arrows just listed determine its expansion by the traces of triple products.
+		Thus $u^2$ is a multiple of $vw$, and $vx,xw,wv$ are multiples of $uv,wu,x^{b-1}$, respectively, modulo $Z$.
+		The first coefficient is nonzero precisely when $u^3\ne0$ and the last three are nonzero precisely when $vxw\ne0$.
+		There are no nonzero triples containing a turn and a straight pair.
+		The nonzero full paths and triples have target $\pi$ applied to the source, and each type specifies the arrow uniquely at its source.
+		This gives $g^{L_\alpha}\alpha=\sigma_0\alpha$ and $f^3\alpha=\sigma_0\alpha$ for each nonzero turn in the latter equality.
+		We have proved all the conditions for \eqref{int:eq-paths}.
+		Lemma~\ref{int:inactive} leaves exactly (3).
+	\end{proof}

@@ -1,0 +1,103 @@
+\section{The symmetric form and local codimensions}\label{sec:codim}
+	For $X,Y$ visible put
+	\[
+		Q(X,Y)=\epsilon(X,Y)+\epsilon(Y,X).
+	\]
+	We compute this integral form in terms of the mouths and $\mathcal B$.
+	We shall later compute the contribution from $\mathcal B$ itself by using tameness.
+
+\subsection{The contribution at infinity}
+	Work with the sum of a list containing $X,Y$ and write
+	\[
+		\mathscr O(X,Y)=\prod_i\Mat_{b_i(Y)\times b_i(X)}(k[x_i]),\qquad
+		\delta(X,Y)=\dim_k\mathscr O(X,Y)/A_*(X,Y)
+	\]
+	in the polynomial matrices of Proposition~\ref{t:polynomial}.
+	The individual codimension depends on the lattices chosen there.
+
+	\begin{lemma}\label{t:infinity}
+		For a simultaneous choice of integers $s_i(X)$ on the members of the list one has
+		\begin{equation}\label{t:oriented}
+			\epsilon(X,Y)=
+			\sum_i\big(b_i(X)b_i(Y)+b_i(X)s_i(Y)-b_i(Y)s_i(X)\big)-\delta(X,Y).
+		\end{equation}
+		In particular
+		\begin{equation}\label{t:symcodim}
+			Q(X,Y)=2\sum_i b_i(X)b_i(Y)-\delta(X,Y)-\delta(Y,X).
+		\end{equation}
+	\end{lemma}
+	\begin{proof}
+		In a direction $i$ put $t=x_i^{-1}$.
+		This is a uniformizer at $u_i=0$ by Proposition~\ref{t:polynomial}.
+		The two split representations, by polynomial matrices and by the transversal matrices, differ over $k((t))$ by change of basis.
+		They agree on the specified projection idempotents, so the change of basis can be written in blocks.
+		Write the transversal matrix of a polynomial block $a$ as $P_Y a P_X^{-1}$ and put $s_i(X)=\operatorname{ord}_t\det P_X$, with value zero for an empty block.
+
+		Let $r=b_i(X)b_i(Y)$ and $O=k[[t]]$.
+		The lattice $L$ of blocks for which $P_Y a P_X^{-1}$ is integral has determinant order
+		\[
+			v=-b_i(X)s_i(Y)+b_i(Y)s_i(X)
+		\]
+		relative to the standard lattice.
+		By Lemma~\ref{t:poles} the filtration condition is $a\in t^{-n}L$.
+		For $n$ sufficiently large we have
+		\[
+			\dim_k\big(k[t^{-1}]^r\cap t^{-n}L\big)=(n+1)r-v .
+		\]
+		Indeed choose $c$ with $t^cO^r\subseteq L\subseteq t^{-c}O^r$ and let $n\ge c$.
+		All coefficients in degrees $-n-c$ through $-n+c-1$ can be prescribed by polynomials in $t^{-1}$.
+		Thus the difference from the dimension for $O^r$ is the difference of lengths modulo the common sublattice $t^{-n+c}O^r$.
+		By elementary divisors this difference is $-v$.
+		For large $n$ the filtered polynomial spaces also contain representatives of a basis of the finite dimensional quotient by $A_*(X,Y)$.
+		Subtracting $\delta(X,Y)$ from the sum of these dimensions and comparing with \eqref{t:filter} proves \eqref{t:oriented}.
+		The determinant terms cancel on adding the two orders.
+	\end{proof}
+
+\subsection{The finite points}
+	For two summands $P,P'$ of restrictions of visible objects, choose lattices as in \eqref{t:ordermat} compatible with the two summand projections, and write
+	\begin{align*}
+		\delta_{\mathcal W}(P,P')&=
+		\dim_k\left[\left(\prod_t\Mat_{n_t(P')\times n_t(P)}(\mathcal O_t)\right)
+		            \big/\mathcal B(P,P')\right],\\
+		\Delta(P,P')&=\delta_{\mathcal W}(P,P')+\delta_{\mathcal W}(P',P).
+	\end{align*}
+	In the first line the dimension is that of the quotient of the whole product.
+	There may be relations between entries at different points.
+	The determinant comparison in Lemma~\ref{t:infinity} works also for local lattices.
+	In fact changing the lattice in $P_t$ by a matrix of determinant order $s$ changes the relative index in the two rectangular matrix spaces by opposite amounts $n_t(P')s$ and $-n_t(P')s$.
+	Thus $\Delta$ is independent of the lattices.
+	It is additive in each argument and independent of enlargement of the list by taking the corresponding corners.
+	One may compute $\Delta$ on a pair by first choosing a lattice stable under the endomorphisms of that pair, since all such lattices in the same fraction spaces are commensurable.
+
+	For a tube $C\in\mathcal U_i$, let $v_C(X)=(h(U_a,X))_a$ be its mouth vector, with sum $b_i(X)$.
+
+	\begin{proposition}\label{t:codim}
+		For visible $X,Y$ we have
+		\begin{equation}\label{t:localcodim}
+			\begin{aligned}
+				Q(X,Y)={}&2\sum_i b_i(X)b_i(Y)-\Delta(M_X,M_Y)\\
+				&-\sum_i\sum_{C\in\mathcal U_i}
+					\big(b_i(X)b_i(Y)-v_C(X)^t v_C(Y)\big).
+			\end{aligned}
+		\end{equation}
+		Only finitely many chosen tubes have rank greater than one.
+	\end{proposition}
+	\begin{proof}
+		The finite dimensional quotient in $\delta(X,Y)$ is the sum of its generalized eigenspaces under $z$.
+		Their dimensions are the corresponding codimensions upon completion at the individual values of $z$, by elementary divisors.
+		By \eqref{t:value} each of these completed algebras is the product of its restriction to $\mathcal W$ and the indicated tube factors.
+		The contribution of the first restrictions to the sum of the two codimensions is $\Delta(M_X,M_Y)$.
+		At the point of a tube factor we may use the lattice of Lemma~\ref{t:tubemodel}, since the sum in the two orders is unchanged by the choice of lattice.
+		The only conditions are on constant blocks strictly to one side of the diagonal.
+		In the two orders together each pair of distinct mouth positions contributes its product of multiplicities once.
+		The result is $b_i(X)b_i(Y)-v_C(X)^t v_C(Y)$.
+		A base tube is homogeneous and this difference is zero.
+		Now apply \eqref{t:symcodim}.
+		All differences in the sum are nonnegative, and only finitely many can be positive.
+
+		For each $i$ choose a visible $Z$ with $b_i(Z)>0$.
+		Put $X=Y=Z\oplus\tau Z$.
+		On every tube of direction $i$ of rank greater than one, $v_C(X)$ has at least two positive entries since translation moves every mouth there.
+		Thus each such tube contributes strictly positively.
+		The assertion follows from the finiteness of the set of directions.
+	\end{proof}

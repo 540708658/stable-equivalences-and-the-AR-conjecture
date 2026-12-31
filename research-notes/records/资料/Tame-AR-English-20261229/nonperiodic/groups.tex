@@ -1,0 +1,145 @@
+\section{The full orbits which meet the set of restrictions}\label{np:groups-section}
+	The expression on the right of~\eqref{np:weight} involves the particular set $G$ obtained from ordinary modules.
+	We shall express it in terms of the category of restriction functors.
+	We first determine which full orbits meeting $G$ can have nonzero $\Phi$ between their members.
+	Recall that $T\to P$ means $A(P,T)=\phi(T,\Sigma P)>0$.
+
+\subsection{The possibilities for the arrows}
+	Form a graph whose vertices are the full orbits meeting $G$.
+	Join two vertices if an arrow between their members occurs in $G$, allowing a loop if both members belong to the same full orbit.
+	In this graph we keep track of the $\nu$-orbits of the endpoints.
+	The extra rank one members of $\mathcal G$ lie in free full orbits, so they introduce no new arrows.
+
+	\begin{proposition}\label{np:groups}
+		The connected components of this graph have the following forms.
+		The description of the arrows includes all their $\nu$-translates.
+		\begin{enumerate}
+			\item There is a single free full orbit.
+			\item There is a single full orbit with an internal arrow $\nu^aP\to P$.
+			Only the $\nu$-orbit of $P$ occurs in $G$, and $3a\equiv1\pmod q$, where $q$ is its length.
+			\item There are two full orbits.
+			In $G$ there are either two $\nu$-orbits with an arrow $T\to P$, or three $\nu$-orbits with a path
+			\[
+				T\longrightarrow P\longrightarrow\Ser^{-1}T .
+			\]
+			In the first case we can adjoin the $\nu$-orbit of $\Ser^{-1}T$ while preserving the vanishing of $\Phi$ within $\mathcal G$.
+			\item There are three full orbits, each represented in $G$ by a single $\nu$-orbit, with arrows
+			\[
+				T\longrightarrow P\longrightarrow L\longrightarrow\nu^{-1}T .
+			\]
+		\end{enumerate}
+		In (2)--(4) the $\nu$-orbits have the same length $q$ within each component and each full orbit consists of four $\nu$-orbits.
+		All members of different components are mutually orthogonal with respect to $\Phi$ after arbitrary shifts and translates.
+	\end{proposition}
+	\begin{proof}
+		By Proposition~\ref{np:relative-arrows} and its proof, two $\nu$-orbits of $\mathcal G$ have zero $\Phi$ in both directions after all shifts and translates precisely when they have no arrow in either direction.
+		This includes the assertion for one orbit tested against itself.
+		An internal arrow in a $\nu$-orbit gives (2), and if a $\nu$-orbit has no internal arrow its entire full orbit has zero $\Phi$ with itself.
+		Thus an arrow $T\to P$ between different $\nu$-orbits joins different full orbits.
+		The assertion on lengths and the absence of arrows involving other components follow at once.
+
+		Fix such an arrow $T\to P$ between different full orbits.
+		Put $N=\nu^lP$ in~\eqref{np:shifted-index}.
+		The right hand side vanishes since the positions of $\Sigma\nu^lP$ are disjoint from those of the original $\nu$-orbit and from the full orbit of $T$.
+		There is no internal arrow at the orbit of $P$, so $A(N,P)=0$ and hence $A(T,\nu N)=0$ for all $l$.
+		Thus there is no reverse arrow between the two given $\nu$-orbits.
+		Define
+		\[
+			H_j=\sum_{T'\in\langle\nu\rangle T}\phi(P,\Sigma^j T').
+		\]
+		This sequence has period dividing four, and
+		\[
+			(H_0,H_1,H_2,H_3)=(0,0,1,0).
+		\]
+		Indeed $H_0=0$ by the assumption on $\mathcal G$, $H_3=0$ by duality and $\Ser=\Omega\nu$, and $H_1$ counts reverse arrows.
+		The value of $H_2$ follows from the unique incoming arrow at $P$ and $\Sigma^2T'\cong\tau\nu T'$.
+
+		Between the $\nu$-orbits of $\Sigma^iP$ and $\Sigma^jT$, the two sums of the $\Phi$ dimensions, keeping the first representative fixed, are $H_{j-i}$ and $H_{j-i-1}$ by duality.
+		Hence the two orbits can occur together exactly when, as far as their mutual vanishing is concerned,
+		\[
+			j-i\in\{0,1\}\pmod4.
+		\]
+		For difference zero there is an arrow in the given direction, and for difference one there is an arrow in the reverse direction, by applying the same computation after one shift.
+		In particular every two occurring $\nu$-orbits on opposite sides are joined by an arrow.
+		If two different values of $i$ occur, the two allowed sets of $j$ have at most one common element.
+		Since the same holds after exchanging the sides, at most three $\nu$-orbits occur in all.
+
+		If only these two full orbits belong to the component, we obtain (3).
+		For the representative of the third orbit note that
+		\[
+			A(T,\Ser P)=\phi(\tau P,T)=\phi(P,\tau T)=A(P,T).
+		\]
+		Thus we may continue $T\to P$ by $P\to\Ser^{-1}T$ or precede it by $\Ser P\to T$.
+		In the latter case we start the path one term earlier.
+		When just two $\nu$-orbits occur, the extra orbit of $\Ser^{-1}T=\Sigma\nu^{-1}T$ is allowed by the criterion just proved, by self-orthogonality of the full orbit of $T$ and by orthogonality to the other components.
+
+		If a third full orbit occurs adjacent to one of the two, it gives an incoming arrow at $T$ or an outgoing arrow at $P$, by the criterion and the uniqueness of an incoming or outgoing arrow in Proposition~\ref{np:extensions}.
+		For $P\to L$ take $N=L$ in~\eqref{np:shifted-index}.
+		The right hand side is zero as the three full orbits are distinct, so $A(T,\nu L)=1$, giving $L\to\nu^{-1}T$.
+		If $L'\to T$, take $N=\nu^{-1}L'$ to get $P\to\nu^{-1}L'$ instead.
+		This gives (4).
+		At each of the three $\nu$-orbits both the incoming and outgoing arrows are now prescribed.
+		No other full orbit can be adjacent, and no further $\nu$-orbit on any one of the three can occur, since it would have to be joined to an already occupied neighbor.
+	\end{proof}
+
+\subsection{A finite family detecting the orthogonal subcategory}
+	\begin{definition}\label{np:detecting}
+		We say that a finite set $\mathcal F$ of nonrepresentable indecomposable restriction summands is a detecting family if the following conditions hold.
+		\begin{enumerate}
+			\item It is closed under $\Sigma,\tau$ and their inverses up to isomorphism, and $\Phi(\mathcal F,\mathcal F)=0$.
+			\item For every completion point $z$ there is an $L\in\mathcal F$ of positive rank at $z$.
+			\item If $R\in\mathcal W$ satisfies $L(R)=0$ for all $L\in\mathcal F$, then $R=0$ in the stable category.
+		\end{enumerate}
+	\end{definition}
+
+	For each component of type (3) with a single arrow between the two $\nu$-orbits adjoin the extra $\nu$-orbit in Proposition~\ref{np:groups}.
+	Use this enlarged set solely for the construction of the following family.
+	Denote by $\mathcal F_0$ the set of indecomposable summands of all shifts and translates of
+	\begin{itemize}
+		\item the rank two members of $\mathcal G$ and the rank one members on free full orbits,
+		\item the middle terms of Proposition~\ref{np:extensions} for all arrows in the enlarged set.
+	\end{itemize}
+	Let $\mathcal E$ be the union of the full orbits in the components of types (2)--(4).
+	In particular we take all four $\nu$-orbits for each of these full orbits, whether or not they occur in $G$.
+
+	\begin{proposition}\label{np:detecting-first}
+		The set $\mathcal F_0$ is a detecting family.
+		It is orthogonal with respect to $\Phi$ to all shifts and translates of $\mathcal G$.
+		Its rank one members form exactly the union $F_1$ of the free full orbits.
+		In particular $\mathcal E$ is disjoint from $\mathcal F_0$.
+	\end{proposition}
+	\begin{proof}
+		The shifts and translates of $\mathcal G$ detect $\mathcal W$.
+		Indeed suppose that they all vanish at $R\in\mathcal W$.
+		Then $H(R,S)=0$ for every visible simple module $S$.
+		For each simple module in $\mathcal W$ use the short exact sequence in Proposition~\ref{np:actual-weight} expressing it as a quotient of two units in $\mathcal R$.
+		The long exact sequence gives $H(R,S)=0$ for this simple module as well.
+		As there are no simple modules in the chosen tubes, the representative of $R$ without projective summands has zero top and hence is zero.
+		Further, the visible simple modules have positive total value at each direction, and there is one completion point per direction.
+		Thus $\mathcal G$ meets every point.
+
+		Every member of $\mathcal G$ has finite full orbit by $\nu$-stability, finiteness and the action of $\tau$ in Theorem~\ref{t:lattices}.
+		The same holds for the middle terms by Proposition~\ref{np:relative-arrows}.
+		That proposition, the orthogonality for the rank two members and the definition of freeness give the asserted vanishing within $\mathcal F_0$ and between it and all shifts and translates of $\mathcal G$.
+		If a middle term has rank one summands, they already belong to free full orbits by Proposition~\ref{np:saturation}.
+		This proves the assertion about $F_1$.
+
+		For each $P\in\mathcal E$ we have a pointwise exact sequence
+		\begin{equation}\label{np:detecting-sequence}
+			\cdots\longrightarrow\Omega T_P\xrightarrow{\eta_P}P\longrightarrow C_P
+			\longrightarrow T_P\longrightarrow\Sigma P\longrightarrow\cdots,
+			\qquad \eta_P\in\Phi,\quad
+			C_P\in\add\mathcal F_0,\quad T_P\in\mathcal E .
+		\end{equation}
+		In (2) and (4) take the sequences of the original arrows and all their shifts.
+		In (3) the middle and last vertices of the path of length two represent the two full orbits, so one can make the same choice.
+		By the additivity of the ranks on fraction spaces in Lemma~\ref{np:connecting-morphism}, the supports of the $C_P$ contain those of all $P\in\mathcal E$.
+		This proves that $\mathcal F_0$ meets every point.
+
+		Finally, if all members of $\mathcal F_0$ vanish at $R\in\mathcal W$, then each $\eta_P(R)$ is surjective.
+		Since $\Omega T_P$ belongs to $\mathcal E$ we can iterate these surjections.
+		All the maps used are in the ideal $\Phi$ on the finite set $\mathcal E$ of nonrepresentables.
+		This ideal is nilpotent by Proposition~\ref{t:restrictions}.
+		Hence $P(R)=0$ for all $P\in\mathcal E$.
+		All shifts and translates of $\mathcal G$ now vanish at $R$, so $R=0$ as required.
+	\end{proof}

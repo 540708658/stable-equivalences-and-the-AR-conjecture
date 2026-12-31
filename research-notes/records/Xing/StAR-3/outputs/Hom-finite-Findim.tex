@@ -1,0 +1,136 @@
+\documentclass[UTF8,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[a4paper,left=22mm,right=22mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref}
+\definecolor{ink}{HTML}{172F45}\definecolor{sea}{HTML}{006E69}\definecolor{mut}{HTML}{435970}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={奇异范畴的 Hom 有限性与大有限维数}}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{.46em}\linespread{1.29}
+\newcommand{\hd}[1]{\par\smallskip{\color{sea}\heiti\large #1}\par\nobreak}
+\newcommand{\tit}[2]{\pdfbookmark[0]{#1}{#2}{\heiti\LARGE #1}\par\smallskip}
+\newcommand{\src}[1]{\par\vfill{\small\color{mut}#1}}
+\newcommand{\op}{\mathrm{op}}\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}\newcommand{\sg}{\mathcal D}
+\newcommand{\idim}{\operatorname{id}}\newcommand{\pd}{\operatorname{pd}}
+\newcommand{\rad}{\operatorname{rad}}\newcommand{\col}{\varinjlim}
+\newcommand{\Fin}{\operatorname{Findim}_{\mathrm r}}\newcommand{\fin}{\operatorname{findim}_{\mathrm r}}
+\newcommand{\cK}{\mathsf K}\newcommand{\mo}{\operatorname{mod}}\newcommand{\pr}{\operatorname{proj}}
+\begin{document}
+\color{ink}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\tit{奇异范畴的 Hom 有限性与大有限维数}{intro}
+设 $A$ 是交换 Artin 环 $k$ 上的 Artin 代数，$J=\rad A$，$S=A/J$。模均为右模，$\mo A$ 只含有限生成模。记
+\[
+ \sg =D^b(\mo A)/K^b(\pr A)=D_{\rm sg}(A^\op).
+\]
+称 $\sg$ 为 Hom 有限，若其中所有态射空间作为 $k$-模均有有限长度。右大有限维数 $\Fin A$ 是任意右模中有限投射维数的上确界，$\fin A$ 则只取有限生成右模。
+\hd{主定理}
+若 $\sg$ 为 Hom 有限，则存在只依赖于 $A$ 的整数 $N\ge1$，使得
+\[
+ \boxed{\quad X\text{ 为任意右模},\quad\pd X<\infty
+     \quad\Longrightarrow\quad \pd X<N.\quad}
+\]
+特别地 $\Fin A<\infty$。证明不需要任何一侧的自内射维数假设。我们将把单模对的有限长度条件，沿根基滤过推广成对所有模都适用的统一界。
+
+\hd{1 \quad 用投射分解计算态射}
+对任意右模 $X,Y$，取非正次数的投射分解 $P_X,P_Y$，采用上链复形。若模有限生成，则所选分解逐项有限生成。写 $T_nY=\sigma^{\le -n}P_Y$，即去掉高于 $-n$ 次的各项所得的商复形。记 $\Omega^nY=\operatorname{coker}(P_Y^{-n-1}\to P_Y^{-n})$，故 $\Omega^0Y=Y$。对 $n\ge0$ 和 $j\in\mathbb Z$，在所有右模的同伦范畴中取
+\[
+ F_n^j(X,Y)=\Hom_{\cK}(P_X,T_nY[j])
+       \simeq\Ext_{A^\op}^{n+j}(X,\Omega^nY),\qquad
+ F_\infty^j=\col_n F_n^j .
+\]
+负次 Ext 取零。转移由投影 $T_nY\to T_{n+1}Y$ 给出。上述同构来自 $T_nY\simeq\Omega^nY[n]$ 的拟同构和 $P_X$ 的上有界投射性。
+
+当 $X,Y$ 有限生成时，$F_\infty^j(X,Y)\simeq\Hom_{\sg}(X,Y[j])$。事实上，在 $K^{-,b}(\pr A)$ 中，$P_Y[j]\to T_nY[j]$ 的锥完美。对任一分母 $P_Y[j]\to Z$，记其完美锥为 $C$。当 $n$ 足够大时，$C$ 和 $C[-1]$ 到 $T_nY[j]$ 的态射群均为零，因为 $C$ 可用有界投射复形表示。故投影唯一地经 $Z$ 分解。这些投影在靶端分母中共尾，取余极限即得所述同构。
+
+\hd{证明的关键}
+若 $\pd X$ 有限，$1_X$ 在 $F_\infty^0(X,X)$ 中消失。困难在于找到与 $X$ 无关的消失时刻。对短正合列的中项做归纳时，单靠两端第 $0$ 次的消失信息还不够。长正合列中的连接箭提示我们同时控制第 $-1$ 次的代表。
+\src{研究短稿 \quad 2026 年 12 月 15 日。以下证明仅在有限生成模上使用奇异范畴。对任意模，$F_\infty^j$ 始终仅表示上述余极限。第 4 页区分已有结果与本文所用的统一性论证。}
+\newpage
+\tit{用两个相邻次数传递统一界}{lemma}
+\hd{2 \quad 有向系的正合列}
+对 $j=-1,0$ 考虑两组以整数 $n\ge0$ 为指标的有向系 $F_n^j$。在一族这样的系统中，我们要求以下两个界与族内的对象无关。
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{0pt}
+\item 有 $r\ge0$，使 $F_r^{-1}\to F_\infty^{-1}$ 满射。
+\item 对每个 $n$ 有 $b(n)\ge n$，使 $\ker(F_n^0\to F_\infty^0)=\ker(F_n^0\to F_{b(n)}^0)$。
+\end{itemize}
+称前者为代表界，后者为消失界。将任何一个界增大仍可使用。
+
+\textbf{引理。} 假设对每个 $n$ 都有下列正合片段，且各箭头与转移交换。
+\[
+ U_n^{-1}\longrightarrow V_n^{-1}\longrightarrow W_n^{-1}
+ \xrightarrow{\partial_n} U_n^0\longrightarrow V_n^0\longrightarrow W_n^0 .
+\]
+若两端 $U,W$ 各有上述两个统一界，则 $V$ 也有。可以选取
+\[
+ r_V=\max\{r_U,b_U(r_W)\},\qquad
+ b_V(n)=b_U\big(\max\{b_W(n),r_W\}\big).
+\]
+
+\textbf{代表界的证明。} 给定 $v\in V_\infty^{-1}$，把它在 $W_\infty^{-1}$ 的像提升为 $w\in W_{r_W}^{-1}$。余极限正合，故 $\partial_{r_W}w$ 在 $U_\infty^0$ 为零。到第 $b_U(r_W)$ 步，$w$ 的像可以提升到 $V^{-1}$。这个提升在极限中与 $v$ 之差来自 $U_\infty^{-1}$。在第 $r_U$ 步取差的代表，转到共同的第 $r_V$ 步修正即可。
+
+\textbf{消失界的证明。} 给定 $v\in V_n^0$ 在极限中为零，置 $m=\max\{b_W(n),r_W\}$。在第 $m$ 步，$v$ 的像来自某个 $u\in U_m^0$。在极限中 $u_\infty=\partial_\infty(w_\infty)$。取 $w\in W_m^{-1}$ 代表 $w_\infty$，则 $u-\partial_m w$ 在极限中为零，且仍映到 $v$ 在第 $m$ 步的像。到第 $b_U(m)$ 步便有 $v$ 的像为零。证毕。
+
+\hd{3 \quad 单模对的起点}
+假设 $\sg$ 为 Hom 有限。对每对单模 $L,L'$ 固定逐项有限生成的投射分解。因 $F_\infty^{-1}(L,L')$ 有限生成，可在同一步取齐生成元的代表。对每个 $n$ 和 $j=-1,0$，$F_n^j(L,L')$ 有有限长度，故到极限的核在某个有限步骤已全部消失。单模对只有有限种，可以同时取界，记为 $r$ 和 $b^j(n)$。
+
+具体地，对 $j=-1,0$，
+\[
+ \ker(F_n^j\to F_\infty^j)=
+ \bigcup_{m\ge n}\ker(F_n^j\to F_m^j).
+\]
+右侧为递增并。由于 $F_n^j$ 在单模对上有有限长度，右侧到某个 $m$ 即稳定。这个界可以依赖 $n$，无须对所有 $n$ 一致。
+\src{引理只用第 $-1$ 次的代表界和第 $0$ 次的消失界。另记第 $-1$ 次的消失界，专门用于下一页任意半单直和的论证。}
+\newpage
+\tit{从半单模到任意右模}{uniform}
+\hd{4 \quad 处理无限重数}
+取半单模 $X=\bigoplus_{\alpha\in I}L_\alpha$ 和 $Y=\bigoplus_{\beta\in H}L'_\beta$，其中各项为单模，两个指标集均可无限。使用上页固定分解的直和。对每个有限的 $n$，有与转移相容的同构
+\[
+ F_n^j(X,Y)\simeq
+ \prod_{\alpha\in I}\bigoplus_{\beta\in H} F_n^j(L_\alpha,L'_\beta).
+ \tag{1}
+\]
+事实上，靶的粗截断与直和交换。对单个 $L_\alpha$，计算 Ext 的投射分解逐项有限生成，故 Ext 与靶的直和交换。在源端用直和的泛性质，或用模范畴中乘积的正合性，即得 (1)。将源标号看成列，每列仅有有限多个非零项。
+
+第 $0$ 次的消失界 $b^0(n)$ 逐项适用。为证明代表界，给定一个极限元，先在某步 $n$ 取代表 $x$。对 $x$ 的各条目，在第 $r$ 步选择同一极限类的代表，零条目选零，所得矩阵 $y$ 仍逐列有限。在 $m=\max\{r,n\}$ 步两矩阵之差的每个条目均在极限消失。因此在共同的第 $b^{-1}(m)$ 步两个矩阵已相等。这就证明 $y$ 代表所给极限元。整个论证没有交换无限乘积与滤过余极限。
+
+\hd{5 \quad 根基层归纳}
+取 $\ell\ge1$ 使 $J^\ell=0$。任意右模 $X$ 均有至多 $\ell$ 层的半单滤过 $XJ^a$。沿此滤过逐次应用马蹄引理，从各半单层的既定分解构造 $P_X$。对 $Y$ 作同样选择。
+
+每次马蹄构造给出逐项分裂的分解短正合列。靶变量中作粗截断仍逐项分裂。分别在源、靶变量应用 Hom 复形，取上同调可得第 2 节的正合片段，源变量反向。各片段与粗截断投影相容。例如在靶变量中，若用 $Y',Y''$ 的分解拼出 $Y$ 的分解，则每一步均有
+\[
+ F_n^{-1}(X,Y'')\to F_n^0(X,Y')\to F_n^0(X,Y)\to F_n^0(X,Y'').
+\]
+先固定半单源，对靶的层数归纳，再对源的层数归纳。每个变量至多用 $\ell-1$ 次引理，故得到仅依赖于 $A$ 的消失界 $b(0)$。
+
+\hd{6 \quad 恒等映射给出投射维数上界}
+置 $N=\max\{1,b(0)\}$。若 $\pd X<\infty$，则当 $n>\pd X$ 时 $F_n^0(X,X)=0$。于是 $1_X\in F_0^0(X,X)$ 的像在第 $N$ 步已为零。它在 $\Ext^N_{A^\op}(X,\Omega^NX)$ 中由商映射 $P_X^{-N}\twoheadrightarrow\Omega^NX$ 代表。该映射是上边界，故经 $d^{-N}:P_X^{-N}\to P_X^{-N+1}$ 分解。这给出嵌入 $\Omega^NX\hookrightarrow P_X^{-N+1}$ 的左逆。因此其余核 $\Omega^{N-1}X$ 投射，即 $\pd X<N$。证毕。
+\textbf{推论。} 同一整数 $N$ 还检测有限生成模之间的态射。若 $f:X\to Y$ 在 $\sg$ 中为零，则 $\Omega^N f$ 经投射模分解。取提升 $P_X\to P_Y$，其到 $T_NY$ 的复合零伦。故 $P_X^{-N}\to\Omega^NY$ 经 $d_X^{-N}$ 分解，诱导的 $\Omega^NX\to\Omega^NY$ 经投射模 $P_X^{-N+1}$ 分解。反向用 $f\simeq(\Omega^Nf)[N]$ 在 $\sg$ 中的自然识别即可。
+\src{即使 $X$ 的投射维数有限，按根基层构造的分解也可能无界。证明只使用足够高次的 Ext 消失。}
+\newpage
+\tit{应用于左右自内射维数}{applications}
+\hd{7 \quad 四个条件及大有限维数}
+现在设 $A$ 为域 $k$ 上的有限维代数，且 $\idim({}_AA)<\infty$。则以下条件等价。
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{0pt}
+\item $\idim(A_A)<\infty$。
+\item $\fin A<\infty$。
+\item $\sg$ 为 Hom 有限。
+\item 存在 $j\in\mathbb Z$ 使 $\dim_k\Hom_{\sg}(S,S[j])<\infty$。
+\item $\Fin A<\infty$。
+\end{enumerate}
+证明次序为 $(1)\Rightarrow(3)\Rightarrow(5)\Rightarrow(2)\Rightarrow(1)$，再核对 $(3)\Leftrightarrow(4)$。
+
+\textbf{由 (1) 到 (3)。} 若 $\idim(A_A)=d<\infty$，对有限生成的 $X,Y$，第 1 节的转移由短正合列 $0\to\Omega^{n+1}Y\to P_Y^{-n}\to\Omega^nY\to0$ 的连接映射给出（至多差符号）。当 $n+j>d$ 时是同构，因为中项的内射维数至多 $d$。所以极限有限维。有限生成模的平移生成 $\sg$，结论成立。
+
+\textbf{由 (3) 经 (5) 到 (2)。} 依次用主定理及 $\fin A\le\Fin A$。
+
+\textbf{由 (2) 到 (1)。} 设 $\idim({}_AA)=h<\infty$。若 $\idim(A_A)=\infty$，取极小内射分解的短列 $0\to Z_a\to I^a\to Z_{a+1}\to0$，其中 $Z_0=A_A$。各 $I^a$ 均为有限生成内射模，故 $\pd I^a\le h$，归纳得各 $Z_a$ 的投射维数有限。每个短列均不分裂，沿第二变量移维得到
+\[
+ 0\ne\Ext^1_{A^\op}(Z_{a+1},Z_a)
+       \simeq \Ext^{a+1}_{A^\op}(Z_{a+1},A).
+\]
+于是 $\pd Z_{a+1}\ge a+1$，与 (2) 矛盾。此方向也见 [1]。
+
+\textbf{(3) 与 (4)。} 正向显然。反向先对 $S$ 取直和项，再沿两个变量的组成列使用长正合列，得任意有限生成 $X,Y$ 的 $\Hom_{\sg}(X,Y[j])$ 有限维。由 $X\simeq\Omega X[1]$，将 $j$ 提高一次可把源换成 $\Omega X$，降低一次可把靶换成 $\Omega Y$。故所有次数均可，得到 (3)。此等价不使用单侧假设，亦见 [2]。
+
+\textbf{一个应用。} 若左自内射维数有限而右侧无限，则左模奇异范畴 Hom 有限。右模一侧，对每个整数 $j$，空间 $\Hom_{\sg}(S,S[j])$ 均为可数无穷维。左侧用 (1) 到 (3) 的论证，右侧用上述等价及第 1 节有限维空间的可数余极限。单侧例子见 \href{https://hexagonmath.org/2612.01488v1}{Enomoto 的预印本} 与 \href{https://hexagonmath.org/pdf/2612.01633v2}{Tang 的预印本}，这里不复核其构造。
+\src{\textbf{出处与对照}\quad [1] Auslander--Reiten，\href{https://doi.org/10.1016/0001-8708(91)90037-8}{Applications of contravariantly finite subcategories}，命题 6.10。\quad [2] Chen--Li--Zhang--Zhao，\href{https://arxiv.org/pdf/2301.01897\#page=9}{A non-vanishing result on the singularity category}，引理 3.9、命题 4.2--4.3。另参见 \href{https://arxiv.org/abs/2608.15482}{Kostas，定理 A$'$}，其判据涉及对立代数的奇异范畴。本文第 2--6 节的证明与文献优先性仍待独立复核。}
+\end{document}
+

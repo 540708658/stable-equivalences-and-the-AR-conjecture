@@ -1,0 +1,4 @@
+A dimension 20, 8000 associativities, symmetric Frobenius rank 20
+Y dimension 14, 5600 right module equations
+H_0 + H_1 -> Y rank 14, 320 module map equations
+old: w -> s*w and K1 not preserved; corrected: projection, both kernels preserved

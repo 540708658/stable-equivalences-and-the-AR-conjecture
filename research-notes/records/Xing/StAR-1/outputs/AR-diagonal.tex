@@ -1,0 +1,676 @@
+\IfFileExists{C:/Windows/Fonts/simsun.ttc}{\PassOptionsToClass{fontset=windows}{ctexart}}{\PassOptionsToClass{fontset=fandol}{ctexart}}
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+\usepackage[left=22.5mm,right=22.5mm,top=23.7mm,bottom=22.5mm,headsep=7mm,headheight=17pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,booktabs,tabularx,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{17304A}\definecolor{teal}{HTML}{00675C}\definecolor{rulegray}{HTML}{C1D1D9}
+\hypersetup{colorlinks=true,bookmarksopen=true,bookmarksopenlevel=0,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={稳定等价的 AR 猜想与 Gorenstein 对称猜想}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}稳定等价的 AR 猜想与同调猜想}\fancyhead[R]{\small\color{teal}主文\quad 稳定等价与自内射维数}
+\fancyfoot[C]{\small\color{ink}\thepage}\renewcommand{\headrulewidth}{.4pt}
+\linespread{1.26}\setlength{\parindent}{0pt}\setlength{\parskip}{.45em}\setlength{\emergencystretch}{2em}\raggedbottom
+\setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=2em,topsep=.25em,itemsep=.25em,parsep=0pt}
+\newcommand{\sect}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\bfseries\color{teal}#1}\hspace{.72em}{\LARGE\bfseries\color{ink}#2}\par\vspace{.3em}}
+\newcommand{\hd}[1]{\par\smallskip{\bfseries\color{ink}#1}\quad}
+\newcommand{\bt}[1]{\par\vfill{\color{rulegray}\hrule height .6pt}\vspace{.45em}{\small #1\par}}
+\newcommand{\qedm}{\hfill$\square$}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\md}{\mbox{-}\mathrm{mod}}
+\newcommand{\pr}{\mbox{-}\mathrm{proj}}
+\newcommand{\smd}[1]{\underline{#1\md}}
+\newcommand{\stgr}[1]{\underline{#1\mbox{-}\mathrm{grmod}}}
+\newcommand{\X}{\mathcal X}\newcommand{\Y}{\mathcal Y}\newcommand{\C}{\mathcal C}
+\newcommand{\U}{\mathcal U}\newcommand{\W}{\mathcal W}
+\newcommand{\HR}{\mathcal H}\newcommand{\TA}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\FF}{\mathbb F}
+\newcommand{\Db}{\mathrm D^b}\newcommand{\Kb}{\mathrm K^b}
+\DeclareMathOperator{\Ext}{Ext}\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\pd}{pd}\DeclareMathOperator{\idim}{id}
+\DeclareMathOperator{\domdim}{domdim}\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Tor}{Tor}\DeclareMathOperator{\add}{add}\DeclareMathOperator{\Filt}{Filt}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\thick}{thick}\DeclareMathOperator{\per}{per}
+\newcommand{\ST}{\mathsf{StAR}}\newcommand{\GSC}{\mathsf{GSC}}
+\newcommand{\cx}[1]{\textup{#1}}
+\newcommand{\arrowp}[2]{\underline{\textup{(#1)}\Rightarrow\textup{(#2)}}}
+\newcommand{\Gr}{\mathrm G}
+\newcommand{\Ga}{\mathsf G}
+\newcommand{\Rf}{\mathsf P}
+\newcommand{\Gfam}{\mathfrak G}
+\newcommand{\Tf}{\mathsf T}
+\newcommand{\ud}{\underline{\End}}
+\newcommand{\rh}{\mathbf R\!\Hom}
+\newcommand{\stpart}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\DX}{\mathcal D}
+\newcommand{\scrF}{\mathscr F}
+\newcommand{\Cat}{\mathcal C}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\Gsym}{\operatorname{Sym}}
+\newcommand{\resAR}{\mathsf{StAR}_{\rm res}}
+\newcommand{\perpAR}{\mathsf{StAR}_{\perp}}
+\newcommand{\ufhom}{\underline{\Hom}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\ftpart}[2]{\newpage\sect{F#1}{#2}}
+
+\newcommand{\GP}{\operatorname{Gproj}}
+\newcommand{\okX}{\mathcal R}
+\newcommand{\Cond}{\mathsf{Exist}}
+\newcommand{\minAR}{\mathsf{StAR}_{\rm min}}
+\newcommand{\graAR}{\mathsf{StAR}_{\rm Gp}}
+\newcommand{\rtpart}[2]{\newpage\sect{R#1}{#2}}
+\newcommand{\Syz}{\mathcal S}
+\newcommand{\fC}{\mathcal H}
+\newcommand{\ffinj}{\mathcal I_{\rm f}}
+\newcommand{\lvl}{\mathsf L}
+\newcommand{\tocjump}[2]{\hyperlink{sec#1.1}{#2}}
+\newcommand{\gotop}{\hyperlink{introMX.0}{\small\color{teal}稳定等价的 AR 猜想与同调猜想}}
+\fancyhead[L]{\gotop}
+\begin{document}
+\newpage
+\pagenumbering{arabic}\renewcommand{\thepage}{MX\arabic{page}}
+\fancyhead[R]{\small\color{teal}对角双模的逼近与奇异范畴}
+\pdfbookmark[0]{对角双模、奇异范畴与 Gorenstein 对称性}{introMX}
+\newcommand{\mxpart}[2]{\newpage\sect{MX#1}{#2}}
+\newcommand{\mxE}{\mathcal E}
+\newcommand{\mxF}{\mathcal F}
+\newcommand{\mxC}{\mathcal C}
+\newcommand{\mxR}{\mathcal R}
+\newcommand{\mxH}{\mathcal H}
+\newcommand{\mxA}{\operatorname{Add}}
+\newcommand{\mxHF}{\mathsf{HF}}
+\newcommand{\mxgd}{\operatorname{gl.dim}}
+\newcommand{\mxsg}{\mathrm D_{\mathrm{sg}}}
+\newcommand{\mxZ}{\mathrm Z}
+\newcommand{\mxrd}{\operatorname{resdim}}
+\newcommand{\mxt}{\operatorname{top}}
+\newcommand{\mxh}{\mathsf h}
+\newcommand{\mxHH}{\mathsf H}
+\newcommand{\mxv}{\mathsf v}
+\newcommand{\mxw}{\mathsf w}
+\begin{center}
+{\LARGE\bfseries\color{ink}对角双模的逼近与奇异范畴}\\[6pt]
+{\large\color{teal}自内射维数、外张量积与 Morita 型稳定等价}\\[4pt]
+{\small 研究稿\quad 2026 年 12 月 15 日}
+\end{center}
+在代数闭域 $k$ 上取非零有限维代数 $A,B$。除构造复形时明说外，模均有限维。$\otimes$ 为域上的张量积，$D=\Hom_k(-,k)$。置
+\[
+ \mxsg(A)=\Db(A\md)/\Kb(A\pr),\qquad
+ \mxHF(A)\iff\forall X,Y,\ \dim_k\Hom_{\mxsg(A)}(X,Y)<\infty .
+\]
+$\mxsg(A)$ 用左模。记 $\ell(A)=\idim({}_AA)$、$r(A)=\idim(A_A)$，$A^e=A\otimes A^\op$。
+
+\hd{定理一}
+若 $\mxgd A=\mxgd B=\infty$，则
+\[
+      \boxed{\quad\mxHF(A\otimes B)\quad\iff\quad
+                    \ell(A)<\infty,\quad\ell(B)<\infty.\quad}             \tag{MX1}
+\]
+无须指定整体维数时，对每个 $A$ 都有
+\[
+ \begin{aligned}
+       \mxHF(A\otimes A)&\iff\ell(A)<\infty,\\
+       \mxHF(A^\op\otimes A^\op)&\iff r(A)<\infty,\\
+       \mxHF(A^e)&\iff\max(\ell(A),r(A))<\infty .
+ \end{aligned}                                                         \tag{MX2}
+\]
+因此对所有 $A$ 要求 $\mxHF(A\otimes A)\Rightarrow\mxHF(A^e)$，恰为普通 Gorenstein 对称猜想。也可把第一个张量积中的第二份 $A$ 换成固定的 $k[\epsilon]/(\epsilon^2)$。
+
+\hd{定理二的一个特例}
+在 $A^e\md$ 中取
+\[
+        \mxE_{A,A}=\add\Filt\{A\otimes V:V\text{ 是右 }A\text{-模}\}.
+\]
+则对角双模 $ {}_AA_A$ 有右 $\mxE_{A,A}$-逼近恰当 $\mxHF(A^\op)$。若 $\ell(A)<\infty$，这又等价于 $r(A)<\infty$。
+
+\hd{不需要张量积的判据}
+第 MX21--MX23 页证明，若 $\ell(A)<\infty$ 而 $r(A)=\infty$，右模奇异范畴中半单商到自身每个平移的 Hom 空间均为可数无穷维。
+\bt{定理二的证明见第 MX2--MX8 页。第 MX16 页给出奇异态射的普通 Ext 公式，第 MX19 页从单侧有限计算正则双模的 Gorenstein 投射维数。}
+\mxpart{2}{有限支撑的箭与逐模逼近}
+取 $\Lambda=A\otimes B^\op$。把左 $\Lambda$-模写成双模 $ {}_AZ_B$。设
+\[
+ \begin{aligned}
+ \mxE_{A,B}&=\add\Filt\{A\otimes V: V\text{ 是右 }B\text{-模}\},\\
+ \mxF_{A,B}&=\add\Filt\{U\otimes DB: U\text{ 是左 }A\text{-模}\}.
+ \end{aligned}
+\]
+$\Filt$ 取有指定各层商的有限滤过，$\add$ 再允许同构、有限直和及直和项。下标明确时省略。右 $\mxE$-逼近是态射 $E\to Z$，其中 $E\in\mxE$，且每支 $E'\to Z$ 在 $E'\in\mxE$ 时都经该态射分解。左逼近取对偶定义。
+
+令 $L_A,W_B$ 为右模。取非正次的有限生成投射分解 $P_L\to L,Q_W\to W$，按上链复形书写。定义
+\[
+ \begin{aligned}
+  \mxH_Z^n(L,W)&=
+     \bigoplus_{\substack{i,j\ge0\\j-i=n}}
+       \Hom_{B^\op}\!\left(Q_W^{-j},P_L^{-i}\otimes_A Z\right),\\
+  d^n(f)&=(d_{P_L}\otimes 1)f-(-1)^n f d_{Q_W},\qquad
+    \mxHH_Z^n(L,W)=H^n\mxH_Z^\bullet(L,W).
+ \end{aligned}                                                         \tag{MX3}
+\]
+下标 $(i,j)$ 的分量分别到 $(i-1,j)$ 和 $(i,j+1)$，越界为零。这里用直和，故每支齐次箭只有有限多个非零分量。
+
+\hd{定理二}
+记 $S_A=A/\rad A$ 和 $S_B=B/\rad B$，用作右模。给定任意 $ {}_AZ_B$，以下等价。
+\begin{enumerate}
+ \item $Z$ 有右 $\mxE_{A,B}$-逼近。
+ \item $\dim_k\mxHH_Z^0(S_A,S_B)<\infty$。
+ \item 对所有右模 $L_A,W_B$ 和所有 $n\in\Z$，$\dim_k\mxHH_Z^n(L,W)<\infty$。
+\end{enumerate}
+当 $ {}_AZ$、$Z_B$ 都投射时，三项又等价于对所有 $L,W,n$ 要求
+\[
+           \dim_k\Hom_{\mxsg(B^\op)}(W,(L\otimes_A Z)[n])<\infty .
+\]
+\bt{证明次序为 $(1)\Rightarrow(2)\Rightarrow(3)$，再由 $(2)$ 构造 $(1)$，最后处理两侧投射的情形。}
+\mxpart{3}{由逼近得到各次有限性}
+分解的比较箭及同伦与有限支撑箭复合后仍有有限支撑。故 (MX3) 独立于分解选择。三变量的短正合列都给出长正合列，$W$ 反变。对 $L,W$ 用马蹄引理的逐项分裂列，对 $Z$ 用投射项的平坦性与 Hom 正合性。特别地
+\[
+ \mxHH_Z^n(A,W)=\Ext^n_{B^\op}(W,Z),\qquad
+ \mxHH_Z^n(L,B)=\Tor^A_{-n}(L,Z) ,
+\]
+负下标的 Tor 和负上标的 Ext 约定为零。对 $U\otimes V$，由域上复形分裂得
+\[
+ \mxHH_{U\otimes V}^n(L,W)\simeq
+       \bigoplus_{j-i=n}\Tor_i^A(L,U)\otimes\Ext^j_{B^\op}(W,V).
+\]
+故对每个 $E\in\mxE$，各次 $\mxHH_E^n$ 有限维，负次为零。
+
+\hd{$\arrowp{1}{2}$\quad 第 1 步}
+取右极小逼近 $u:E\to Z$。它是满射，因 $\Lambda\in\mxE$。极小性可由 Fitting 分解删去不必要的直和项得到。令 $K=\ker u$。类 $\mxE$ 对扩张封闭，因为可给两端补上分裂列再拼接滤过。
+
+对 $E'\in\mxE$，将 $0\to K\to M\to E'\to0$ 沿 $K\to E$ 推出，得 $0\to E\xrightarrow{j}N\to E'\to0$。由 $u$ 与零箭所得 $N\to Z$ 可写成 $uv$，因为 $N\in\mxE$。故 $uvj=u$，$vj$ 可逆，推出列分裂。由 $\Hom_\Lambda(E',u)$ 满，$\Ext^1_\Lambda(E',K)\to\Ext^1_\Lambda(E',E)$ 单，故原列分裂。取 $E'=A\otimes W$，由伴随得 $\Ext^1_{B^\op}(W,K)=0$。因此 $K_B$ 内射。
+
+\hd{第 2 步}
+对 $\mxH_K$ 先取子复形 $0\le i\le h$，按 $i$ 递增滤过。固定 $i$ 的商只留竖向微分，因 $P_L^{-i}\otimes_A K$ 右内射，上同调只可能在 $-i$ 次。取递增并，得 $\mxHH_K^{>0}=0$。故 $\mxHH_E^0\to\mxHH_Z^0$ 满，得到 (2)。
+\bt{同一滤过表明若 $\idim K_B=d<\infty$，则 $\mxHH_K^n$ 在 $n>d$ 为零，各固定次数有限维。对第 $n$ 次只需考虑满足 $0\le n+i\le d$ 的有限多列。}
+\mxpart{4}{以对角分解构造大复形}
+\hd{$\arrowp{2}{3}$\quad 第 3 步}
+由两个变量的组成列，$\mxHH^0_Z(L,W)$ 恒有限维。用 $0\to\Omega L\to P\to L\to0$ 得
+\[
+        \mxHH_Z^n(P,W)\to \mxHH_Z^n(L,W)\to\mxHH_Z^{n+1}(\Omega L,W).
+\]
+左端恒有限维，故递推得到所有负次数。对 $0\to\Omega W\to Q\to W\to0$，用
+\[
+         \mxHH_Z^{n-1}(L,\Omega W)\to\mxHH_Z^n(L,W)\to\mxHH_Z^n(L,Q)
+\]
+得所有正次数。这里 $P,Q$ 分别为右投射模。
+
+\hd{$\arrowp{2}{1}$\quad 第 4 步}
+取 $A^e,B^e$ 上对角双模的有限生成投射分解 $P\to A$、$Q\to B$，仍用非正次数。以 $V=A\otimes DB$ 记一个固定双模。取 $\Lambda$-模复形
+\[
+ T^n=\bigoplus_{\substack{i,j\ge0\\j-i=n}}
+        P^{-i}\otimes_A\Hom_{B^\op}(Q^{-j},Z).
+\]
+右 $B$ 作用为 $(fb)(q)=f(bq)$，左 $A$ 作用来自 $P$。第二因子按通常 Hom 微分 $\partial^j f=(-1)^{j+1}f d_Q^{-j-1}$，总微分取
+\[
+         d_T(p\otimes f)=d_Pp\otimes f+(-1)^i p\otimes\partial^j f .
+\]
+各项在 $\mxA V$ 内，$\mxA$ 允许任意直和与直和项。事实上将 $P^{-i},Q^{-j}$ 分别补到有限个 $A\otimes A,B\otimes B$，所得双模为有限个 $A\otimes Z\otimes DB$，中间 $Z$ 只作向量空间。
+
+\hd{第 5 步}
+增广 $P\to A$ 作为右 $A$-复形有截面和收缩同伦。与第二因子张量后，直和总复形仍有右 $B$-线性的同伦收缩
+\[
+             \pi:T\longrightarrow\Hom_{B^\op}^{\bullet}(Q,Z).
+\]
+\bt{张量同伦在每个分量上将 $i$ 增加一，与竖向微分的两项系数为 $(-1)^{i+1}$ 和 $(-1)^i$。$\pi$ 是双模箭，截面与同伦只要求右 $B$-线性。}
+\mxpart{5}{零次闭元是有限滤过模的递增并}
+\hd{第 6 步\quad 大复形给出的正合列}
+右 $B$-模 $B$ 投射，所以
+$\Hom^\bullet_{B^\op}(Q,Z)$ 的上同调集中在零次，由 $Q^0\to B$ 识别为 $Z$。记 $U=\ker d_T^0$、$K=\im d_T^{-1}$。因此有双模短正合列
+\[
+                    0\to K\to U\xrightarrow{u} Z\to0 ,
+\]
+其中 $u$ 取 $\pi$ 所给的零次上同调类。
+
+记 $\iota$ 为第 5 步的截面，$h^n:T^n\to T^{n-1}$ 为同伦，$1-\iota\pi=d_T h+h d_T$。由于 $\pi(K)=0$ 且 $d_T^0K=0$，有 $d_T^{-1}h^0|_K=1_K$。所以 $K$ 是 $T^0$ 的右 $B$-直和项，因而右内射。这里任意直和的有限维内射模仍内射，可由右理想有限生成及 Baer 判据看出。
+
+\hd{第 7 步\quad 零次闭元的滤过}
+对 $h\ge0$ 令 $T_h$ 保留 $0\le i\le h$ 的各列，$T_{-1}=0$，置 $U_h=\mxZ^0(T_h)$。这些是子复形，因为横向微分降低 $i$。商 $T_h/T_{h-1}$ 的上同调只可能在 $-h$ 次。理由是 $P^{-h}$ 右 $A$-投射，竖向复形由第 6 步算出。因此 $H^{>0}T_h=0$。对商复形的零次闭元取提升，微分给出 $T_{h-1}$ 内的一次闭元，可减去一个零次元的微分。于是
+\[
+ \begin{gathered}
+      0\to U_{h-1}\to U_h\to P^{-h}\otimes_A N_h\to0 ,\\
+  N_h=\ker\big(\Hom_{B^\op}(Q^{-h},Z)\to
+                                  \Hom_{B^\op}(Q^{-h-1},Z)\big) .
+ \end{gathered}
+\]
+$P^{-h}\otimes_A N_h$ 是有限个 $A\otimes N_h$ 的直和项，故 $U_h\in\mxE$。每个零次元仅有有限支撑，所以 $U=\bigcup_{h\ge0}U_h$。
+\bt{逼近要求中项有限维。接下来通过删去复形中的可缩直和项来同时缩小 $U,K$。}
+\mxpart{6}{在零次删掉可缩复形}
+\hd{第 8 步\quad 如何读出投射模的顶}
+对双模 $Y$ 置 $F_{L,W}(Y)=L\otimes_A\Hom_{B^\op}(W,Y)$。取 $P_L=L\otimes_A P$、$Q_W=W\otimes_B Q$。两条确为分解，因为 $P\to A,Q\to B$ 在左边分裂。逐项伴随给出
+\[
+               F_{L,W}(T)\simeq\mxH^\bullet_Z(L,W).
+\]
+具体地先用 $\Hom_{B^\op}(W,\Hom_{B^\op}(Q^{-j},Z))\simeq
+\Hom_{B^\op}(W\otimes_B Q^{-j},Z)$，再把有限生成右投射因子 $P^{-i}$ 和 $L\otimes_A P^{-i}$ 移进或移出相应的 Hom。$W$ 有限生成，故可逐项取直和。竖向系数为 $(-1)^{i+j+1}=(-1)^{n+1}$。
+
+有 $\End_\Lambda(V)^\op=\Lambda$。函子 $G=\Hom_\Lambda(V,-)$ 把 $\mxA V$ 等价地送到所有投射左 $\Lambda$-模，由自由模取直和项即可。对 $Y\in\mxA V$，
+\[
+           F_{L,W}(Y)\simeq (L\otimes DW)\otimes_\Lambda G(Y).
+\]
+在 $Y=V$ 时两边由 $f\mapsto(w\mapsto f(w)(1))$ 识别，式中 $f:W\to DB$。该识别与 $V$ 的自同态相容，再取直和及直和项。$L,W$ 遍历单模时，$L\otimes DW$ 正好遍历全部右 $\Lambda$-单模，因底域代数闭。
+
+\hd{第 9 步\quad 分离顶上的同构}
+置 $C=G(T)$，$\bar C=(\Lambda/\rad\Lambda)\otimes_\Lambda C$。由 (2) 得 $H^0(\bar C)$ 有限维。把 $\bar C^0$ 分为边界、上同调代表与闭元的补三个半单直和项。在 $\bar C^{-1}$ 取微分核的补，在 $\bar C^1$ 取边界为直和项。前一补项同构到零次边界，零次闭元的补同构到一次边界。
+\bt{这里对 $G(T)$ 只在逐项的顶上取上同调。不能把这个操作改为先取 $H^0(G(T))$ 再取顶。}
+\mxpart{7}{从有限维的顶回到有限维双模}
+\hd{第 10 步\quad 提升分解}
+投射模的顶的任一分解都可提升。对每个半单分量取单模的投射覆盖之直和，再提升到原投射模。合并的箭在顶上是同构，故满，因根基幂零。满射分裂后核的顶为零，核也为零。同一论证表明投射模间在顶上可逆的箭必可逆。论证允许无限直和。
+
+对 $C^{-1}\to C^0$ 取第 9 步第一对分量。对应微分写成
+\[
+              \begin{pmatrix} a&b\\c&d\end{pmatrix},
+                \qquad a\ \text{可逆}.
+\]
+按列消去 $b$，按行消去 $c$，得对角块 $a,d-ca^{-1}b$。因相邻微分复合为零，指向 $a$ 的源和从 $a$ 的靶出发的相邻分量都为零。于是可删去只含 $a$ 的两项可缩直和项。再对 $C^0\to C^1$ 作同一操作。余下复形的零次顶是 $H^0(\bar C)$，故零次项有限生成。
+
+\hd{第 11 步\quad 取直和项}
+沿 $G$ 的逆等价抬回，得 $T=T'\oplus T''$，其中 $T''$ 可缩，$T'^0\in\add V$。限制 $u$ 得
+\[
+  0\to K'\to U'\to Z\to0,\qquad K'=\im d_{T'}^{-1},\quad U'=\ker d_{T'}^0 .
+\]
+$K'$ 是 $K$ 的直和项，故右内射。$U'$ 是 $U$ 的有限维直和项，包含于某个 $U_h$，限制投影 $U\to U'$ 即得 $U'$ 是 $U_h$ 的直和项。故 $U'\in\mxE$。
+
+由 $\Ext^1_\Lambda(A\otimes W,K')=\Ext^1_{B^\op}(W,K')=0$ 及滤过，得 $\Ext^1_\Lambda(\mxE,K')=0$。于是 $U'\to Z$ 为所求右逼近，证得 (1)。\qedm
+\bt{同样可同时在相邻有限多个次数消去全部可逆分量。每次在顶上拆下可缩直和项，不改变其余次数的上同调，已在顶上为零的微分仍为零。}
+\mxpart{8}{两侧投射时的奇异范畴解释}
+\hd{第 12 步\quad 把直和改成直积}
+设 $ {}_AZ,Z_B$ 都投射。$R=P_L\otimes_A Z$ 是右 $B$-模 $N=L\otimes_A Z$ 的投射分解。在 (MX3) 中用直积替换直和，得到普通箭复形 $C^\bullet=\Hom^\bullet_{B^\op}(Q_W,R)$，其上同调为 $\Ext^n_{B^\op}(W,N)$。商复形有
+\[
+       H^n(C^\bullet/\mxH_Z^\bullet(L,W))\simeq
+                                \Hom_{\mxsg(B^\op)}(W,N[n]).             \tag{MX4}
+\]
+
+\hd{第 13 步\quad 核实分母}
+用上有界、上同调有界的有限生成投射复形的同伦范畴表示有界导出范畴。取 $R_a=\sigma^{\le-a} R$ 为删去所有高于 $-a$ 次项的粗截断商复形，$a\ge0$。投影 $R\to R_a$ 的锥是有界投射复形的平移，故在奇异范畴中可逆。
+
+固定 $n$。任意分母 $R[n]\to Y$ 的锥 $P$ 为完美复形。因 $P$ 可换为有界投射复形，对 $a$ 充分大有
+$\Hom(P[-1],R_a[n])=0=\Hom(P,R_a[n])$。故 $R[n]\to R_a[n]$ 唯一地经 $Y$ 分解。因而在靶端取分母时，这些投影共尾。于是 (MX4) 右边为
+\[
+    \varinjlim_a H^n\Hom^\bullet_{B^\op}(Q_W,R_a).
+\]
+逐次取极限等于把直积箭复形模去有限支撑箭，因为出发复形与目标复形均上有界。滤过余极限正合，得到 (MX4)。
+
+\hd{第 14 步}
+用 $\mxH_Z^\bullet\to C^\bullet\to C^\bullet/\mxH_Z^\bullet$ 的上同调长正合列。因每个普通 Ext 有限维，左右两端各次同时有限维，证得定理二最后一项。且 $n<0$ 时有自然同构
+\[
+       \Hom_{\mxsg(B^\op)}(W,N[n-1])\simeq\mxHH_Z^n(L,W).
+                                                                            \tag{MX5}
+\]
+\bt{取 $Z=A$ 就给出对角双模的逼近与 $\mxHF(A^\op)$ 等价。奇异范畴由模生成，因此在模的所有平移之间验证有限性已经足够。}
+\mxpart{9}{正负两个方向恰好测量两个维数}
+对非零 $ {}_AZ_B$，令
+\[
+ \begin{aligned}
+   \mxv(Z)&=\sup\{i\ge0:\mxHH_Z^{-i}(S_A,S_B)\ne0\},\\
+   \mxw(Z)&=\sup\{j\ge0:\mxHH_Z^{j}(S_A,S_B)\ne0\}.
+ \end{aligned}
+\]
+两集合都含 $0$，因 $\mxHH_Z^0(A,B)=Z$，而两变量均可用组成列检验消失。下面证明两集合从零开始没有空缺，且
+\[
+        \boxed{\quad\mxv(Z)=\mxrd_{\mxE}Z,\qquad
+                                \mxw(Z)=\idim Z_B .\quad}                \tag{MX6}
+\]
+$\mxrd$ 为最短有限 $\mxE$-分解长度，不存在时为无穷。
+
+\hd{第 15 步\quad 正次数}
+若 $\idim Z_B=d<\infty$，由第 2 步各次有限且高于 $d$ 的次数为零。若 $0\le j\le\idim Z_B$，极小内射分解第 $j$ 项非零，所以 $\Ext^j_{B^\op}(S_B,Z)\ne0$。这是 $\mxHH_Z^j(A,S_B)$，故 $\mxHH_Z^j(S_A,S_B)\ne0$。该论证也适用于无限维数。
+
+\hd{第 16 步\quad 负次数的起点}
+若 $\mxHH_Z^{-i}(L,W)\ne0$，$i>0$，则由第 3 步 $\mxHH_Z^{-i+1}(\Omega L,W)\ne0$。故负方向也没有空缺。若 $\mxv(Z)=0$，用第 3 步的 $W$ 方向序列
+\[
+         0=\mxHH_Z^{-1}(L,\Omega W)\to\mxHH_Z^0(L,W)\to\mxHH_Z^0(L,Q)
+\]
+得 (2)，因为最后一项有限维。按第 10 步在次数 $-1$ 和 $0$ 同时消去可逆分量。由于次数 $-1$ 的顶上同调为零，得 $T'^{-1}=0$，从而 $K'=0$，第 11 步给出 $Z\in\mxE$。反向由第 MX3 页直接成立。
+\bt{在以下公式中有时用 $Z=0$ 作为分解的末项。约定零模的两种维数均为零即可，非零性检验仍只对非零模使用。}
+\mxpart{10}{逼近与有限分解相差多远}
+\hd{第 17 步\quad 完成负次数计算}
+对 $0\to Z'\to E\to Z\to0$ 且 $E\in\mxE$，长正合列给出
+\[
+        \mxHH_Z^{-i-1}(L,W)\simeq\mxHH_{Z'}^{-i}(L,W)
+                       \qquad(i\ge1).
+\]
+所以长度为 $d$ 的 $\mxE$-分解给出 $\mxv(Z)\le d$。反之若 $\mxv(Z)=d<\infty$，取普通 $\Lambda$-投射分解，$d$ 次核的负次测试全为零。第 16 步使该核落在 $\mxE$，故 $\mxrd_{\mxE}Z\le d$。至此证得 (MX6)。若 $\mxv$ 有限，沿有限分解用长正合列知各次测试有限，因而有右逼近。
+
+\hd{第 18 步\quad 两侧投射时}
+设 $ {}_AZ,Z_B$ 均投射。若 $\mxv(Z)<\infty$，则第 12--14 步给出对任意右模 $L,W$ 和任一 $i>\mxv(Z)$，
+\[
+                 \Hom_{\mxsg(B^\op)}(W,(L\otimes_A Z)[-i-1])=0 .
+\]
+令 $W=\Omega^{i+1}(L\otimes_A Z)$，目标同构于 $W$。于是 $L\otimes_A Z$ 在奇异范畴中为零，即其右 $B$-投射维数有限。
+
+反之若每个 $L\otimes_A Z$ 的右 $B$-投射维数有限，由 (MX5) 知 $\mxv(Z)=0$。而此时取 $L=S_A$ 即得 $\pd_\Lambda Z<\infty$。事实上对任意右 $B$-模 $W$ 有
+\[
+  \Tor_i^\Lambda(S_A\otimes DW,Z)
+             \simeq\Tor_i^B(S_A\otimes_A Z,DW).
+\]
+取 $\Lambda$-投射分解，因 $Z$ 左投射，先与 $S_A$ 张量仍得到右 $B$-投射分解。用全部单模检验 Tor 即可。逆向同理。
+\[
+  \boxed{\quad \mxv(Z)<\infty\iff Z\in\mxE
+             \iff\pd_\Lambda Z<\infty\qquad(\text{两侧投射}).\quad}        \tag{MX7}
+\]
+\bt{特别地，$\mxv({}_AA_A)$ 在 $\mxgd A<\infty$ 时为零，其余情形恒为无穷。}
+\mxpart{11}{任意两个非零双模的外张量积}
+对 $i=1,2$ 取非零双模 $ {}_{A_i}Z_i{}_{B_i}$。记 $\mxR(Z_i)$ 为存在右 $\mxE_{A_i,B_i}$-逼近。把 $Z=Z_1\otimes Z_2$ 看成左 $A_1\otimes A_2$、右 $B_1\otimes B_2$ 的双模，$\mxR(Z)$ 同样定义。
+
+\hd{定理三}
+有如下逐模双向判据。
+\[
+  \boxed{\quad\mxR(Z)\quad\iff\quad
+   \begin{cases}
+     \mxR(Z_1),\quad\mxR(Z_2),\\
+     \min\{\mxv(Z_1),\mxw(Z_2)\}<\infty,\\
+     \min\{\mxv(Z_2),\mxw(Z_1)\}<\infty .
+   \end{cases}\quad}                                                   \tag{MX8}
+\]
+其中 $\mxv$、$\mxw$ 可取 (MX6) 的普通分解与内射维数。
+
+\hd{第 19 步\quad 计算张量积上的测试}
+令 $H_i^a=\mxHH_{Z_i}^a(S_{A_i},S_{B_i})$。因底域代数闭，$S_{A_1\otimes A_2}\simeq S_{A_1}\otimes S_{A_2}$，对 $B$ 也成立。对两端半单模取张量积分解，得
+\[
+      \mxHH_Z^n(S_{A_1\otimes A_2},S_{B_1\otimes B_2})
+                      \simeq\bigoplus_{a+b=n} H_1^a\otimes H_2^b .
+\]
+事实上两边均先对四个非负指标作直和，每个 Hom 的源项有限生成投射，故 Hom 与外张量积相容。两支齐次箭 $f,g$ 的张量在 $x\otimes y$ 上取 $(-1)^{|g||x|}f(x)\otimes g(y)$，使微分相容。最后按域上复形分裂取上同调。
+
+\hd{第 20 步\quad 读出充要条件}
+取 $n=0$。因两个 $H_i^0$ 非零，直和有限维迫使二者都有限维。由定理二得两个 $\mxR(Z_i)$，从而各单项都有限维。由第 15--16 步，$H_1^{-a}\otimes H_2^a$ 在 $a>0$ 时非零恰当 $a\le\min\{\mxv(Z_1),\mxw(Z_2)\}$。另一方向交换下标即得。因此有且仅有 (MX8) 右侧的三个条件同时成立时，零次测试有限维。\qedm
+\bt{特别地，(MX8) 允许每个 $Z_i$ 都是既不左投射也不右投射的双模。}
+\mxpart{12}{奇异范畴上 Hom 有限性的完整公式}
+\hd{第 21 步\quad 两个对角双模}
+对 $A^\op,B^\op$ 的对角双模使用 (MX8)。由第 14、15、18 步得
+\[
+ \boxed{\quad \mxHF(A\otimes B)\iff
+ \begin{cases}
+       \mxHF(A),\quad\mxHF(B),\\
+       \min\{\mxgd A,\ell(B)\}<\infty,\\
+       \min\{\mxgd B,\ell(A)\}<\infty .
+ \end{cases}\quad}                                                     \tag{MX9}
+\]
+因 $\ell(A)<\infty$ 时 $\mxw({}_{A^\op}A^\op_{A^\op})<\infty$，第 2 步与定理二已给出 $\mxHF(A)$。所以两边整体维数均无穷时，(MX9) 化为 (MX1)。若一边整体维数有限，(MX9) 只要求另一边的奇异范畴有有限维 Hom。取同一代数或对立代数即得 (MX2)。\qedm
+
+\hd{第 22 步\quad 一个具体的无限维空间}
+若 $\ell(A)=\mxgd B=\infty$，则令 $S$ 为 $A\otimes B$ 的左半单商，任意 $n\in\Z$ 都有
+\[
+             \dim_k\Hom_{\mxsg(A\otimes B)}(S,S[n])=\aleph_0 .
+\]
+事实上第 19 步中任意总次数均有无限多个非零直和项。第 12 步的长正合列给出结论，因为普通 Ext 有限维。维数至多可数由第 13 步的可数余极限得到。对立代数的右半单商正是所需的左半单商。
+
+\hd{对普通 Gorenstein 对称性的两个改写}
+对所有 $A$ 量化，$\mxHF(A\otimes A)\Rightarrow\mxHF(A^e)$ 由 (MX2) 等价于 $\ell(A)<\infty\Rightarrow r(A)<\infty$。把 $A$ 换成 $A^\op$ 即得反向。再取 $H=k[\epsilon]/(\epsilon^2)$，它是非半单自入射代数。由 (MX9)
+\[
+        \boxed{\quad\mxHF(A\otimes H)\iff\ell(A)<\infty .\quad}
+\]
+故要求所有 $A\otimes H$ 的奇异范畴的 Hom 有限性对于取对立代数不变，也等价于完整对称猜想。
+\bt{最后一条与另一个计数性质有区别。长稿第 S 章证明从 $A\otimes H$ 出发的加性稳定等价总保持非投射单模数。}
+\mxpart{13}{把对角双模换成稳定等价的双模}
+取 $ {}_AZ_B, {}_BY_A$，两者都两侧投射，并有双模同构
+\[
+        Z\otimes_B Y\simeq A\oplus P,\qquad
+        Y\otimes_A Z\simeq B\oplus Q
+\]
+其中 $P,Q$ 分别为 $A^e,B^e$-投射模。记 $\mxR(Z)$ 为右 $\mxE_{A,B}$-逼近存在，$Z^\op$ 为交换左右作用所得的 $B^\op,A^\op$-双模。置 $H=k[\epsilon]/(\epsilon^2)$。
+
+\hd{第 23 步\quad 原双模}
+对任意右 $B$-模 $N$，取 $L=N\otimes_B Y$。则 $L\otimes_A Z$ 同构于 $N$ 加一个右投射项。因此由定理二，
+\[
+         \mxR(Z)\iff\mxHF(B^\op)\iff\mxHF(A^\op).
+\]
+第二个等价也可直接由 $-\otimes_A Z$ 与 $-\otimes_B Y$ 在奇异范畴互逆得到。两个函子正合且保持投射，误差双模把每只模送到投射模。对 $Z^\op$ 右侧改为 $\mxHF(A)\iff\mxHF(B)$。
+
+\hd{第 24 步\quad 取张量积以后的双模}
+对任意非零双模 $M$，由 (MX8) 和 $\mxv(H)=\infty,\ \mxw(H)=0$ 得
+\[
+             \mxR(M\otimes H)\iff\idim M_{\rm right}<\infty.
+\]
+右边有限时 $\mxR(M)$ 由第 2 步自动成立。这里 $H$ 按对角双模使用。对 $Z$，因 $B_B\in\add Z_B$ 且 $Z_B$ 投射，有 $\idim Z_B=r(B)$。同理左侧有 $\idim {}_AZ=\ell(A)$。故
+\[
+       \boxed{\quad\begin{aligned}
+               \mxR(Z\otimes H)&\iff r(B)<\infty ,\\
+               \mxR(Z^\op\otimes H)&\iff \ell(A)<\infty .
+             \end{aligned}\quad}                                      \tag{MX10}
+\]
+\bt{原稳定等价不保证张量积以后仍为 Morita 型稳定等价。例如非零误差项 $P\otimes H$ 沿 $H^e$ 限制是若干份对角双模，后者不投射。}
+\mxpart{14}{同一对双模上的两个对称性问题}
+\hd{第 25 步\quad 不需要假设张量函子保内射}
+对左 $A$-模 $X$，正合函子 $Y\otimes_A-$ 给出单射
+\[
+      \Ext_A^i(X,A)\lhook\joinrel\longrightarrow
+                    \Ext_B^i(Y\otimes_A X,Y).
+\]
+复合 $Z\otimes_B-$ 后得到恒等函子与 $P\otimes_A-$ 的直和。再沿 $X\to X\oplus(P\otimes_A X)$ 拉回，沿 $A\oplus P\to A$ 推出，就回到原扩张。因 $ {}_BY$ 投射，$\ell(A)\le\ell(B)$。用反向等价得等号。取对立代数又得 $r(A)=r(B)$。
+
+\hd{第 26 步\quad 两种量化}
+假定 $A,B$ 无半单块，$s(A)$ 记非投射单模数。由 (MX10) 得
+\[
+  \boxed{\begin{aligned}
+   \GSC \quad &\iff\quad
+      \forall\, (Z,Y),\quad
+           \mxR(Z\otimes H)\ \Longleftrightarrow\ \mxR(Z^\op\otimes H),\\
+   \ST_{\rm M}\quad &\iff\quad
+      \forall\, (Z,Y),\quad
+             s(A)=s(B).
+  \end{aligned}}
+\]
+第一行逆向只需 $Z=Y=A$，半单块不影响左右有限性。第二行是定义的无半单块版。若不想删半单块，两行也可直接都在全部代数上量化。
+
+当 $A,B$ 自入射且无半单块时，所有单模都非投射。$Z$ 在每一侧都生成全部投射模。故第二行在这个范围就是 $|{}_AZ|=|Z_B|$，其中竖线计不同构不可分解直和项。第一行则在这个范围自动成立。
+
+\hd{左右相反的另一种测试}
+若对 $M$ 要求 $M\otimes H$ 具有左 $\mxF$-逼近，对偶 $D$ 给出 $DM\otimes DH$ 的右 $\mxE$-逼近。因 $DH\simeq H$，此条件等价于 $\pd({}_{\rm left}M)<\infty$，在 $M=Z$ 时自动成立。
+\bt{故检验自内射维数时要使用 $Z^\op$。把它改成 $DZ$ 会检验投射维数，结论随之改变。}
+\mxpart{15}{要求逼近核也有滤过会怎样}
+\hd{第 27 步\quad 一个强得多的条件}
+设 $ {}_AZ$ 投射，暂不要求 $Z_B$ 投射。任意 $F\in\mxF$ 都满足
+\[
+          \Ext^1_\Lambda(Z,F)=0 .
+\]
+对 $F=U\otimes DB$，用右伴随 $\Hom_k(B,U)$ 和限制函子把左端识别为 $\Ext_A^1(Z,U)=0$，再用滤过及直和项。故若有
+\[
+             0\to F\to E\to Z\to0,\qquad E\in\mxE,\quad F\in\mxF,
+\]
+则该列必分裂，$Z\in\mxE$。反向用恒等箭。若 $Z_B$ 也投射，第 MX10 页即给出
+\[
+ \boxed{\quad
+       \exists\, (F,E)\text{ 如上}\quad\iff\quad\pd_\Lambda Z<\infty .
+       \quad}                                                           \tag{MX11}
+\]
+特别取 $Z=A$，此时等价于 $\mxgd A<\infty$。若 $Z$ 给出第 MX13 页的等价，因 $-\otimes_A Z$ 在奇异范畴上本质满，(MX11) 等价于两端整体维数都有限。
+
+\hd{第 28 步\quad 左右各有逼近仍不足够}
+只要 $ {}_AZ$ 投射，$Z$ 总有左 $\mxF$-逼近。取
+\[
+      Z\longrightarrow\Hom_k(B,Z)\simeq Z\otimes DB,\qquad
+                              z\longmapsto (b\mapsto zb).
+\]
+这是双模单射，作为左 $A$-模由在 $1$ 处求值分裂，余核仍左投射。将上方的 Ext 消失用于该余核，便得左逼近。
+
+取 $A=B=Z=H$。其奇异范畴有有限维 Hom，故右 $\mxE$-逼近也存在。可它的整体维数无限，因为 $H/(\epsilon)$ 的投射分解在每一步都用乘 $\epsilon$。于是左右逼近都存在，仍无 (MX11) 的列。
+\bt{第 TX 章中，对单个纯外张量积，存在右逼近会给出指定两类的短正合列。此处说明不能把那条结论的输入换成任意双模。}
+\mxpart{16}{用一个有限维双模计算奇异态射}
+设 $ {}_AZ_B$ 两侧投射且有右 $\mxE$-逼近。取一列
+\[
+ 0\to K\to E\to Z\to0,\qquad E\in\mxE,\quad K_B\text{ 内射}.
+\]
+可由右极小逼近取到，见第 MX3 页。三项在左侧都投射。对所有右 $A$-模 $L$、右 $B$-模 $W$ 和 $n\ge0$，有自然同构
+\[
+ \boxed{\quad
+ \Hom_{\mxsg(B^\op)}(W,(L\otimes_A Z)[n])
+       \simeq\Ext^{n+1}_{B^\op}(W,L\otimes_A K).\quad}                    \tag{MX12}
+\]
+
+\hd{第 29 步\quad 正次由普通 Ext 计算}
+对 $Y=K,E,Z$，将 $\mxH_Y^\bullet(L,W)$ 中的直和换成直积，记为 $C_Y^\bullet$。令 $D_Y^\bullet=C_Y^\bullet/\mxH_Y^\bullet$。三种复形都对给定短正合列给出短正合列。因所有 $Y$ 左投射，$P_L\otimes_A Y\to L\otimes_A Y$ 是拟同构。$Q_W$ 是上有界投射复形，所以 $H^j C_Y^\bullet=\Ext^j_{B^\op}(W,L\otimes_A Y)$。因 $K_B$ 内射，$\mxHH_K^{>0}=0$，故 $H^j C_K^\bullet\to H^jD_K^\bullet$ 在 $j>0$ 为同构。
+
+\hd{第 30 步\quad 中项在商中消失}
+若 $Y=A\otimes V$，则 $P_L\otimes_A Y=P_L\otimes_k V$ 在右 $B$-模上同伦等价于 $L\otimes_k V$。同伦保持有限支撑，故直和、直积箭复形的包含为拟同构，因集中于零次的靶使两者相同。对滤过和直和项取长正合列，得 $H^*D_E^\bullet=0$。
+
+于是 $H^nD_Z^\bullet\simeq H^{n+1}D_K^\bullet$。左边由 (MX4) 计算，右边用第 29 步，得到 (MX12)。\qedm
+\bt{右端是普通有限维模的 Ext。关键在于所选 $K$ 同时适用于所有 $L,W,n$。右端多出一次来自商复形短正合列的连接箭。}
+\mxpart{17}{由右逼近的核检验左右自内射维数}
+以下设 $\mxHF(A^\op)$，取第 MX16 页的 $Z=A$，记 $T(L)=L\otimes_A K$。函子 $T$ 正合且把右投射模送到右内射模。由 (MX12) 取 $n=0$，得
+\[
+          \boxed{\quad\pd L_A<\infty\quad\iff\quad T(L)\text{ 内射}.\quad} \tag{MX13}
+\]
+事实上，左侧等价于 $L$ 的奇异像为零。对所有 $W$ 考察到 $L$ 的箭，已包括其恒等箭。另一方面一次 Ext 消失检验内射性。
+
+\hd{第 31 步\quad 增加一侧有限的假设}
+设 $r(A)=r<\infty$。第 2 步保证所需的 $\mxHF(A^\op)$，且 $\mxHH_A^j(L,W)=0$ 对 $j>r$ 成立。由 (MX4) 的长正合列，当 $n>r$ 时
+\[
+ \Ext^{n+1}_{A^\op}(W,T(L))\simeq
+        \Hom_{\mxsg(A^\op)}(W,L[n])\simeq\Ext^n_{A^\op}(W,L).
+\]
+由此 $T(L)$ 内射维数有限当且仅当 $L$ 内射维数有限。特别有
+\[
+ \begin{aligned}
+  \idim T(DA)_A &\le r+1 ,\\
+  T(DA)\text{ 内射} &\iff \ell(A)<\infty .
+ \end{aligned}                                                         \tag{MX14}
+\]
+第二行用 $DA$ 为右模及 $\pd(DA)_A=\ell(A)$。
+
+\hd{第 32 步\quad 一个失败见证给出任意大的有限维数}
+若 $\ell(A)=\infty$，记 $h=\idim T(DA)_A$，则 $1\le h\le r+1$。对 $j\ge0$ 施 $T$ 于 $0\to\Omega^{j+1}DA\to P_j\to\Omega^j DA\to0$。因中项送到内射模，移维给出
+\[
+                    \idim T(\Omega^j DA)_A=h+j .
+\]
+\bt{在右自内射维数有限的范围内，普通对称性等价于上述一个有限内射维数模已经内射。这里没有把内射维数的增长解释成单模数的变化。}
+\mxpart{18}{两侧分别投射和内射的双模}
+\hd{第 33 步\quad 一个 Frobenius 正合范畴}
+在 $\Lambda=A\otimes B^\op$ 上令
+\[
+       \mxC=\{K: {}_A K\text{ 投射且 }K_B\text{ 内射}\},\qquad
+                                  V=A\otimes DB .
+\]
+它对扩张和直和项封闭，含有第 MX16 页的 $K$。下面证明 $\mxC$ 是 Frobenius 正合范畴，其相对投射与相对内射均为 $\add V$。
+
+$\mxC$ 的每列在两侧分别分裂。由伴随，$\Hom_\Lambda(A\otimes DB,-)=\Hom_{B^\op}(DB,-)$ 和 $\Hom_\Lambda(-,A\otimes DB)=\Hom_A(-,A)$ 在 $\mxC$ 上都正合。对 $K\in\mxC$ 考察
+\[
+     A\otimes_k K\longrightarrow K,\quad a\otimes x\mapsto ax,
+     \qquad
+     K\longrightarrow\Hom_k(B,K),\quad x\mapsto (b\mapsto xb).
+\]
+第一支源、第二支靶都在 $\add V$。第一支在右边由 $x\mapsto1\otimes x$ 分裂，在左边因 $K$ 投射而分裂。第二支在左边用求值分裂，在右边因 $K$ 内射而分裂。故相应核、余核仍在 $\mxC$，相对投射、内射的描述由分裂得到。
+
+\hd{第 34 步\quad 真正的 Gorenstein 投射模}
+沿上述两列向两端拼接，得以 $K$ 为闭元模的双无穷正合复形 $T^\bullet$，各项在 $\add V$，所有闭元模在 $\mxC$。施 $G=\Hom_{B^\op}(DB,-)$，得投射 $\Lambda$-模的正合复形。进一步施 $\Hom_\Lambda(-,\Lambda)$ 仍正合，因为在 $\add V$ 上有自然同构
+\[
+                 \Hom_\Lambda(G(-),\Lambda)\simeq \Hom_\Lambda(-,V) .
+\]
+这是第 8 步等价给出的同构。故 $G(K)$ 是 Gorenstein 投射 $\Lambda$-模，即这种全正合投射复形的闭元模。对偶地 $\Hom_A(K,A)$ 是 Gorenstein 投射右 $\Lambda$-模。
+\bt{这里只对两个普通代数的张量积取 Gorenstein 投射模。两侧的投射、内射分别保证复形和对偶复形的正合性。}
+\mxpart{19}{从一侧有限计算正则双模的维数}
+用 $\operatorname{Gpd}_\Lambda X$ 表示以 Gorenstein 投射模作有限分解的最小长度，没有有限分解时记为无穷。下面的计算只须非零双模 $ {}_A X_B$ 满足右投射。若
+\[
+    d=\pd_A(X\otimes_B DB)<\infty,\qquad
+    \text{则}\qquad
+           \boxed{\ \operatorname{Gpd}_{\Lambda} X=d .\ }               \tag{MX15}
+\]
+\hd{第 35 步\quad 上界}
+取 $X$ 的 $\Lambda$-投射分解 $P^\bullet$，作为右 $B$-模分解逐步分裂。则 $P^\bullet\otimes_B DB$ 是 $X\otimes_B DB$ 的左 $A$-投射分解。写 $Y=\Omega_\Lambda^d X$，当 $d=0$ 时取 $Y=X$。则 $Y_B$ 投射，$K=Y\otimes_B DB$ 左投射、右内射。又
+\[
+     Y\xrightarrow{\sim}\Hom_{B^\op}(DB,K),\qquad
+                           y\longmapsto(f\mapsto y\otimes f).
+\]
+这是双模箭。忘掉左作用后，在右正则模上由 $\End_{B^\op}(DB)=B$ 得到，再用直和项。故第 34 步表明 $Y$ 是 Gorenstein 投射模。
+
+\hd{第 36 步\quad 下界}
+在 $P^\bullet$ 上用 $\Lambda\simeq\Hom_{B^\op}(DB,A\otimes DB)$ 和两次伴随，得
+\[
+  \Ext^j_\Lambda(X,\Lambda)\simeq
+                         \Ext_A^j(X\otimes_B DB,A)\qquad(j\ge0).
+\]
+$d>0$ 时右边第 $d$ 次非零，因为极小投射分解最后的非零项到 $A$ 的箭不可能全经首个单射分解，否则该单射分裂。Gorenstein 投射模对 $\Lambda$ 的正次 Ext 为零，移维给出下界。$d=0$ 时下界自动成立。\qedm
+
+\hd{对角结论}
+取 $A=B=X$。因 $\pd_A DA=r(A)$，再交换左右两侧，有
+\[
+ \boxed{\quad \min(\ell(A),r(A))<\infty
+        \ \Longrightarrow\ \operatorname{Gpd}_{A^e}A=\min(\ell(A),r(A)).\quad}
+\]
+\bt{两侧都有限时，两次计算也给出 $\ell(A)=r(A)$。论证只需一侧有限，不预设普通 Gorenstein 对称性。}
+\mxpart{20}{哪些反例改变正则双模的公式}
+写 $g(A)=\max(\ell(A),r(A))$，$b(A)=\operatorname{Gpd}_{A^e} A$。由 (MX2)、(MX9)、(MX15)，下列三个全称命题等价。
+\begin{enumerate}
+ \item 普通 Gorenstein 对称猜想。
+ \item 对所有满足 $\min(\ell(A),r(A))<\infty$ 的 $A$，有 $b(A)=g(A)$。
+ \item 对所有 $A$，若 $b(A)<\infty$ 且 $\mxHF(A\otimes A)$，则 $\mxHF(A^e)$。
+\end{enumerate}
+\hd{验证}
+先看 (1) 与 (2)。在指定范围，$b(A)$ 等于两侧维数中的小者，与大者相等恰当两者都有限。再看 (1) 与 (3)。若 $\mxHF(A\otimes A)$，则 $\ell(A)$ 有限，(MX15) 已保证 $b(A)$ 有限。而 $\mxHF(A^e)$ 恰好再要求 $r(A)$ 有限。对 $A^\op$ 重复即可。
+
+\hd{文献中的公式与适用范围}
+\href{https://arxiv.org/pdf/1710.03066\#page=1}{Marczinzik 的公式}在其左弱 Gorenstein 假设下给出 $g(A)=b(A)$。该假设要求对正则模的正次 Ext 为零的模都是 Gorenstein 投射模。这里的 (2) 改用至少一侧自内射维数有限的范围。若采用
+\href{https://hexagonmath.org/2612.01488v1}{Enomoto 的反例预印本}或
+\href{https://hexagonmath.org/2612.01633v2}{Tang 的简化构造}，相应反例满足 $b(A)<\infty=g(A)$。这些预印本的全部构造未在此重证。
+
+\hd{同零维问题的区别}
+\href{https://arxiv.org/pdf/2005.08656\#page=9}{Marczinzik 的 Gorenstein 双模猜想}考察 $b(A)=0$ 是否迫使自入射。普通对称性的一侧有限反例不会通过 (MX15) 直接反驳该零维问题。因为任一侧内射维数为零时，有限维代数已经自入射。所以这类反例给出的是 $0<b(A)<\infty$。
+
+\bt{第 MX14 页的稳定计数问题在自入射两端检验时，两端均已有 $b(A)=g(A)=0$。要在这些输入上得到计数，还需要控制两个代数之间的双模或更换检验代数。}
+\mxpart{21}{一个次数就能看出左右不对称}
+\hd{定理四}
+取 $S=A/\rad A$ 为右模。只假设 $\ell(A)=\idim({}_A A)<\infty$。则以下条件等价。
+\begin{enumerate}
+  \item $r(A)=\idim(A_A)<\infty$。
+  \item 右模奇异范畴 $\mxsg(A^\op)$ 的所有 Hom 空间均有限维。
+  \item 存在 $j\in\Z$，使 $\Hom_{\mxsg(A^\op)}(S,S[j])$ 有限维。
+  \item 对角双模 $A$ 有右 $\mxE_{A,A}$-逼近。
+  \item 右小有限维数 $\operatorname{findim}A^\op$ 有限。
+\end{enumerate}
+因此若 $\ell(A)<\infty$ 且 $r(A)=\infty$，则对每个 $j\in\Z$ 都有
+\[
+       \boxed{\quad\dim_k\Hom_{\mxsg(A^\op)}(S,S[j])=\aleph_0 .\quad}    \tag{MX16}
+\]
+左模奇异范畴仍然有有限维 Hom。此处只使用原代数及其对立代数。
+
+\hd{第 37 步\quad 固定次数与全部次数}
+(1) 推出 (2) 见第 MX3 页与定理二，(2) 与 (4) 的等价见第 MX8 页。(2) 显然推出 (3)。若有 (3)，先取直和项，再在两变量上沿组成列用长正合列，得到所有右模 $X,Y$ 间的 $\Hom(X,Y[j])$ 均有限维。只要正合列中某项两侧相邻的两个空间有限维，该项就有限维。故不必同时假设相邻次数。
+
+在奇异范畴中有 $X\simeq(\Omega X)[1]$。升高目标平移次数可把源换成合痕，降低时可把靶换成合痕。因此全部次数也有限维，再由模的平移生成整个范畴即得 (2)。这一段不需要 $\ell(A)$ 有限。三项均失败时每个次数的维数至多可数，见第 MX8 页的余极限。
+
+\bt{以下两页证明 (4) 推出 (5) 以及 (5) 推出 (1)。前一步会用到 $\pd(DA)_A=\ell(A)$，后一步则直接考察右正则模的内射分解。}
+\mxpart{22}{把对角逼近变成所有模的逼近}
+设 $\mxHF(A^\op)$。固定第 MX16 页的一列
+\[
+       0\to K\to E\to A\to0,\qquad E\in\mxE_{A,A},\quad K_A\text{ 内射}.
+\]
+它在左右两侧分别分裂。置 $T=-\otimes_A K$、$F=-\otimes_A E$，均为右模的正合函子。先只要求 $\pd K_A<\infty$。若 $\ell(A)<\infty$，则所有右内射模的投射维数都至多 $\ell(A)$，故这一要求自动成立。
+
+\hd{第 38 步\quad 有滤过又右内射的双模}
+若 $U\in\mxE_{A,A}$ 且 $U_A$ 内射，则 $U\in\add(A\otimes DA)$。事实上，乘法 $A\otimes U\to U$ 在右边由 $u\mapsto 1\otimes u$ 分裂，核 $N$ 仍右内射。由伴随
+\[
+       \Ext_{A^e}^1(A\otimes W,N)\simeq\Ext_{A^\op}^1(W,N)=0 .
+\]
+对滤过及直和项应用，得 $\Ext_{A^e}^1(U,N)=0$。故乘法作为双模箭也分裂，结论由 $U_A\in\add(DA)_A$ 得到。
+
+\hd{第 39 步\quad 两个张量积}
+有
+\[
+               E\otimes_A K,\quad K\otimes_A E\in\add(A\otimes DA).
+                                                                         \tag{MX17}
+\]
+先检查第一项。因 $ {}_AK$ 投射，对 $E$ 的滤过作用 $-\otimes_A K$ 仍正合，各层成为 $A\otimes(W\otimes_A K)$。故结果属于 $\mxE_{A,A}$，允许取直和项。而 $E_A\simeq A_A\oplus K_A$ 有有限投射维数，(MX13) 表明 $T(E)_A$ 内射。应用第 38 步即可。
+
+再看第二项。$K\otimes_A-$ 保持这些滤过，因为每段在左边分裂。层商为 $K\otimes W$，其中 $K$ 只看左投射模结构。作为右模，$K\otimes_A E$ 沿 $E\to A$ 给出核为 $K\otimes_A K$、商为 $K$ 的短正合列。核由 (MX13) 右内射，故中项也右内射，再用第 38 步。
+\bt{定理四只使用 (MX17) 的第一项。其证明没有假定 $\operatorname{findim} A^\op$ 已有统一界。}
+\mxpart{23}{有限投射维数的统一界}
+\hd{第 40 步\quad 右逼近的对象和核}
+由 (MX17)，对每个右模 $X$，$T(FX)$ 内射，从而按 (MX13) 有 $\pd (FX)_A<\infty$。记右模中投射维数有限的满子范畴为 $\mathcal P_f$。正合函子列给出
+\[
+              0\longrightarrow TX\longrightarrow FX
+                           \longrightarrow X\longrightarrow0 .          \tag{MX18}
+\]
+若 $P\in\mathcal P_f$，(MX12) 给出 $\Ext_{A^\op}^{>0}(P,TX)=0$。故 $FX\to X$ 是右 $\mathcal P_f$-逼近。若 $X$ 自己在 $\mathcal P_f$ 中，则 $TX$ 内射，列分裂，$X$ 为 $FX$ 的直和项。
+
+$F$ 正合，沿组成列知 $\pd FX\le\pd FS$。因此
+\[
+          \boxed{\quad\operatorname{findim}A^\op=\pd(FS)_A<\infty.\quad}
+\]
+这里还得到 $\mathcal P_f=\add\im F$ 协变有限。确实，由 $ {}_AE$ 有限生成投射，$-\otimes_A\Hom_A(E,A)$ 是 $F$ 的左伴随。左逼近可取该伴随的单位。
+
+\hd{第 41 步\quad 右自内射维数}
+设 $\ell(A)=h<\infty$ 而 $r(A)=\infty$。在右正则模的内射分解中置 $Z_0=A$，
+\[
+              0\longrightarrow Z_j\longrightarrow I^j
+                          \longrightarrow Z_{j+1}\longrightarrow0 .
+\]
+$\pd I^j\le h$，故每个 $Z_j$ 的投射维数有限。又 $Z_j$ 均非内射。对任一 $j>0$，把 $\Ext^{j}(Z_j,A)$ 沿第二变量移维可得 $\Ext^1(Z_j,Z_{j-1})$，后者含上列不分裂的类。故 $\pd Z_j\ge j$。这与 (5) 矛盾，证明定理四。\qedm
+\bt{最后的移维使用第二变量中 $I^j$ 的内射性。$h$ 只保证余核的投射维数逐个有限，不能预先据此假设它们一致有界。}
+\end{document}

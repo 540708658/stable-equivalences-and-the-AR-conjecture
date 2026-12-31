@@ -1,0 +1,870 @@
+\IfFileExists{simsun.ttc}{\PassOptionsToClass{fontset=windows}{ctexart}}{\PassOptionsToClass{fontset=fandol}{ctexart}}
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=16pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,fancyhdr,booktabs,enumitem,xcolor,hyperref}
+\definecolor{ink}{HTML}{152F46}\definecolor{sea}{HTML}{006960}\definecolor{edge}{HTML}{94B1BE}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={共同的相对分解与两端的余倾斜}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}稳定 AR 猜想\enspace /\enspace 相对分解与两次移位}\fancyhead[R]{\small\color{sea}\rightmark}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.60em}\linespread{1.39}
+\setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=2em,topsep=.15em,itemsep=.12em}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\partp}[3]{\clearpage\markright{#2}\phantomsection\pdfbookmark[1]{#1 #3}{P#1}{\Large\bfseries\color{sea}#1}\hspace{.8em}{\LARGE\bfseries\color{ink}#3}\par\smallskip}
+\newcommand{\hd}[1]{\par\smallskip{\bfseries\color{ink}#1}\quad}
+\newcommand{\ft}[1]{\par\vfill{\color{edge}\hrule height .6pt}\vspace{.55em}{\small #1\par}}
+\newcommand{\qedm}{\hfill$\square$}
+\newcommand{\op}{\mathrm{op}}\newcommand{\md}{\text{-}\mathrm{mod}}
+\newcommand{\smd}[1]{\underline{#1\md}}
+\newcommand{\CA}{\mathcal A}\newcommand{\CB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}\newcommand{\XX}{\mathcal X}\newcommand{\YY}{\mathcal Y}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\AR}{\mathsf{StAR}_{\rm M}}
+\DeclareMathOperator{\End}{End}\DeclareMathOperator{\Ext}{Ext}\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\soc}{soc}\DeclareMathOperator{\add}{add}
+\DeclareMathOperator{\pd}{pd}\DeclareMathOperator{\idim}{id}\DeclareMathOperator{\gld}{gl.dim}
+\DeclareMathOperator{\domd}{dom.dim}\DeclareMathOperator{\im}{im}\DeclareMathOperator{\tr}{tr}
+\newcommand{\uHom}{\underline{\Hom}}\newcommand{\uEnd}{\underline{\End}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{D_k}
+\newcommand{\Th}{\Theta}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\TS}{\mathsf T}
+\newcommand{\sm}{\mathcal S}
+\newcommand{\WG}{\mathcal W}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\Om}{\Omega}
+\newcommand{\fp}{\varphi}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\topm}{top}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\cok}{coker}
+\DeclareMathOperator{\Filt}{Filt}
+
+\newcommand{\DB}{\mathrm D^{\mathrm b}}
+\newcommand{\hh}{\mathsf H}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\lft}{\mathcal L}
+\newcommand{\ex}{\mathcal E}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\uF}{\underline F}\newcommand{\uG}{\underline G}
+\newcommand{\RHom}{\mathbf R\!\Hom}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\uA}{\underline A}
+\newcommand{\tj}{\mathsf J}
+\newcommand{\uu}{\mathcal U}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\ttt}{\mathcal T}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\thick}{thick}
+\DeclareMathOperator{\Ker}{ker}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\boxth}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{.75em}\colorbox{sea!6}{\parbox{\dimexpr\linewidth-1.5em\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\ctx}[1]{\hspace{.3em}{\color{sea}\bfseries #1}\hspace{.3em}}
+\begin{document}
+\fontsize{12.7pt}{15.6pt}\selectfont
+
+
+\newcommand{\Dt}{\mathsf D}
+\newcommand{\Tr}{\mathsf T}
+\newcommand{\Ur}{\mathcal U}
+\newcommand{\vA}{\mathcal V_A}
+\newcommand{\vB}{\mathcal V_B}
+\newcommand{\UA}{\mathcal I_A}
+\newcommand{\Ae}{A_{\rm s}}
+\newcommand{\Be}{B_{\rm s}}
+\newcommand{\hy}{\mathsf Y}
+\newcommand{\hp}{\mathsf P}
+\newcommand{\hi}{\mathsf I}
+\newcommand{\hj}{\mathsf J}
+\newcommand{\hv}{\mathsf V}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\pf}{\operatorname{per}}
+\newcommand{\tto}{\twoheadrightarrow}
+\newcommand{\inj}{\hookrightarrow}
+\newcommand{\homd}{\operatorname{Hom}}
+\newcommand{\lt}{\mathbin{\otimes^{\mathbf L}}}
+\newcommand{\Endr}{\operatorname{End}}
+\newcommand{\tot}{\operatorname{Tot}}
+\newcommand{\rg}{\mathrm{gr}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Vf}{\mathfrak V}
+\newcommand{\gB}{\mathsf B}
+\newcommand{\ggG}{\mathsf G}
+\newcommand{\ia}{\mathsf a}
+\newcommand{\ib}{\mathsf b}
+\newcommand{\un}{\mathbf 1}
+\newcommand{\Eul}{\mathsf E}
+\newcommand{\uf}{\underline\varphi}
+\newcommand{\kkD}{\mathsf K}
+\markright{结果和范围}
+\begin{center}
+{\LARGE\bfseries\color{ink}共同的相对分解与两端的余倾斜}\\[8pt]
+{\large\color{sea}怎样在拟遗传角上识别移动了两次的单模}\\[4pt]
+{\small 数学研究记录\qquad 2026 年 12 月 15 日}
+\end{center}
+
+\hd{计数问题}
+设两端的基本自入射代数没有半单直积因子，单模数分别为 $n,m$。给定稳定三角等价。在稳定范畴内，取一个有限集，同时包含两端投射模去掉底所得的全部标号。将这个集合的两种普通自同态代数记为 $H_A,H_B$。可扩大有限集使其中一端左强拟遗传。
+
+\boxth{\textbf{分解的比较}\quad 任意模去掉投射直和项后，在两端有逐项相同的极小相对投射分解。两端的普通箭模去经投射分解的箭后也可以逐项对齐。不要求等价来自双模，不限制单模像的 Loewy 长度。}
+
+\hd{余倾斜的比较}
+在每一端，取全部标号的 AR 平移，得到一个内射维数至多二的余倾斜模。给出它对任意模的三层上同调公式。在共同稳定商的单模中，恰有一组被送到二次移位的单模。其余标号的数目在两端分别是 $n,m$。
+
+\hd{分次结果}
+在迹为一次的分次对称情形，两端余倾斜模的分次极小投射分解给出同一个矩阵。计算其行列式，得到两端普通自同态代数分次行列式的次数差。可用这个方法处理原始 Cartan 矩阵恒奇异的情形。
+
+\hd{限度}
+本稿得到共同的分解及精确计数公式。仍需证明两个余倾斜中已经内射的项数相等，才能完成一般猜想。
+\ft{各节用上链复形，$C[1]^j=C^{j+1}$。第 1--15 节不加内部分次。末几节另用 $\langle1\rangle$ 表示内部次数加一。}
+
+\partp{1}{去掉投射模的底}{统一两侧的有限标号}
+设 $k$ 代数闭，$A,B$ 为有限维基本自入射 $k$-代数，无半单直积因子。用有限维左模，$\dd=\Hom_k(-,k)$。固定一个 $k$-线性三角等价
+\[
+                 \uF:\CC=\smd A\longrightarrow\smd B .
+\]
+$\CC$ 中的箭是普通模同态模去经投射分解的箭。对 $A$-模 $X$，用 $X^\star$ 表示 $\uF X$ 的无投射项代表。写 $\Omega$ 为合痕，$\Sigma=\Omega^{-1}$，$\nu=\dd\Hom_A(-,A)$，$\tau=\Omega^2\nu$。两端 Serre 函子均为 $\Omega\nu$，所以等价保持 $\tau$。
+
+\hd{各个单模的记号}
+$S_i$ 为 $A$ 的单模，$P_i$ 为其投射覆盖，$\soc P_i=S_{\sigma i}$。设
+\[
+          \Ae=A/\soc A,\qquad V_i=P_i/\soc P_i,\qquad U_i=\rad P_i .
+\]
+有 $V_i=\Sigma\nu^{-1} S_i$、$\tau V_i=U_i$、$\nu P_i=P_{\sigma^{-1}i}$。$B$ 端写 $S'_b,P'_b,V'_b,U'_b,\Be$。
+
+\hd{去底商上的模}
+$A$-模没有非零投射直和项当且仅当它被 $\soc A$ 杀掉。确实从 $P_i$ 到此模的一支箭若在底上非零，就是分裂单射。反向用 $\soc A$ 不杀掉任一 $P_i$。$\Ae$ 的不可分解投射模为 $V_i$，不可分解内射模为 $U_i$。后一式也由 $\Hom_A(\Ae,P_i)=U_i$ 得到。
+
+\hd{有限集}
+取无投射项基本模 $Z=\bigoplus_{x\in I}Z_x$，含所有 $V_i$，并要求 $Z^\star$ 含所有 $V'_b$。令 $\vA,\vB\subset I$ 分别为这两组标号，交集只计一份。记 $v_i\in\vA$ 满足 $Z_{v_i}=V_i$。
+\ft{不需先删去已经匹配的单模。即使某些 $U_i$ 或 $V_i$ 自己是单模，以下分解及计数也适用。}
+
+\partp{2}{最小右逼近}{为什么不必再补投射覆盖}
+设 $X\in\Ae\md$。在 $\CC$ 中取极小右 $\add Z$-逼近
+\[
+                    \overline q_X:Z_0(X)\longrightarrow X .
+\]
+右逼近要求所有从 $\add Z$ 到 $X$ 的稳定箭都经它分解。极小指使 $\overline q_X h=\overline q_X$ 的自同态 $h$ 全可逆。有限集保证存在，可以先按各稳定 Hom 的一组基取和，再删去冗余项。
+
+\boxth{\textbf{引理 1}\quad $\overline q_X$ 的每个普通代表 $q_X$ 都是满射，且是普通模范畴内的极小右 $\add Z$-逼近。}
+
+\hd{第一步，满射}
+对任何 $P_i\to X$，箭在底上为零，故经 $V_i$ 分解。所得 $V_i\to X$ 模去投射因子化后又经 $\overline q_X$ 分解。从 $V_i$ 到 $X$ 的投射因子化都落入 $\rad X$，因为 $V_i$ 到任一不可分解投射模的箭不可能是满射。因此 $P_i\to X$ 的像均在 $\im q_X+\rad X$ 中。取全体 $i$，由 Nakayama 引理得到 $q_X$ 满。
+
+\hd{第二步，普通逼近}
+对 $D\in\add Z$ 和普通箭 $f:D\to X$，先在稳定范畴分解，再取代表，得 $f=q_X g+b a$，其中 $a:D\to P$、$b:P\to X$，$P$ 投射。用刚证明的满射取 $b=q_X b'$，故 $f=q_X(g+b'a)$。
+
+\hd{第三步，极小性}
+若 $q_X h=q_X$，则 $h$ 稳定可逆。无投射项模的投射因子化理想包含于其自同态环的根基，因为任一不可分解项的恒等不经投射分解。于是 $h$ 普通可逆。\qedm
+\ft{同一证明表明 $q_X$ 也是极小右 $\add(A\oplus Z)$-逼近。再加入投射模，并不会增加任何一项。}
+
+\partp{3}{核的逐次比较}{从一个三角得到整条分解}
+写 $K^0 X=X$，由第 2 节依次取得普通短正合列
+\[
+    0\to K^{j+1}X\xrightarrow{a_j} Z_j(X)
+                 \xrightarrow{q_j}K^jX\to0,\qquad j\ge0 .            \tag{1}
+\]
+每个核都被 $\soc A$ 杀掉，因为它是 $Z_j(X)$ 的子模。核为零后，后续各项都取零。
+
+\boxth{\textbf{定理 2}\quad $B$ 端对 $X^\star$ 作同一构造。可逐次选定同构
+\[
+     (K^j X)^\star\simeq K^j(X^\star),\qquad
+     Z_j(X)^\star\simeq Z_j(X^\star)
+\]
+使 (1) 中两支箭在稳定范畴中同时对应。特别地，分解的每个次数、每个标号的重数均相同。}
+
+\hd{证明}
+第零步已给出 $X^\star$。设已经识别两端的 $K^j$。等价保持极小右逼近。对同一对象的两支极小右逼近，可相互分解，两个复合均可逆，所以可选 $Z_j$ 间的同构，使两端 $\overline q_j$ 对应。
+
+把 (1) 所给的三角送到另一端，从 $\overline q_j$ 所在的一条边作三角态射。因已有两个同构，第三个顶点也得到同构，且同时对齐 $\overline a_j$。此同构用于下一次。核无投射项，因而稳定同构决定普通代表的同构类。归纳完成。\qedm
+
+\hd{复形的微分}
+把 $Z_j(X)$ 放在次数 $-j$。对 $j\ge1$，从次数 $-j$ 到 $1-j$ 的微分是 $a_{j-1}q_j$，在零次另有增广箭 $q_0$。由定理 2，各微分的稳定类也相同。
+\ft{这是逐对象的同构结论。任意三角等价下，构造三角态射时的第三支箭可以有选择。第 6 节在 Morita 型假设下另证函子性。}
+
+
+\partp{4}{两个普通代数}{极小投射分解以及整体维数}
+沿用 $I$ 作标号集，定义
+\[
+ \begin{aligned}
+   H_A&=\End_A(Z)^{\op},&
+   \Lambda_A&=\End_A(A\oplus Z)^{\op},\\
+   H_B&=\End_B(Z^\star)^{\op},&
+   \Lambda_B&=\End_B(B\oplus Z^\star)^{\op}.
+ \end{aligned}
+\]
+四者均满射到 $R=\End_\CC(Z)^{\op}$。将 $H_A$-模看作 $\add Z$ 上的逆变函子。置
+\[
+ \hy_X=\Hom_A(Z,X),\qquad \hj_X=\CC(Z,X),\qquad
+ \hy_X^+=\Hom_A(A\oplus Z,X).
+\]
+$\hy_X$ 是 $H_A$-模，$\hj_X$ 是 $R$-模。$X$ 允许为任意 $A$-模。
+
+\hd{全忠实}
+$\hy$ 在 $\Ae\md$ 上全忠实。将自然变换限制到 $\Ae=\bigoplus_i V_i$，即得到一个 $\Ae$-模同态 $f:X\to Y$。在任意 $Z_x$ 上的分量由与所有 $\Ae\to Z_x$ 预复合唯一确定，必为用 $f$ 后复合。$\hy^+$ 在 $A\md$ 上同理。
+
+\hd{极小分解}
+$X\in\Ae\md$ 时，把第 3 节的增广复形分别代入 $\hy$ 和 $\hy^+$，就得到 $\hy_X$ 和 $\hy_X^+$ 的极小投射分解。正合性来自右逼近。增广及逐次满射都是投射覆盖，因为反映同构且相应逼近极小。
+
+\hd{任意模的第二合痕}
+任一 $H_A$-模的投射展示中的箭为 $\hy_f$，其中 $f:Z'\to Z''$，$Z',Z''\in\add Z$。其核为 $\hy_{\ker f}$，$\ker f\in\Ae\md$。对 $\Lambda_A$ 亦然，区别在于所得核可能另有投射直和项，经 $\hy^+$ 后仍然投射。
+\ft{在无投射项模上用 $H_A$，在所有模上用 $\Lambda_A$，两边都使用普通 Hom。}
+
+\partp{5}{共同的分次重数}{使一个角拟遗传时另一个角也有限}
+记 $\ell_x$ 为 $R$ 的单模，标号 $x\in I$。经取商视为 $H_A$ 或 $H_B$ 的单模。以 $d(X)$ 记 (1) 中出现非零 $Z_j(X)$ 的次数指标 $j$ 的上确界，规定 $d(0)=0$。
+
+\boxth{\textbf{推论 3}\quad 对任意 $X\in\Ae\md$、$x\in I$、$j\ge0$，
+\[
+ \dim_k\Ext_{H_A}^j(\hy_X,\ell_x)
+    =[Z_j(X):Z_x]_{\rm sp}
+    =\dim_k\Ext_{H_B}^j(\hy_{X^\star},\ell_x).
+\]
+这里 $[\, :\,]_{\rm sp}$ 是直和项重数。四个普通代数的整体维数同时有限或者同时无限。}
+
+\hd{证明}
+对极小投射分解取到单模的 Hom，微分为零，取值即相应投射项的重数。设 $d=\sup_{X\in\Ae\md}d(X)$。由定理 2，$B$ 端上确界相同。第 4 节分别给出
+\[
+             d\ \le\ \gld C\ \le\ d+2
+        \qquad (C=H_A,\ H_B,\ \Lambda_A,\ \Lambda_B).
+\]
+下界用 $\hy_X,\hy_X^+$，上界用任意模的第二合痕。这也包括 $d=\infty$ 的情形。\qedm
+
+\hd{拟遗传扩大}
+可以先把两侧的 $U_i,U'_b$ 都加入，再对 $A\oplus Z$ 做 Iyama 的有限扩大。第一步取自同态环根基在模上的像之和，在 $A$ 处恰为 $\rad A$，在 $Z$ 处为全部 $Z$，因为有来自 $A$ 的投射覆盖。于是第一步的基本化就是 $Z$，其后没有投射项。所得两套直和分别给出左强拟遗传的 $\Lambda_A,H_A$。推论 3 即给出另外两者的有限整体维数。
+\ft{有限扩大采用 \href{https://arxiv.org/pdf/0912.5001\#page=3}{Ringel 对 Iyama 构造的证明}。本节将有限性转移给任意稳定三角等价的另一端，不要求有双模实现。}
+
+\partp{6}{共同商上的复形}{什么时候能连同态一起比较}
+对 $X\in\Ae\md$ 定义一个有上界的 $R$-模复形
+\[
+         \Def_A X=R\lt_{H_A}\hy_X .
+\]
+用第 4 节的分解计算，得到 $-j$ 次为 $\hj_{Z_j(X)}$ 的投射复形，微分用第 3 节的稳定箭。因此 $\Def_A X\simeq\Def_B X^\star$。也可用 $R\lt_{\Lambda_A}\hy_X^+$ 计算，后者的分解只有相同各项。两种算法的比较对普通箭自然，因为在同一组逼近列间的提升给出两个分解上的链映射。
+
+\hd{一般性的零箭}
+大代数上的构造在投射 $A$-模 $P$ 处为零，因为 $\hy_P^+$ 是投射模，对应的幂等元在 $R$ 中为零。所以 $\Def_A$ 通过稳定范畴。这也给定了任一普通模的定义。
+
+\boxth{\textbf{命题 4}\quad 若 $\uF$ 由 Morita 型稳定等价的正合双伴随 $F,G$ 实现，则有从 $\CC$ 到有上界导出范畴 $\mathrm D^-(R\md)$ 的加性函子自然同构
+\[
+                         \Def_A\simeq\Def_B\uF .
+\]}
+
+\hd{证明}
+在大代数的模范畴上与 $G$ 预合成得到正合函子 $\widehat F$。因 $G$ 左伴随于 $F$，它将 $\hy_D^+$ 送到 $\hy_{FD}^+$，在这些模之间的箭上给出 $F$。当 $D\in\add(A\oplus Z)$ 时，$FD\in\add(B\oplus Z^\star)$，故保持投射。
+
+在任一大代数投射模 $\hy_D^+$ 上，先施 $\widehat F$ 再沿商张量与直接沿商张量，分别得到 $\CC_B(Z^\star,FD)$ 和 $\CC(Z,D)$。二者由给定稳定等价自然识别，且投射直和项贡献零。逐项用于投射分解和链映射，即得自然性。\qedm
+\ft{本稿仅在这个命题中使用函子的自然比较。其余逐项矩阵计算在有指定的分次三角等价时也能直接进行。}
+
+
+\partp{7}{相对正合结构}{AR 平移给出全部相对内射}
+在 $\Ae\md$ 上，取所有施 $\Hom_A(Z,-)$ 后仍正合的短正合列，所得正合范畴记为 $\Ur_A(Z)$。确实，相应满射对复合及拉回封闭，对应的单射对推出封闭，并且对复合封闭可由两层商逐次提升得到。第 2 节给出足够投射，全部相对投射恰为 $\add Z$。
+
+令 $Q_x=\tau Z_x$，$Q=\bigoplus_{x\in I}Q_x$，每项取无投射项代表。特别地，$Q_{v_i}=U_i$。
+
+\boxth{\textbf{命题 5}\quad 一个 $\Ae$-模短正合列属于 $\Ur_A(Z)$ 当且仅当施 $\Hom_A(-,Q)$ 后仍正合。全部相对内射恰为 $\add Q$。}
+
+\hd{证明}
+将短正合列 $0\to X\to Y\to D\to0$ 送到稳定范畴，末箭记为 $\delta:D\to\Sigma X$。从 $Z$ 到 $D$ 的投射因子化都能提升到 $Y$，从 $X$ 到 $Q$ 的投射因子化都能延拓到 $Y$。因此两个条件分别等价于
+\[
+ \begin{aligned}
+ \CC(Z,D)&\xrightarrow{\delta\circ-}\CC(Z,\Sigma X)
+                                         &&\text{为零},\\
+ \CC(X,Q)&\xrightarrow{-\circ\,\Omega\delta}\CC(\Omega D,Q)
+                                         &&\text{为零}.
+ \end{aligned}
+\]
+对第一支箭作 Serre 对偶，得到从 $\CC(\Sigma X,\Omega\nu Z)$ 到 $\CC(D,\Omega\nu Z)$ 的预复合。两端同时作 $\Omega$ 就是第二支箭，故等价。
+
+因 $Q$ 含去底商的全部内射模 $U_i$，左 $\add Q$-逼近都是单射。上述等价保证有足够相对内射。任一相对内射向其逼近的单射分裂，故属于 $\add Q$。\qedm
+\ft{这里的短正合列是普通模上的列。仅取稳定箭并要求某个 Hom 序列正合时，还不能自动把任意给定代表当成这条普通列。}
+
+\partp{8}{高次扩张}{不需要保留两端普通 Hom 的维数}
+对 $X,Y\in\Ae\md$ 及 $j\ge1$，由第 4 节投射分解，有
+\[
+ \Ext^j_{H_A}(\hy_X,\hy_Y)=
+ \frac{\Hom_A(K^j X,Y)}
+      {\im\big(\Hom_A(Z_{j-1}(X),Y)\xrightarrow{-\circ a_{j-1}}
+                                            \Hom_A(K^j X,Y)\big)}.
+\]
+因为 $q_j$ 是 $a_j$ 的余核，来自 $Z_j(X)$ 且在 $a_j$ 上为零的箭恰对应来自 $K^j X$ 的箭。$K^j X\to Y$ 的全部投射因子化都在分母内，因分解中的投射模是内射模，可沿 $a_{j-1}$ 延拓。
+
+\boxth{\textbf{推论 6}\quad 上式等于
+\[
+ \frac{\CC(K^j X,Y)}
+      {\im\big(\CC(Z_{j-1}(X),Y)\xrightarrow{-\circ\overline a_{j-1}}
+                                            \CC(K^j X,Y)\big)} .
+\]
+故两端的 $\Ext^j(\hy_X,\hy_Y)$ 对每个 $j\ge1$ 具有相同维数。对 $Y\in\add Q$，这些空间全为零。}
+
+\hd{另一种计算}
+写 $D=K^{j-1}X$。从 $K^j X\to Z_{j-1}(X)\to D$ 的三角得到上述商是
+\[
+    \ker\big(\CC(\Omega D,Y)\to\CC(\Omega Z_{j-1}(X),Y)\big).
+\]
+Serre 对偶后是 $\CC(Y,\tau D)$ 模去经 $\tau q_{j-1}$ 分解的箭。因 $\tau q_{j-1}$ 是右 $\add Q$-逼近，得到
+\[
+      \dd\Ext^j_{H_A}(\hy_X,\hy_Y)
+                   \simeq\big(\CC/[\add Q]\big)(Y,\tau K^{j-1}X).
+\]
+$[\add Q]$ 表示所有可经 $\add Q$ 分解的箭。这也验证了推论末句。
+\ft{正次比较的理由在于投射因子化已经落在分母中。零次是普通 $\Hom_A(X,Y)$，一般会变化。}
+
+\partp{9}{余倾斜模}{一条可直接计算的内射分解}
+记
+\[
+     H_A^-=\End_A(Q)^{\op},\qquad
+     W_x=\hy_{Q_x},\qquad W=\bigoplus_{x\in I}W_x,\qquad
+     \hi_x=\dd\Hom_A(Z_x,Z).
+\]
+$\hi_x$ 是 $H_A$ 的不可分解内射模。$W$ 的右 $H_A^-$ 作用由 $Q$ 上的后复合给出。第 4、8 节给出
+\[
+       \End_{H_A}(W)^{\op}=H_A^-,\qquad
+       \Ext_{H_A}^{>0}(\hy_X,W)=0\quad(X\in\Ae\md).
+                                                               \tag{2}
+\]
+
+\hd{为每个标号选两条列}
+令 $T_x=\Omega\nu Z_x$，取
+\[
+ \begin{aligned}
+     &0\to Q_x\to P(T_x)\xrightarrow{\pi_x}T_x\to0,\\
+     &0\to T_x\xrightarrow{\iota_x} I(T_x)\to\nu Z_x\to0 .
+ \end{aligned}                                                    \tag{3}
+\]
+这里 $P(T_x)$ 是投射覆盖，$I(T_x)$ 为内射包，后者也是 $\nu Z_x$ 的投射覆盖。$\nu$ 作用在第二条列的末项上。由 Nakayama 对偶
+\[
+   \hy_{P_i}=\hy_{U_i}
+     \simeq \dd\Hom_A(\nu^{-1}P_i,Z)
+     \simeq \hi_{v_{\sigma i}}.                                    \tag{4}
+\]
+首个等号因从 $Z$ 到 $P_i$ 的箭都落在根基，末个同构因到 $Z$ 的箭均杀掉投射模的底。
+
+\boxth{\textbf{定理 7}\quad $W$ 是基本余倾斜模。$W_x$ 有如下内射分解
+\[
+  0\to W_x\to\hy_{P(T_x)}
+      \xrightarrow{\hy_{\iota_x\pi_x}}\hy_{I(T_x)}
+      \longrightarrow\hi_x\to0.                                  \tag{5}
+\]
+$x=v_i$ 时 $W_x$ 已是内射模。$x\notin\vA$ 时 (5) 极小，内射维数为二。}
+\ft{最后一箭是把 (3) 的末箭作用 $\nu^{-1}$，用所得的满射 $\nu^{-1}I(T_x)\to Z_x$ 预复合，再作线性对偶。}
+
+
+\partp{10}{内射分解的证明}{判定哪些项已经内射}
+\hd{正合性}
+由 (3)，$\iota_x\pi_x$ 的核为 $Q_x$，所以 (5) 在前两项正合。对两个投射模之间的箭 $\iota_x\pi_x$ 使用 (4) 的自然同构，(5) 中间的箭成为下式右箭的线性对偶
+\[
+  0\to\Hom_A(Z_x,Z)
+    \longrightarrow\Hom_A(\nu^{-1} I(T_x),Z)
+    \longrightarrow\Hom_A(\nu^{-1} P(T_x),Z).
+\]
+经 $\nu^{-1}$ 作用的 $\iota_x\pi_x$ 以 $Z_x$ 为余核，因而上式正合。对偶后给出 (5) 后两项的正合性。
+
+\hd{极小性}
+$\iota_x\pi_x$ 是投射模间的根基箭，因它经无投射项的 $T_x$ 分解。作 $\nu^{-1}$ 再在投射模上模去底，仍是根基箭。在同一不可分解投射的分量上，这一点由模去底后在顶上的映射仍为零得到。故 (5) 中间的箭是内射模间的根基箭。
+
+若 $x\notin\vA$，$\hi_x$ 不属于 $\add\{\hi_{v_i}\}_i$，故末箭也是根基箭。于是 (5) 是极小分解，末项非零，内射维数等于二。若 $x=v_i$，则 $T_x=S_i$，由 (4) 有 $W_x=\hi_{v_{\sigma i}}$，末两项间的箭是同构。
+
+\hd{余倾斜}
+由 (2) 得正次自扩张消失。每个 $\hi_{v_i}$ 已是 $W$ 的一项。故 (5) 对每个 $x\notin\vA$ 也是 $\hi_x$ 的有限 $\add W$-分解。全体内射模均有这样的分解，所以 $W$ 满足余倾斜的生成条件。基本性来自 $\tau$ 保持稳定不可分解项与第 4 节的全忠实。\qedm
+\ft{两端各有 $|I|$ 个余倾斜直和项。已内射项的数目分别为 $n,m$，计数没有用到任何较高次消失的附加条件。}
+
+\partp{11}{所有模的计算}{由取值写出一个自然映射}
+给定任意 $H_A$-模 $N$，即 $\add Z$ 上的逆变函子。写
+\[
+                 X=N(\Ae),\qquad
+          \eta_N:N\longrightarrow\hy_X,\quad
+          \eta_N(D)(u)(g)=N(g)u .                                 \tag{6}
+\]
+这里 $D\in\add Z$，$u\in N(D)$，$g:\Ae\to D$。用 $\Hom_A(\Ae,D)=D$ 识别自变量，$X$ 按逆变性是左 $\Ae$-模。$\eta_N$ 在 $D=\Ae$ 上是同构。记
+\[
+                     K_N=\ker\eta_N,\qquad L_N=\cok\eta_N .
+\]
+
+\hd{两个商的同一标号}
+$K_N,L_N$ 在 $\vA$ 处为零。任何从 $Z$ 到 $Z$ 的投射因子化都经过 $\add\Ae$，因为靶没有投射项。故 $K_N,L_N$ 均可看作 $R$-模。把 $R$ 也用 $\tau$ 识别成 $\uEnd_A(Q)^{\op}$，再视为 $H_A^-$-模。在这一识别下，$V_i$ 对应 $U_i$。
+
+\boxth{\textbf{定理 8}\quad 取协变三角函子
+\[
+  \Tr_A=\dd\RHom_{H_A}(-,W):\DB(H_A\md)\to\DB(H_A^-\md).
+\]
+其在普通模 $N$ 上的上同调只有以下三项可能非零
+\[
+ \begin{aligned}
+   H^{-2}\Tr_A(N)&=K_N,\\
+   H^{-1}\Tr_A(N)&=L_N,\\
+   H^0\Tr_A(N)&=\dd\Hom_A(X,Q).
+ \end{aligned}                                                    \tag{7}
+\]}
+\hd{这个函子是等价}
+在第 5 节的有限扩大后，可直接由 (2) 及 (5) 得到等价。两个范畴的说明见第 13 节。公式 (7) 本身不要求扩大。
+\ft{线性对偶 $\dd$ 反转上链次数。故二次 Ext 在函子 $\Tr_A$ 下出现于次数 $-2$。}
+
+\partp{12}{上同调公式的证明}{核、余核与零次同态}
+取 $P'_x=\nu^{-1}P(T_x)$、$P''_x=\nu^{-1}I(T_x)$。由 (3) 有投射展示
+\[
+              P'_x\xrightarrow{c_x}P''_x\xrightarrow{d_x}Z_x\to0.
+\]
+上划线表示投射模商去底及相应的箭。$\overline d_x$ 有定义，因 $Z_x$ 无投射项。由去底的右正合性，$\overline c_x$ 的余核仍是 $Z_x$。
+
+\hd{负次数}
+用 (5) 计算定理 8 在 $Q_x$ 的分量，得到次数 $-2,-1,0$ 上的复形
+\[
+ N(Z_x)\xrightarrow{N(\overline d_x)}
+ N(\overline{P''_x})\xrightarrow{N(\overline c_x)} N(\overline{P'_x}).
+\]
+末两项分别是 $\Hom_A(P''_x,X)$ 和 $\Hom_A(P'_x,X)$。右箭的核是 $\Hom_A(Z_x,X)$。左箭进入这个核时正是 (6) 的 $\eta_N(Z_x)$。这证明两个负次数上的取值公式。
+
+\hd{零次}
+由 (5) 计算 $\Hom_{H_A}(N,W_x)$，得到从 $\Hom_{H_A}(N,\hy_{P(T_x)})$ 到 $\Hom_{H_A}(N,\hy_{I(T_x)})$ 的核。对任一投射 $P$，由 (4) 得
+\[
+ \Hom_{H_A}(N,\hy_P)
+    =\dd N(\overline{\nu^{-1}P})
+    =\dd\Hom_A(\nu^{-1}P,X)
+    =\Hom_A(X,P).
+\]
+所以所求核为 $\Hom_A(X,Q_x)$。再取对偶得到 (7) 末行。
+
+\hd{相容性}
+普通箭 $Z_x\to Z_y$ 可提升到两个投射展示，作用 $\nu$ 并取核得到 $Q_x\to Q_y$，稳定类为 $\tau$ 作用所得。对展示取值的交换图给出前两行与 $R$ 作用相容。下一节补证投射因子化不改变这两行。
+\ft{负次数的两个结果均为商 $R$ 上的模。零次的结果在 $X$ 不是半单模时须保留普通同态。}
+
+
+\partp{13}{为何给出等价}{两侧有限性与像的生成性}
+\hd{补全第 12 节的相容性}
+若 $Q_x\to Q_y$ 经 $A$-投射 $P$ 分解，则在 $W_x\to W_y$ 中经 $\hy_P$ 分解。$\hy_P$ 是内射模，故对 $\Ext^j_{H_A}(N,-)$、$j>0$，此箭作用为零。由 $\tau$ 的稳定满性，第 12 节的提升已覆盖全部稳定箭，得到前两行的模同构。零次同构也自然，因任一 $Q_x\to Q_y$ 都能延拓到 (3) 的两步内射余展示。定理 8 得证。\qedm
+
+\hd{整体维数}
+若 $H_A$ 有限整体维数，记第 5 节的上界参数为 $d$。第 7 节的相对正合范畴有足够投射和内射。相对投射分解 (1) 的长度至多 $d$，故所有 $d+1$ 次相对扩张为零。把第二变量沿相对内射余分解移维，第 $d$ 个余核的所有相对一次扩张为零，因而相对内射。
+
+对前两段相对余分解应用 $\Hom_A(-,Q)$ 时正合，同样对每一步正合。于是 $\Hom_A(X,Q)$ 作为右 $H_A^-$-模有长度至多 $d$ 的投射分解。第 4 节的第二合痕论证在对立代数上应用，得到 $\gld H_A^-\le d+2$。
+
+\hd{等价}
+$W$ 在 $\DB(H_A\md)$ 内生成，因 (5) 给出所有内射模，且整体维数有限。$\Tr_A W_x$ 是对应于 $Q_x$ 的不可分解内射 $H_A^-$-模，集中在零次，由 (2) 得到。两组生成对象到所有移位的 Hom 在非零次都消失，零次由 Yoneda 给出同构。逐次取锥、移位和直和项，所以 $\Tr_A$ 全忠实，又因目标端内射模生成而本质满。\qedm
+\ft{这里用有限扩大后的等价。即使原来的 $H_A$ 没有有限整体维数，(5) 仍是有限内射分解，(7) 仍有效。}
+
+\partp{14}{共同商上的公式}{只要一次取顶点值就能计算}
+把 $N$ 限制为 $R$-模。设 $\hp_x^R=\CC(Z,Z_x)$，$\hi_x^R=\dd\CC(Z_x,Z)$，分别为 $R$ 的不可分解投射模和内射模。$\hp_x^R$ 在另一组标号上按 $\tau$ 识别。置 $E_i=N(V_i)$，则
+\[
+ X=\bigoplus_i S_i\otimes_k E_i,\qquad
+ \hy_X=\bigoplus_i\hi_{v_i}^R\otimes_k E_i .                         \tag{8}
+\]
+第一式因为 $V_i$ 在稳定范畴彼此正交且自同态环为 $k$。第二式因为所有 $Z\to S_i$ 的投射因子化为零，且 $\Omega\nu V_i=S_i$，故可用 Serre 对偶。
+
+\hd{零次}
+每个 $S_i\to Q$ 的投射因子化也为零，因 $Q$ 无投射项。故
+\[
+ \dd\Hom_A(S_i,Q)=\CC(Q,\Omega\nu S_i)
+                 =\CC(Q,U_{\sigma^{-1}i}).
+\]
+代入 (7)，取
+\[
+     \eta:N\longrightarrow\bigoplus_i\hi_{v_i}^R\otimes E_i
+\]
+为在全部 $v_i$ 上取恒等的唯一箭。唯一性由内射模的表示公式
+$\Hom_R(N,\hi_{v_i}^R)=\dd N(V_i)$ 给出。
+
+\boxth{\textbf{推论 9}\quad 对每个 $R$-模 $N$，
+\[
+ \begin{aligned}
+ H^{-2}\Tr_A(N)&=\ker\eta,& H^{-1}\Tr_A(N)&=\cok\eta,\\
+ H^0\Tr_A(N)&=\bigoplus_i\hp^R_{v_{\sigma^{-1}i}}\otimes E_i .
+ \end{aligned}                                                      \tag{9}
+\]
+三行都可视为公共商上的模。}
+\ft{三行不一定在导出范畴中分裂成直和。计算只用普通模的核和余核，并未忽略上同调之间的扩张数据。}
+
+\partp{15}{两种不同的像}{看单模与看内射模的差别}
+\hd{先看单模}
+对 $R$-单模 $\ell_x$，若 $x\notin\vA$，则所有 $E_i$ 为零。若 $x=v_i$，则 (9) 中的箭为 $\ell_{v_i}\inj\hi_{v_i}^R$，因为在 $v_i$ 处为恒等。因此有
+\[
+\begin{array}{c|ccc}
+ &H^{-2}\Tr_A& H^{-1}\Tr_A & H^0\Tr_A\\ \hline
+ \ell_x,\ x\notin\vA  &\ell_x&0&0\\
+ \ell_{v_i}            &0&\hi_{v_i}^R/\ell_{v_i}&\hp^R_{v_{\sigma^{-1}i}}
+\end{array}                                                        \tag{10}
+\]
+特别地，第一行的像在导出范畴中恰为 $\ell_x[2]$。
+
+\hd{再看内射模}
+取 $N=\hi_{v_i}^R$。由稳定正交，$\eta$ 为同构，故
+\[
+                     \Tr_A(\hi_{v_i}^R)=\hp^R_{v_{\sigma^{-1}i}}
+                  \quad\text{集中在零次}.                           \tag{11}
+\]
+若 $N$ 在 $\vA$ 各点都没有值，$\Tr_A N=N[2]$。这同时适用于多个顶点的模，及其间的箭，因为 (7) 是自然的。
+
+\hd{计数}
+两端各有 $|I|$ 个单模，且有
+\[
+ \begin{aligned}
+ \#\{x:\Tr_A\ell_x\simeq\ell_x[2]\}&=|I|-n,\\
+ \#\{x:\Tr_B\ell_x\simeq\ell_x[2]\}&=|I|-m .
+ \end{aligned}
+\]
+若只取两族 $V$、没有匹配，则两数恰为 $m,n$。任意扩大后两数同时加上同一个量。
+\boxth{定理 2 还表明 $W_x$ 在两侧的极小投射分解逐项一致。表 (10) 则使用 $W$ 的内射分解，所含的信息与单独的投射项重数不同。下面用一次分次计算比较两种信息。}
+
+
+\partp{16}{加性等价与内部分次}{右极小弱核保留每个标号}
+以下给出第 3 节的加强。先允许只给 $k$-线性加性稳定等价。仍要求 $Z$ 含两端去底投射模的全部标号。取不可分解无投射项 $X$，则存在非零稳定箭 $V_i\to X$。更精确地，
+\[
+               \CC(V_i,X)=e_i(X/\rad X).
+\]
+因为 $P_i\to X$ 总杀掉底，而像在根基中的映射可先提升到 $X$ 的投射覆盖的根基，得到 $V_i\to X$ 的投射因子化。反向已在第 2 节证明。因此极小右逼近 $\overline q:Z_0\to X$ 不为零。
+
+\hd{右极小弱核}
+在三角 $K\xrightarrow{u}Z_0\xrightarrow{\overline q}X\to\Sigma K$ 内，$u$ 是 $\overline q$ 的弱核，即被 $\overline q$ 杀掉的每支箭都经 $u$ 分解。若 $u$ 杀掉一个非零直和项 $K_1$，则 $\Sigma K_1$ 到 $\Sigma K$ 的包含经 $X\to\Sigma K$ 分解。故 $X$ 有一个到 $\Sigma K_1$ 的分裂满射杀掉 $\overline q$，与 $X$ 不可分解且 $\overline q\ne0$ 矛盾。
+
+于是 $u$ 是右极小弱核。这一条件在加性范畴中即可定义。两个这样的弱核互相分解，复合可逆，故连同到 $Z_0$ 的箭一起确定到同构。取各不可分解项的直和，再逐次使用，就得到定理 2 的全部标号和微分。无需假定给定等价保持三角。
+
+\hd{与只加一侧的区别}
+若只保留 $A$ 端的 $V_i$，$B$ 端极小右逼近可能要补投射项才满。只要逼近的稳定类非零，上述弱核论证仍比较其核。普通极小满逼近的核不能含投射项，否则会在源中分裂，违反极小性。
+\ft{可与《AR-additive》研究稿第 32--33 页命题 26 对照。那里比较含正则模的生成元。这里为比较两个普通角，需要在两端都保证不必补投射项。}
+
+\partp{17}{分次设定}{齐次代表、移位和所有普通箭}
+设 $A,B$ 有整数分次，本原正交幂等元在零次，有一次的非退化对称迹，即迹在一次以外为零。于是 $\nu=\langle-1\rangle$。$P_i$ 在零次生成，$\soc P_i=S_i\langle1\rangle$。使用保次数模同态定义分次稳定范畴。假定有 $k$-线性加性等价
+\[
+                \uF:\underline{\rg}\,A\ \longrightarrow\
+                      \underline{\rg}\,B
+\]
+与内部移位 $\langle1\rangle$ 交换。允许没有双模提升。
+
+\hd{分次及各阶 Hom}
+内部移位满足 $(X\langle r\rangle)_q=X_{q-r}$。写
+\[
+ [X,Y]_t=\sum_r t^r\dim_k\Hom_A^r(X,Y),\qquad
+ \Hom_A^r(X,Y)=\Hom_{\rg A}(X\langle r\rangle,Y).
+\]
+即映射把次数 $q$ 送到 $q+r$。成列的模之间也用同一记号给出矩阵，源为行、靶为列。$D^*=D(t^{-1})^{\mathsf T}$。故
+\[
+     [X\langle r\rangle,Y\langle s\rangle]_t=t^{s-r}[X,Y]_t.
+\]
+
+\hd{忘分次}
+分次不可分解模的普通自同态环仍是局部环。设此分次环为 $E$，则 $E^0$ 局部，所有非零度的齐次元均幂零。故 $\rad E^0\oplus\bigoplus_{r\ne0}E^r$ 为理想，因为次数相反的两支非零度箭的复合不可能可逆。该理想幂零，理由见下一段。两个分次不可分解模若普通同构，分解同构及逆的齐次分量，恒等的零次中必有一个可逆加项，所以二者只差移位。
+
+\hd{幂零性}
+一串乘积非零时，行进中的次数部分和都在 $E$ 的有限支撑内。足够长时，某个次数重复超过 $\rad E^0$ 的幂零指数。重复出现的相邻两次之间乘积在 $\rad E^0$，故整串乘积为零，矛盾。
+\ft{投射因子化同样可逐次分解为经移位投射模的齐次因子化。因而稳定范畴也可以按全部内部次数取 Hom。}
+
+\partp{18}{有限扩大仍可分次}{逐项的共同分次投射分解}
+取有限组分次无投射项标号，每个内部移位轨道只取一个代表。要求包含两端的全部 $V_i,U_i,V'_b,U'_b$，允许相差已知的内部移位。再按第 5 节扩大。每步自同态环的根基都是齐次理想，因根基受 $k^\times$ 的伸缩作用保持且 $k$ 无限。故取像仍为分次模，可分解成分次不可分解项，取基本化后仍有内部分次。
+
+\hd{从加性等价读出平移}
+分次稳定范畴的 Serre 函子为 $\Omega\langle-1\rangle$，由分次投射模上的对称对偶取稳定同态得到。于是 $\uF$ 由 Serre 函子的唯一性与内部移位的相容性，保持 $\Omega$、$\nu$、$\tau$。即使存在孤立的稳定标号，这一步仍成立。
+
+\hd{分次逼近}
+以全部分次移位的加性闭包作逼近。只有有限多个移位有非零箭到一个给定模。所取的极小逼近忘分次后仍极小，因为相应分次投射覆盖的核在根基内，忘分次不改变根基。第 2、16 节逐次适用。于是 (1) 中每个移位的重数都相同。
+
+\boxth{\textbf{推论 10}\quad 给每个分次 $\Ae$-模 $X$ 取列向量
+\[
+ \mathbf g(X)_y=\sum_{j,r}(-1)^jt^r
+                   [Z_j(X):Z_y\langle r\rangle]_{\rm sp}.           \tag{12}
+\]
+有限扩大后各和均有限，且 $\mathbf g(X)=\mathbf g(X^\star)$。特别地，以 $\mathbf g(Q_x)$ 为第 $x$ 列的方阵 $M(t)$ 在两端相同。}
+
+\hd{只须测试分次模}
+第二端有限整体维数的上界只须在普通单模上检验。所有单模都可分次，取分次投射展示，第二合痕由一支分次箭取核给出。该核的无投射项部分可以在分次等价下比较，故第 5 节的上界仍适用。
+\ft{本节不需要全部普通模都可分次，也不要求给定分次等价在整个未分次模范畴上有定义。}
+
+
+\partp{19}{从余倾斜读出次数差}{已经内射的一项贡献一次}
+以下均作第 18 节的有限扩大。写
+\[
+          C_A=[A,A]_t,\qquad H=[Z,Z]_t,\qquad h_A(t)=\det H .
+\]
+此处 $A$ 按全部 $P_i$ 分块。$H$ 是普通自同态代数 $H_A$ 的分次 Cartan 矩阵。分次投射模的组成向量是其列。用单模的有限分次投射分解给出 $H$ 的右逆，故
+\[
+                         h_A(t)=\pm t^{a_A}.
+\]
+$B$ 端同理，记为 $h_B(t)=\pm t^{a_B}$。并不要求 $\det C_A$ 或 $\det C_B$ 非零。
+
+\hd{两种分解}
+以 $E_A(t)$ 为 $W_x$ 的极小分次内射分解的交错重数矩阵，按列记录，内射 $\hi_y\langle r\rangle$ 贡献 $t^r$ 到第 $y$ 行，再乘以上链次数的符号。内射模 $\hi_y$ 的组成向量是 $H^*$ 第 $y$ 列。故
+\[
+                    H M(t)=[Z,Q]_t=H^* E_A(t).                    \tag{13}
+\]
+对 $Z_{v_i}=V_i\langle s_i\rangle$ 有 $Q_{v_i}=U_i\langle s_i\rangle$，从而
+\[
+                 W_{v_i}=\hi_{v_i}\langle1\rangle .
+\]
+这是因为 $\Hom_A(Z,P_i)$ 与 $\dd\Hom_A(P_i,Z)\langle1\rangle$ 自然同构，且两处的 $P_i$ 可分别换成 $U_i,V_i$。其余标号由 (5) 给出第 $x$ 行系数 $1$，其余非零项只在 $\vA$ 各行。故 $\det E_A(t)=t^n$。
+
+\boxth{\textbf{定理 11}\quad 共同分解矩阵满足
+\[
+      \det M(t)=t^{n-2a_A}=t^{m-2a_B},\qquad
+                        a_B-a_A=(m-n)/2 .                           \tag{14}
+\]}
+\ft{这一证明只用分次余倾斜的两种分解。还没有用同一个矩阵的任意子式，也未确定 $h_A,h_B$ 的相对符号。}
+
+\partp{20}{普通角的逆 Cartan 矩阵}{加回投射标号时的精确校正}
+对 $D\in\add\{Z_y\langle r\rangle\}_{y,r}$，写 $\langle D\rangle_Z$ 为其分次直和重数列，约定 $Z_y\langle r\rangle$ 贡献 $t^r e_y$。以 $U,V$ 分别记各 $\langle U_i\rangle_Z,\langle V_i\rangle_Z$ 并成的列矩阵。于是任一按 $Z$ 标号的 Hom 取值列 $c$，在全部 $V_i$ 上的值为 $V^* c$。
+
+\hd{大矩阵}
+取 $A\oplus Z$ 的分次 Hom 方阵 $\mathcal H_A$。与投射模相接的箭分别可经 $V_i$ 或 $U_i$ 表示。两种表示同时使用时，$\Hom_A(V_i,U_j)$ 就是 $\rad(P_i,P_j)$，因根基箭必杀掉底且落入根基。因此
+\[
+  \mathcal H_A=
+  \begin{pmatrix} C_A& V^*H\\ HU&H\end{pmatrix},
+          \qquad C_A=1_n+V^*HU.
+\]
+分块消元只用 $H$ 可逆，得到
+\[
+ \det\mathcal H_A=h_A(t),\qquad
+ \mathcal H_A^{-1}=
+     \begin{pmatrix}1_n&-V^*\\-U&H^{-1}+UV^*\end{pmatrix}.           \tag{15}
+\]
+
+\hd{拟遗传一侧的符号}
+按第 5 节选取的 $H_A$ 左强拟遗传。该构造中每个投射模的标准商以对应单模为顶，余下组成因子只在一侧，商映射的核由另一侧的投射模组成。可以用分次的标准商，因为分层由标号决定，迹子模对伸缩封闭。核的普通投射直和分解也可以分次化，逐项取移位。
+
+所以分次投射模改成分次标准模的变换，以及后者改成单模的变换，都是单位三角矩阵。由此
+\[
+                      h_A(t)=1 .
+\]
+\ft{若不使用左强拟遗传性，(14)--(15) 在两端有限整体维数时已经成立。$UV^*$ 中的星号用于记录可能不同的代表移位。}
+
+\partp{21}{共同的逆矩阵主块}{如何用任意稳定箭逐列计算}
+沿用 (15)，记 $K_A=H^{-1}+UV^*$，在另一端由相应数据定义 $K_B$。对分次稳定箭 $f:D\to E$，取零次代表，$D,E$ 均无投射项。定义向量 $c_f$，其第 $y$ 个坐标是下述分次空间的维数多项式
+\[
+      \im\big(\uHom_A(Z_y,D)\xrightarrow{f\circ-}\uHom_A(Z_y,E)\big).
+\]
+内部次数逐次取像。写 $\operatorname{fib} f$ 为 $f$ 所在三角的前一对象，去掉普通投射直和项。
+
+\boxth{\textbf{定理 12}\quad 对每一支 $f$，
+\[
+       K_A c_f=\mathbf g(D)-\mathbf g(\operatorname{fib} f)
+                              +\mathbf g(\Omega E).                  \tag{16}
+\]
+特别地，$K_A=K_B$。}
+
+\hd{第一步，补投射覆盖}
+取 $E$ 的极小分次投射覆盖 $\pi:P\to E$，令 $D_0=\ker(f,\pi)$。对任一 $Z_y$，从 $Z_y$ 到 $D$ 的箭在 $f$ 下稳定为零，恰好是从 $Z_y$ 到 $D_0$ 的箭投到 $D$ 上的结果。因为经投射模的箭都能沿 $\pi$ 提升。该投影的核由 $\Omega E$ 给出。因此
+\[
+                 c_f=[Z,D]_t-[Z,D_0]_t+[Z,\Omega E]_t.
+\]
+
+\hd{第二步，数出核里的投射项}
+$D_0$ 在 $P/\rad P$ 上的像恰为 $f$ 在顶上的像，经 $\pi$ 识别，因 $\pi(\rad P)=\rad E$。$D_0$ 的无投射部分投到 $P$ 时落入根基。其投射部分向 $P$ 的投影仍是分裂单射，因取 $D\oplus P$ 内的左逆时经 $D$ 的分量是根基元。故其投射直和重数恰为 $V^*c_f$，最后一步用第 16 节。
+\ft{选择不同的 $f$ 普通代表不影响 $c_f$。上式里 $D_0$ 一般不能直接替换成三角里的纤维，必须保留数出的投射项。}
+
+
+\partp{22}{加性等价下保留全部子式}{怎样处理不同的行与列}
+\hd{第三步，消去投射项}
+$D_0$ 的无投射部分为 $\operatorname{fib} f$。从 $Z$ 到 $P_i$ 的所有普通箭恰为到 $U_i$ 的箭，故
+\[
+            [Z,D_0]_t=H\mathbf g(\operatorname{fib} f)+HUV^*c_f .
+\]
+同时 $[Z,D]_t=H\mathbf g(D)$，$\Omega E$ 亦然。代回第 21 节并移项，即得 (16)。
+
+\hd{第四步，右端与等价相容}
+加性等价下纤维的标号可由弱核恢复。若 $f$ 有非零直和靶项在该项上的分量为零，先去掉所有这样的靶项 $T$，它们贡献 $\Omega T$。余箭没有被非零分裂满射杀掉的情形，所以第 16 节的右极小弱核证明适用。$\Omega$ 由第 18 节保持。故 (16) 的右端在两端一致，左端的 $c_f$ 也一致。
+
+取 $f=1_{Z_x}$，对应稳定可表模。再取一箭，从各 $Z_y$ 的适当移位到 $Z_x$ 的全部齐次稳定根基箭的基并成，其像给出该可表模的根基。两列 $c_f$ 之差为第 $x$ 个单位向量，故 $K_A=K_B$。\qedm
+
+\hd{Jacobi 互补子式公式}
+给定两个同样大小的有序子集 $L,J\subseteq I$，记 $D_A(L,J)$ 为 $\mathcal H_A$ 选取全部投射行列、再加 $L$ 各行和 $J$ 各列所得子式。$B$ 端同样选取。由 (15)，互补子式为 $K_A$ 的 $J^c$ 行、$L^c$ 列，故
+\[
+                h_A(t)D_B(L,J)=h_B(t)D_A(L,J).                    \tag{17}
+\]
+两端投射项数可以不同，但互补子式的符号相同，因为其行和列的位置之和各自平移了两次相同的量。
+\ft{两组模不必相同。除了使用 Jacobi 的这一处，只须在一开始扩大 $Z$ 时就把两组模全部包括进去。}
+
+\partp{23}{补上相对符号}{把行列式降到两侧单模的总数}
+将 $B$ 的零次单模在 $A$ 端的无投射项代表记为 $M_b$，并写 $M_\circ=(M_b)_b$。本节中 $U',V'$ 是 $B$ 端去顶、去底模在 $A$ 端写成的分次选列矩阵。它们分别代表
+\[
+               U'_b=\Omega M_b,\qquad V'_b=\Sigma M_b\langle1\rangle.
+\]
+为简明起见，左边也用 $U'_b,V'_b$ 表示相应的 $A$-模。令
+\[
+  D=[A,M_\circ]_t,\qquad
+  P_{bc}=\sum_a t^a\dim_k\PP_A^a(M_b,M_c).
+\]
+$\PP_A^a$ 为内部次数 $a$ 的投射因子化空间。令 $p,s$ 分别为 $M_b$ 的顶和底按各次数记录的组成重数矩阵，$b$ 为列。简记 $C=C_A$。
+
+\hd{利用定理 12}
+$H_B(t)^{-1}=H^{-1}+UV^*-U'V'^*$，这里 $H_B(t)$ 表示 $B$ 端普通角的分次 Cartan 矩阵。由 $\det(1+XY)=\det(1+YX)$，
+\[
+ \frac{h_A}{h_B}
+ =\det\begin{pmatrix}
+       C&-V^*HU'\\ V'^*HU&1_m-V'^*HU'
+      \end{pmatrix}.                                               \tag{18}
+\]
+此处允许 $U$ 与 $U'$ 有相同的列，$V$ 与 $V'$ 同样允许。
+
+\hd{交叉两块}
+$\Omega M_b$ 是覆盖的核，故
+\[
+      V^*HU'=Cp-D,\qquad [A,(V'_b)_b]_t=Cs-tD .
+\]
+后一式因 $M_b\langle1\rangle$ 的内射包正是由 $s$ 给出移位的投射模。又由一次对称对偶及 $C=tC^*$ 得
+\[
+                V'^*HU=t(Cs-tD)^*=s^*C-D^* .
+\]
+\ft{本节并未使用 $C$ 的逆矩阵。$D$ 是 $M_b$ 的分次组成表，和 (17) 的行列式 $D_A(L,J)$ 分属不同记号。}
+
+\partp{24}{最后一块的消元}{奇异的原 Cartan 矩阵也适用}
+\hd{右下角}
+记 $I_b$ 为 $M_b\langle1\rangle$ 的内射包，$P_c^0$ 为 $M_c$ 的投射覆盖。由 $0\to M_b\langle1\rangle\to I_b\to V'_b\to0$，
+\[
+          [(V'_b)_b,M_\circ]_t=s^*D-t^{-1}P.
+\]
+确实，从 $I_b$ 到 $M_c$ 的箭限制到 $M_b\langle1\rangle$，得到的正是全部投射因子化。又 $\CC(V'_b,M_c)$ 按全部次数组成的矩阵为 $1_m$，因为在 $B$ 端是从 $V'_b$ 到单模的稳定同态。故
+\[
+ \begin{aligned}
+ V'^*HU'
+   &=[(V'_b)_b,(P_c^0)_c]_t-
+                   \big([(V'_b)_b,M_\circ]_t-1_m\big)\\
+   &=(s^*C-D^*)p-s^*D+t^{-1}P+1_m .
+ \end{aligned}
+\]
+
+\hd{实际消元}
+在 (18) 中，第二块行减去第一块行的 $s^*$ 倍，继而第二块列加上第一块列右乘 $p$，得到
+\[
+   \frac{h_A}{h_B}
+      =\det\begin{pmatrix} C&D\\ -D^*&-t^{-1}P\end{pmatrix}
+      =(-t)^{-m}\det\begin{pmatrix} C&D\\ tD^*&P\end{pmatrix}.        \tag{19}
+\]
+记末个方阵为 $J$。有 $P=tP^*$。事实上，次数一的对称对偶将
+$\Hom_A(M_b,A)\otimes_A M_c$ 配对于 $\Hom_A(M_c,M_b)$，总次数为一。张量求值的核正交于反向投射因子化，且恰是其零化子，见下一节。因此 $J=tJ^*$。
+\ft{若只需 $h_B/h_A$ 的指数，直接使用定理 11 即可。此处计算还给出 $J$ 的整数 Laurent 幺模性以及准确符号。}
+
+
+\partp{25}{迹配对与主定理}{允许两列完全不同的分次模}
+\hd{投射因子化的配对}
+若 $f:X\to Y$ 写成 $X\xrightarrow{a}D_0\xrightarrow{b}Y$，$D_0$ 投射，且 $g:Y\to X$ 写成 $Y\xrightarrow{c}D_1\xrightarrow{d}X$，$D_1$ 投射，则
+\[
+     \operatorname{tr}_{D_0}(a g b)=\operatorname{tr}_{D_1}(c f d).
+\]
+迹从 $A$ 的对称迹向直和与直和项延拓，等式由矩阵迹的循环性得到。因此只依赖 $f,g$。若 $f\ne0$，将 $Y$ 嵌入投射 $D_1$，用 $c$ 表示嵌入，再取投射满射 $d:D_2\to X$。$c f d$ 非零，由投射模间的迹对偶可取 $u:D_1\to D_2$ 使 $\operatorname{tr}_{D_1}(c f d u)\ne0$。取 $g=d u c$ 得非退化性。两个次数相加为一才可能非零。这也直接证明了第 24 节所用的投射因子化对偶。
+
+\hd{符号}
+(19) 给出 $J$ 的行列式为整数 Laurent 单位。由 $J=tJ^*$ 得其次幂为 $(n+m)/2$。在 $t=-1$，$J(-1)$ 是可逆的整数反对称矩阵，所以行列式为正，恰为 $1$。因此 $\det J=(-t)^{(n+m)/2}$。
+
+\boxth{\textbf{定理 13}\quad 在第 17 节的假设下，取任意等长的两列分次 $A$-模 $\mathbf X,\mathbf Y$。用 $A$ 表示按标号排列的分次不可分解投射模列。则
+\[
+ \begin{aligned}
+  &\det[\,B\oplus\mathbf X^\star,B\oplus\mathbf Y^\star\,]_t\\
+  &\hspace{9mm}=(-t)^{(m-n)/2}
+                  \det[\,A\oplus\mathbf X,A\oplus\mathbf Y\,]_t .
+ \end{aligned}                                                      \tag{20}
+\]}
+\ft{证明把 (19) 代入 (17)。列中若有投射直和项，可用前面的全体投射行或列减掉。一般直和情形按行、列的多重线性展开，移位只贡献相同的单项式。}
+
+\partp{26}{更一般的比较}{长方形 Hom 矩阵的余核}
+式 (20) 的两列若不等长，也有一个结论。先取任意两个标号子集 $L,J\subseteq I$，不要求等势。设 $D_A$ 为第 22 节选取的长方形矩阵本身，行取全部 $A$-投射和 $L$，列取全部 $A$-投射和 $J$。把矩阵视为从列坐标到行坐标的线性映射，底环为 $\mathbb Z[t,t^{-1}]$。
+
+\boxth{\textbf{推论 14}\quad $\cok D_A$、$\cok D_B$ 都同构于
+\[
+                         \cok K_A[J^c,L^c] .
+\]
+核也分别同构。结论在任意交换环的任意可逆元处将 $t$ 特化后仍成立。}
+
+\hd{证明}
+把整个 $\mathcal H_A$ 看作同构 $h:E_1\oplus E_2\to F_1\oplus F_2$，选中列为 $E_1$，选中行为 $F_1$。$D_A$ 是 $E_1$ 到 $F_1$ 的分量。故
+\[
+    \cok D_A\simeq(F_1\oplus F_2)/(h E_1+F_2)
+       \simeq(E_1\oplus E_2)/(E_1+h^{-1}F_2).
+\]
+最后一项恰是 $h^{-1}$ 从 $F_2$ 到 $E_2$ 分量的余核。该分量由 (15) 是 $K_A[J^c,L^c]$。核的同构是 $h$ 限制在 $E_1\cap h^{-1}F_2$ 上。$B$ 端相同，且 $K_A=K_B$。整个证明只用完整方阵的逆，在每次特化后仍可作。\qedm
+
+\hd{适用范围}
+单就本节的核与余核比较，去掉内部分次也成立。此时可直接从第 1 节的三角等价出发，(16) 中的三角纤维由等价保持。$\nu$ 不必是恒等，也不需要对称迹。若只给未分次的加性等价，须先按《标准模之间的稳定配对与两端的换基》第 17--19 节处理孤立块，再恢复 $\Omega$ 作用。
+\ft{本节对长方形矩阵使用等价的互补块。没有给出 $t=0$ 的特化，因为 $t$ 在所取底环中是单位。}
+
+\partp{27}{两个可用的选取}{不必先判断原代数的 Cartan 矩阵}
+\hd{第一种，ADR 生成元}
+取 $c_i$ 为 $P_i$ 的 Loewy 长度，$D_{ij}=P_i/(\rad A)^j P_i$，取 $\mathbf X=\mathbf Y$ 为所有 $1\le j<c_i$ 的 $D_{ij}$。补上全部投射模后每个 $i$ 都有至 $j=c_i$ 的一整列。
+
+两边同时按 $j$ 递增排列。按 $j$ 递减顺序处理行。每个 $j\ge2$ 的行减去同一 $i$ 的第 $j-1$ 行。到长度小于 $j$ 的靶时差为零。到长度等于 $j$ 的靶时，像若在靶的根基中，必经 $D_{i,j-1}$ 分解。若顶上的箭非零，只有同一 $i$ 才可能，且取顶后恰留一维，恒等在零次。因此处理后是单位分块上三角矩阵。由 (20)，目标端实际的自同态代数 $\Gamma$ 满足
+\[
+                    \boxed{\quad\det C_\Gamma(t)=(-t)^{(m-n)/2}.\quad}
+\]
+即使 $\det C_A$ 和 $\det C_B$ 同时恒为零，此式仍成立。
+
+\hd{第二种，两个较短的列表}
+令行列两组分别为所有 $V_i$ 与所有 $S_i$。源矩阵为
+\[
+              \begin{pmatrix}C_A&1_n\\ C_A-1_n&1_n\end{pmatrix}.
+\]
+上块行减下块行，行列式为一。若 $N_i=S_i^\star$，则目标矩阵只需 $B$ 的投射模、$\Sigma N_i\langle1\rangle$ 各行与 $N_i$ 各列，行列式仍为 $(-t)^{(m-n)/2}$。
+
+\hd{为何既保留短表又保留长表}
+长表确实来自一个普通自同态代数，可检验其遗传理想。短表只用两族单模的像，适合逐项控制可能出现的负次数。短表的行和列一般不同。
+\ft{在标准分次的平凡扩张对上可直接使用这两个选择。等价与内移相容仍是必需的输入。}
+
+
+\partp{28}{整体维数的精确值}{目标端的 ADR 像确有有限整体维数}
+本节单独处理原始生成元，不要求两侧的非投射标号都含去底投射模。令 $M=A\oplus X$，$M'=B\oplus X^\star$。对每个不可分解非投射模 $D$，设 $\underline{\Hom}_A(X,D)\ne0$。若用分次加性等价，则在可分次的 $D$ 上检验全部内部次数即可。ADR 生成元含所有 $V_i$，故满足假设。
+
+\hd{保留非投射部分}
+普通极小右 $\add M$-逼近 $p:M_0\to D$ 满，核无投射项。$\underline p$ 是极小右稳定逼近。否则某个无投射项直和分量 $u:C\to M_0$ 被 $\underline p$ 杀掉。普通箭 $pu$ 经投射分解，可沿 $p$ 提升成经投射分解的 $u':C\to M_0$。于是 $u-u'$ 仍分裂单，却被 $p$ 杀掉，矛盾。由第 16 节，两端的核及每一步的非投射标号相同，故相对分解长度相同。
+
+\hd{取上确界}
+记 $s$ 为此长度的上确界。分次情形只对可分次模取上确界。设 $E=\End_A(M)^{\op}$，$Y=\Hom_A(M,-)$。第 4--5 节的第二合痕论证给出 $\gld E\le s+2$。反向，对无投射项的非零 $D$ 取极小内射余展示 $0\to D\to I^0\to I^1$。对 $Y(I^0)\to Y(I^1)$ 的余核取两次合痕，得到 $Y(D)$，至多相差投射项。若 $\pd Y(D)>0$，由移维得到下界 $\pd Y(D)+2$。若 $s=0$，取非内射单模 $D$，若余核投射维数至多一，则 $Y(D)\to Y(I^0)$ 分裂，与全忠实矛盾。
+
+\boxth{因此非零情形有 $\gld E=s+2=\gld\End_B(M')^{\op}$。用 ADR 时右边有限，且与源端的整体维数完全相等。}
+\ft{这里仅保留非投射标号。第 3 节多放入另一端的去底投射模后，可进一步保证两侧都没有额外的投射项。}
+
+\partp{29}{实际目标代数的遗传理想}{为何不能总靠逐点消元}
+设 $B$ 为基本自入射代数，$N$ 是含全部不可分解投射模的基本模，$\Gamma=\End_B(N)^{\op}$。若要用遗传理想消去 $W\mid N$ 对应的本原幂等元 $f$，需要
+\[
+       f\Gamma f=k,\qquad
+       \Gamma f\otimes_k f\Gamma\to\Gamma f\Gamma
+                        \quad\text{为同构}.                          \tag{21}
+\]
+把 $f$ 放在最前，首行首列消元就给出商的分次 Cartan 矩阵。但这一途径有如下阻碍。
+
+\boxth{\textbf{命题 15}\quad 设 $p\ne0$ 是 $B$ 中若干本原幂等元的和，其标号集对底置换封闭。若存在从 $\Gamma$ 逐项取商至零的顺序，每一步均满足 (21)，那么 $N$ 的某个不可分解项 $W$ 必使 $pW$ 是非零简单 $pBp$-模。}
+
+\hd{证明}
+取顺序中第一个 $pW\ne0$ 的项。此前删去的每项 $D$ 都满足 $\Hom_B(Bp,D)=0$。由 Nakayama 对偶及轨道封闭也有 $\Hom_B(D,Bp)=0$。故 $Bp$ 各项仍在，且从 $Bp$ 到 $W$、从 $W$ 到 $Bp$ 的箭都没有因取商受损。这里可按原标号取幂等元，因为未删项的局部端环取商仍局部，成套本原幂等元只差内共轭。
+
+若 $pW$ 有非零真子模 $L$，由其中一个非零向量取 $\alpha:Bp\to W$，则 $p(\im\alpha)\subseteq L$。所以 $p(W/\im\alpha)\ne0$。再由对偶得到非零的 $\beta:W/\im\alpha\to Bp$。把 $\beta$ 与商箭复合后，与 $\alpha$ 给出非零纯张量，乘积为零，违反 (21)。\qedm
+\ft{取 $p=1$ 就是第一步必须选普通单模。若第一步选到单模，(21) 确实成立，因为每对源、靶上复合为顶与底之间的矩阵单位。}
+
+\partp{30}{两个失败实例}{第一次失败和第一次触及旧角时失败}
+\hd{不加辅助点时}
+取 $S=k[x,y]/(x^2,y^2)$，$\deg x=0,\deg y=1$，迹取 $xy$ 系数。$S$ 即 $k[x]/x^2$ 的标准分次平凡扩张。取稳定自等价 $\Omega^2$。ADR 生成元为 $S\oplus k\oplus(S/\soc S)$。目标端去掉投射项后对应的两项是
+\[
+                \Omega^2 k,\qquad(\rad S)\langle1\rangle .
+\]
+第一项是 $S\oplus S\langle1\rangle\to\rad S$ 的核，维数 $8-3=5$，第二项维数为三。二者都不可分解。连同 $S$ 没有单模项，故第一步即失败。第 27 节仍给出 $\det C_\Gamma(t)=1$。
+
+\hd{先固定三个新点时}
+也可按合作稿《AR-Cartan》CU2--5、CU10 的构造加点。这里明确列出所用输入。旧角两侧均为 $S$，由目标到源的旧单模稳定像取 $\Omega^2 k$，新单模均匹配。源为 $A$，旧点和为 $e$，$eAe=S$。每个 $A$-不可分解投射模取旧角后为 $S$、一维旧单模或零。故每个 ADR 项取旧角后维数至多四。
+
+设目标为 $B$，旧点和为 $p$，由目标到源的正合等价实现为 $F=M\otimes_B-$，并用其稳定逆转移 ADR 生成元，记转移后连同 $B$ 的和为 $N$。因 $eF$ 杀掉所有新单模，右投射模 $eM$ 属于 $\add pB$，故 $eF(W)=eMp\otimes_{pBp}pW$。若 $pW$ 为旧角单模，则 $eF(W)=\Omega^2 k$。但 $F(N)$ 属于源 ADR 生成元的加性闭包，取旧角后不可能有五维不可分解项，矛盾。
+\ft{第二例以该合作稿所构造的匹配新单模的等价为输入。第一例独立于这一实现。两例的单模数都相等，排除的是完整遗传消元顺序。}
+
+\partp{31}{结论与尚未解决的计数}{把余倾斜和分次矩阵放在一起}
+在给定稳定三角等价下，有限基本模同时含两端去底投射模，再用第 5 节扩大，全部计算可在一端左强拟遗传、另一端有限整体维数的普通自同态代数上进行。两侧的极小相对分解逐项相同。
+
+\hd{未分次的计数}
+\[
+ \begin{aligned}
+  n-m
+   &=\#\{x:W_x^A\text{ 内射}\}-\#\{x:W_x^B\text{ 内射}\}\\
+   &=\#\{x:\Tr_B\ell_x\simeq\ell_x[2]\}
+          -\#\{x:\Tr_A\ell_x\simeq\ell_x[2]\}.
+ \end{aligned}
+\]
+第 11--15 节为任意模给出了计算这些对象的公式。表 (10) 所用的集合可有交集。
+
+\hd{分次的计数}
+在迹次数一、给定与移位相容的分次加性等价时，$\Gamma$ 取第 27 节实际目标端的 ADR 生成元的自同态代数。由 (14)、(20)，
+\[
+  \det C_\Gamma(t)=(-t)^{(m-n)/2},\qquad
+  \det M(t)=t^{n-2a_A}=t^{m-2a_B}.
+\]
+若按第 5 节选了拟遗传扩大，$a_A=0$，于是 $a_B=(m-n)/2$。两项均只依赖次数比较，不需反演原自入射代数的 Cartan 矩阵。
+
+\boxth{\textbf{还差什么}\quad 需要独立排除非零的 $(m-n)/2$。可以在 (20) 中选择任意两列，若源端子式在零点可取非零值且目标端没有负幂，就得到 $m\ge n$。交换两端若也能做到，就得到相等。目前还没有给出总能做到的选列办法。}
+\ft{本稿没有假定把整组标准模搬到另一端后仍为标准模。合作部分采用了《AR-additive》的弱核思路和《AR-Cartan》的目标代数，式 (16)--(20) 用共同的逆 Cartan 主块独立证明。}
+
+\end{document}

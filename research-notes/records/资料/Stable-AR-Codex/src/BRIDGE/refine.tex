@@ -1,0 +1,30 @@
+\subsection{三层单顶像的二次关系还能怎样检查}\label{sec:quadratic}
+本小节不假设 \textup{(S0)}，仍取第 \ref{sec:singletop} 小节的等价，设全部 $X_i$ 单顶且 $J^3 X_i=0$。记 $d_i(z)=\dim f_z J^2 X_i$。置顶 2 的 \src{StAR-hidden} 式 (2) 给出 $p(X_i,X_j)=w_i(y)+d_j(x)$，其证明已在命题 \ref{prop:single} 中逐项检查。下面说明二次关系本身还要满足一个限制。
+\begin{proposition}\label{prop:quadrel}
+设 $X_i=B f_x/N_i$ 非单。若 $d_i(z)>0$，则
+\[
+      f_z(N_i\cap J^2)= f_z(J N_i+J^3 f_x).                       \tag{S20}
+\]
+进一步，对所有 $z$，只要 $d_i(z)$ 已知是否为零，$f_z(N_i\cap J^2)$ 就由一次关系 $R_i$ 和 $B$ 的乘法决定。
+\end{proposition}
+\begin{proof}
+设 \textup{(S20)} 左侧模右侧非零。取左侧的 $n$ 使其像非零，并取 $0\ne c\in f_z J^2 X_i$。有 $B$ 线性箭 $\phi:N_i\to J^2 X_i$ 把 $n$ 送到 $c$ 且杀掉 $J N_i+J^3 f_x$，因为源模去这两部分后半单。沿 $\phi$ 把投射盖短列推出得到 $X_i$ 的自扩张。
+取保持顶点和根基滤过的向量空间截面 $s:X_i\to B f_x$。推出扩张的作用矩阵中，非对角项可取为
+\[
+                  \Delta(b)x'=\phi\big(b s(x')-s(bx')\big).
+\]
+它在各幂等元上为零，在 $b\in J$ 时像在 $J^2 X_i$ 中，且杀掉 $J^2 X_i$，因为 $s(J^2 X_i)\subset J^2 f_x$ 而 $\phi$ 杀掉 $J^3 f_x$。所以作用迹的一次项恒为零。按 \textup{(S5)} 证明中对 $G$ 的计算，该自扩张分裂。
+
+分裂意味着 $\phi$ 可以延拓为 $g:B f_x\to X_i$。但 $g(f_x)=\alpha\xi_i+w$，其中 $w\in f_x J X_i$。于是 $g(n)=\alpha n\xi_i+n w=0$，与 $\phi(n)=c$ 矛盾。故 \textup{(S20)} 成立。若 $d_i(z)=0$，有 $f_z(N_i\cap J^2)=f_z J^2 f_x$。余下情形只须把 $R_i$ 的各个一次关系左乘一支箭再模掉 $J^3$，即得所需空间。
+\end{proof}
+
+\noindent\textbf{两个可直接检验的推论。}
+一是 \textup{(S0)} 可用消去子检验。如果所有涉及的 $N_i$ 满足 $J^3N_i=0$，则 $N_i J^3=0$，因为 Frobenius 配对给出 $J^3$ 的左右消去子相同，故 \textup{(S0)} 成立。更一般，若每个 $R_i$ 的箭类都有被左侧 $J^3$ 杀掉的提升，也成立。更换提升的误差属于 $J^2$，再乘 $J U_j$ 即为零。这是原稿第 2 节的充分条件。
+
+二是在 \textup{(S6)} 的证明中，即使删去 \textup{(S0)}，对 $i:x,j:y$ 仍有
+\[
+ W_i(y)\oplus R_j(x)=
+ \{\,v\in E_{xy}:\ R_i(z)v\subseteq
+        f_z(N_j\cap J^2)/f_z J^3 f_y\ \text{对全部顶点 }z\,\}.      \tag{S21}
+\]
+此处按箭类作乘法到 $J^2/J^3$ 中。条件恰为 $N_i\tilde v\xi_j=0$，然后用稳定正交和交零。由 \textup{(S20)}，右侧只涉及 $R_i,R_j$、$d_j$ 的支撑以及 $B/J^3$ 的乘法。因此能在低阶数据上排除不相容的候选，不必先写出 $U_j$ 的全部提升。但右侧现在也依赖 $R_j$ 本身，并未自动满足 \textup{(S7)} 后所需的严格下降。不能据此删去定理 \ref{thm:threepos} 的条件。

@@ -1,0 +1,293 @@
+\section{General modules and homogeneous mouths}\label{sec:generic}
+	A family of tubes will be called \emph{compatible} if it is closed under $\Sigma$ and $\Sigma^{-1}$ and $b_C(Y)=0$ for each tube $C$ of the family and each $Y$ in a tube of the family.
+	For example, all the tubes satisfying \textup{(B)} form such a family.
+	Two tubes have the same \emph{direction} if their functions $\chi_C$ agree on all stable morphisms.
+	For a direction $i$ put $\chi_i=\chi_C$ and $b_i(Y)=\chi_i(1_Y)$.
+	We shall prove that in a compatible family the directions are finite in number and that each can be studied by means of actual homogeneous mouths.
+
+\subsection{A formal family from a tube}
+	Use the sequences \eqref{t:mesh-sequence} in a tube $C$ of rank $r$.
+	Put
+	\[
+		N=N_1(C),\qquad V_l=\widetilde U_{0,rl},\qquad n_0=\dim_k N.
+	\]
+	The short exact sequences give $\dim_k V_l=ln_0$.
+	Indeed the differences of dimensions between consecutive quasi-lengths at a fixed final index are obtained by cycling through the dimensions at the mouth.
+	At a fixed height, descending once and then ascending once increases the index by one.
+	The $r$-th power of this operation defines an endomorphism $t$ of $V_l$.
+	By commuting the arrows in the meshes, $t^j$ is a descent by $rj$ followed by an ascent by $rj$.
+	Hence $\rk t^j=(l-j)n_0$ for $0\le j\le l$.
+	Thus $V_l$ is free of rank $n_0$ over $k[t]/(t^l)$.
+	The descent by $r$ commutes with $t$ and has kernel $t^{l-1}V_l$.
+	Choosing compatible bases gives a finite free $k[[t]]$-module $L_C$ with an $A$-action and $L_C/t^l L_C\cong V_l$.
+
+	For any fixed ordinary module $Y$, elementary divisors in the equations for maps to $Y$ give
+	\begin{equation}\label{t:smith}
+		\dim_k\Hom_A(V_l,Y)=l\dim_{k((t))}\Hom_{A_{k((t))}}
+		    (L_C\otimes k((t)),Y\otimes_k k((t)))+O_Y(1).
+	\end{equation}
+	Here the first tensor product extends scalars from $k[[t]]$, and $A_K=A\otimes_k K$.
+	To use the equations with truncated source, pair two coefficients by the coefficient of $t^{l-1}$ in their product.
+	This realizes the dual of the truncated ring as the regular module.
+	A zero elementary divisor contributes $l$ and a nonzero one of valuation $b$ contributes $\min(l,b)$.
+	The same assertion holds with the arguments interchanged.
+	By \eqref{f:ordinaryrank} and Lemma~\ref{t:rank}, the general rank of a fixed stable map $f$ on this formal family is $\chi_C(f)$.
+
+	We explain the use of general points here.
+	The entries of the finitely many action matrices generate a finitely generated integral $k$-subalgebra of $k[[t]]$.
+	On its spectrum the required Hom dimensions and ranks are constructible and take their generic values on a nonempty open set.
+	Thus every finite list may be evaluated at closed $k$-points.
+	For a fixed nonprojective indecomposable $T$, the rank of the connecting map $\delta_T$ is eventually zero on $V_l$.
+	Hence the general member avoids $T$ as a direct summand.
+	It follows that any fixed finite list of nonprojective summands can be avoided.
+	The general member cannot be entirely projective, since then \eqref{t:smith} and \eqref{f:ordinaryrank} for the ordinary simple targets would bound all the top multiplicities of $U_{0,rl}$.
+	This would bound its dimension, whereas its endomorphism space modulo the infinite radical has dimension at least $l$ by Lemma~\ref{t:paths}.
+
+	Write $H_0(X,Y)=\dim_k\Hom_A(X,Y)$.
+	We need a comparison between independent parameters in this same family.
+	For $a=H_0(N,N)-r$ we have
+	\begin{equation}\label{t:formalhom}
+		H_0(V_l,V_m)=lm a+\min(l,m).
+	\end{equation}
+	In fact, for $c_{i,n}=H_0(\widetilde U_{i,n},Y)$, left almost splitness gives
+	\[
+		c_{i+1,n+1}-c_{i+1,n}
+		=c_{i,n}-c_{i,n-1}-[Y:U_{i,n}]_\oplus.
+	\]
+	The added split sequences contribute no defect.
+	For $Y=V_m$ the defect occurs only at $(0,rm)$.
+	In the sum of the $rl$ successive differences ending at index zero it is met once in each complete turn after the $m$-th.
+	Thus $H_0(V_l,V_m)=lH_0(N,V_m)-(l-m)_+$, where $b_+=\max(b,0)$.
+	In the target variable each increment after height one has lost one by the right almost split defect for the corresponding summand of $N$.
+	This gives $H_0(N,V_m)=mH_0(N,N)-(rm-1)$ and proves \eqref{t:formalhom}.
+
+	For two independent general members $E,E'$ the formula implies
+	\begin{equation}\label{t:jump}
+		H_0(E,E')=a,\qquad H_0(E,E)\le a+1 .
+	\end{equation}
+	Indeed fix $l$, divide by $m$ and pass to the limit by \eqref{t:smith} in variable $v$.
+	Then take the source variable $u$ over $k((v))$, divide by $l$ and apply \eqref{t:smith} again.
+	The two parameters are independent in the required sense.
+	For the coefficient algebra $B_0\subset k[[t]]$ the map
+	$B_0\otimes_k B_0\to k((v))[[u]]$ is injective, since finitely many linearly independent series in $u$ are separated by finitely many coefficient functionals.
+	The second assertion follows by semicontinuity from the special fiber $V_1$.
+	Using $V_l$ with its projective summands is essential in \eqref{t:formalhom}.
+
+\subsection{A general presentation for a compatible tube}
+	\begin{lemma}\label{t:dense}
+		For every $C$ in a compatible family there is a nonzero feasible state $y_C$ such that the general presentation gives an indecomposable module with orbit codimension one and
+		\[
+			\chi_C(f)=R_f(y_C)
+		\]
+		for every fixed $f$.
+		Independent general modules of the states of two members of the family have zero $c$ in both directions.
+	\end{lemma}
+	\begin{proof}
+		Remove the projective summands of a general member of the preceding family and denote its reduced part by $G$.
+		The projective part and the state of $G$ may be taken constant on a dense constructible set.
+		Only finitely many such choices occur in bounded dimension, and the choices are constructible by the isomorphism relation.
+		For independent general members the difference between the two Hom dimensions in \eqref{t:jump} is unchanged by removal of the projective parts.
+		All terms involving projectives depend only on the dimension vectors.
+
+		Let $C,D$ belong to the family, possibly $C=D$.
+		For a general reduced member $G'$ from $D$ we have
+		$H(N_1(C),G')=H(N_1(C),\Sigma G')=0$.
+		Indeed use the general ranks for $D$ with targets $\Ser N_1(C)$ and $\Sigma^{-1}\Ser N_1(C)$, and duality.
+		By \eqref{t:homlayers} both $b_C(G')$ and $b_C(\Sigma G')$ are zero.
+		For each such $G'$ take a general $G$ from $C$.
+		Then $H(G,G')=H(G,\Sigma G')=0$.
+		By constructibility the assertion holds on a dense open part of the product, and interchanging $C,D$ gives both directions.
+		In particular \eqref{f:climit} gives $c(G,G')=0$.
+
+		Now use $C=D$ with independent parameters.
+		Equations \eqref{f:bilinear} and \eqref{t:jump} give
+		\[
+			c(G,G)=H_0(G,G)-H_0(G,G')\le1 .
+		\]
+		In dimensions bounded by $n_0$, the reduced indecomposables $T$ with $c(T,T)=0$ form a finite list.
+		There are finitely many states and each presentation space has at most one open orbit.
+		Avoid this list using the maps $\delta_T$ as above.
+		Each indecomposable summand of $G$ now contributes at least one, and all cross terms are nonnegative.
+		As $G\ne0$, it is indecomposable and $c(G,G)=1$.
+
+		These presentations occupy infinitely many orbits, even after imposing any fixed finite set of general rank conditions on the family.
+		Otherwise avoid the finite list once more.
+		In the irreducible presentation space of their common state $y_C$, infinitely many orbits of codimension one have dense union.
+		A proper closed set has only finitely many components of codimension one, each containing at most one orbit of its dimension.
+		The union under consideration is constructible by the isomorphism relation, so it contains an open set.
+		This proves the assertion for a general presentation, including the equality for each $f$.
+		The vanishing of $c$ passes to the product of general presentation spaces by the same dominance and upper semicontinuity.
+	\end{proof}
+
+\subsection{A transversal through a general point}
+	\begin{proposition}\label{t:generic}
+		Let $y$ be a state for which a general module is indecomposable and its orbit has codimension one.
+		There is a dense open subset of the presentation space on which the modules $G$ are mouths of homogeneous tubes $C$ and
+		\[
+			\chi_C(f)=R_f(y)\qquad\text{for every stable morphism }f.
+		\]
+		For any prescribed finite list of morphisms we may also require $r_f(G)=R_f(y)$ for that list and avoid any prescribed finite collection of tubes.
+		In particular infinitely many such mouths occur.
+	\end{proposition}
+	\begin{proof}
+		By Lemma~\ref{f:tame} we may require $\tau G\cong G$.
+		Exclude all neighbors in the stable quiver of the finitely many reduced indecomposables $Y$ of dimension at most $2\dim_k G$ with $c(Y,Y)=0$.
+		These exclusions remove only finitely many orbits.
+		At a remaining general presentation $p$ take a line $p+tw$ transverse to the orbit.
+		The differential of the map given by the line and changes of bases is onto by \eqref{f:cross}.
+		Thus the saturation of the line is dense.
+		Write $M_n$ for the module obtained by truncation modulo $t^n$ followed by restriction of scalars to $k$.
+		The map $p+tw$ is surjective over $k[[t]]$ and its kernel and quotient are free over that ring.
+		Viewed over $k$ its truncated presentation has $n$ copies of the top and of the prescribed radical.
+		Hence $x(M_n)=ny$ and $M_n$ is reduced.
+
+		Put $b=B(y,y)$ in \eqref{f:bilinear}.
+		In two independent copies of the line with parameters $u,v$, the ordinary Hom equations have kernel dimension $b$ generally, and $b+1$ on the general diagonal and at the origin, by Proposition~\ref{f:states}.
+		Work over $k[[u,v]]$.
+		Eliminate the invertible minor at the origin.
+		The remaining matrix has generic rank one and vanishes on the diagonal, so it is divisible by $u-v$.
+		After division at least one entry is a unit.
+		For otherwise the remaining matrix would vanish for $u=0$ and $v^2=0$.
+		The identity solution at the origin would lift to an isomorphism from the constant module to the first order deformation.
+		Lift this isomorphism to the common projective cover over $k[v]/(v^2)$.
+		Its difference from the identity modulo $v$ maps into the original kernel.
+		The deformed kernel surjects onto that kernel by freeness of the quotient.
+		By projectivity subtract a map through the deformed kernel so that the lift reduces to the identity.
+		The resulting maps of the cover and the radical are $1+va$ and $1+vb'$.
+		Compatibility of the presentations gives $w=b'p-pa|_{P(y)J}$, where $P(y)$ denotes the projective determined by the top of $y$.
+		This contradicts transversality.
+
+		By row and column elimination there remains a single entry $u-v$ and a zero matrix.
+		The coefficient pairing used in \eqref{t:smith} now gives
+		\begin{equation}\label{t:truncated}
+			H_0(M_i,M_j)=ijb+\min(i,j),\qquad c(M_i,M_j)=\min(i,j).
+		\end{equation}
+		Indeed multiplication by $u-v$ on $k[u,v]/(u^i,v^j)$ has cokernel, and hence kernel, of dimension $\min(i,j)$.
+		The second equality follows from \eqref{f:bilinear}.
+
+		With $q$ denoting the quotient maps and $M_0=0$ we have exact sequences
+		\[
+			0\to M_n\xrightarrow{(q,t)^t}M_{n-1}\oplus M_{n+1}
+				\xrightarrow{(t,-q)} M_n\to0 .
+		\]
+		Using $M_n$ as a test module on either side, the two ordinary Hom defects are one by \eqref{t:truncated}.
+		Thus the left and right endomorphism actions on the extension class each span a line, and the class is nonzero and annihilated by the two radicals.
+		Whenever every indecomposable summand of $M_n$ is fixed by $\tau$, Auslander--Reiten duality realizes this class as a functional on the semisimple quotient of the stable endomorphism algebra of $M_n$.
+		The actions on the two sides correspond to the two actions on this functional, up to the isomorphism induced by $\tau$.
+		The radical of the ordinary endomorphism ring maps onto the stable radical.
+		A functional on a product of full matrix rings whose two orbits under multiplication span lines is supported on one factor of size one.
+		Thus the sequence is an almost split sequence on a summand occurring once, plus split sequences on the other summands.
+
+		Write $G=U_d$ in its homogeneous tube.
+		Applying this argument for $n=1$ gives $M_2\cong U_{d-1}\oplus U_{d+1}$ with $U_0=0$, since there are no projective summands.
+		If $d>1$ both terms are fixed by $\tau$.
+		Apply the argument for $n=2$.
+		The summand on which the extension splits occurs twice in the middle term, and neither copy is $M_1=U_d$.
+		Hence $M_3$ contains two copies of one of the two neighbors of $G$.
+		Its dimension is at most $2\dim_k G$ as a summand of $M_2$, and its self-pairing $c$ is at least one by the exclusion made at the beginning.
+		This gives $c(M_3,M_3)\ge4$, contrary to \eqref{t:truncated}.
+		So $d=1$.
+		Induction with the same sequences gives $M_n\cong U_n$ for all $n$.
+
+		For each fixed $f$ the generic rank on this line is $R_f(y)$ by dominance after changes of bases.
+		Equations \eqref{t:smith} and \eqref{f:ordinaryrank} give $r_f(M_n)=nR_f(y)+O_f(1)$.
+		This proves the assertion about the whole function $\chi_C$ for the fixed mouth $G$.
+		The value at $G$ itself need only be prescribed for finitely many tests at a time.
+		A nonempty open subset contains infinitely many orbits, and each tube contributes at most one homogeneous mouth.
+	\end{proof}
+
+\subsection{Finite directions and detection}
+	We first explain how a nonperiodic module is detected.
+	The only translation orbits on which we need to analyze the recurrence of states are those of simple modules and their first syzygies.
+
+	\begin{lemma}\label{t:affine}
+		There is a positive integer $p$ such that for every simple $S_i$ the states $x(\tau^{-np}S_i)$ are eventually affine functions of $n$ with nonnegative integral slopes.
+		For every fixed $Y$ the numbers $h(\tau^{-np}S_i,Y)$ are also eventually affine.
+	\end{lemma}
+	\begin{proof}
+		Let $L$ be $S_i$ or $\Omega S_i$ and write $v_j=x(\tau^j L)$ for $j\in\Z$.
+		By Lemma~\ref{f:coordinates} and Proposition~\ref{f:states} these columns satisfy a fixed recurrence $v_{j+1}=T(v_j)$ with finitely many integral linear pieces.
+		Indeed for a coordinate given by $r_f$ the next coordinate is $R_{\tau^{-1}f}(v_j)$.
+		All step vectors are bounded by Lemma~\ref{f:bounded}, since $e(\tau^jL)=1$.
+
+		We claim that $v_{a-b}+v_{a+b}=2v_a$ for some $a$ and $b>0$.
+		List the finitely many integral linear forms testing the pieces of $T$ and all rows of the matrices of $T-1$ on these pieces.
+		Choose a sequence of base indices so that the values of each form are constant or tend to infinity with a fixed sign, maximizing the number of divergent forms.
+		By a diagonal subsequence we may suppose that the displacement at each fixed offset from the base index is eventually constant, by bounded integral steps.
+		The divergent forms at each offset keep their signs of divergence.
+		The other forms have eventual values at each offset, and these values together range over a finite set.
+		Otherwise choose offsets making one more form diverge and, for each, take a sufficiently late base index that these eventual values have been reached and the old divergent forms still exceed increasing thresholds in absolute value with the same signs.
+		Shifting the base indices to the chosen offsets and taking a subsequence contradicts maximality.
+		The finite values and the fixed signs now determine the applicable linear piece.
+		Every row used for the step must be among the bounded forms.
+		Hence the step and the next list of finite values are determined by the present list.
+		The limiting positive sequence of steps is eventually periodic.
+		Two consecutive copies of a period occur at a sufficiently late actual base index, proving the claim.
+
+		Convexity of $H_Y$ gives
+		\[
+			2h(\tau^a L,Y)\le h(\tau^{a-b}L,Y)+h(\tau^{a+b}L,Y).
+		\]
+		Translating $Y$ moves the center to any index.
+		On each residue class modulo $b$ the successive differences are nondecreasing integers, bounded by Lemma~\ref{f:bounded}.
+		They are therefore eventually constant on each tail.
+		Take a common multiple $p$ of the finitely many $b$ and the order of $\nu$ on the simples.
+		As $\Omega^{2p}S_i\cong\tau^p S_i$, the numbers $h(\Omega^j S_i,Y)$ are eventually affine on each tail in each class modulo $2p$.
+
+		For a map $f\colon U\to V$ put $r_j=r_f(\Omega^j S_i)$.
+		The exact sequence of a triangle with cone $C_f$ gives
+		\[
+			r_j+r_{j+1}=h(\Omega^j S_i,V)+h(\Omega^j S_i,\Sigma U)-h(\Omega^j S_i,C_f).
+		\]
+		Indeed the second rank is the rank of $H(\Omega^j S_i,\Sigma f)$, which equals that of $H(\Omega^{j+1} S_i,f)$.
+		Alternating $2p$ consecutive equalities shows that $r_{j+2p}-r_j$ is eventually affine on each residue class.
+		It is bounded by Lemma~\ref{f:bounded} applied $p$ times, so it is eventually constant.
+		Apply this to each state coordinate on the negative tail.
+		Nonnegativity of the coordinates makes their slopes nonnegative.
+	\end{proof}
+
+	\begin{theorem}\label{t:directions}
+		The directions of a compatible family are finite in number and their distinct functions $\chi_i$ are not proportional.
+		One can adjoin all the tubes of the same directions and retain compatibility.
+		Each direction contains infinitely many homogeneous mouths as in Proposition~\ref{t:generic}.
+		Every nonperiodic indecomposable $X$ is detected by infinitely many homogeneous tubes satisfying \textup{(B)}, in the sense that $b_C(X)>0$.
+	\end{theorem}
+	\begin{proof}
+		For finitely many distinct states $y_C$ of Lemma~\ref{t:dense}, any nonnegative integral combination has general decomposition into the indicated summands with the indicated multiplicities.
+		Indeed all cross terms $c$ vanish for independent choices, so the differential argument of Proposition~\ref{f:states} applies.
+		An integral relation between these states, with its two sides separated, would contradict uniqueness of general decomposition.
+		Thus the distinct states are linearly independent and there are finitely many.
+		Their coordinates are values of $\chi_C$ on fixed maps by Lemma~\ref{f:coordinates}.
+		This proves both the equivalence of equality of states and equality of functions and the assertion on proportionality.
+
+		The directions are permuted by shifts since $\chi_{\Sigma C}(f)=\chi_C(\Omega f)$.
+		A new tube of the same direction has zero slope on every old tube and its shifts.
+		Conversely the old slopes vanish on the new tube by \eqref{t:twotubes} and Serre duality, comparing the coefficients of $lm$.
+		Using equality of directions again gives vanishing between new tubes.
+		Hence adjoining all these tubes preserves compatibility.
+		Proposition~\ref{t:generic} gives the assertion on homogeneous mouths.
+
+		Now let $X$ be nonperiodic.
+		The dimensions of $\tau^{np}X$ tend to infinity by Lemma~\ref{f:tame}, as these indecomposables are distinct and none is fixed by $\tau$.
+		The socle lengths tend to infinity by taking injective envelopes.
+		For some $i$ the numbers $h(\tau^{-np}S_i,X)$ are unbounded.
+		By Lemma~\ref{t:affine} they have positive eventual slope.
+		After moving the initial index write the corresponding states as $x_0+nv$ with $v\ge0$.
+		Continuity, homogeneity and the open orbits of the translates give
+		\[
+			H_X(v)>0,\qquad H_P(v)=0\ (P\text{ periodic}),\qquad
+			R_{\delta_T}(v)=0\ (T\text{ indecomposable}).
+		\]
+		For the second equality use boundedness of $h(S_i,\tau^{np}P)$ and for the third use the multiplicity test.
+
+		Some positive multiple $mv$ is feasible.
+		In a surjection of state $x_0+nv$ delete the source and target blocks of $x_0$.
+		The remaining map of state $nv$ has bounded cokernel dimension.
+		The minimum cokernel dimension in that matrix space is a multiple of $n$ by Lemma~\ref{f:blowup}, hence zero for large $n$.
+		Take the general decomposition of $mv$.
+		No summand has an open orbit, by the equations for the $\delta_T$.
+		So all summands are generally indecomposable of orbit codimension one in their own states.
+		Each has zero general Hom to every fixed periodic target, and one has positive general Hom to $X$.
+		Apply Proposition~\ref{t:generic} to this last state.
+		The whole slope function of each resulting tube is the general rank function, giving \textup{(B)} and detection simultaneously.
+	\end{proof}

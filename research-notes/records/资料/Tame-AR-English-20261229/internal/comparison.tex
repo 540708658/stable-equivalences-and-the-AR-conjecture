@@ -1,0 +1,166 @@
+\section{Comparing the orbits on the two sides}\label{int:comparison}
+
+	Assume that all the simple modules of $A$ and $B$ are fixed by $\tau^2$ up to isomorphism.
+	Suppose that $A$ has one of the five forms in the proof of Theorem~\ref{int:finite-corners}.
+	We make no assumption on the rigid orbits of $B$.
+	We use the two given algebras in this comparison.
+	The bounds on the orbit lengths were obtained after changing products by socle terms and apply to these algebras by Proposition~\ref{f:socle}.
+
+\subsection{A bound on the number of orbits}
+
+	Recall from Lemma~\ref{per:folded-four} the pairing $\chi_4(U,V)=\sum_{j=0}^3(-1)^j h(U,\Sigma^j V)$.
+	We write $\overline Q=Q^{\rm orb}$ for the folded arrow matrix, taking one source in each orbit and summing over each target orbit.
+	Write $\overline Q^-$ for the corresponding matrix of incoming arrows.
+	For $\Delta=\operatorname{diag}(q_a)$ with the orbit lengths $q_a$ we have $\Delta\overline Q^-=\overline Q^{\,t}\Delta$.
+	Thus the matrix $L$ of \eqref{per:L} vanishes precisely when $\Delta\overline Q$ is symmetric.
+
+	\Needspace{5\baselineskip}
+	\begin{lemma}\label{int:other-quiver}
+		On the $B$-side we have $\Delta\overline Q=\overline Q^{\,t}\Delta$.
+		There are at most three orbits.
+		For three orbits all lengths are equal and, apart from loops, the folded quiver is a triangle or a path with one arrow each way on every edge.
+		The triangle has no loops.
+		On a path each vertex has at most one loop, and if the middle vertex has a loop neither end has one.
+		Unequal orbit lengths are possible only for two orbits, with ratio $2:1$.
+	\end{lemma}
+
+	\begin{proof}
+		On the $A$-side the one or two orbits have equal lengths and $\overline Q=I+P_r$ is symmetric by Lemma~\ref{int:two-in-out}.
+		Thus $L=0$ on this side.
+		By Lemma~\ref{per:folded-four} the rational rank of $L$ is the same on both sides, so $L=0$ also for $B$.
+		This proves the first assertion.
+
+		Use the normalized orbit sums, obtained by dividing each indicator vector by $\sqrt{q_a}$.
+		The restriction of the ordinary arrow matrix of $B$ to their span in this orthonormal basis is
+		\[
+			M=\Delta^{1/2}\overline Q\Delta^{-1/2}.
+		\]
+		It is symmetric, nonnegative and of operator norm at most two by Lemma~\ref{int:three}.
+		Its diagonal entries are integers, and $M_{ij}^2=\overline Q_{ij}\overline Q_{ji}$ for $i\ne j$.
+		For a nonnegative vector $v$, take $(v,Mv,v)$ in these coordinates in \eqref{int:eq-three}.
+		The term involving $D$ is bounded above by using the full second extension dimensions.
+		Their restriction to the same span is $M^t=M$ by \eqref{int:eq-reverse}.
+		We obtain
+		\begin{equation}\label{int:eq-norm}
+			\|Mv\|^2\leq2\|v\|^2+v^tMv\qquad(v\geq0).
+		\end{equation}
+
+		At $v=e_i$ we have
+		\[
+			\sum_{j\ne i}M_{ij}^2\leq2+M_{ii}-M_{ii}^2\leq2 .
+		\]
+		The connected graph obtained by omitting loops therefore has degree at most two and each edge has weight one or $\sqrt2$.
+		A triangle uses all the available edges, which must have weight one.
+		The norm bound applied to the all-ones vector excludes loops on the triangle.
+		For two vertices $i,j$ at distance two, substitute $e_i+e_j$ in \eqref{int:eq-norm}.
+		The contribution of a common neighbor to the left side is at least four.
+		The diagonal entries contribute $M_{ii}^2+M_{jj}^2\geq M_{ii}+M_{jj}$.
+		This uses the entire right side.
+		Thus there is a unique common neighbor and neither endpoint has another neighbor distinct from itself.
+		The two edges have weight one.
+		This leaves only a path on three vertices if there is a pair at distance two.
+		If its middle vertex has a loop, the vector $(1,2,1)^t$ already has Rayleigh quotient two without loops at the ends, so both ends have no loop.
+		Finally, weight one gives $\overline Q_{ij}=\overline Q_{ji}=1$ and equal orbit lengths.
+		Weight $\sqrt2$ gives the two multiplicities one and two and hence the length ratio $2:1$.
+	\end{proof}
+
+\subsection{Three low rank comparisons}
+
+	By the table in Theorem~\ref{int:finite-corners}, $G_A$ is nonsingular.
+	Propositions~\ref{f:pairing} and~\ref{f:fold} give
+	\[
+		\det G_B=\det G_A>0 .
+	\]
+	Indeed, the isomorphic cokernels give equality of the absolute determinants, and the positive semidefinite forms $\Delta G$ on the two sides are now positive definite.
+	When all orbit lengths on both sides have a common value, $G_A$ and $G_B$ are Gram matrices of positive definite integral lattices of minimum squared length at least two.
+	Their discriminant pairings are isometric by Proposition~\ref{f:pairing}.
+
+	\begin{lemma}\label{int:even}
+		If all orbits on both sides have the same even length, then $s(A)=s(B)$.
+	\end{lemma}
+
+	\begin{proof}
+		The numbers of orbits have the same parity by Proposition~\ref{f:pairing} and are at most three.
+		If unequal, they are one and three.
+		The matrix $M_+$ in the proof of Proposition~\ref{f:pairing} is then symmetric unimodular of size four with even diagonal.
+		Its first principal block is $G_A$ and the complementary block of its inverse is $-G_B$.
+		The complementary minor identity gives
+		\[
+			\det G_A=\det(M_+)\det(-G_B),
+		\]
+		so $\det(M_+)=-1$.
+		On the other hand, expanding a symmetric matrix $(m_{ij})$ of size four with even diagonal gives
+		\[
+			\det(m_{ij})\equiv
+			(m_{12}m_{34}-m_{13}m_{24}+m_{14}m_{23})^2\pmod4 .
+		\]
+		Terms with at least two diagonal factors vanish modulo four, and terms with one such factor occur in pairs from the two orientations of a three-cycle.
+		The remaining terms give the indicated square modulo four.
+		This contradicts the determinant $-1$.
+	\end{proof}
+
+	We give the elementary lattice calculations needed for the determinants eight and sixteen.
+	An integral positive definite unimodular lattice of rank $r\leq4$ is isometric to $\Z^r$ with its usual form.
+	Indeed a ball of radius slightly less than $\sqrt2$ has volume greater than $2^r$ in these ranks.
+	In rank four the limiting volume is $2\pi^2>16$.
+	The ball of half that radius therefore has volume greater than the covolume of the lattice.
+	Translating its pieces into a fundamental domain gives two distinct points differing by a lattice vector.
+	The vector has squared length less than two, hence one by integrality.
+	Split off this unit vector orthogonally and use induction.
+
+	For an integral lattice $K$, the discriminant group $K^*/K$ has the pairing with values in $\Q/\Z$ induced by the form.
+	The inverse image in $K^*$ of a subgroup on which the pairing is zero is an integral lattice containing $K$.
+	Its index over $K$ is the order of that subgroup, and its determinant is $\det K$ divided by the square of this index.
+
+	\begin{lemma}\label{int:eight}
+		Suppose that $G_A=[8]$ and all the orbits on both sides have the same length.
+		Then $B$ has only one orbit.
+	\end{lemma}
+
+	\begin{proof}
+		Let $K$ have Gram matrix $G_B$ and rank $r\leq3$.
+		Its discriminant group is cyclic of order eight, with a generator of self-pairing $1/8$.
+		The subgroup of order two has zero pairing, so adjoining it gives an integral lattice $K^+$ of determinant two.
+		The discriminant group of $K^+$ has order two and its nonzero element has self-pairing $1/2$ by nondegeneracy.
+		Take the orthogonal sum of $K^+$ and the lattice $[2]$ generated by a vector of squared length two.
+		The diagonal subgroup of order two in the sum of their discriminant groups has zero pairing.
+		Adjoining it gives a positive definite unimodular lattice of rank at most four.
+		The orthogonal complement of the added length-two generator is exactly $K^+$, since elements of the new coset have a half-integral coefficient in this last direction.
+		In the standard integral lattice every vector of squared length two has two nonzero coordinates equal to $\pm1$.
+		Thus
+		\[
+			K^+\cong\Z^{r-1}\perp[2].
+		\]
+
+		In this basis $K$ is the kernel of a nonzero linear form modulo two.
+		All coefficients on the first $r-1$ coordinates are one since $K$ has no unit vector.
+		The last coefficient is also one, since otherwise $[2]$ splits off from $K$ and its discriminant group cannot be cyclic of order eight.
+		Hence half the sum of the first $r-1$ basis vectors plus one quarter of the last belongs to $K^*$.
+		Its quadruple is in $K^+$ but outside $K$, so it gives an element of order eight.
+		Its self-pairing is $(2r-1)/8$.
+		Since every odd square is one modulo eight, we get $2r-1\equiv1\pmod8$, forcing $r=1$.
+	\end{proof}
+
+	\begin{lemma}\label{int:sixteen}
+		Suppose that all orbits on both sides have the same length and that $G_A$ is integrally congruent to
+		$\left(\begin{smallmatrix}4&2\\2&5\end{smallmatrix}\right)$.
+		Then $B$ cannot have three orbits.
+	\end{lemma}
+
+	\begin{proof}
+		Otherwise let $K$ be the lattice of rank three with Gram matrix $G_B$.
+		The given matrix has determinant sixteen and its inverse has first diagonal entry $5/16$.
+		Hence $K^*/K$ is cyclic of order sixteen and admits a generator of self-pairing $5/16$.
+		Adjoining the subgroup of order four gives a positive definite integral unimodular lattice, thus $\Z^3$.
+		The quotient $\Z^3/K$ is cyclic of order four, so for some integral column $t$ with an odd coordinate,
+		\[
+			K=\{v\in\Z^3:t^t v\equiv0\pmod4\}.
+		\]
+		Every coordinate of $t$ is nonzero modulo four, since $K$ has no unit vector.
+		The dual $K^*$ is generated by $\Z^3$ and $t/4$, by the index four.
+		If $t^tt$ were even, then $2t\in K$, so $K^*/K$ would have exponent at most eight.
+		Hence $t^tt$ is odd and $t/4$ generates $K^*/K$.
+		Its self-pairing forces $t^tt\equiv5\pmod8$.
+		With one odd coordinate this norm is $1+4+4\equiv1\pmod8$, and with three odd coordinates it is three modulo eight.
+		Both are impossible.
+	\end{proof}

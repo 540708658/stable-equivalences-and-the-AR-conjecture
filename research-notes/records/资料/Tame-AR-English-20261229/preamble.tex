@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[margin=26mm,headheight=14pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,indentfirst}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{enumitem,array,booktabs,longtable,tabularx,microtype,needspace}
+\usepackage{tikz-cd,xcolor,fancyhdr}
+\usepackage[colorlinks,linkcolor=blue!46!black,citecolor=teal!55!black,urlcolor=blue!52!black,
+            bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=0,
+            pdfdisplaydoctitle=true,hypertexnames=true]{hyperref}
+\usepackage{bookmark}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\rad}{\operatorname{rad}}
+\renewcommand{\top}{\operatorname{top}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\add}{\operatorname{add}}
+\renewcommand{\Im}{\operatorname{Im}}
+\renewcommand{\mod}{\operatorname{mod}}
+\newcommand{\smod}{\operatorname{\underline{mod}}}
+\newcommand{\sHom}{\operatorname{\underline{Hom}}}
+\newcommand{\sEnd}{\operatorname{\underline{End}}}
+\newcommand{\ismod}{\operatorname{\overline{mod}}}
+\newcommand{\isHom}{\operatorname{\overline{Hom}}}
+\newcommand{\isEnd}{\operatorname{\overline{End}}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\inj}{\operatorname{inj}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Fac}{\operatorname{Fac}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\Ser}{\mathbb S}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ra}{\rightarrow}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{convention}[theorem]{Convention}
+\numberwithin{equation}{section}
+\setlist[enumerate,1]{label=\textup{(\arabic*)},leftmargin=*,nosep,topsep=4pt}
+\setlist[itemize]{leftmargin=*,nosep,topsep=4pt}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\enspace #1}{}}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[RE]{\small\itshape Stable equivalences of tame algebras}
+\fancyhead[LO]{\small\itshape\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\Part}[1]{\clearpage\addtocontents{toc}{\protect\Needspace{6\baselineskip}}\part{#1}\markboth{#1}{}}
+\hypersetup{pdftitle={Stable equivalences of tame algebras and the Auslander--Reiten conjecture},pdfsubject={A proof for verification}}

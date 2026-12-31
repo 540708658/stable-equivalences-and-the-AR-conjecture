@@ -1,0 +1,1158 @@
+\IfFileExists{C:/Windows/Fonts/simsun.ttc}{\PassOptionsToClass{fontset=windows}{ctexart}}{\PassOptionsToClass{fontset=fandol}{ctexart}}
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+\usepackage[left=22.5mm,right=22.5mm,top=23.7mm,bottom=22.5mm,headsep=7mm,headheight=17pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,booktabs,tabularx,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{17304A}\definecolor{teal}{HTML}{00675C}\definecolor{rulegray}{HTML}{C1D1D9}
+\hypersetup{colorlinks=true,bookmarksopen=true,bookmarksopenlevel=0,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={稳定等价的 AR 猜想与 Gorenstein 对称猜想}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}稳定等价的 AR 猜想与同调猜想}\fancyhead[R]{\small\color{teal}主文\quad 稳定等价与自内射维数}
+\fancyfoot[C]{\small\color{ink}\thepage}\renewcommand{\headrulewidth}{.4pt}
+\linespread{1.26}\setlength{\parindent}{0pt}\setlength{\parskip}{.45em}\setlength{\emergencystretch}{2em}\raggedbottom
+\setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=2em,topsep=.25em,itemsep=.25em,parsep=0pt}
+\newcommand{\sect}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\bfseries\color{teal}#1}\hspace{.72em}{\LARGE\bfseries\color{ink}#2}\par\vspace{.3em}}
+\newcommand{\hd}[1]{\par\smallskip{\bfseries\color{ink}#1}\quad}
+\newcommand{\bt}[1]{\par\vfill{\color{rulegray}\hrule height .6pt}\vspace{.45em}{\small #1\par}}
+\newcommand{\qedm}{\hfill$\square$}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\md}{\mbox{-}\mathrm{mod}}
+\newcommand{\pr}{\mbox{-}\mathrm{proj}}
+\newcommand{\smd}[1]{\underline{#1\md}}
+\newcommand{\stgr}[1]{\underline{#1\mbox{-}\mathrm{grmod}}}
+\newcommand{\X}{\mathcal X}\newcommand{\Y}{\mathcal Y}\newcommand{\C}{\mathcal C}
+\newcommand{\U}{\mathcal U}\newcommand{\W}{\mathcal W}
+\newcommand{\HR}{\mathcal H}\newcommand{\TA}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\FF}{\mathbb F}
+\newcommand{\Db}{\mathrm D^b}\newcommand{\Kb}{\mathrm K^b}
+\DeclareMathOperator{\Ext}{Ext}\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\pd}{pd}\DeclareMathOperator{\idim}{id}
+\DeclareMathOperator{\domdim}{domdim}\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Tor}{Tor}\DeclareMathOperator{\add}{add}\DeclareMathOperator{\Filt}{Filt}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\thick}{thick}\DeclareMathOperator{\per}{per}
+\newcommand{\ST}{\mathsf{StAR}}\newcommand{\GSC}{\mathsf{GSC}}
+\newcommand{\cx}[1]{\textup{#1}}
+\newcommand{\arrowp}[2]{\underline{\textup{(#1)}\Rightarrow\textup{(#2)}}}
+\newcommand{\Gr}{\mathrm G}
+\newcommand{\Ga}{\mathsf G}
+\newcommand{\Rf}{\mathsf P}
+\newcommand{\Gfam}{\mathfrak G}
+\newcommand{\Tf}{\mathsf T}
+\newcommand{\ud}{\underline{\End}}
+\newcommand{\rh}{\mathbf R\!\Hom}
+\newcommand{\stpart}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\DX}{\mathcal D}
+\newcommand{\scrF}{\mathscr F}
+\newcommand{\Cat}{\mathcal C}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\Gsym}{\operatorname{Sym}}
+\newcommand{\resAR}{\mathsf{StAR}_{\rm res}}
+\newcommand{\perpAR}{\mathsf{StAR}_{\perp}}
+\newcommand{\ufhom}{\underline{\Hom}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\ftpart}[2]{\newpage\sect{F#1}{#2}}
+
+\newcommand{\GP}{\operatorname{Gproj}}
+\newcommand{\okX}{\mathcal R}
+\newcommand{\Cond}{\mathsf{Exist}}
+\newcommand{\minAR}{\mathsf{StAR}_{\rm min}}
+\newcommand{\graAR}{\mathsf{StAR}_{\rm Gp}}
+\newcommand{\rtpart}[2]{\newpage\sect{R#1}{#2}}
+\newcommand{\Syz}{\mathcal S}
+\newcommand{\fC}{\mathcal H}
+\newcommand{\ffinj}{\mathcal I_{\rm f}}
+\newcommand{\lvl}{\mathsf L}
+\newcommand{\tocjump}[2]{\hyperlink{sec#1.1}{#2}}
+\newcommand{\gotop}{\hyperlink{introBR.0}{\small\color{teal}稳定等价的 AR 猜想与同调猜想}}
+\fancyhead[L]{\gotop}
+\begin{document}
+\newpage
+\pagenumbering{arabic}\renewcommand{\thepage}{BR\arabic{page}}
+\fancyhead[R]{\small\color{teal}一条扩张列上的逐对归约}
+\pdfbookmark[0]{一条短正合列连接两个猜想}{introBR}
+\newcommand{\brpart}[2]{\newpage\sect{BR#1}{#2}}
+\newcommand{\brB}{\mathcal B}
+\newcommand{\brF}{\mathcal F}
+\newcommand{\brH}{\mathcal H}
+\newcommand{\brP}{\mathcal P}
+\newcommand{\brZ}{\mathcal Z}
+\newcommand{\brJ}{\mathcal J}
+\newcommand{\brY}{\mathcal Y}
+\newcommand{\brQ}{\mathcal Q}
+\newcommand{\brG}{\mathsf G}
+\newcommand{\brK}{\mathcal K}
+\newcommand{\brD}{\mathcal D}
+\newcommand{\brI}{\mathcal I}
+\newcommand{\brT}{\mathcal T}
+\newcommand{\brC}{\mathcal C}
+\newcommand{\brA}{\mathcal A}
+\newcommand{\brN}{\mathcal N}
+\newcommand{\brR}{\mathcal R}
+\newcommand{\brX}{\mathcal X}
+\newcommand{\brM}{\mathcal M}
+\newcommand{\brV}{\mathcal V}
+\newcommand{\bro}{\otimes^{\mathbf L}}
+\newcommand{\brfd}{\operatorname{findim}}
+\newcommand{\brFD}{\operatorname{Findim}}
+\newcommand{\brmat}{\operatorname{Mat}}
+\newcommand{\brinf}{\operatorname{Inf}}
+\newcommand{\bradd}{\operatorname{Add}}
+\begin{center}
+{\LARGE\bfseries\color{ink}稳定等价的 AR 猜想与 Gorenstein 对称性}\\[6pt]
+{\large\color{teal}用一条扩张列逐对检验，并计算两侧的自内射维数}\\[4pt]
+{\small 研究稿\quad 2026 年 12 月 15 日}
+\end{center}
+固定代数闭域 $k$，代数与模均有限维，默认左模。令 $s(A)$ 为非投射单模同构类数，$\smd A$ 为模去经投射分解的映射所得的稳定范畴。给定
+\[
+             F:\smd B\overset{\sim}\longrightarrow\smd A
+                   \quad\text{加性等价},\qquad R\ne0
+                   \quad\text{任一有限维代数}.
+\]
+写 $\ell(R)=\idim({}_R R)$、$r(R)=\idim(R_R)$，
+$\brG(R)$ 为 $\ell(R)<\infty\iff r(R)<\infty$。记 $\ST$ 为全部 $F$ 保持 $s$，$\GSC$ 为全部 $R$ 满足 $\brG(R)$。
+
+\hd{逐对定理}
+用 $F$ 下单模的像、可补加的投射直和项和 $R$，第 BR2--BR3 页明确给出一族代数 $\brB_R(F,T)$。$T$ 是非负整矩阵，记录直和重数。对每一个 $F,R$ 都有
+\[
+ \boxed{\quad
+   \big(s(B)=s(A)\big)\ \lor\ \brG(R)
+       \iff \exists T,\quad \brG\big(\brB_R(F,T)\big).\quad}                \tag{BR1}
+\]
+若 $R$ 为任意一例普通 Gorenstein 不对称代数，就得到
+\[
+ \boxed{\quad
+       s(B)=s(A)\iff \exists T,\qquad\brG\big(\brB_R(F,T)\big).\quad}
+\]
+这里既能取一般加性等价，也能只取 Morita 型。对后者，可补加的投射项能用增加投射双模直接实现。无需假设给定加性等价可以提升。
+
+\hd{两个完整猜想}
+不采用任何新反例，仍有同一族上的准确比较
+\[
+\boxed{\begin{aligned}
+  \GSC&\iff \forall F,R,\ \forall T,\quad \brG\big(\brB_R(F,T)\big),\\
+  \ST\lor\GSC&\iff \forall F,R,\ \exists T,\quad \brG\big(\brB_R(F,T)\big).
+\end{aligned}}                                                          \tag{BR2}
+\]
+第一行仅用一次特定自等价和 $T=0$ 已足够。第二行可以把存在改为在矩阵参数的一般点成立。\tocjump{BR19}{第 BR19 页}去掉矩阵，\tocjump{BR38}{第 BR38 页}只用一个代数，\tocjump{BR41}{第 BR41 页}汇总。
+
+\bt{这里未证明 $\ST\iff\GSC$。逐对定理的逆向使用一个普通不对称性见证作检验。\tocjump{BR5}{第 BR5 页}说明为什么特殊参数与一般参数不能逐对互换。}
+\brpart{2}{从给定等价取得一族矩阵}
+\hd{第 1 步\quad 只用单模像的组成重数}
+取基本代表。写 $m=s(A)$、$n=s(B)$。两端稳定范畴为零时 $m=n=0$，以下矩阵按空矩阵处理。其余情形 $m,n$ 同时为正。在 $A$ 上把 $m$ 个非投射单模记作 $S_1,\ldots,S_m$，再列出其余单模到 $S_a$，$a$ 是全部单模同构类数。以 $P_i=Ae_i$ 表示 $S_i$ 的投射覆盖。取 $B$ 的非投射单模 $S'_1,\ldots,S'_n$。令 $X_j$ 为 $FS'_j$ 删去投射项后的普通模代表，按同构唯一。记 $[Z:S_i]$ 为组成重数，写
+\[
+ M=([X_j:S_i])_{\substack{1\le i\le m\\1\le j\le n}},\qquad
+ C=([P_j:S_i])_{\substack{1\le i\le m\\1\le j\le a}}.
+\]
+取每个 $X_j$ 时可加投射模，故对 $T\in\brmat_{a\times n}(\Z_{\ge0})$ 有
+\[
+       X'_j=X_j\oplus\bigoplus_{i=1}^a P_i^{\,T_{ij}},\qquad
+          L_T=M+CT,\qquad
+          f_T:k^n\longrightarrow k^m,\quad v\longmapsto L_T v .           \tag{BR3}
+\]
+计算 $f_T$ 时经 $\Z\to k$ 取系数。定义一般参数时，允许 $T$ 的元素在 $k$ 内独立变化，不再解释为重数。
+
+\hd{第 2 步\quad 关键的整数性质}
+\[
+  \boxed{\qquad [\,M\ \ C\,]:\Z^n\oplus\Z^a\longrightarrow\Z^m
+                         \text{ 满射}.\qquad}                           \tag{BR4}
+\]
+事实上，稳定 Grothendieck 群是 $G_0(A)$ 模去全部投射模的类。投射单模本身是投射模，所以它同构于 $\Z^m/C\Z^a$。由
+\href{https://arxiv.org/pdf/1009.1427\#page=3}{Koenig--Liu，引理 2.3(2)(3)}
+及\href{https://arxiv.org/pdf/1009.1427\#page=7}{同文定理 3.2}，
+$\{X_j\}$ 是该文意义的 simple-minded system，其类生成这个群。故 $L_T$ 与 $M$ 均满足 (BR4)。另外，$M$ 没有零列。若 $X_j$ 只有投射单模为组成因子，逐次分裂就使 $X_j$ 投射。$C$ 的前 $m$ 个对角元均正。
+\bt{$F$ 不必在普通模范畴上正合。这里没有用 $[Z]\mapsto[FZ]$ 在整个 $G_0$ 上良定，只用给定的单模像。第 BR6 页给出 Morita 型的独立验证。}
+\brpart{3}{把矩阵放进短正合列}
+\hd{第 3 步\quad 固定 $R$，只改变扩张类}
+置 $D=\Hom_k(-,k)$、$N=DR$，取
+\[
+     S=\begin{pmatrix}R&0\\ R&R\end{pmatrix},\qquad
+     \Lambda=S\ltimes DS,\qquad (s,u)(s',u')=(ss',su'+us').
+\]
+$\Lambda$ 是对称代数，配对为取 $(s,u)$ 的 $u(1)$。左 $S$-模写成左 $R$-模之间的一支箭。经 $\Lambda\to S$ 看成 $\Lambda$-模。置
+\[
+ U=(0\to R),\quad V=(N\xrightarrow{1}N),\qquad
+               P=\Lambda\otimes_S U .
+\]
+$U$ 为 $S$ 的第二列，$DS\otimes_S U=V$，故有投射覆盖列
+\[
+         \xi:\quad 0\to V\xrightarrow{\iota}P\longrightarrow U\to0 .
+\]
+对任意 $f:k^n\to k^m$，把 $\xi\otimes_k k^n$ 沿 $1_V\otimes f$ 推出，得到
+\[
+       0\to V\otimes k^m\to E(f)\to U\otimes k^n\to0,\qquad
+          \brB_R(f)=\End_\Lambda\big(\Lambda\oplus E(f)\big)^\op .        \tag{BR5}
+\]
+显式地，$E(f)$ 是 $(P\otimes k^n)\oplus(V\otimes k^m)$ 模去所有
+$(\iota v\otimes b,-v\otimes fb)$ 张成的子模。现在取 $\brB_R(F,T)=\brB_R(f_T)$。
+
+\hd{第 4 步\quad 两个方向上的公式}
+令 $q=\rk_k f$，$h(f)$ 是 $\ker f,\coker f$ 中非零者的个数。用通常复形的上链分次，定义
+\[
+ b(R)=
+ \begin{cases}
+  \pd_R(N\bro_R N\bro_R N), & r(R)<\infty,\\
+  \infty,&r(R)=\infty .
+ \end{cases}
+\]
+左完美维数 $\pd_R$ 取极小有界投射代表最左非零项的次数取负。第 BR10 页起证明
+\[
+ \boxed{\quad r(\brB_R(f))=
+   \begin{cases}
+     0 & h(f)=0,\\
+     5-h(f)+b(R)&h(f)>0 .
+   \end{cases} \quad}                                                     \tag{BR6}
+\]
+换成 $\ell(\brB_R(f))$ 时将 $b(R)$ 换成 $b(R^\op)$。无穷加有限仍为无穷。
+\bt{若 $r(R)=d<\infty$，有 $d\le b(R)\le3d$。计数只用 (BR6) 的有限性部分。$R$、$F$ 的输入次序可以任意，构造 (BR5) 本身无须先判断单模数是否相等。}
+\brpart{4}{从两个维数的公式到逐对定理}
+先把 (BR6) 化为单个矩阵的充要条件，再从 (BR4) 证明可选到的最大秩，最后证明 (BR1) 的两个方向。
+
+\hd{第 5 步\quad 逐个矩阵}
+取 $f$ 的源、靶的基使矩阵成为一个单位块和零。推出保持有限直和，单位系数的中间项是 $P$，零系数给出分裂列，故
+\[
+        E(f)\simeq P^q\oplus U^{\,n-q}\oplus V^{\,m-q}.
+\]
+因此 $h(f)=0$ 时，$\brB_R(f)$ 与对称代数 $\Lambda$ Morita 等价。反之，由 (BR6) 两个自内射维数均不为零。对任意 $R,f$ 就有
+\[
+ \boxed{\begin{aligned}
+       \brB_R(f)\ \text{自入射}&\iff f\text{ 可逆},\\
+        \brG\big(\brB_R(f)\big)&\iff
+                             f\text{ 可逆}\ \lor\ \brG(R).
+ \end{aligned}}                                                          \tag{BR7}
+\]
+
+\hd{第 6 步\quad 在任意特征达到最大秩}
+把 (BR4) 张量到 $k$。若两个矩阵的列空间分别为 $M_0,C_0$，则 $M_0+C_0=k^m$。从 $M$ 的列中取一部分，在 $k^m/C_0$ 给出基。其余列可独立地加上 $C_0$ 中任何向量。先减去所选列的适当线性组合，再在 $C_0$ 中取尽量多的独立向量，遂得秩 $\min(m,n)$。
+
+故 $M+CT$ 至少有一个该阶子式为非零多项式。它对每个变量的次数至多一，因为同一变量仅在一列出现。若多项式在全部零一取值处为零，逐次对一个变量取零、一相减，归纳可知每个系数都为零。于是存在只用零和一的整矩阵 $T$ 达到最大秩。达到最大秩的参数还构成非空 Zariski 开集。
+
+\hd{第 7 步\quad 两个方向}
+\underline{从左到右} 若 $s(B)=s(A)$，第 6 步给出可逆 $f_T$。若 $\brG(R)$ 成立，任何 $T$ 都可。两种情形都用 (BR7)。
+
+\underline{从右到左} 若 $\brG(R)$ 失败而某个 $T$ 使右端成立，则 (BR7) 迫使 $f_T$ 可逆，故 $s(B)=s(A)$。\qedm
+\bt{特别地，$s(B)=s(A)$ 当且仅当某个 $\brB_R(F,T)$ 自入射，$R$ 可固定为 $k$。一般参数下 $E(f_T)$ 删去投射项后恰剩 $|s(B)-s(A)|$ 份 $U$ 或 $V$，由差的符号决定。}
+\brpart{5}{全称命题与特殊参数}
+\hd{第 8 步\quad 证明 (BR2) 的第二行}
+\underline{从左到右} 若 $\ST$ 成立，(BR1) 对每个 $F$ 可用左端第一项。若 $\GSC$ 成立，则对每个 $R$ 可用第二项。
+
+\underline{从右到左} 若 $\ST$ 失败，固定一对计数不同的等价。用 (BR1) 得到每个 $R$ 都满足 $\brG(R)$，即 $\GSC$。相同论证对只取 Morita 型的两个对应命题也成立。
+
+\hd{第 9 步\quad 证明 (BR2) 的第一行}
+\underline{从左到右} 直接把完整 $\GSC$ 用于各 $\brB_R(F,T)$。
+
+\underline{从右到左} 取两个顶点、两支互为反向的箭组成的有向圈，令 $A=B$ 为路径代数模去全部长度三的路。两个投射模都是长度三的单列模，顶与底同为对应单模，两个投射模正好也是两个内射包。取 $F=\Omega_A$。它是稳定自等价，且为 Morita 型。事实上对 $A$ 的包络代数 $A^e=A\otimes_k A^\op$，取正则双模的第一次合痕、第一次余合痕为双模对。两列在每一侧均分裂，故各双模两侧投射。用投射覆盖、内射包的列分别张量，再由 Schanuel 引理，两个复合均稳定同构于正则双模。$A$ 不含可分块，故均为 $A$ 直和某投射双模。对左模张量也由覆盖列得到 $F$。
+
+此时单模的合痕都是长度二的模，两个单模各出现一次。因此
+\[
+       M=\begin{pmatrix}1&1\\1&1\end{pmatrix},
+       \qquad C=\begin{pmatrix}2&1\\1&2\end{pmatrix},
+       \qquad
+       M+C\begin{pmatrix}1&0\\0&0\end{pmatrix}
+                       =\begin{pmatrix}3&1\\2&1\end{pmatrix}.
+\]
+第一个矩阵奇异，最后一个行列式为一。故 $T=0$ 时，由 (BR7) 得 $\brG(\brB_R(F,0))\iff\brG(R)$。对所有 $R$ 检验便得完整 $\GSC$。\qedm
+
+\hd{同一对代数上的差别}
+只要取任何 $\ell(R)<\infty,r(R)=\infty$ 的 $R$，上例 $T=0$ 时发生不对称，$T_{11}=1$ 其余为零时两侧维数都是零。给定的 $\Omega_A$ 始终保持单模数。
+\bt{这一例只否定把逐对的存在量词直接改成全称量词。它并不否定有其他方法在全部代数上证明或否定 $\ST\iff\GSC$。}
+\brpart{6}{哪些矩阵由增加投射双模实现}
+\hd{第 10 步\quad Morita 型输入}
+设 $F$ 由 $\,{}_A L_B$ 张量给出，逆双模为 $\,{}_B L'_A$。两者两侧投射，且
+\[
+    L\otimes_B L'\simeq A\oplus P,\qquad
+    L'\otimes_A L\simeq B\oplus Q
+\]
+的额外项 $P,Q$ 是投射双模。仍取基本代数。此时可把第 BR2 页的 $X_j$ 改为普通模 $L\otimes_B S'_j$，无需删除投射项。这样只把 $M$ 改成 $M+CT_0$。$M$ 无零列，且 (BR4) 仍成立。
+
+事实上，对每个 $A$-单模 $S_i$，把 $L'\otimes_A S_i$ 的组成列再施 $L\otimes_B-$。其中的投射单模会变成投射模，而且 $P\otimes_A S_i$ 投射，故在 $G_0(A)$ 模去投射类后，$[S_i]$ 是 $[L\otimes_B S'_j]$ 的非负整组合。这独立证明了 (BR4)。
+
+\hd{第 11 步\quad 各项分别选取}
+取本原幂等元 $v_j\in B$ 对应 $S'_j$。在第 10 步使用的普通模代表下，令
+\[
+     L_T'= L\oplus\bigoplus_{i,j}
+                        (Ae_i\otimes_k v_jB)^{\,T_{ij}} .
+\]
+由于 $v_j S'_b$ 在 $j=b$ 时为一维、其余为零，
+$L_T'\otimes_B S'_j$ 正好是所要求的 $X'_j$。增加的双模张量任何模都取值于投射模。与 $L'$ 在任何一侧复合的额外张量项也投射为双模，因为 $L'$ 两侧投射。
+
+若 $A,B$ 都无投射单模，$M$ 就是正合函子 $L\otimes_B-$ 在 $G_0$ 上的整数矩阵。有投射单模时这里只取相应子矩阵，未断言一般的投射单模一定被送到投射单模。
+
+\hd{第 12 步\quad 以下三页的整数问题}
+在 (BR4) 下，能否不用域 $k$，就把 $M+CT$ 变成满射或分裂单射？$m\ne n$ 时答案肯定。$m=n$ 时，加上一行一列及一个可调的投射模就足够。
+\bt{第 11 步中的上标撇只表示改动后的正向双模，$L'$ 单独出现时始终是原来的逆双模。以下整数论证对一般加性输入也适用，不要求每个改动来自双模。}
+\brpart{7}{整矩阵的满射与可逆提升}
+第 BR2 页的 $M,C$ 满足以下条件。矩阵元素非负，$M$ 无零列，$[\,M\ C\,]$ 在整数上满射。下文说一列本原，是指其全体坐标的最大公因数为一。
+
+\hd{第 13 步\quad 列数多于行数}
+若 $n>m$，依次去掉 $C$ 的各列。每步把当前 $M$ 记为 $D_0$，待去列记为 $c$。取本原整列 $u\in\ker D_0$，因为 $n>m$ 可以先取非零有理向量，再清分母且除公因数。取整行 $v$ 满足 $vu=1$。由于 $D_0$ 非负且无零列，其全部行之和 $w$ 严格为正，$wu=0$。给 $v$ 加充分大的 $w$ 的倍数可使 $v\ge0$。
+
+用 $D_1=D_0+cv$ 替代 $D_0$。则 $D_1u=c$，所以 $D_1$ 各列的整张成恰为 $D_0$ 的列和 $c$ 的整张成。$D_1$ 仍非负且无零列。迭代到所有列都去完，得到 $M+CT$ 在整数上满射，$T$ 非负整。目标自由，故该满射分裂。
+
+\hd{第 14 步\quad 同时各添一个坐标}
+当 $m=n>0$ 时，设
+\[
+        M^+=\begin{pmatrix}M&0\\0&1\end{pmatrix},\qquad
+        C^+=\begin{pmatrix}C&0\\0&1\end{pmatrix}.
+\]
+先只看上面 $m$ 行。给最后一列加上 $C$ 的任一非零列，这样 $m+1$ 列全非零。第 13 步使这 $m$ 行组成整数满射 $D:\Z^{m+1}\to\Z^m$。取 $\ker D$ 的生成元 $u$，因商群自由，$u$ 本原。补上整行 $v$ 使 $vu=1$，再加上 $D$ 的全部行之和的倍数，可使 $v$ 各元非负且最后一个至少为一。得到
+\[
+        \boxed{\quad M^++C^+T^+\in\mathrm{GL}_{m+1}(\Z),
+                                \qquad T^+\ \text{非负整}.\quad}           \tag{BR8}
+\]
+确实，上面 $m$ 行可取到任意指定值，沿 $u$ 再任意改变最后一行的取值。$m=n=0$ 时直接用 $T^+=0$。
+\bt{附加坐标只用来调整普通模类的整矩阵。若以 $A\times k$、$B\times k$ 实现，它是特意保留的投射单模坐标，不能再说它是一个非投射单模。}
+\brpart{8}{整矩阵的分裂单射}
+\hd{第 15 步\quad 把一列调成本原}
+设 $v,w_1,\ldots,w_a\in\Z^b$ 合在一起秩至少为二，所有坐标合起来的最大公因数为一。则存在非负整数 $x_i$，使 $v+\sum_i x_i w_i$ 本原。
+
+选非零的 $w_1$。对整除 $w_1$ 全部坐标的每个素数 $p$，取 $x_2,\ldots,x_a$ 的同余类，使 $v'=v+\sum_{i>1} x_iw_i$ 模 $p$ 非零。这可行，因为 $v,w_2,\ldots,w_a$ 中至少一列模 $p$ 非零。由中国剩余定理同时做到。可在这些同余类中取非负数使 $v',w_1$ 有理线性无关。否则改变一个 $x_i$，每次增加全部素数之积，就会得到所有 $w_i$ 以及 $v$ 都在 $w_1$ 的有理直线上，矛盾。
+
+取 $[v'\ w_1]$ 的一个非零二阶子式 $d$。若 $v'+x_1 w_1$ 模素数 $p$ 为零，则 $p\mid d$。对这些有限多个素数，$w_1$ 模 $p$ 非零时至多禁用 $x_1$ 的一个同余类，为零时此前已保证 $v'$ 模 $p$ 非零。再用中国剩余定理取非负的 $x_1$ 即可。
+
+\hd{第 16 步\quad 列数少于行数}
+设 $n<m$。按顺序调整各列，保持已调整的列生成自由直和项且线性无关。设已做完前 $j-1$ 列，在 $\Z^m$ 模去它们的商群 $H$ 中，取 $v$ 为 $M$ 第 $j$ 列的像，$w_i$ 为 $C$ 各列的像。
+
+由 (BR4)，这些像加上后面 $n-j$ 列的像生成 $H$。而
+\[
+         \rk H-(n-j)=m-n+1\ge2 .
+\]
+故 $v,w_i$ 的秩至少为二，在模任何素数后也不可能全为零。在 $H$ 的任一整基下使用第 15 步。得到的本原列在 $H$ 中生成自由直和项，故能继续归纳。最后 $M+CT$ 为分裂单射，$T$ 非负整。\qedm
+\bt{第 13--16 步给出同一组选取在任意特征仍有最大秩。方阵时使用 (BR8) 的附加坐标。对固定的 $k$，第 BR4 页的零一选取不用这个坐标。}
+\brpart{9}{同一次调整控制模类和投射类}
+\hd{第 17 步\quad 一个分裂正合列}
+本页取没有半单因子的基本自入射代数 $A,B$ 和第 BR6 页的 Morita 型输入。用 $U_0,U_p$ 表示正向张量函子在单模基和投射基上的整数矩阵，$V_0,V_p$ 表示逆双模给出的两矩阵。写 $C_A,C_B$ 为完整 Cartan 矩阵。则下列序列分裂正合
+\[
+  0\to\Z^n\xrightarrow{\binom{C_B}{U_p}}
+     \Z^n\oplus\Z^m\xrightarrow{(\,U_0\ \ -C_A\,)}
+                                    \Z^m\to0 .                           \tag{BR9}
+\]
+确实 $U_0 C_B=C_A U_p$。将 $Q$ 在 $Bv_i\otimes v_j B$ 上的重数写为矩阵 $Q_0$。复合算式为
+\[
+    V_0 U_0=1+C_B Q_0,\qquad V_p U_p=1+Q_0 C_B .
+\]
+正向再接反向在 $\ker C_B$、$\coker C_B$ 上为恒等，另一方向相同。因此 $U_p$ 在两个 Cartan 核之间、$U_0$ 在两个余核之间都是同构。首箭单和末箭满随即成立。若 $U_0y=C_A x$，则 $y=C_B z$，且 $x-U_pz$ 在 $\ker C_A$。取其在 $\ker C_B$ 下的逆像加到 $z$ 上，便得中间正合性。末项自由给出分裂。
+
+\hd{第 18 步\quad 同时控制两个方向}
+由 (BR9) 或直接追图，$C_B$ 给出 $\ker U_p\simeq\ker U_0$，$C_A$ 给出 $\coker U_p\simeq\coker U_0$。后一项的逆可用 (BR9) 的末箭提升。故只要 $U_0$ 为整分裂单射或满射，$U_p$ 同样如此。正向函子的右伴随仍是正合且保持投射的逆向稳定等价，因为两端自入射。按
+$\Hom_A(FP,Y)\simeq\Hom_B(P,F^{\rm right}Y)$，右伴随在 $G_0$ 上的矩阵为 $U_p^{\rm t}$。
+
+以上计算也适用于第 BR7 页加一份 $k$ 后在普通 $G_0$ 上的矩阵。于是当 $m=n$ 时，可同时让正向和右伴随的整数矩阵都可逆。
+\bt{这里不要求右伴随矩阵等于正向矩阵的逆。稳定复合所允许的投射双模在普通 $G_0$ 上一般不为零。本页只用 Morita 型公理。}
+\brpart{10}{维数计算的共同准备}
+\hd{第 19 步\quad 变动的三类生成元}
+下面证明 (BR6)。先处理 $r$，再取对立得到 $\ell$。在第 BR3 页的 $S$ 上，对每个左 $R$-模 $Y$ 置
+\[
+      U_Y=(0\to Y),\quad W_Y=(Y\xrightarrow1 Y),\quad L_Y=(Y\to0).
+\]
+这些函子正合，$U=U_R$、$W=W_R$ 是 $S$ 的两列，$V=W_N$、$J=L_N$ 是相应的内射模，$N=DR$。以下短正合列全是左 $\Lambda$-模的列，并且保持所示自然右 $R$ 作用
+\[
+ \begin{aligned}
+  &0\to V\to P_U\to U\to0,
+      &&P_U=\Lambda\otimes_S U,\\
+  &0\to J\to P_W\to W\to0,
+      &&P_W=\Lambda\otimes_S W,\\
+  &0\to U_Y\to W_Y\to L_Y\to0 .
+ \end{aligned}                                                         \tag{BR10}
+\]
+首两列由 $\Lambda=S\oplus DS$ 得出，核在根基内。第三列取在 $Y$ 有右作用时也保右作用。还有
+\[
+      0\to U_N\to P_U\xrightarrow a P_W\to L_R\to0,                       \tag{BR11}
+\]
+其中 $a=\Lambda\otimes_S(U\hookrightarrow W)$，它在 $S$ 分量是包含，在 $DS$ 分量是 $V\to J$ 的自然满射。此处 $P_U=P$。
+
+\hd{第 20 步\quad 取反环}
+取 $Z$ 为 $U,W,U\oplus V,W\oplus J$ 之一，写
+\[
+    G=\Lambda\oplus Z,\quad B_Z=\End_\Lambda(G)^\op,\quad
+                  H(Y)=\Hom_\Lambda(G,Y).
+\]
+第 BR4 页中间项的分解说明，只需处理 $U,V,U\oplus V$ 的情形。把 $W,W\oplus J$ 一并计算是为取对立。单取 $V=\Omega U$ 的数值由第 BR13 页等于单取 $U$，同理单取 $J$ 等于单取 $W$。
+
+下文 $\Lambda$ 与 $S$ 的张量积、对偶和 $H$ 均按普通模计算，只有写出 $\mathbf L$ 才取导出张量。对 $\Lambda$ 上的模 $Z$，$B_Z$ 在必要时换成 Morita 等价的基本代数不改变所求维数。
+\bt{$W\to L_R$ 是 $S$ 上第一顶点的投影，$U\hookrightarrow W$ 是在第二顶点取恒等。两个箭的方向将决定后面三角矩阵中的非零非对角块。}
+\brpart{11}{投射内射角与两个有用的正合列}
+\hd{第 21 步\quad 四个分块}
+简写 $B=B_Z$，令 $e$ 为 $\Lambda$ 的投影，$g=1-e$。任一被 $DS$ 杀掉的模到 $\Lambda$ 的映射都落在 $DS$，因为 $DS$ 是忠实右 $S$-模。$\Lambda$ 到这样的模的箭杀掉 $DS$。故
+\[
+ \begin{gathered}
+    B=\begin{pmatrix}\Lambda&Z\\ DZ&\Gamma\end{pmatrix},\qquad
+      \Gamma=B/BeB=gBg=\End_S(Z)^\op ,\\
+      \Gamma=
+      \begin{cases}
+       R&Z=U\text{ 或 }W,\\
+       \begin{pmatrix}R&N\\0&R\end{pmatrix}
+                    & Z=U\oplus V\text{ 或 }W\oplus J .
+      \end{cases} 
+ \end{gathered}                                                         \tag{BR12}
+\]
+$\Hom_\Lambda(Z,\Lambda)\simeq DZ$ 用 $\Lambda$ 的对称配对。两项情形中，$U\to V$、$W\to J$ 的 Hom 都是 $N$，反向都为零。按先源后靶写 Hom 矩阵，正是取了反环的顺序。
+
+\hd{第 22 步\quad 两个函子}
+对 $S$-模 $Y$ 置
+\[
+             D_0(Y)=\binom Y0,\qquad T(Y)=Be\otimes_\Lambda Y .
+\]
+第一个是沿 $B\to S$ 拉回的正合函子，左上角的交叉乘积落在 $DS$，故商映射存在。$T(Y)$ 的两个分量为 $Y,DZ\otimes_S Y$。若 $Y=U,W$，有
+\[
+   0\to H(\Omega Y)\to H(P_Y)\to D_0(Y)\to0,\qquad
+   0\to D_0(\Omega Y)\to H(P_Y)\to T(Y)\to0 .                            \tag{BR13}
+\]
+第一列因 $Z\to P_Y$ 落入 $DS\otimes_S Y$。第二列用 $H(P_Y)=Be\otimes_S Y$，映到 $T(Y)$ 在 $e$ 处分量是 $P_Y\to Y$，在 $g$ 处为恒等。两列对 (BR11) 的 $a$ 及其在核、商上的箭都自然。
+\bt{$D_0$ 与向量空间对偶 $D$ 不同。$T$ 在本页及以下的维数计算中专指从角诱导的函子，与第 BR2 页的整数参数没有关系。}
+\brpart{12}{如何在商代数上读出精确维数}
+\hd{第 23 步\quad 要计算的内射模}
+对 $Y\in\add G$，
+\[
+       D\Hom_\Lambda(Y,G)\simeq Be\otimes_\Lambda Y=T(Y).
+\]
+确实 $\Hom_\Lambda(Y,G)=D(DG\otimes_\Lambda Y)$，而 $DG\simeq\Hom_\Lambda(G,\Lambda)=Be$，右作用用对称性。这也把 $T$ 定义延至全部 $\Lambda$-模。左边正是 $H(Y)$ 对应的内射模。$T(\Lambda)=Be$ 已投射，故
+\[
+                        r(B)=\pd_B T(Z).
+\]
+若 $\pd_B T(Z)$ 有限，置 $Q=\Gamma\bro_B-$，则
+\[
+          \boxed{\qquad \pd_B T(Z)=\pd_\Gamma Q\, T(Z).\qquad}          \tag{BR14}
+\]
+证明如下。$H$ 在 $\add G$ 上是到投射模的等价，对全部模全忠实，因为 $G$ 含 $\Lambda$，限制到这一项恢复普通映射，再用 $\Lambda\to G$ 的所有箭验证。若 $H(Y)$ 既投射又内射，则沿 $Y$ 到投射内射模的嵌入，$H(Y)$ 分裂嵌入 $\add Be$，故全部投射内射模恰为 $\add Be$。$Z$ 不含 $\Lambda$-投射直和项，因为被 $DS$ 杀掉，所以 $T(Z)$ 不投射。
+
+取 $T(Z)$ 的有界极小投射分解。极左项非零，且不含 $\add Be$ 中的项，否则相应的单射分裂，与极小性矛盾。作用 $\Gamma\otimes_B-$ 后，极左项保留，微分仍落在根基中，故最左次数不变，得 (BR14)。
+
+\hd{第 24 步\quad 无穷值的方向}
+若单取 $U$ 或 $W$，先由下一页将其换为 $V$ 或 $J$，数值不变。两项时保持原样。令 $c$ 为 $Z$ 中 $Y=V$ 或 $J$ 的投影。则 $cBc=R$，且
+\[
+    cB=\Hom_\Lambda(Y,G)\simeq DY\oplus R
+                        \qquad\text{作为左 }R\text{-模} .
+\]
+因为 $V\to U$ 或 $J\to W$ 的 Hom 为零，$DY$ 左自由。故 $c(-)$ 保投射。$c(DB)$ 含 $D(cBc)=N$ 为直和项，得到
+\[
+                                 r(R)\le r(B) .
+\]
+\bt{后面在使用 (BR14) 前先用普通短正合列证明有限性。仅仅商后的复形完美一般不能保证商前的模有有限投射维数。}
+\brpart{13}{为什么同时平移全部额外项不改变数值}
+\hd{第 25 步\quad 一个通用事实}
+本页令 $\Lambda$ 为任意有限维对称代数，$Z\ne0$ 无投射直和项，$B=\End_\Lambda(\Lambda\oplus Z)^\op$。仍用 $G,H,T$ 和 $e$。取 $Z$ 的极小投射展示 $P_1\to P_0\to Z\to0$。由 $Be\otimes_\Lambda P_i=H(P_i)$ 及 $H$ 保核，得
+\[
+           0\to H(\Omega^2 Z)\to H(P_1)\to H(P_0)\to T(Z)\to0 .
+\]
+前两项投射覆盖是极小的。事实上 $P_1\to P_0$ 是根基态射，故 $H(P_1)\to H(P_0)$ 也是。若 $H(P_1)$ 的非零直和项在该箭下为零，由 $H$ 在 $\add G$ 上的全忠实性及幂等元分裂，得到 $P_1$ 的非零直和项被杀掉，违背极小性。又 $H(\Omega^2 Z)\ne0$，故 $r(B)=2+\pd_B H(\Omega^2 Z)$。
+
+\hd{第 26 步\quad 把长度写入稳定范畴}
+对任何 $Y$，$\pd_B H(Y)$ 恰为如下最小步数，无法到达时记作无穷。令 $Y_0=Y$，取 $\smd\Lambda$ 中的三角
+\[
+       Y_{i+1}\to Z_i\xrightarrow{p_i}Y_i\to Y_{i+1}[1],
+       \qquad Z_i\in\add Z,\quad \ufhom_\Lambda(Z,p_i)\text{ 满},
+\]
+直到 $Y_j\in\add Z$。这里 $[1]=\Omega^{-1}$。
+
+确实，取通常的右 $\add G$-逼近，即所有由 $G$ 到靶的箭都经它分解的一支从 $\add G$ 出发的箭。它是满射，取核后迭代，施 $H$ 得投射分解。反向把 $p_i$ 提升为普通模箭，再补上 $Y_i$ 的投射覆盖，就得到这样的右逼近，其核稳定同构于 $Y_{i+1}$。最后 $H(Y_j)$ 投射恰当 $Y_j\in\add G$，由 $eH(Y_j)=Y_j$ 即知。
+
+$\Omega$ 是自入射代数稳定范畴的三角自等价，所以把 $Z,\Omega^2 Z$ 同时施以 $\Omega$ 不改变步数。取对偶并利用 $D\Omega\simeq\Omega^{-1}D$，亦得左侧相同的结论。
+\bt{尤其，$Z=V$ 时只需算 $U$，$Z=J$ 时只需算 $W$。本页不要求 $Z$ 各项之间正交。}
+\brpart{14}{三次导出张量的极左次数}
+\hd{第 27 步\quad 假设有限的一侧}
+设 $d=r(R)=\pd_R N<\infty$。用 $V_0=R$、$V_1=N$、$V_{i+1}=N\bro_R V_i$，$i\ge0$。这里 $V_i$ 代表复形，勿与 $S$-模 $V=W_N$ 混同。则 $V_i$ 左完美，$b_i=\pd_R V_i$ 满足
+\[
+                   0=b_0\le b_1=d\le b_2\le b_3=b(R)\le3d .
+\]
+逐项取投射分解可见 $b_{i+1}\le b_i+d$。单调性用 $S_0=N\bro_R-$ 在 $\per R$ 上全忠实。的确它逐项把投射模范畴等价到内射模范畴，有界投射和有界内射复形的同伦范畴均全忠实嵌入有界导出范畴。$d$ 有限使其像仍在 $\per R$。
+
+由极小性，$\Hom_{\Db(R\md)}(V_i,R[b_i])\ne0$。可从最左非零投射项取到 $R$ 的非根基箭，它不能经第一支根基微分作零伦。因此
+\[
+       0\ne\Hom_{\Db(R\md)}(V_i,R[b_i])
+               \simeq\Hom_{\Db(R\md)}(V_{i+1},N[b_i]),
+\]
+从而 $b_{i+1}\ge b_i$。
+
+\hd{第 28 步\quad 两个运算约定}
+以下用 $Q=\Gamma\bro_B-$。对 $\Lambda$-投射模 $P'$ 有 $QH(P')=0$，因为 $H(P')\in\add Be$。因此由 (BR13) 有
+\[
+       Q D_0(Y)\simeq Q H(\Omega Y)[1],\qquad
+       Q T(Y)\simeq Q D_0(\Omega Y)[1] \qquad (Y=U,W).                    \tag{BR15}
+\]
+若 $B,R$-双模 $K$ 右 $R$-投射且左 $B$-投射维数有限，则 $K\otimes_R N$ 左 $B$-投射维数也有限，且
+\[
+           Q(K\otimes_R N)\simeq (QK)\bro_R N .
+\]
+只须给 $N$ 取有限左投射分解。保留两端作用时可用上有界的双侧 bar 分解计算。公式在有右作用的复形上自然。
+\bt{以下提到某模“有限”时均明确指其投射维数。移位使用 $Y[1]^i=Y^{i+1}$，导出张量所得的复形可能在若干负次均有上同调。}
+\brpart{15}{只有一个方向多出模时}
+仍设 $d<\infty$。本页 $\Gamma=R$，先算 $Z=U$，再算 $Z=W$。
+
+\hd{第 29 步\quad $Z=U$}
+$H(U_Y)=H(U)\otimes_R Y$，因在 $e,g$ 上分别取到 $U_Y$ 与 $Y$。$H(U)$ 左 $B$-投射且右 $R$-自由，$QH(U)=R$。故 $H(U_N)$ 有限投射维数，$QH(U_N)=N$。
+
+将 $H$ 作用到 (BR11)。所得四项仍正合。只需检验 $g$ 分量，那里 $\Hom(U,P_U)=\Hom_S(U,V)=N$，全来自 $U_N$，且到 $P_W,L_R$ 的 Hom 为零。于是 $H(L_R)=D_0(L_R)$ 有限投射维数，$Q H(L_R)\simeq N[2]$。用 $J=L_N$，再用 (BR13) 中 $Y=W$ 的第一列和 $Y=U$ 的第二列，依次得到
+\[
+ \begin{aligned}
+        Q H(J)&\simeq V_2[2],&
+            QD_0(W)&\simeq V_2[3],\\
+        Q D_0(V)&\simeq V_3[3],&
+             Q T(U)&\simeq V_3[4].
+ \end{aligned}                                                         \tag{BR16}
+\]
+这里 $D_0(V)=D_0(W)\otimes_R N$。每步先用普通正合列及第 28 步传递有限投射维数，最后用 (BR14)，得 $r(B)=4+b_3$。
+
+\hd{第 30 步\quad $Z=W$}
+$H(W_Y)=H(W)\otimes_R Y$，故 $H(V)$ 有限投射维数，$QH(V)=N$。由 $\Hom_S(W,U)=0$，$H(U)=D_0(U)$。依次得
+\[
+      Q H(U)\simeq N[1],\qquad Q H(U_N)\simeq V_2[1].
+\]
+这次 $H(P_U)\to H(P_W)$ 在 $g$ 分量上是同构 $N\to N$，因为 $V\to J$ 在第一顶点为恒等。故从 (BR11) 得到正合列
+\[
+   0\to H(U_N)\to H(P_U)\to H(P_W)\to D_0(L_R)\to0 .
+\]
+于是 $QD_0(L_R)=V_2[3]$，$Q D_0(J)=V_3[3]$，$QT(W)=V_3[4]$。与第 29 步相同，出现在这些计算中的模均有有限投射维数，故 $r(B)=4+b_3$。\qedm
+\bt{两种选择在 (BR11) 最右端一律用 $D_0(L_R)$。第二种选择若写成 $H(L_R)$，其 $g$ 分量会多出一个 $R$。}
+\brpart{16}{两种模都出现时的三角矩阵}
+\hd{第 31 步\quad 商代数上的三个函子}
+设 $Z=U\oplus V$ 或 $W\oplus J$。在 (BR12) 的 $\Gamma$ 上取两个对角块幂等元 $p,q$，按第一、第二项排列。对左 $R$-复形 $Y$ 写
+\[
+   E_1(Y)=\Gamma p\bro_R Y=\binom Y0,\quad
+   E_2(Y)=\Gamma q\bro_R Y,\qquad D_2(Y)=\binom0Y .
+\]
+$D_2$ 逐项取值。由 $\Gamma q=(N,R)^{\rm t}$ 及其右 $R$ 作用，得到自然三角
+\[
+     E_1(N\bro_R Y)\longrightarrow E_2(Y)
+                         \longrightarrow D_2(Y)\longrightarrow .         \tag{BR17}
+\]
+在 $Y=R$ 时这是上方分量的包含及下方分量的投影给出的短正合列。再对 $Y$ 导出张量可得一般情形。$E_2(Y)$ 的第一分量是 $N\bro_R Y$，不可把它直接换成普通张量。
+
+\hd{第 32 步\quad 比较极左次数}
+$E_1,E_2$ 都把有界极小投射复形送到有界极小投射复形且保持最左非零次数，因为二者均把 $R$ 的不可分解投射模全忠实送到 $\Gamma$ 的不可分解投射模。由 (BR17) 的锥和第 BR14 页，
+\[
+         \pd_\Gamma D_2(N)\le\max\{d,1+b_2\}=1+b_2,\qquad
+                 \pd_\Gamma E_1(V_3)=b_3 .                              \tag{BR18}
+\]
+
+\hd{第 33 步\quad 以下两页各要验证的公式}
+将两种 $Z$ 分别写成 $Y_1\oplus Y_2$，即 $(U,V)$ 或 $(W,J)$。将证明 $T(Y_1),T(Y_2)$ 在 $B$ 上均有有限投射维数，并且
+\[
+                QT(Y_1)\simeq D_2(N)[2],\qquad
+                QT(Y_2)\simeq E_1(V_3)[3].                              \tag{BR19}
+\]
+结合 (BR14)、(BR18)，就有
+\[
+             r(B)=\max\big\{2+\pd_\Gamma D_2(N),3+b_3\big\}
+                        =3+b_3 .
+\]
+\bt{两个投射维数的比较只用 $b_2\le b_3$。其中第一分量的上界即使取不到，也不影响 $r(B)$ 的等式。}
+\brpart{17}{第二列及其第一次合痕同时出现}
+\hd{第 34 步\quad 两列的商}
+取 $Z=U\oplus V$。有 $H(U_Y)=H(U)\otimes_R Y$，因为 $\Hom_S(V,U_Y)=0$。故 $H(U_N)$ 有限投射维数，$QH(U_N)=E_1(N)$。由 (BR10) 得到
+\[
+             0\to H(U_N)\to H(V)\to H(J)\to0 .
+\]
+从 $U$ 到 $J$ 的 Hom 为零，从 $V$ 到 $J$ 的箭全由 $V$ 的自映射给出，所以末箭满。施 $Q$ 后，$E_1(N)\to\Gamma q$ 为上方分量包含，因它将 $U\to U_N$ 复合 $U_N\hookrightarrow V$。故
+\[
+                QH(V)=\Gamma q,\qquad QH(J)=D_2(R).
+\]
+$H(J)$ 有限投射维数。$V\to J$ 在 $QH$ 下正给出 $\Gamma q\to D_2(R)$ 的投影。
+
+\hd{第 35 步\quad 一次移位与两次移位}
+由 (BR13)、(BR15) 对 $U\to W$ 的自然性，$Q D_0(U)\to Q D_0(W)$ 是投影 $\Gamma q\to D_2(R)$ 平移 $[1]$。再取 $D_0$ 作用于 $0\to U\to W\to L_R\to0$ 所得的锥，有
+\[
+ QD_0(W)\simeq D_2(R)[1],\qquad
+ QD_0(L_R)\simeq E_1(N)[2] .
+\]
+因此 $QD_0(V)=D_2(N)[1]$，$QD_0(J)=E_1(V_2)[2]$。这些 $D_0$ 的值均有有限投射维数。用 (BR15) 第二式即得
+\[
+               QT(U)\simeq D_2(N)[2],\qquad QT(W)\simeq E_1(V_2)[3].
+\]
+$T(U),T(W)$ 同样有有限投射维数。
+
+\hd{第 36 步\quad 从 $W$ 到 $V$}
+$T(W)$ 右 $R$-自由。其第一部分是 $W$，第二部分为
+$DZ\otimes_S W\simeq D\Hom_S(W,Z)=D(0\oplus N)$，亦为右自由。又 $V=W\otimes_R N$，故由第 28 步
+\[
+             QT(V)\simeq QT(W)\bro_R N\simeq E_1(V_3)[3].
+\]
+$T(V)$ 有限投射维数，(BR19) 对第一组成立。\qedm
+\bt{利用的是右自由性。一般的 $T(-)$ 只是右正合，因而不能在未验证时把其值上的导出张量换成普通张量。}
+\brpart{18}{第一列及其第一次合痕同时出现}
+\hd{第 37 步\quad 先处理三个 $D_0$}
+取 $Z=W\oplus J$。因 $\Hom_S(J,W_Y)=0$，有 $H(W_Y)=H(W)\otimes_R Y$。故 $H(V)$ 有限投射维数，$QH(V)=E_1(N)$。$H(J)$ 投射，$QH(J)=\Gamma q$。由 $V\to J$ 给出的 $E_1(N)\to\Gamma q$ 是第一分量包含，因为每支 $W\to J$ 正好唯一地经 $V\to J$ 提升为 $W\to V$。
+
+由 (BR15) 对 $U\to W$ 的自然性以及 $W/U=L_R$ 得
+\[
+ \begin{gathered}
+     QD_0(U)\simeq E_1(N)[1],\qquad QD_0(W)\simeq\Gamma q[1],
+                   \qquad QD_0(L_R)\simeq D_2(R)[1].
+ \end{gathered}
+\]
+后两项之间的箭为投影平移 $[1]$。右张量 $N$，再用 (BR15) 的第二式，得
+\[
+          QT(U)\longrightarrow QT(W)
+             \quad\text{为}\quad E_2(N)[2]\longrightarrow D_2(N)[2] .
+\]
+正是 (BR17) 的第二箭平移 $[2]$。迄今各 $D_0$、$T$ 的值都由有限投射维数的模经正合列或第 28 步得到，故均有有限投射维数。
+
+\hd{第 38 步\quad 最后一支单射}
+\[
+                0\to T(U)\to T(W)\to T(L_R)\to0
+\]
+是正合列。只需验 $g$ 处第一箭单。取向量空间对偶，该箭成为
+$\Hom_S(W,Z)\to\Hom_S(U,Z)$，即 $R\oplus N\to R\oplus0$ 的投影，故满足要求。由 (BR17)，$QT(L_R)\simeq E_1(V_2)[3]$。又 $T(L_R)$ 在 $e,g$ 处分别是 $L_R$ 与 $D\Hom_S(L_R,Z)=D(0\oplus N)$，都是右 $R$-自由。由 $J=L_R\otimes_R N$ 得
+\[
+                   QT(J)\simeq E_1(V_3)[3] .
+\]
+两个模 $T(L_R),T(J)$ 也有有限投射维数，(BR19) 证毕。\qedm
+
+\hd{第 39 步\quad 左侧}
+取对立并交换两个顶点，把 $S^\op$ 写成 $R^\op$ 上的同形矩阵代数。$D U,D V$ 依次成为 $J,W$，且 $D\Lambda$ 为对立平凡扩张的正则模。由第 BR13 页，单取 $J$ 等同于单取 $W$。故左侧由右侧把 $R$ 换成 $R^\op$ 即得。\qedm
+\bt{无穷值用第 BR12 页第 24 步。零个额外项的情形已在第 BR4 页验证。至此 (BR6) 以及逐对定理、两个全称命题的公式均已证明。}
+\brpart{19}{去掉矩阵选择，改用主导维数}
+\hd{只用稳定范畴中的两个对象}
+设 $F:\smd B\to\smd A$ 为给定的加性等价。令 $S_A^*$、$S_B^*$ 各为每种非投射单模取一份的直和。对任一对象 $L\in\smd A$，令 $D_L=\ud_A(L)$，只取其底层 $k$-向量空间。置
+\[
+          I=D_{S_A^*},\qquad J=D_{F(S_B^*)} .
+\]
+由于 $k$ 代数闭，每个单模的稳定像的自同态环是 $k$，不同的像之间稳定 Hom 为零。这里用到有限维除代数必为 $k$，不需要 $F$ 为 $k$-线性。因此 $\dim I=s(A)=m$、$\dim J=s(B)=n$。
+
+\hd{检验的代数类}
+取任意非零自入射代数 $\Lambda$、任意 $\Lambda$-模 $Y$ 和\textbf{任意}短正合列
+\[
+  \xi:\qquad 0\longrightarrow\Omega_\Lambda Y\otimes_k I
+    \longrightarrow E\longrightarrow Y\otimes_k J\longrightarrow0 .
+                                                                         \tag{BR20}
+\]
+记 $\brC(F)$ 为所有 $L=\End_\Lambda(\Lambda\oplus E)^\op$ 及其 Morita 等价代数。$\brC_d(F)$ 再要求 $\domdim L=d$，其中 $d=2,3,\ldots,\infty$。主导维数指左正则模极小内射分解开头连续为投射的项数。下文对给定 $d$ 还会给出一组固定的 $\Lambda,Y$ 作检验。
+
+\hd{定理}
+固定任意有限 $d\ge3$。用 $\GSC|_{\brC_d(F)}$ 表示每个 $L\in\brC_d(F)$ 都满足 $\brG(L)$。第一有限维数猜想 $\mathsf{FD1}$ 要求左小、大有限维数 $\brfd,\brFD$ 相等。则
+\[
+\boxed{\begin{aligned}
+ \GSC|_{\brC_d(F)}&\iff (s(A)=s(B))\ \lor\ \GSC ,\\
+ \mathsf{FD1}|_{\brC_d(F)}&\iff s(A)=s(B).
+\end{aligned}}                                                          \tag{BR21}
+\]
+甚至在第二行只要求 $\brfd L=2d$、$\brFD L<\infty$ 时有一个统一的 $\brFD L$ 上界就够了。两行均可把 $=d$ 改为 $\ge d$。
+\bt{(BR20) 使用两个向量空间的维数，不能单凭写成短正合列就把等价 $F$ 从输入中去掉。第 BR20--BR22 页给出刚性论证，第 BR23 页起构造反向所需的普通代数。}
+\brpart{20}{任意扩张的刚性中项都相同}
+\hd{引理}
+设 $\Lambda$ 自入射，$Y$ 为有限维左模，取投射覆盖 $\pi:P\to Y$。设 $m,n$ 为非负整数，$q=\min(m,n)$。若
+\[
+      0\to(\Omega Y)^m\to E\to Y^n\to0,
+                       \qquad\Ext_\Lambda^1(E,E)=0,
+\]
+则有普通模同构
+\[
+        \boxed{\qquad E\simeq P^q\oplus Y^{n-q}\oplus(\Omega Y)^{m-q}.\qquad} \tag{BR22}
+\]
+特别地，$m=n$ 时 $E$ 必为投射模。没有要求 $Y$ 刚性或不可分解。下面先给出一族扩张，再证中项在形式参数下保持不变。
+
+\hd{第 40 步\quad 写成拉回}
+因 $P$ 内射，$\Hom_\Lambda(Y^n,Y^m)\to\Ext_\Lambda^1(Y^n,(\Omega Y)^m)$ 满。故 $E$ 可取为沿某支 $a:Y^n\to Y^m$ 拉回 $\pi^m$ 得到的模。令 $b:Y^n\to Y^m$ 在左上 $q$ 阶块取恒等，其余为零。对 $k[[t]]$ 上的 $a+t b$ 取同一拉回
+\[
+              E_t=\{(p,y):\pi^m p=(a+t b)y\}.
+\]
+这里先把各模按 $k\to k[[t]]$ 扩标。取 $\pi^m$ 的一个向量空间截面 $\sigma$，则
+$(x,y)\mapsto(x+\sigma(a+t b)y,y)$ 把底层自由模固定为 $(\Omega Y)^m\oplus Y^n$ 的扩标，约化模 $t$ 正是 $E$。
+
+\hd{第 41 步\quad 在分式域上计算}
+在 $K=k((t))$ 上，$a+t b$ 的左上块可逆，因为把该块看成 $K$-向量空间映射，行列式最高项系数为一。由初等分块消元，$a+t b$ 可化为 $b$。源的基变换给出拉回的同构。靶的自同构可沿 $\pi^m$ 提到 $P^m$ 的自同构，因为投射覆盖扩标后仍是投射覆盖。于是 $(E_t)_K$ 就是 (BR22) 右侧扩标。$q=0$ 或 $Y=0$ 时原列直接给出结论。
+\bt{扩标后根基仍为原根基的扩标，因为原半单商在代数闭域上分裂，而根基是幂零理想。分式域上的消元不要求 $\End_\Lambda Y$ 交换。}
+\brpart{21}{为什么形式参数不改变刚性模}
+\hd{第 42 步\quad 逐次共轭}
+令 $V$ 为 $E$ 的底层向量空间，$\rho:\Lambda\to\End_k V$ 为原作用。把上页 $E_t$ 的作用记为 $\rho_t$。设已将作用共轭到模 $t^j$ 与 $\rho$ 相同，$j\ge1$。写
+\[
+             \rho_t(x)=\rho(x)+t^j u(x)\pmod {t^{j+1}}
+                         \qquad(x\in\Lambda).
+\]
+乘法给出 $u(xy)=\rho(x)u(y)+u(x)\rho(y)$。故矩阵
+\[
+                 \begin{pmatrix}\rho(x)&u(x)\\0&\rho(x)\end{pmatrix}
+\]
+在 $V\oplus V$ 上定义 $E$ 对自身的扩张。刚性使扩张分裂，取一个截面 $v\mapsto(hv,v)$。截面与作用交换给出
+$u(x)=h\rho(x)-\rho(x)h$。于是
+\[
+               (1+t^j h)^{-1}\rho_t(x)(1+t^j h)
+                           \equiv\rho(x)\pmod {t^{j+1}}.
+\]
+由 $j=1$ 开始，逐次共轭，所用基变换的有序乘积在 $t$ 进拓扑收敛到常数项为恒等的可逆矩阵。因此 $E_t$ 同构于 $E$ 对 $k[[t]]$ 的常值扩标。
+
+\hd{第 43 步\quad 回到 $k$}
+设 $E'$ 为 (BR22) 右侧。由第 41--42 步，$E,E'$ 扩标到 $K$ 后同构。普通模同态空间是有限组齐次线性方程的解空间，故
+\[
+              \Hom_\Lambda(E,E')\otimes_k K
+                    \simeq\Hom_{\Lambda_K}(E_K,E'_K).
+\]
+取左侧扩标前的一个 $k$-基，基的变系数线性组合的行列式为非零多项式，因为它在 $K$ 上取到非零值。$k$ 无限，故在 $k$ 上也取到非零值，得 $E\simeq E'$。\qedm
+
+\hd{存在性}
+反向只要 $Y$ 刚性，就有一个刚性中项。取第 40 步的 $a=b$。由于 $\Lambda$ 自入射且 $\Omega$ 在稳定范畴为自等价，$\Omega Y$ 和 $Y$ 同时刚性。等式 (BR22) 中至多剩下这两种模之一。
+\bt{这一证明没有把所有扩张都当成标量矩阵。$a$ 的每个块可以是 $Y$ 的任一自同态，且 $Y$ 可有投射直和项。}
+\brpart{22}{中项的自扩张和自同态代数}
+\hd{第 44 步\quad 主导维数}
+令 $G=\Lambda\oplus E$、$L=\End_\Lambda(G)^\op$、$e$ 为 $\Lambda$ 的投影、$H=\Hom_\Lambda(G,-)$。令 $j$ 为 $\Ext^i_\Lambda(E,E)$ 非零的最小正次数，不存在时取 $\infty$。则
+\[
+                 \domdim L=1+j,\qquad
+                 L\text{ 自入射}\iff E\text{ 投射}.                      \tag{BR23}
+\]
+证明 \href{https://doi.org/10.4153/CJM-1968-037-9}{Müller 公式}的这个特例。由 $H(D\Lambda)\simeq D\Hom_\Lambda(\Lambda,G)$ 及自入射性，如第 BR12 页，全部投射内射模为 $\add H(\Lambda)$。故若 $L$ 自入射，则 $H(E)\in\add H(\Lambda)$，取 $e$ 分量得 $E$ 投射。反向由 Morita 等价。
+
+取 $G$ 的极小内射分解 $G\hookrightarrow I^0\to I^1\to\cdots$。施 $H$ 后开头以 $H(G)=L$ 开始，到 $H(I^{j-1})$ 处为止正合。各 $H(I^i)$ 投射内射，相邻微分在根基中。各步待嵌入的像是本质子模，因为取 $e$ 分量后即为原来的本质嵌入，而 $H(I^i)$ 的每个非零子模有非零 $e$ 分量。最后一条由对非零箭 $G\to I^i$ 预合成某个 $\Lambda\to G$ 可见。因此前 $j+1$ 个内射项正是 $H(I^0),\ldots,H(I^j)$。
+
+若 $j<\infty$，在 $H(I^j)$ 处的余核含有非零子模 $\Ext_\Lambda^j(G,G)$，被 $e$ 杀掉，故其内射包不可能是投射模。若 $j=\infty$，上述正合性一直成立。这就证明了 (BR23)。
+
+\hd{第 45 步\quad 由主导维数认出中项}
+若 $\domdim L\ge3$，则 $E$ 刚性。第 BR20 页表明，$m=n$ 时 $L$ 自入射，$m\ne n$ 时 $L$ 与下列代数 Morita 等价
+\[
+     \End_\Lambda(\Lambda\oplus Z)^\op,\qquad
+                 Z=\begin{cases}Y& n>m,\\\Omega Y& m>n.\end{cases}
+\]
+\bt{如果 $Y$ 有投射项，它们在 $\Lambda\oplus Z$ 中不增加不可分解项的种类。这里不把无穷主导维数误当成自入射。}
+\brpart{23}{逐个主导维数的精确范围}
+令 $\brM_{\ge d}$ 为全部与 $\End_\Lambda(\Lambda\oplus Z)^\op$ Morita 等价且主导维数至少 $d$ 的代数，$\Lambda$ 遍历非零自入射代数，$Z$ 遍历有限维模。定义 $\brC_{\ge d}(F)$ 类似。记 $\brI$ 为全部非零自入射代数。
+
+\hd{第 46 步\quad 不等时得到整个范围}
+对 $3\le d\le\infty$，
+\[
+   \boxed{\qquad \brC_{\ge d}(F)=
+       \begin{cases}
+           \brI & m=n,\\
+           \brM_{\ge d}&m\ne n .
+       \end{cases}\qquad}                                                \tag{BR24}
+\]
+\underline{左边包含于右边} 由第 45 步及定义。
+
+\underline{右边包含于左边} 第一种情形取 $Y=0$。第二种情形给定 $\Lambda,Z$，在 $n>m$ 时取 $Y=Z$。在 $m>n$ 时取 $Y=\Omega^{-1}Z$，此时 $\Omega Y$ 与 $Z$ 只差投射项。取第 BR20 页的 $a=b$，由 (BR22) 的直和分解得所需代数，主导维数由 Morita 不变性保留。\qedm
+
+两边同时限制 $\Lambda$ 对称，证明逐字成立，$\brI$ 换成对称代数。要求所得代数连通也可以。对任一有限 $d\ge3$，取恰好为 $d$ 的部分，第一种情形为空，第二种情形为 $\brM_d$。
+
+\hd{第 47 步\quad 极限层的区别}
+$\domdim L=\infty$ 时，$\ell(L)<\infty$ 迫使 $L$ 自入射，因为有限内射分解由投射模组成，由末项向左逐次分裂。取反环同理，右主导维数与左相同，在这里也直接用 $DG$ 的 (BR23)。所以 $\brG(L)$ 自动成立。反之，要求该层每个 $L$ 都自入射，按 (BR24) 就得到
+\[
+       s(A)=s(B)\quad\lor\quad
+              \text{自入射代数上的第二 Tachikawa 猜想}.
+\]
+后一猜想要求 $\Ext_\Lambda^{>0}(Z,Z)=0$ 推出 $Z$ 投射，由 (BR23) 即得两个方向。
+\bt{(BR24) 是代数类的等式。若只求 $\ST$ 的形式等价，它说明了为何在某些限制版里可代入不同的猜想。为了得到 (BR21)，还需独立证明任一有限层都能检验完整 $\GSC$，并容纳大小有限维数不等的例子。}
+\brpart{24}{主导维数来自导出张量的最高次数}
+\hd{第 48 步\quad 一次分裂}
+令 $C$ 为任意非零代数，$N=DC$，$\Lambda=C\ltimes N$。取 $C$-投射模 $Y$，经商看成 $\Lambda$-模。令
+\[
+          V_0=C,\qquad V_{j+1}=N\bro_C V_j,\qquad
+          a_j(C)=-\sup\{i:H^i(V_j)\ne0\},
+\]
+零复形的 $a_j$ 取无穷。各 $V_j$ 上有界，$0=a_1\le a_2\le a_3\le\cdots$，因为左导出张量保持非正次上同调。
+
+设 $W=\vphantom{V}C\bro_\Lambda Y$，对 $C,\Lambda$-双模列 $0\to N\to\Lambda\to C\to0$ 右张量 $Y$，在左 $C$-模导出范畴得到三角
+\[
+                   N\bro_C W\longrightarrow Y
+                     \xrightarrow{\eta} W\longrightarrow (N\bro_C W)[1] .
+\]
+第一项使用右 $\Lambda$ 作用经 $C$ 分解和导出张量结合律。$\eta$ 有左逆 $W\to Y$，由 $C\otimes_\Lambda Y\to Y$ 的作用给出。在投射分解上，复合就是增广。于是
+\[
+                    W\simeq Y\oplus (N\bro_C W)[1].
+\]
+迭代至第 $b+1$ 次，余项 $(V_{b+1}\bro_C W)[b+1]$ 的上同调在 $-b-1$ 次及以下。
+
+\hd{第 49 步\quad 按次数计算}
+给定任意 $C$-模 $X$ 和非负整数 $b$，由伴随及余项到 $X[b]$ 的 Hom 消失，有向量空间同构
+\[
+  \boxed{\quad
+     \Ext_\Lambda^b(Y,X)\simeq
+     \bigoplus_{j=0}^b H^{b-j}\rh_C(V_j\bro_C Y,X).\quad}                 \tag{BR25}
+\]
+特别地，$Y=X=C$ 时，$\rh_C(V_j,C)\simeq D V_{j+1}$。正次中第一处非零恰为 $1+a_2(C)$，不存在时为无穷。因此
+\[
+   \boxed{\qquad
+     \domdim\End_\Lambda(\Lambda\oplus C)^\op=2+a_2(C).\qquad}            \tag{BR26}
+\]
+\bt{上链复形用 $H^i(M[1])=H^{i+1}(M)$。在每个固定次数只拆有限次，避开无穷直和与导出 Hom 的换序。}
+\brpart{25}{同一公式在给定矩阵上取值}
+\hd{第 50 步\quad 两个顶点的贡献}
+取第 BR3 页的 $S=R\otimes_k H$，$H$ 为一支箭 $1\to2$ 的路径代数，左模按箭头方向表示。令 $P_2=(0\to k),P_1=(k\to k),L_1=(k\to0)$，$P_1$ 的箭为恒等。此时 $U=R\otimes P_2$。置 $\nu_H=DH\bro_H-$，则
+\[
+        \nu_H P_2=P_1,\qquad \nu_H P_1=L_1,\qquad
+                            \nu_H L_1\simeq P_2[1] .
+\]
+末式用 $P_2\hookrightarrow P_1$ 的投射分解，施 $\nu_H$ 后为核为 $P_2$ 的满射 $P_1\to L_1$。对任意 $j$，$V_j(S)\simeq V_j(R)\otimes_k V_j(H)$。由投射分解的外张量积，(BR25) 在 $Y=X=U$ 时的第 $j$ 部分来自复形
+\[
+        D V_{j+1}(R)\otimes_k \rh_H(\nu_H^jP_2,P_2)
+                              \qquad\text{的 }b-j\text{ 次上同调}.
+\]
+右因子在 $j=1$ 时为零，在 $j=2$ 时唯一次数为 $1$，维数一。$j\ge3$ 时没有零次及以下上同调。结合 $a_j$ 的单调性，首个正次数是 $3+a_3(R)$。
+
+\hd{第 51 步\quad 三种中项}
+$V=\Omega U$，故 $U,V$ 正次自扩张相同。$\Ext^1_\Lambda(U,V)\simeq\ud_\Lambda(V)\ne0$，因为 $U$ 非投射。于是用 (BR23) 和第 BR4 页的分解得到
+\[
+    \boxed{\quad
+       \domdim\brB_R(f)=
+            \begin{cases}
+             \infty&h(f)=0,\\
+             4+a_3(R)&h(f)=1,\\
+             2&h(f)=2 .
+            \end{cases}\quad}                                          \tag{BR27}
+\]
+特别地，$f$ 为等阶方阵时，主导维数只有二或无穷两个可能。一般矩阵中，主导维数至少三恰好表示秩最大。
+\bt{这里 $h(f)$ 是核和余核中非零者的个数。仅就 (BR5) 中的矩阵族而言，一般参数条件已经完全消去。普通 $(m,n)$ 扩张也能用刚性处理，但要用第 BR20--BR21 页。}
+\brpart{26}{一次平凡扩张同时检验两个方向}
+\hd{第 52 步\quad 两个生成元}
+继续令 $\Lambda=C\ltimes N$、$N=DC$，记
+\[
+ G_+=\Lambda\oplus C,\qquad G_-=\Lambda\oplus N,\qquad
+                         B_\pm=\End_\Lambda(G_\pm)^\op .
+\]
+因 $N=\Omega_\Lambda C$，第 BR13 页给出两个方向的自内射维数在 $B_+,B_-$ 上分别相同。记 $e,f$ 为两项对应的投影。把 Hom 写成先源后靶的矩阵，有
+\[
+           B_+=\begin{pmatrix}\Lambda&C\\ N&C\end{pmatrix},\qquad
+           B_-=\begin{pmatrix}\Lambda&N\\ C&C\end{pmatrix}.
+\]
+上、下非对角块的乘积在左上为 $N$，在右下恒为零。对 $B_-$，$fB_-$ 左 $C$-自由，故 $f(-)$ 保投射。又 $fD B_-$ 含 $N$ 为直和项，所以 $r(B_-)\ge r(C)$。
+
+\hd{第 53 步\quad 计算有限一侧}
+取 $B=B_+$、$\Gamma=B/BeB=C$。令 $D_0(X)$ 为只在 $e$ 上取 $C$-模 $X$ 的 $B$-模。记 $J=Be\otimes_\Lambda C$，则 $r(B)=\pd_B J$。在两个分量上直接相乘给出 $B,C$-双模正合列
+\[
+      0\to D_0(N)\to Be\to J\to0,\qquad
+      0\to Bf\otimes_C N\to Be\to D_0(C)\to0.
+\]
+第二列的核在两处分量都是 $N$。假设 $r(C)<\infty$，则 $N$ 左完美。由 $Bf,D_0(C)$ 右自由，依次知 $D_0(C)$、$D_0(N)=D_0(C)\bro_C N$、$J$ 都左完美。对两列施 $\Gamma\bro_B-$ 得 $\Gamma\bro_B J\simeq V_2(C)[2]$。如第 BR12 页取极左项，得
+\[
+ \boxed{\qquad
+       r(B_+)=r(B_-)=
+     \begin{cases}
+        2+\pd_C V_2(C)&r(C)<\infty,\\
+        \infty&r(C)=\infty .
+     \end{cases}\qquad}                                                  \tag{BR28}
+\]
+\bt{对立把 $B_+(C)$ 换成 $B_-(C^\op)$，故 $\ell$ 由 (BR28) 将 $C$ 换成 $C^\op$ 给出。特别地 $\brG(B_+)\iff\brG(B_-)\iff\brG(C)$。}
+\brpart{27}{大小有限维数也在同一范围内}
+对代数 $D_0$，令 $\varphi(D_0)$ 分别取 $\brfd$ 或 $\brFD$，每次固定左模一侧。前者对有限生成、后者对所有左模取有限投射维数的上确界。下面证明
+\[
+\boxed{\quad 2+\varphi(C)\le\varphi(B_+)=\varphi(B_-)
+                            \le2+2\varphi(C).\quad}                       \tag{BR29}
+\]
+先证明同时平移保数值，再由 $B_+$ 取下界、由 $B_-$ 取上界。
+
+\hd{第 54 步\quad 允许任意模}
+取任意自入射代数 $\Lambda$、非投射有限维模 $Z$，令 $G=\Lambda\oplus Z$、$B=\End_\Lambda(G)^\op$、$H=\Hom_\Lambda(G,-)$。$W$ 遍历 $\varphi$ 指定大小的 $\Lambda$-模，记 $h(W)=\pd_B H(W)$。则
+\[
+                \varphi(B)=2+\sup_{h(W)<\infty} h(W).
+\]
+任一 $B$-模取投射展示，展示箭来自 $G$ 的直和的直和项之间的箭，因 $G$ 有限生成而 $H$ 在该类上给出到投射模的等价。$H$ 保核，故任一第二次合痕为某个 $H(W)$，给出上界。
+
+反向，任取 $W$，用内射余展示 $0\to W\to I^0\to I^1$。自入射代数上任意内射模是有限维投射内射模的直和。施 $H$ 取余核，得到
+\[
+                      0\to H(W)\to H(I^0)\to H(I^1)\to X\to0.
+\]
+若 $0<h(W)<\infty$，则 $\pd_B X=h(W)+2$，由移维即知。若全为零，取 $W=Z$。单射 $H(Z)\to H(I^0)$ 不分裂，因为取 $\Lambda$ 分量后 $Z$ 非投射。故仍有 $\pd_B X=2$。
+
+\hd{第 55 步\quad 平移}
+第 BR13 页的逼近步数证明对任意模成立，只须允许任意直和再取直和项。$G$ 有限生成，故从 $Z$ 出发的满性足够，从 $\Lambda$ 出发的满性由补投射覆盖给出。全体模仍为 Frobenius 范畴，$\Omega$ 为稳定自等价且保直和。因此同时将 $Z,W$ 换成 $\Omega Z,\Omega W$ 不改变步数，得 $\varphi(B_+)=\varphi(B_-)$。
+\bt{第 54 步中若 $W$ 有限生成，$I^0,I^1,X$ 都能取有限生成。移维不需要对目标模有限生成作假设。}
+\brpart{28}{用两个角分别给出下界和上界}
+\hd{第 56 步\quad 下界}
+在 $B_+$ 上，对经 $\Lambda\to C$ 拉回的 $C$-模 $W$，有
+\[
+               H(W)=B_+ f\otimes_C W,\qquad f H(W)=W.
+\]
+$B_+f$ 右自由，故 $W$ 的投射分解张量后仍为投射分解。此分解极小时所得分解也极小，因为各投射项均来自 $B_+ f$ 的直和项，且 $f B_+ f=C$。也可用到 $H(X)$ 的 Ext 伴随直接得 $h(W)=\pd_C W$。第 54 步给出 (BR29) 的下界。
+
+\hd{第 57 步\quad 先估计 Tor}
+令 $B=B_-$，$\Gamma=B/BeB=C$。若 $a=\varphi(C)$ 无限则上界已成立。否则，给定所考虑大小的 $B$-模 $X$，$\pd_B X=b<\infty$。因 $fB$ 左 $C$-自由，$\pd_C fX\le a$。在右 $B$-模中有正合列
+\[
+                0\to N\otimes_C fB\longrightarrow eB
+                        \longrightarrow fB\longrightarrow\Gamma\to0.
+\]
+中间箭由 $1\in fBe=C$ 左乘。核在 $e,f$ 处均为 $N$，用 $eBf=N$ 左乘 $fB$ 即得首箭。因此 $\Tor^B_i(\Gamma,X)=0$ 对 $i>a+2$ 成立，因 $i>2$ 时它等于 $\Tor^C_{i-2}(N,fX)$。
+
+\hd{第 58 步\quad 在最左端读出维数}
+若 $b>a+2$，取 $X$ 的极小投射分解 $P_\bullet$。$P_b$ 不含投射内射项，因为单射限制到这种项便分裂。故 $\Gamma\otimes_B P_b\ne0$。施 $\Gamma\otimes_B-$ 后，所得仍是根基微分的投射复形。从第 $b$ 项到第 $a+2$ 项，得到某个 $C$-模的极小投射分解，取第 $a+3$ 项到第 $a+2$ 项的余核即可。长度是 $b-a-2$，故 $b-a-2\le a$。若 $b\le a+2$ 已足够。(BR29) 得证。\qedm
+\bt{任意生成时，有限维代数是完全环，投射覆盖存在。也可在每步对模去掉根基后的半单商选取各单模的基，提升到相应的投射和。根基幂零保证满射及极小性。}
+\brpart{29}{把主导维数逐次提高一}
+\hd{第 59 步\quad Kronecker 代数}
+令 $K$ 为两支平行箭 $1\rightrightarrows2$ 的路径代数，按左模表示。记顶点投射模为 $P_i$、内射模为 $I_i$。$P_1=(k\rightrightarrows k^2)$ 的箭是两支坐标包含，$I_2=(k^2\rightrightarrows k)$ 的箭是两支坐标投影。$P_2,I_1$ 分别支撑在第二、第一顶点。故
+\[
+                \Hom_K(DK,K)=0,\quad a_2(K)=1,\quad\pd_K V_2(K)=2 .
+\]
+第一式从四对箭的交换关系直接可得。$K$ 遗传，$I_1$ 非投射，故 $\Ext^1_K(I_1,K)\ne0$。由 $D V_2(K)\simeq\rh_K(DK,K)$ 得第二式。
+
+为证第三式，对 $I_1$ 的投射分解 $P_2^2\to P_1$ 施 $DK\bro_K-$，得满射 $I_2^2\to I_1$，核为维数向量 $(3,2)$ 的非投射模。满性因每支非零的投射间映射被送到非零的内射间映射，靶是单模。核平移一次为 $V_2(K)$ 的直和项，故左完美维数至少二。上界由遗传性与仅有负一次上同调可知。
+
+\hd{第 60 步\quad 外张量积}
+对任意非零代数 $R$，令 $D_1=R\otimes_k K$。则
+\[
+      a_2(D_1)=a_2(R)+1,\qquad
+      \psi(D_1)=\psi(R)+1\qquad
+                  (\psi=\ell,r,\brfd,\brFD).                              \tag{BR30}
+\]
+前式由 $V_2(D_1)=V_2(R)\otimes_k V_2(K)$ 与域上 Künneth 公式。对 $r$，将两侧对偶的极小投射分解作外张量积，总复形仍极小。根基是两个因子的根基产生的理想。$DK$ 左投射维数一，故得等式，无界时同样成立。取对立得 $\ell$。同理，当 $r(R)$ 有限时
+\[
+                       \pd_{D_1} V_2(D_1)=\pd_R V_2(R)+2 .
+\]
+\bt{$K^\op\simeq K$。最后的等式对左侧完美复形使用极小投射代表。$V_2(R)$ 此时非零，因为 $D V_2(R)$ 的 $r(R)$ 次上同调非零，取极小分解的末项即得。}
+\brpart{30}{有限维数的外张量积和给定的层}
+\hd{第 61 步\quad (BR30) 的大小有限维数}
+记 $D_1=R\otimes_k K$。若 $W$ 为投射维数有限的左 $D_1$-模，即两支平行的 $R$-模同态 $\alpha,\beta:X\to Y$，则 $X,Y$ 的投射维数有限，因为取顶点分量正合保投射。按箭作展示，得
+\[
+ 0\longrightarrow X^2\otimes_k P_2\longrightarrow
+      (X\otimes_k P_1)\oplus(Y\otimes_k P_2)\longrightarrow W\to0.
+\]
+末箭在第一顶点是恒等，在第二顶点为 $(x,x',y)\mapsto\alpha(x)+\beta(x')+y$。故 $\pd_{D_1}W\le1+\max(\pd_R X,\pd_R Y)$。反向取 $X\otimes_k I_1$，由极小分解的外张量积得 $\pd_{D_1}(X\otimes I_1)=1+\pd_R X$ 对非零且有限投射维数的 $X$ 成立。对任意生成模也同样，(BR30) 证毕。
+
+\hd{第 62 步\quad 每个有限层检验完整对称性}
+给定整数 $d\ge2$、非零代数 $R$，取
+\[
+              C=(R\times k)\otimes_k K^{\otimes(d-2)},\qquad
+              \Lambda=C\ltimes DC,\qquad L=B_+(C).
+\]
+空张量积为 $k$。由 $k$ 这一因子保证 $a_2(R\times k)=0$。结合 (BR26)、(BR28)、(BR30)，得
+\[
+       \boxed{\quad \domdim L=d,\quad
+       \left\{\begin{aligned}
+          \ell(L)<\infty &\iff \ell(R)<\infty,\\
+          r(L)<\infty &\iff r(R)<\infty .
+       \end{aligned}\right.\quad}                                       \tag{BR31}
+\]
+所以在每个有限 $d\ge2$，$\GSC$ 等价于 $\GSC|_{\brM_d}$。甚至可限定 $\Lambda$ 为对称代数。正向是限制，反向使用 (BR31)。若 $r(R)<\infty$，还可得到
+\[
+                      r(L)=2d-2+\pd_R V_2(R).
+\]
+\bt{数值公式由 (BR28) 与第 BR29 页末式给出。$V_2(R\times k)$ 的两个分量为 $V_2(R)$ 和 $k$，左完美维数取最大。第 BR32--BR35 页说明可以把所得代数变成连通的。}
+\brpart{31}{固定一个小有限维数，大有限维数无上界}
+\hd{第 63 步\quad 经典输入}
+采用 Smalø 的有限维代数 $R_t$，按需取反环，使对每个整数 $t\ge1$ 都有
+\[
+                 \brfd R_t=1,\qquad \brFD R_t=t .
+\]
+可参见 \href{https://elekpub.bib.uni-wuppertal.de/ubwhsmig/content/titleinfo/3553220/full.pdf\#page=55}{D. Skorodumov，2011 年博士论文，§6.1，定理 6.1.2} 中的箭图、关系和证明。该文取代数闭域及右模。这里不使用近期关于第二有限维数猜想的结果。
+
+\hd{第 64 步\quad 固定 $d\ge2$}
+令 $C=(R_t\times k\times K)\otimes_k K^{\otimes(d-2)}$，$L=B_+(C)$。由 (BR26)、(BR29)、(BR30)，
+\[
+        \domdim L=d,\qquad \brfd L\le2d,\qquad
+                              t+d\le\brFD L\le 2t+2d-2 .
+\]
+因 $B_+$ 与有限直积相容，$L$ 以 $B_+(K^{\otimes(d-1)})$ 为直积因子。该因子的右自内射维数为 $2d$，用 (BR28) 和 $K$ 的二次导出张量即可。这又是对偶正则模的有限左投射维数，故
+\[
+                 \boxed{\quad\brfd L=2d,\qquad
+                            t+d\le\brFD L<\infty.\quad}                   \tag{BR32}
+\]
+\hd{第 65 步\quad (BR21) 的证明}
+固定 $d\ge3$。先证各自从右向左。若 $m=n$，(BR24) 使主导维数至少 $d$ 的全部检验代数自入射，两个猜想都成立。若完整 $\GSC$ 成立，它的任何限制版都成立。
+
+再证从左向右。若 $m\ne n$，(BR24) 给出整个 $\brM_d$。用 (BR31) 得到第一行所需的完整 $\GSC$。用 (BR32) 取 $t>d$ 便违反第二行的大小相等，且任意统一的有限上界也不成立。\qedm
+\bt{在 (BR24) 的证明中，产生 $L$ 的扩张列在 $n>m$ 时用 $Y=C$，在 $n<m$ 时用 $Y=\Omega^{-1}C$。若要求两种符号都只用 $Y=C$，就分别得到 $B_+,B_-$，(BR23)、(BR28)、(BR29) 保证所需数值相同。}
+\brpart{32}{连通化不改变七个数}
+\hd{第 66 步\quad 结论}
+本页起 $\Lambda$ 是任意非零基本对称代数，可以不连通。取无投射项的非零 $\Lambda$-模 $Z$，设 $G=\Lambda\oplus Z$、$B=\End_\Lambda(G)^\op$。另给一个任意基本自入射代数 $\Pi$，无半单因子，允许取零。我们构造连通基本自入射代数 $T$、幂等元 $u,c,f$ 和 $T$-模 $Y$，满足
+\[
+   u+c+f=1,\qquad uTu=\Pi,\qquad cTc=\Lambda\otimes_k k[z]/(z^2),
+                       \qquad \nu_T Y\simeq Y .
+\]
+其中 $\nu_T=DT\otimes_T-$。若 $\Pi$ 对称或为零，$T$ 对称。令
+\[
+                 G'=T\oplus Y,\qquad L=\End_T(G')^\op .
+\]
+$L$ 连通，并且
+\[
+  \boxed{\begin{aligned}
+    \domdim L&=\domdim B,\\
+    \varphi(L)&=\varphi(B),\qquad \varphi(L^\op)=\varphi(B^\op)
+                                    &&(\varphi=r,\brfd,\brFD).
+  \end{aligned}}                                                        \tag{BR33}
+\]
+取 $\Pi=0$ 即足以在 (BR31)、(BR32) 同时要求 $\Lambda$ 对称、所得代数连通。只须对输入取基本代表，(BR26)、(BR28) 和 (BR29) 仍适用。
+
+\hd{第 67 步\quad 为什么允许另给 $\Pi$}
+非零 $\Pi$ 用于把给定的稳定计数问题和同调猜想放到同一个自入射代数上。普通单模与另一族正交生成对象之间的差值可以从 $\Pi$ 搬到 $T$，而且在新增顶点上两族都取普通单模。第 BR36--BR37 页将说明用法。只读 (BR21) 时可跳过 $\Pi$。
+
+\hd{构造的要点}
+$Y$ 由 $Tc\otimes_\Lambda Z$ 给出。限制到 $c$ 后得到 $Z$ 的两份。在比较有限投射维数时，其中一份的微分可能失去极小性。第 BR35 页证明另一份足以保住最左的非零项。这也允许处理无限生成模。
+\bt{在本章中“七个数”是主导维数、左右自内射维数及左右大小有限维数。连通性不改变 (BR24) 的两个方向。}
+\brpart{33}{连接对称角和自入射角}
+\hd{第 68 步\quad 三个幂等元}
+令 $K_0=k[z]/(z^2)$，取对称非退化线性型 $\lambda:\Lambda\to k$。在 $c,f$ 两角定义
+\[
+   cTc=\Lambda\otimes K_0,\qquad fTf=kf\oplus ks,\quad s^2=0,
+               \qquad fTc=\Lambda,\qquad cTf=\Lambda .
+\]
+把 $x\in\Lambda$ 在 $fTc,cTf$ 的副本分别记作 $a(x),b(x)$。两端作用令 $s,z$ 取零，其余由自然乘法给出。两种乘积为
+\[
+        b(y)a(x)=yx z,\qquad a(x)b(y)=\lambda(xy)s .
+\]
+取 $uTu=\Pi$、$uTc=cTu=0$。记 $e_i$ 为 $\Pi$ 的基本顶点，$ks_i$ 为 $\Pi e_i$ 的底，$s_i=e_{\pi(i)}s_i e_i$，$\pi$ 为 Nakayama 置换。取 $fTe_i=k a_i$、$e_iTf=k b_i$，旧根基与 $s$ 均作用为零。除幂等元外，涉及这些箭的非零乘积为
+\[
+                        b_{\pi(i)} a_i=s_i,\qquad a_i b_i=s .
+\]
+各乘积对中间环平衡。三个交替的非对角因子相乘两边都为零，因为 $s,z$ 对相应的角作用为零，$s_i$ 在 $\Pi$ 中被根基双侧杀掉。故乘法结合。
+
+\hd{第 69 步\quad 自入射性和连通性}
+在 $cTc$ 上取 $x+y z\mapsto\lambda(y)$，在 $fTf$ 上取 $s$ 的系数，在 $uTu$ 上用取各 $s_i$ 为一的 Frobenius 线性型，在其余位置取零，得到 $\lambda_T$。$\Pi$ 上可在各一维底取非零值，因为任意非零左理想含某个单子模，左正则模的底无重数，故这样的型非退化。各对角块配对非退化，两种非对角配对分别由 $\lambda$ 和置换矩阵给出。故 $T$ 为 Frobenius 代数。$\Pi$ 对称时可按对称型规范化 $s_i$，此时 $\pi=1$，$\lambda_T$ 对称。
+\bt{非对角块与三个对角根基合起来是幂零理想，商为若干份 $k$，故 $T$ 基本。每个顶点与 $f$ 有非零角，故连通。$G'$ 含正则模，而每个额外非零项都接收来自正则模的非零箭，所以 $L$ 亦连通。}
+\brpart{34}{主导维数和自内射维数都保持}
+\hd{第 70 步\quad 诱导和限制}
+令 $\Psi W=Tc\otimes_\Lambda W$，其中 $x\in\Lambda$ 经 $x\otimes1$ 嵌入 $cTc$。$Tc$ 右自由，$cT$ 左自由，秩均为三。$\Psi$ 正合保投射。$\lambda_T$ 给出 $T,\Lambda$-双模同构
+\[
+ Tc\longrightarrow D(cT),\qquad t\longmapsto(v\mapsto\lambda_T(vt)).
+\]
+右 $\Lambda$-线性由 $cTc$ 上的对称性给出。故 $\nu_T\Psi\simeq\Psi$，且 $D\Psi W\simeq\Psi^\op DW$，其中 $\Psi^\op$ 是取对立后的同样构造。令 $Y=\Psi Z$。由诱导与取角伴随，且 $c\Psi W=W\otimes K_0$，有
+\[
+  \Ext_T^i(\Psi V,\Psi W)
+                 \simeq\Ext_\Lambda^i(V,W)\otimes_k K_0\qquad(i\ge0).
+\]
+在零次，复合由两因子分别相乘给出。取模 $z$ 可知 $\Psi$ 保持不可分解项及不同构性，也反映投射性，因为 $cT$ 左自由。由 (BR23)，主导维数相同。
+
+\hd{第 71 步\quad 保持步数}
+对 $G,G'$ 分别采用第 BR27 页的 $H,h$ 及 $H',h'$。$\Psi$ 把任一取自 $G$ 的右逼近送到取自 $G'$ 的右逼近。来自 $T$ 的箭由满性提升，来自 $Y$ 的箭由上式零次提升。末核属于 $G$ 的直和的直和项当且仅当送去后属于 $G'$ 的直和的直和项，反向只须取 $c$ 分量。因此 $h'(\Psi W)=h(W)$。
+
+第 BR13 页也适用于这里的 $T,Y$。确实有 $DG'\simeq\Hom_T(G',T)\otimes_T DT$，因 $DT$ 是正则模的扭曲，故
+\[
+        D\Hom_T(Y,G')\simeq\Hom_T(G',T)\otimes_T\nu_T Y
+                           \simeq\Hom_T(G',T)\otimes_T Y .
+\]
+于是 $r(L)=2+h'(\Omega_T^2Y)=2+h(\Omega_\Lambda^2 Z)=r(B)$，用 $\Psi$ 正合保投射。对立后同理。
+\bt{单独看这些自内射维数时只需有限直和。$Y$ 若有重数，取基本代表不改变等式。}
+\brpart{35}{保住极小分解最左端的一份}
+\hd{第 72 步\quad 大小有限维数的下界}
+第 71 步给出 $h'(\Psi W)=h(W)$，对允许任意直和的情形也适用，因为 $G,G'$ 有限生成。由第 54 步对两种 $\varphi$ 都有 $\varphi(B)\le\varphi(L)$。
+
+\hd{第 73 步\quad 限制函子}
+取 $g\in L$ 为 $\Psi G=Tc\oplus Y$ 的投影，$gLg=B\otimes K_0$。先取 $g$ 分量，再由 $B\to B\otimes K_0$ 限制，得正合函子 $R:L\mbox{-}\mathrm{Mod}\to B\mbox{-}\mathrm{Mod}$。在 $G'$ 的直和项 $W$ 上有
+\[
+      R H'(W)=\Hom_T(\Psi G,W)\simeq\Hom_\Lambda(G,cW)=H(cW).
+\]
+$cT$ 是自由模，$cY=Z\oplus Z$，故 $R$ 保持投射。$T$ 的直和项所给投射，被送到 $B$ 的投射内射模。
+
+\hd{第 74 步\quad 上界}
+令 $X$ 为投射维数 $b>0$ 有限的 $L$-模，取极小投射分解 $P_\bullet$。$P_b$ 中某一不可分解项为 $H'(\Psi Z_i)$，$Z_i$ 是 $Z$ 的一个不可分解项，因为末项不能含投射内射项。其到前项中任意 $H'(\Psi Z_j)$ 的分量由 $u_0+u_1 z$ 给出，$u_0:Z_i\to Z_j$ 必为根基态射，否则该分量可逆。施 $R$ 后在两份直和分解上的矩阵为
+\[
+                   \begin{pmatrix}H(u_0)&0\\H(u_1)&H(u_0)\end{pmatrix}.
+\]
+从第二份 $H(Z_i)$ 出发的分量全部在根基中。到投射内射项的分量也在根基中，因为 $H(Z_i)$ 不是内射模。故 $R P_b\to R P_{b-1}$ 不分裂单。即使前项是无限直和，这份有限生成模的像也只用有限多项。因此 $\pd_B R X=b$，即 $\varphi(L)\le\varphi(B)$。取对立再用第 70 步的对偶同构，得 (BR33)。\qedm
+\bt{这一步不声称 $R$ 保持整条极小分解的极小性。第一份 $H(Z_i)$ 上可能出现的 $H(u_1)$ 并不一定在根基中。}
+\brpart{36}{把两组生成对象放到同一个自入射代数}
+\hd{第 75 步\quad 一个稳定计数命题}
+对基本自入射代数 $T$ 无半单因子，记 $n(T)$ 为全部单模的同构类数。称 $X_1,\ldots,X_b$ 为一族符合要求的模，若不含投射项，并满足
+\[
+ \begin{aligned}
+     &\dim_k\ufhom_T(X_i,X_j)=\delta_{ij},\\
+     &\text{每个单模 }S\text{ 存在投射模 }P_S
+                       \text{ 使 } S\oplus P_S\in\Filt_T(X_1,\ldots,X_b).
+ \end{aligned}                                                          \tag{BR34}
+\]
+$\Filt$ 指有以给定模为逐层商的有限滤过。记 $\mathsf S$ 为对每个这样的 $T$ 和族都有 $b=n(T)$。以下先只用 (BR34)，最后再说明与稳定等价的关系。
+
+\hd{第 76 步\quad 沿角扩大}
+取第 BR33 页构造。给定 $\Pi$ 上满足 (BR34) 的族 $W_i$，定义
+\[
+    J(W)=\im\big(Tu\otimes_\Pi W\longrightarrow\Hom_\Pi(uT,W)\big),
+       \qquad t\otimes w\longmapsto[v\mapsto(vt)w].
+\]
+$uJ(W)=W$，$J$ 保满射、单射，分别用两端函子。$J(W)$ 的顶与底均在 $u$ 上，因为它是 $\add Tu$ 的商，也是 $\add D(uT)=\add Tu$ 中对象的子模。$J$ 把单模送到相应单模，把 $\Pi$ 送到 $Tu$，后者由 $Tu\to\Hom_\Pi(uT,\Pi)$ 的同构得到。具体地，$Tu$ 的底全在 $u$ 上，故自然箭单，维数相同由 $\Pi$ Frobenius 及 $Tu\simeq D(uT)$ 作为左 $T$-模得到。
+
+$J$ 全忠实，箭由 $u$ 分量唯一决定，反向由函子给出。若一支箭经投射模分解，则可沿末端 $J(W')$ 的来自 $\add Tu$ 的满射提升，故经 $\add Tu$ 分解。由此 $J$ 在稳定范畴也全忠实，并保持无投射项。
+\bt{“保持无投射项”也由顶的支撑及 $uJ(W)=W$ 直接得到。第 BR33 页的 $u$ 对应 $\Pi$，$c,f$ 对应新添部分。这里不假设 $uT$ 在 $\Pi$ 上投射。}
+\brpart{37}{由一次扩张得到只用一个代数的条件}
+\hd{第 77 步\quad 保留所有差值}
+将 $J(W_i)$ 与 $c,f$ 上全部普通单模合并。不同部分之间双向 Hom 为零。对 $\Pi$ 上的滤过逐层施 $J$，每个短正合列首箭仍单、末箭仍满，中间同调被 $u$ 杀掉。把中间同调的组成列插入，得到以合并后的族为层商的滤过。因 $J$ 保持投射与普通单模，(BR34) 成立。特别地，若原来有 $a$ 个模，合并后有 $b$ 个模，则
+\[
+                           b-n(T)=a-n(\Pi).
+\]
+
+\hd{第 78 步\quad 只在 $T$ 上取模}
+令 $\brH_d$ 由下述连通基本代数 $L$ 组成，$d\ge3$ 有限。存在一个连通基本非半单自入射代数 $T$，一族满足 (BR34) 的模，和一条 $T$ 上的短正合列
+\[
+ \begin{gathered}
+ 0\to\Omega_T W\otimes_k\ud_T(T/\rad T)
+     \to E\to W\otimes_k\ud_T\Big(\bigoplus_i X_i\Big)\to0,\\
+ L\ \text{与 }\End_T(T\oplus E)^\op\text{ Morita 等价},\qquad
+                                      \domdim L=d.
+ \end{gathered}
+\]
+不另给 $F$。先从计数命题推到限制版，再从限制版倒推。有
+\[
+ \boxed{\qquad
+          \GSC|_{\brH_d}\iff\mathsf S\lor\GSC,\qquad
+          \mathsf{FD1}|_{\brH_d}\iff\mathsf S .\qquad}                   \tag{BR35}
+\]
+\underline{从右向左} 若 $\mathsf S$ 成立，两端重数相等，(BR22)--(BR23) 迫使 $L$ 自入射，故没有恰为 $d$ 的情形。若 $\GSC$ 成立则可直接限制。
+
+\underline{从左向右} 若 $\mathsf S$ 失败，取见证 $\Pi,W_i$，用第 77 步和 (BR33) 同时转移计数差和 (BR31) 或 (BR32) 的例子。按第 46 步取 $W=Y$ 或 $\Omega_T^{-1}Y$ 即得所需列。前者迫使完整 $\GSC$，后者否定限制版 $\mathsf{FD1}$。
+\bt{在 (BR35) 中仍可将 $=d$ 改成 $\ge d$。下两页给出一个非空且不使用这条扩张列的检验范围。}
+\brpart{38}{非空的范围，不再指定扩张列}
+\hd{第 79 步\quad 普通代数上的条件}
+固定有限整数 $d\ge2$。取连通基本代数 $L$，记 $\brP$ 为全部投射内射模，$[\brP]$ 为经它们分解的态射。令 $J_L(M)$ 为 $M$ 的内射包中最大投射直和项，按同构取值。定义 $\brV_d$ 取满足 $\domdim L=d$ 及以下三个条件的所有 $L$。存在一族 $M_1,\ldots,M_b$ 和 $Q\in\brP$，使
+\begin{enumerate}
+  \item $\dim_k(\Hom_L(M_i,M_j)/[\brP](M_i,M_j))=\delta_{ij}$。
+  \item 每个单模 $S$ 都有 $Q_S\in\brP$ 使 $S\oplus Q_S\in\Filt_L(M_1,\ldots,M_b)$。
+  \item $J_L(M_i)=Q\oplus I_i$ 按同构成立，其中非零 $I_i$ 为两两不同构的不可分解投射内射模，允许至多一个 $I_i$ 为零。
+\end{enumerate}
+这些条件只用 $L$ 上的普通模，不出现另一代数上的稳定等价，也不出现左右自内射维数。等价地，存在同单位可分扩张 $L\subset D_0$，$D_0/L$ 是投射 $L,L$-双模，使得\textbf{等长}的半单 $D_0$-模 $U,V$ 只要 $J_L({}_LU)\simeq J_L({}_LV)$ 就有 $U\simeq V$。
+
+\hd{定理}
+把附篇第 IN、NN、AU、X 章及长稿第 L 章的归约计入，有
+\[
+\boxed{\begin{aligned}
+    \GSC|_{\brV_d}&\iff\ST\lor\GSC ,\\
+    \mathsf{FD1}|_{\brV_d}&\iff\ST\iff\ST_{\rm M},\\
+    \ST &\iff\forall L\in\brV_d,\quad \brfd L=d .
+\end{aligned}}                                                         \tag{BR36}
+\]
+$\ST_{\rm M}$ 指 Morita 型版本。即使第二行把大小有限维数相等削弱为在 $\brfd L=2d$ 且 $\brFD L<\infty$ 时 $\brFD L$ 有统一上界，仍然等价。可再要求 $L$ 为自入射代数上生成元的自同态代数的反环，且生成元在 Nakayama 函子下不变。
+\bt{这里 $\brV_d$ 是附篇第 AU 章的 $\mathcal V_1$ 限制主导维数恰为 $d$ 的部分。右下标 $d$ 在本章始终代表主导维数。正向不借助任何新反例。}
+\brpart{39}{不借用猜想真假的证明}
+\hd{第 80 步\quad 列出所用的归约}
+记 $q(L)$ 为非投射不可分解内射模的种数，也等于非内射不可分解投射模的种数。$p(L)$ 是从 $L$ 通过一次 Morita 型稳定等价所能达到的最大非投射单模数降幅。用附篇及长稿中的以下结论。
+\begin{enumerate}
+ \item 第 AU2--AU3 页给出第 BR38 页中两种条件的等价性，并且它们都等价于 $q(L)\le p(L)+1$。
+ \item 第 NN1--NN5、X、L4--L9 页给出 $\ST\iff\ST_{\rm M}\iff\mathsf S$。若失败，存在无半单因子的基本自入射代数 $\Pi$ 及满足 (BR34) 的族，个数比 $n(\Pi)$ 少至少一。可先交换等价的两端取下降方向。取有限直积时降幅可相加。
+ \item 对 $L=\End_T(T\oplus Y)^\op$ 的基本代表，$T$ 自入射，$q(L)$ 等于 $Y$ 中非投射不可分解项的种数，见第 AU9 页。第 NN2、RG7 页说明，若 $T$ 上有少 $b$ 个对象的 (BR34) 族，则 $p(L)\ge b$。
+\end{enumerate}
+
+\hd{第 81 步\quad 从右向左及边界情形}
+若 $\ST$ 成立，则 $p(L)=0$。因 $d$ 有限，$L$ 非自入射，故 $q(L)=1$。由第 AU4--AU6 页的证明，亦见
+\href{https://doi.org/10.1007/s10468-021-10046-w}{V. Gélinas，Algebr. Represent. Theory 25 (2022), 793--800}，
+\[
+                  \brfd L=\brFD L=d,\qquad\brG(L).
+\]
+故所列各限制版成立。若 $\GSC$ 成立，第一行也直接成立。
+
+\hd{第 82 步\quad 每层确实非空}
+取 $T$ 为有 $d-1$ 个顶点、根基平方为零的有向圈代数，$Y$ 为一个单模。$\Omega$ 把单模沿圈移动一步，正次自扩张首次非零在 $d-1$，故 (BR23) 给出主导维数 $d$，且 $q(L)=1$。
+\bt{圈上单模未必被 Nakayama 函子固定。下一页给出即使限定对称底代数、$q(L)=1$ 时仍可取到的例子。}
+\brpart{40}{反向传递与非空性}
+\hd{第 83 步\quad 每层的一个对称例子}
+取 $s=d-2$、$C=K^{\otimes s}$、$T=C\ltimes DC$，令 $Y=P_2^{\otimes s}$ 经 $C$ 拉回。$s=0$ 时取 $C=Y=k$。$T$ 连通对称，因为 $C$ 的顶点图连通，$DC$ 是平方零理想。$Y$ 是顶点投射 $C$-模，作为 $T$-模仍不可分解且不投射。
+
+由 (BR25)，$j=1$ 的部分第一次在 $b=1+s$ 非零，因为 $\Hom_K(I_2,P_2)=0$ 且 $\dim_k\Ext_K^1(I_2,P_2)=3$，后者用 $P_2^3\to P_1^2\to I_2$ 的极小分解。$j\ge2$ 时 $V_j(C)\bro_C Y$ 的上同调均在 $-s$ 次及以下，由 $a_2(C)=s$ 和 $Y$ 为 $C$ 的直和项得到。故 $j\ge2$ 在 $b<2+s$ 时不贡献。于是 $\domdim L=d$ 且 $q(L)=1$，满足第 BR38 页末的附加要求。
+
+\hd{第 84 步\quad 证明 (BR36) 的反向}
+设 $\ST$ 失败。对任一 (BR31) 或 (BR32) 的代数先取对应的对称代数 $\Lambda$ 和 $Z$，保留 $Z$ 的非投射项各一份。然后由第 80 步选 $\Pi$ 使 (BR34) 中的降幅至少为 $Z$ 的不可分解项数。按第 BR33 页构造 $T$，取 $Y=\Psi Z$。
+\[
+          q(L)=|Z|\le n(\Pi)-|\{W_i\}|
+                  = n(T)-|\{X_i\}|\le p(L),
+\]
+其中 $|Z|$ 计不可分解项的同构类数。第一式用第 70 步，中间等号用第 77 步，最后用第 80 步。因此 $L$ 的基本代表属于 $\brV_d$，而 (BR33) 保留 (BR31) 或 (BR32) 的全部数值。
+
+若 $\GSC|_{\brV_d}$ 成立，(BR31) 迫使完整 $\GSC$。另一方面，(BR32) 既给出 $\brfd L=2d>d$，又使 $\brFD L$ 有限且任意大，否定其余限制版。由此 (BR36) 得证。\qedm
+\bt{第 84 步只保证 $T$ 自入射和 $\nu_T Y\simeq Y$。若输入的 $\Pi$ 非对称，不能在反向一律要求 $T$ 对称。}
+\brpart{41}{把新的反例放在哪一步}
+\hd{第 85 步\quad 三个层次}
+以下 $d\ge3$ 为任意有限整数。令 $\brC_{\ge d}$ 遍历第 BR19 页全部 $F$，$\brM_d$ 如第 BR23 页，$\brV_d$ 如第 BR38 页。各行右侧均要求每个代数都满足通常的左右自内射维数同时有限或同时无限。
+\[
+\begin{array}{c|l}
+\toprule
+  \text{全称命题}& \text{等价的检验}\\ \midrule
+  \GSC & \GSC|_{\brM_d}\quad\text{可再要求底代数对称且结果连通}\\
+  \ST\lor\GSC & \GSC|_{\brC_{\ge d}}\quad\text{只需 (BR21)}\\
+  \ST\lor\GSC & \GSC|_{\brV_d}\quad\text{使用 (BR36)}\\
+\bottomrule
+\end{array}
+\]
+第二行在所有短正合列上作检验，第三行只用一个代数上的通常模。第二行的证明不需要附篇的实现定理。第三行即使 $\ST$ 成立也有非自入射代数可供检验。对任一连通基本代数 $L$，$q(L)=1$、$\domdim L=d$ 就足以入选。
+
+\hd{第 86 步\quad 采用的外部存在结论}
+\href{https://hexagonmath.org/pdf/2612.01488v1}{H. Enomoto，A counterexample to the Gorenstein symmetry conjecture，定理 A} 和
+\href{https://hexagonmath.org/pdf/2612.01633v2\#page=2}{Q. Tang，On the Gorenstein symmetry conjecture，定理 1.1}
+均给出任意域上有限维代数的单侧有限反例。若接受任一存在性结论，就可以在上述两行中代入 $\neg\GSC$，得到
+\[
+         \boxed{\qquad\ST\iff\GSC|_{\brC_{\ge d}}
+                       \iff \GSC|_{\brV_d}.\qquad}
+\]
+没有在此重做这两份预印本的反例证明。(BR21)、(BR31)、(BR36) 的推导本身不依赖这些存在性结论。
+
+\hd{完整等价还缺哪一向}
+给定 $\neg\GSC$ 后，$\GSC\Rightarrow\ST$ 的形式蕴含已经没有真前提。真正需要构造的是 $\neg\GSC\Rightarrow\neg\ST$。依 (BR36)，这恰好需要把至少一例不对称性放进 $\brV_d$，且不能预先假定有单模数下降。
+\bt{第 84 步的输入包括一份降幅足够大的 $\Pi$。删去这份输入后，(BR31) 仍成立，但无法据此给出第 BR38 页所需的那族普通模。}
+\end{document}

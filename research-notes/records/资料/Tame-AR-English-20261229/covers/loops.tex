@@ -1,0 +1,142 @@
+\section{Tilting at the vertices of a three-vertex graph}\label{cov:loops}
+	It remains to consider case \textup{(I)}.
+	Here $b\ge8$ since $b\ge5$, $2\mid b$ and $3\nmid b$.
+	In particular $H>1$.
+	All three orbit lengths on the $B$-side are $q$.
+	We use the graph of Lemma~\ref{int:other-quiver}, regarding opposite arrows between distinct orbits as an edge.
+	A loop at an orbit means that there is one internal arrow per source.
+	It need not be a loop at an ordinary vertex.
+
+	In this section and the next let $G=G_B$ and $K=2G^{-1}$ modulo $H$.
+	All changes will be performed on $B$ by Proposition~\ref{f:tilt}.
+	By Lemma~\ref{cov:repeat}, on each of the resulting algebras we have
+	\begin{equation}\label{cov:three-K}
+		\det G=4b,\qquad
+		\det K=2/3,\qquad
+		K_{oo}=1\ \text{at a rigid orbit},\qquad
+		K_{uv}=0\ \text{at a missing edge}.
+	\end{equation}
+	Only the first equality is in $\Z$.
+	The group $\coker G$ is cyclic.
+	Indeed $G$ is symmetric, and the entries of the second matrix for $G_A$ in Proposition~\ref{int:case-I} are relatively prime since $b$ is even.
+	Use the integral congruence there and Proposition~\ref{f:pairing}.
+
+	For the column matrix $X$ of \eqref{f:foldtilt} we have $X^2=I$.
+	The unchanged columns are unit vectors and each changed column is minus its unit vector plus a combination of unchanged ones.
+	Since the orbit lengths are equal, we obtain
+	\begin{equation}\label{cov:three-tilt}
+		G'=X^tGX,\qquad K'=XKX^t .
+	\end{equation}
+
+\subsection{The effect on a neighboring loop}
+	Let $E^i(U,V)=\Ext^i_B(U,V)$ for $i>0$.
+	They are the morphism spaces from $U$ to $V[i]$ in the bounded derived category.
+	Their products can equally be calculated in the stable category.
+
+	\begin{lemma}\label{cov:neighbour}
+		Tilt at a single rigid orbit $o$.
+		Then its new column in $X$ is
+		\[
+			-e_o+\sum_{v\sim o}e_v .
+		\]
+		The orbit $o$ stays rigid and its neighbors are unchanged.
+		Every old neighbor with a loop becomes rigid.
+		The simple modules indexed by the vertices of an old non-neighbor have unchanged images under the derived equivalence.
+	\end{lemma}
+	\begin{proof}
+		For $i\in o$ the image of the new simple is $S_i[1]$ by Proposition~\ref{f:tilt}.
+		For each retained $j$ the module $N_j$ in \eqref{f:newsimples} is an extension
+		\begin{equation}\label{cov:universal}
+			0\longrightarrow L_j\longrightarrow N_j\longrightarrow S_j\longrightarrow0,
+			\qquad L_j=\bigoplus_{i\in o} S_i^{\dim_k E^1(S_j,S_i)} .
+		\end{equation}
+		Indeed the quotient kills paths passing through a retained vertex after the start.
+		No path of length at least two can avoid such a vertex, since there is no arrow within $o$.
+		The map from the radical of $P_j$ to $L_j$ is the projection of its top onto the summands in $o$.
+		Hence the components of the extension classes in \eqref{cov:universal} are bases of the $E^1(S_j,S_i)$ for $i\in o$.
+		The multiplicity formula of Proposition~\ref{f:tilt} now gives the indicated column.
+		Also $N_j=S_j$ for non-neighbors.
+		The arrows from $i\in o$ to a retained $j$ on the new side are counted by $\Hom_B(S_i,N_j)$.
+		This gives exactly the old neighbors in the folded graph, using its symmetry.
+		Rigidity within $o$ is preserved by the simultaneous shift.
+
+		For $i\in o$ we have $E^1(L_j,S_i)=E^2(L_j,S_i)=0$ by rigidity and \eqref{cov:reverse} on the ordinary simples of $B$.
+		The same duality formula holds here since $\tau^2 S\cong S$.
+		The long exact sequence of \eqref{cov:universal}, using the basis assertion, gives
+		\begin{equation}\label{cov:vanish}
+			E^1(N_j,S_i)=0,\qquad E^2(S_j,S_i)\xrightarrow{\ \sim\ }E^2(N_j,S_i).
+		\end{equation}
+
+		Let $t$ be a neighbor with a loop.
+		The graph is then a path.
+		Denote its middle vertex by $Y$ and its folded matrix of second radical layers by $R$.
+		At $Y$ there are two two-step returns along edges.
+		If $Y$ has a loop there is one more return and the second extension dimensions within $Y$ sum to one per source, by duality.
+		Otherwise these dimensions are zero.
+		In either case Lemma~\ref{int:three} gives $R_{YY}\ge2$.
+		Thus $R_{YY}=2$ and every other entry of its row and column is zero by Lemma~\ref{int:layers}.
+		One of $o,t$ is $Y$, so $R_{to}=0$.
+
+		The only two-step walk from $t$ to $o$ goes around the loop at $t$ and then to $o$.
+		Lemma~\ref{int:three} gives a nonzero product of first extensions on this walk.
+		Complete it by Serre duality to a nonzero product of three first extensions from a simple $S_j$ in $t$ to $S_{\pi j}$ in $t$.
+		Indeed $\Ser\Omega^2 S_j\cong\Sigma S_{\pi j}$.
+		The last two factors also have nonzero product.
+		Consequently both products on the walks
+		\[
+			t\longrightarrow t\longrightarrow o,\qquad
+			t\longrightarrow o\longrightarrow t
+		\]
+		are nonzero for every starting vertex in $t$, by transitivity under $\nu$.
+		For each of these walks, with a fixed source and all targets in the indicated orbit, the domain of the product has dimension one.
+
+		Let $j,k\in t$.
+		The second product proves that the connecting map
+		\[
+			E^1(L_j,S_k)\longrightarrow E^2(S_j,S_k)
+		\]
+		is injective, since it is multiplication by the components of \eqref{cov:universal}.
+		As $\Hom_B(L_j,S_k)=0$, this gives $E^1(S_j,S_k)\cong E^1(N_j,S_k)$.
+		Apply the long exact sequence in the target to \eqref{cov:universal} for $k$.
+		By \eqref{cov:vanish},
+		\[
+			E^1(N_j,N_k)\cong
+			\ker\big(E^1(N_j,S_k)\longrightarrow E^2(N_j,L_k)\big).
+		\]
+		Under the preceding isomorphism and $E^2(S_j,L_k)\cong E^2(N_j,L_k)$ from \eqref{cov:vanish}, this map is multiplication on the first walk.
+		It is injective, and hence $E^1(N_j,N_k)=0$.
+		This proves the assertion about the loop.
+	\end{proof}
+
+	We have only proved disappearance of an old loop at a neighbor.
+	When the neighbor was rigid it will be necessary to allow a new loop until it is ruled out by a separate argument.
+
+\subsection{Entries of the folded Cartan matrix}
+	For a rigid orbit $o$ with $d$ neighbors, \eqref{cov:bounds} reads
+	\begin{equation}\label{cov:3bound}
+		1+d\le G_{oo}\le 2-d+\sum_{i\sim o}G_{oi}.
+	\end{equation}
+	If the graph is a path $E,Y,T$, then $G_{ET}\ge1$.
+	The two-step path from $E$ to $T$ survives modulo the third radical power by Lemma~\ref{int:three}, because the second extensions between the two orbits vanish.
+
+	\begin{lemma}\label{cov:sum}
+		If the graph is a triangle, then $G_{oo}=\sum_{i\sim o}G_{oi}$ at every vertex $o$.
+		If the graph is a path with at least one loop at an end, the same equality holds at its middle vertex.
+	\end{lemma}
+	\begin{proof}
+		In both cases $o$ is rigid of degree two.
+		Tilt at the union of the other two orbits.
+		By Lemma~\ref{cov:estimate} the retained modules $N_j$, $j\in o$, are the quotients $P_j/P_jJ^2$.
+		Each has one radical factor in each of the changed orbits.
+		Thus the two changed columns are $e_o-e_i$ for $i\ne o$.
+		Both edges at $o$ remain, by $\Hom_B(S_l,N_j)$ for $l$ in a changed orbit.
+		The two changed orbits preserve their mutual edges and their own loops, since their simples are simultaneously shifted.
+		In a triangle there are still no loops.
+		On a path with a loop at an end the middle vertex remains rigid by Lemma~\ref{int:other-quiver}.
+		Thus $o$ is again rigid of degree two in either case.
+
+		Now $G'_{oo}=G_{oo}$ and $G'_{oi}=G_{oo}-G_{oi}$ for $i\ne o$.
+		Apply \eqref{cov:3bound} to both algebras.
+		The original bound gives $G_{oo}\le\sum_{i\sim o}G_{oi}$ and the new one gives
+		$G_{oo}\le2G_{oo}-\sum_{i\sim o}G_{oi}$.
+	\end{proof}

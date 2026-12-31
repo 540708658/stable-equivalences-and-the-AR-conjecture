@@ -1,0 +1,204 @@
+\section{A relative translation on a quotient of the restriction category}\label{np:translation-section}
+	Let $\mathcal F$ be any detecting family in the sense of Definition~\ref{np:detecting}.
+	We will first use ordinary approximations by $\add\mathcal F$.
+	Approximations for the ideal $\Phi$ will be used later to compare different families.
+	Put
+	\[
+		\mathcal Z=\{X\in\mathcal A^+\mid\Phi(\mathcal F,X)=0=\Phi(X,\mathcal F)\},
+		\qquad
+		\mathcal C=\mathcal Z/[\mathcal F],\qquad
+		\mathcal B_{\mathcal F}=\mathcal B|_{\mathcal Z}/[\mathcal F].
+	\]
+	Here $[\mathcal F]$ denotes the ideal of maps factoring through finite sums of members of $\mathcal F$ in the respective category.
+	Write $b_{\mathcal F}(X,Y)=\dim_k\mathcal B_{\mathcal F}(X,Y)$.
+	When the family is fixed we abbreviate this to $b(X,Y)$.
+	The category $\mathcal Z$ contains no nonzero representable summands since $\Phi(M_R,L)\cong L(R)$ for $R\in\mathcal W$ and $L\in\mathcal F$.
+	It is closed under all shifts and translates.
+	The spaces $\Phi(X,Y)$ for $X,Y\in\mathcal Z$ form a bifunctor on $\mathcal C$ since the maps in $[\mathcal F]$ annihilate them on both sides.
+	The natural map from $\Phi(X,Y)$ to $\mathcal C(X,Y)$ may have a kernel.
+
+	All morphism spaces in $\mathcal B_{\mathcal F}$ and $\mathcal C$ are finite dimensional.
+	Indeed $\mathcal F$ has positive rank at each point for at least one member, so on the fraction spaces the maps through $\add\mathcal F$ span the whole matrix spaces.
+	Multiplication by sufficiently high powers of a common parameter puts the finitely many matrix units and the factors through $\mathcal F$ into the corresponding lattices.
+	Thus $[\mathcal F]$ has finite codimension in $\mathcal B$ on each pair of objects.
+	The assertion for $\mathcal C$ follows since each $\Phi(X,Y)$ is finite dimensional.
+	For indecomposables in $\mathcal Z$ outside $\mathcal F$ the ideal $[\mathcal F]$ is contained in the radical.
+	Their isomorphism classes therefore correspond bijectively to the nonzero indecomposable isomorphism classes in $\mathcal C$.
+
+\subsection{Representing the bifunctor}
+	\begin{proposition}\label{np:relative-translation}
+		There is an autoequivalence $T_0$ of $\mathcal C$ commuting up to natural isomorphism with $\Sigma,\tau$, and there are natural isomorphisms
+		\begin{equation}\label{np:representability}
+			\mathcal C(T_0X,Y)\cong\Phi(X,Y)\cong\mathcal C(X,T_0^{-1}Y).
+		\end{equation}
+		The two maps to $\Phi$ are induced by composition with universal morphisms $\eta_X\in\Phi(X,T_0X)$.
+		In particular $\Ser T_0^{-2}$ is a Serre functor on $\mathcal C$.
+	\end{proposition}
+	\begin{proof}
+		Let $F$ be the sum of one copy of each member of $\mathcal F$ and $E=\mathcal B(F,F)=\Nat(F,F)$.
+		For $X\in\mathcal Z$ choose a minimal right $\add F$-approximation $q\colon C\to X$.
+		We justify existence.
+		The right $E$-module $\Nat(F,X)=\mathcal B(F,X)$ is finitely generated, since on the finite set consisting of $F$ and $X$ all the morphism lattices are finite modules over a common ring of power series in a central parameter.
+		The ring $E$ is semiperfect.
+		Indeed it is complete for this parameter, which belongs to the radical, and the quotient by the parameter is finite dimensional, so idempotents lift.
+		Equivalently one may use the primitive idempotents given by the local endomorphism rings of the summands of $F$.
+		Lifting a minimal set of generators modulo the radical gives a projective cover, by Nakayama's lemma.
+		The indecomposable projectives are the $\mathcal B(F,L)$ for $L\in\mathcal F$.
+		By Yoneda on $\add F$ this cover is induced by the required $q$.
+		On each fraction space $q$ is surjective since $\mathcal F$ meets every point.
+		The same argument gives minimal left approximations, injective on fraction spaces.
+
+		Take the sequence of Lemma~\ref{np:realization-fractional} for $q$, writing its central part as
+		\[
+			\Omega C\longrightarrow\Omega X\xrightarrow{\eta}K
+			\xrightarrow{i} C\xrightarrow{q}X\xrightarrow{\pm\Sigma\eta}\Sigma K.
+		\]
+		The shifts of $q$ are right approximations since $\mathcal F$ is closed under shifts.
+		Applying $\Nat(F,-)$ gives the short exact sequence
+		\begin{equation}\label{np:approx-column}
+			0\longrightarrow\Nat(F,K)
+			\longrightarrow\mathcal B(F,C)\longrightarrow\mathcal B(F,X)\longrightarrow0 .
+		\end{equation}
+		This follows from pointwise exactness and the injectivity of the pointwise dual of $F$.
+		The image of $\Phi(F,K)$ under the injection is zero.
+		Thus $\Phi(F,K)=0$ and duality gives $\Phi(K,F)=0$, so $K\in\mathcal Z$.
+		Also $i$ is a left $\add F$-approximation, since $\Phi(\Omega X,F)=0$ and $\eta\in\Phi$.
+
+		Minimality of $q$ implies that $K$ has no summand in $\add F$.
+		Indeed the projection onto such a summand would extend across $i$ and exhibit a split monomorphism into $C$ killed by $q$.
+		If $X$ has no summand in $\add F$, then $i$ is left minimal.
+		Otherwise, after a change of summands of $C$, there would be a nonzero split epimorphism out of $C$ vanishing on $i$.
+		It would factor through $q$, forcing $X$ to have a summand in $\add F$.
+
+		For all $L\in\mathcal Z$ precomposition with $\eta$ and postcomposition with $\Sigma\eta$ give, respectively,
+		\begin{equation}\label{np:approx-iso}
+			\mathcal C(K,L)\cong\Phi(\Omega X,L),\qquad
+			\mathcal C(L,X)\cong\Phi(L,\Sigma K).
+		\end{equation}
+		For example every member of $\Phi(\Omega X,L)$ vanishes on $\Omega q$ since $\Phi(\Omega C,L)=0$.
+		Exactness of $\Nat(-,L)$ gives a factorization through $\eta$, and any such composite belongs to $\Phi$.
+		The kernel consists precisely of the maps factoring through $i$, hence of the maps through $\add F$ by the left approximation property.
+		The argument in the other variable uses $q$ as a right approximation and $\Phi(L,\Sigma C)=0$.
+		In particular~\eqref{np:approx-iso} holds even for a nonminimal approximation with a sequence as above.
+
+		Apply the construction to $\Sigma X$ and let $T_0X$ be the resulting $K$.
+		Write $\eta_X\colon X\to T_0X$ for its universal map.
+		The first isomorphism in~\eqref{np:approx-iso} and the shift of the second give
+		\[
+			\mathcal C(T_0X,L)\cong\Phi(X,L),\qquad
+			\mathcal C(L,X)\cong\Phi(L,T_0X)
+		\]
+		by precomposition and postcomposition with the same $\eta_X$, choosing the sign in the second isomorphism accordingly.
+		Representability gives a functor $T_0$.
+		For a map $f\colon X\to Y$ in $\mathcal C$ we have
+		\begin{equation}\label{np:eta-natural}
+			(T_0f)\eta_X=\eta_Y f\quad\text{in }\Phi(X,T_0Y).
+		\end{equation}
+		Since the two sides give isomorphisms from $\mathcal C(T_0X,T_0Y)$ and $\mathcal C(X,Y)$, respectively, $T_0$ is fully faithful.
+		For essential surjectivity start with a left approximation $K\to C$ and use the dual assertion of Lemma~\ref{np:realization-fractional}.
+		Testing against $F$ as above puts the resulting third term $X$ in $\mathcal Z$ and gives a right approximation $C\to X$.
+		Then~\eqref{np:approx-iso} gives $K\cong T_0\Omega X$ in $\mathcal C$.
+
+		We obtain~\eqref{np:representability}, and uniqueness of representing objects gives compatibility with $\Sigma,\tau$ from the corresponding compatibility of $\Phi$.
+		Finally
+		\[
+			\Hom_k(\mathcal C(X,Y),k)
+			\cong\Hom_k(\Phi(T_0^{-1}X,Y),k)
+			\cong\Phi(Y,\Ser T_0^{-1}X)
+			\cong\mathcal C(Y,\Ser T_0^{-2}X).
+		\]
+		These are natural isomorphisms, proving the last assertion.
+	\end{proof}
+
+\subsection{The image of the ideal in the quotient}
+	We take powers of $\Phi$ using only intermediate objects in $\mathcal Z$.
+	\begin{lemma}\label{np:relative-errors}
+		The functor $T_0$ induces an autoequivalence of $\mathcal B_{\mathcal F}$.
+		For $X,Y\in\mathcal Z$,
+		\begin{equation}\label{np:relative-index}
+			\begin{aligned}
+				\dim_k(\Phi/\Phi^2)(X,Y)&=b(T_0X,Y),\\
+				\dim_k\big(\Phi(X,Y)\cap[\mathcal F](X,Y)\big)&=b(T_0Y,\Ser X),\\
+				\phi(T_0^{-1}X,Y)-\phi(X,Y)&=b(X,Y)-b(T_0Y,\Ser X).
+			\end{aligned}
+		\end{equation}
+	\end{lemma}
+	\begin{proof}
+		By~\eqref{np:representability} precomposition with $\eta_X$ takes the image of $\Phi(T_0X,Y)$ in $\mathcal C(T_0X,Y)$ onto $\Phi^2(X,Y)$.
+		Indeed in a product of two maps in $\Phi$ we may factor the first through $\eta_X$, and the composite of the remaining factor with the second map still belongs to $\Phi$.
+		Taking the quotient gives the first equality of~\eqref{np:relative-index}.
+
+		On $\Phi(X,Y)$ the kernel of precomposition with $\eta_{T_0^{-1}X}$ is precisely the intersection with $[\mathcal F](X,Y)$ by the same representing isomorphism.
+		By the natural perfect pairing on $\Phi$ the dimension of this kernel equals the dimension of the cokernel of
+		\[
+			\Phi(Y,\Ser T_0^{-1}X)
+			\xrightarrow{(\Ser\eta_{T_0^{-1}X})_*}
+			\Phi(Y,\Ser X).
+		\]
+		The displayed arrow is induced by a universal map again, so its image equals $\Phi^2(Y,\Ser X)$ by the analogous factorization of the last map in a product.
+		The first equality gives the second.
+		Now $\dim_k\mathcal C(X,Y)=\phi(T_0^{-1}X,Y)$.
+		Subtract the dimension of the image of $\Phi(X,Y)$ to get $b(X,Y)$, proving the third equality.
+
+		By~\eqref{np:eta-natural} applied to the class of $\eta_X$, the maps $T_0(\eta_X)$ and $\eta_{T_0X}$ have the same composite with $\eta_X$ in $\Phi(X,T_0^2X)$.
+		Thus they are equal in $\mathcal C$ by~\eqref{np:representability}.
+		Since the image of $\Phi$ in $\mathcal C$ is generated by these universal maps, $T_0$ carries this image onto itself and induces the asserted autoequivalence.
+	\end{proof}
+
+\subsection{A balance of the two Hom dimensions}
+	We now take $\mathcal F=\mathcal F_0$ of Proposition~\ref{np:detecting-first}.
+	For one component of type (2), (3) or (4) in Proposition~\ref{np:groups}, let $\mathcal P$ be the union of the full orbits in that component.
+	Thus $\mathcal E$ is the disjoint union of these finite sets.
+	Every such $\mathcal P$ lies in $\mathcal Z$ and is disjoint from $\mathcal F_0$.
+
+	\begin{proposition}\label{np:balance}
+		The set $\mathcal P$ is a single orbit under $T_0,\Sigma,\tau$ and their inverses.
+		On its isomorphism classes we have $T_0^m X\cong\Ser X$ with $m=3,2,3$ in cases (2), (3), (4), respectively.
+		For every $L\in\mathcal Z$,
+		\begin{equation}\label{np:group-balance}
+			\sum_{X\in\mathcal P} b(X,L)=\sum_{X\in\mathcal P} b(L,X).
+		\end{equation}
+		If these sums vanish then $\Phi(X,L)=\Phi(L,X)=0$ for every $X\in\mathcal P$.
+		The same conclusions hold for any larger detecting family if $\mathcal P$ is still in its orthogonal subcategory for $\Phi$ and disjoint from the family, with the corresponding $T_0,\mathcal Z,b$.
+	\end{proposition}
+	\begin{proof}
+		An arrow $X\to Y$ used in the construction gives $T_0 X\cong\Sigma Y$.
+		In fact the associated pointwise sequence has middle term in $\add\mathcal F_0$ and the map from it to $X$ is a right approximation.
+		Every map from $\mathcal F_0$ to $X$ is killed by the connecting map in $\Phi$.
+		Exactness of $\Nat(F,-)$ and~\eqref{np:approx-iso} therefore give $T_0\Omega X\cong Y$.
+		This argument works equally for the larger families in the statement.
+
+		In (2), $T_0P\cong\Sigma\nu^{-a}P$, so $T_0^3P\cong\Sigma^3\nu^{-1}P$ by $3a\equiv1\pmod q$.
+		In (3) the two arrows $T\to P\to\Ser^{-1}T$ give
+		$T_0^2 T\cong\Sigma^2\Ser^{-1}T$.
+		In (4) the three arrows $T\to P\to L'\to\nu^{-1}T$ give
+		$T_0^3T\cong\Sigma^3\nu^{-1}T$.
+		Both $\Sigma^2\Ser^{-1}$ and $\Sigma^3\nu^{-1}$ agree with $\Ser$ on these isomorphism classes since $\tau^2$ fixes them.
+		The arrows connect all the indicated full orbits and $T_0$ commutes with the shifts and translates.
+		This proves the orbit and power statements.
+
+		Sum the last equality in~\eqref{np:relative-index} over $X\in\mathcal P$, with $Y=L$.
+		The left side is zero since $T_0$ permutes $\mathcal P$.
+		Moreover
+		\[
+			\sum_{X\in\mathcal P} b(T_0L,\Ser X)
+			=\sum_{X\in\mathcal P} b(L,T_0^{-1}\Ser X)
+			=\sum_{X\in\mathcal P} b(L,X).
+		\]
+		This proves~\eqref{np:group-balance}.
+
+		For each $X\in\mathcal P$ we have $\Phi(X,\Ser X)=0$ by duality with $\Phi(X,X)=0$.
+		Every product of $m$ maps in $\Phi$ starting at $X$ factors through the composite of the $m$ successive universal maps from $X$ to $T_0^m X$.
+		To see this, factor the first map through $\eta_X$, compose the remaining factor with the second map, and repeat.
+		The indicated composite is zero since $T_0^m X\cong\Ser X$.
+		For products ending at $X$ use the reverse factorization from $T_0^{-m}X$ to $X$.
+		Consequently
+		\[
+			\Phi^m(X,L)=0=\Phi^m(L,X)\qquad(X\in\mathcal P,\ L\in\mathcal Z).
+		\]
+		If the two sums in~\eqref{np:group-balance} vanish, the first equality of~\eqref{np:relative-index} gives
+		$\Phi(X,L)=\Phi^2(X,L)=\Phi(T_0X,L)\eta_X$.
+		Iterating gives zero by the preceding vanishing.
+		For the reverse direction use $b(T_0L,X)=b(L,T_0^{-1}X)$ and the factorization through $\eta_{T_0^{-1}X}$.
+		This requires finiteness only for $\mathcal P$.
+	\end{proof}

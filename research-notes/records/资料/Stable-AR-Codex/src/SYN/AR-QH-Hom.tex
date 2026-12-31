@@ -1,0 +1,140 @@
+\documentclass[UTF8,12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=16pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{navy}{HTML}{142F49}\definecolor{sea}{HTML}{006A63}\definecolor{mid}{HTML}{546979}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={稳定 AR 猜想的两个归约与逆 Euler 矩阵判据},bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}稳定 AR 猜想\quad\color{mid}拟遗传归约与同调判据}
+\fancyhead[R]{\small\color{sea}\rightmark}
+\fancyfoot[L]{\small\color{mid}研究札记\enspace / \enspace 2026 年 12 月 15 日}
+\fancyfoot[R]{\small\color{navy}\thepage\enspace / \enspace 4}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.50em}\linespread{1.25}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\hd}[1]{\par\smallskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\pg}[3]{\clearpage\markright{#2}\pdfbookmark[1]{#3}{s#1}{\Large\bfseries\color{sea}0#1}\quad{\LARGE\bfseries\color{navy}#3}\par\smallskip}
+\newcommand{\bt}[1]{\par\vfill{\color{sea!45}\hrule height .6pt}\smallskip{\small\color{mid}#1\par}}
+\newcommand{\B}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{sea!6}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\md}{\text{-}\mathrm{mod}}
+\newcommand{\sm}[1]{\underline{#1\md}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Q}{\mathbb Q}
+\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\add}{add}
+\begin{document}
+\pg{1}{问题与进展}{把两个项目放到同一个计数问题上}
+固定代数闭域 $k$，代数和左模均有限维。$s(A)$ 表示非投射单模同构类数。稳定 AR 猜想要求加性稳定等价保持 $s$。以下把合作者的 \textbf{strong simple-image} 结论作为工作前提。对无半单因子的基本自入射代数，每个简单心系（sms）都能实现为某个 Morita 型稳定等价下的全体单模像。这里未假设等价可以提升为导出等价。
+
+\hd{从实现问题转到数目问题}
+按两份原稿的自入射归约，稳定等价把单模族送到 sms。反过来，上述工作前提把任意 sms 送回 Morita 型问题。因此，在该归约与工作前提下，以下三个全称命题等价。
+\[
+ \text{sms 等势}\quad\Longleftrightarrow\quad
+ \text{稳定 AR}\quad\Longleftrightarrow\quad\text{Morita 型稳定 AR}.
+\]
+对一般加性等价，归约还用了《AR-Gorenstein》L4--L9。下文的矩阵论证从给定的 Morita 型等价开始，独立于这一归约。
+
+\hd{两个项目现在各能算什么}
+令 $F:\sm A\to\sm B$ 是基本自入射代数间的 Morita 型稳定等价，均无半单因子。把单模较多的一端放在源端，记 $n=s(A)\ge m=s(B)$。设有 $c$ 个源端单模的像仍是单模。记 $p=n-c,\ q=m-c$。
+\begin{itemize}\setlength{\itemsep}{.22em}
+\item 拟遗传项目能保留计数差，并把一端化到左强拟遗传、两端整体维数有限且主导维数至少二的情形。另一项计算把差写成 $\rk T_2-\rk T_1=p-q$。$T_2$ 是转移标准模对单模的二次 Ext 维数表，$T_1$ 是一次 Ext 维数表相对源端的增量。
+\item 同调项目把同一差写成一个普通 Hom 维数配对的左右核维数之差。在自入射情形，两核都有限维，Gorenstein 不对称产生的无穷维部分已经消失。两组公式相符，但还需独立论证差为零。
+\end{itemize}
+\B{\textbf{合并后的判据}\quad 设 $K$ 为拟遗传稿的逆 Euler 主块，$C$ 为源端未匹配角按单底编号的 Cartan 矩阵。第 2--3 页推出
+\[
+        \rk_{\Q}\bigl(I_p+C(K-I_p)\bigr)\le q .
+\]
+因此行列式非零足以推出 $n=m$。第 4 页给出成功和失效的例子。}
+
+\bt{原稿定位：《QH-AR-mesh》§§5--6、11--14，《AR-kernels》HR2、HR5、HR12--15。术语参见 \href{https://arxiv.org/pdf/1305.2576\#page=4}{Chan--Koenig--Liu §2.2}，稳定单模像见 \href{https://arxiv.org/pdf/1009.1427\#page=8}{Koenig--Liu 定理 3.2}。强实现是本札记采用的前提。}
+
+\pg{2}{核心计算}{普通 Hom 矩阵怎样限制单模数}
+取无半单因子的基本自入射代数 $U,V$。设 $U$ 有 $p$ 个单模 $L_1,\ldots,L_p$，$V$ 有 $q$ 个单模 $L'_1,\ldots,L'_q$。给定一对约化的 Morita 型稳定等价双模，写其正合张量函子为
+\[
+   H:U\md\longrightarrow V\md,\qquad J:V\md\longrightarrow U\md .
+\]
+约化指双模没有投射双模直和项。由 \href{https://arxiv.org/pdf/1412.7301\#page=8}{Hu--Xi 引理 3.1 (1)、(5)、(6)}，$H$ 左伴随于 $J$，且 $HL_i$ 不可分解、非投射。记 $I(L_i)$ 为 $L_i$ 的内射包，在这里也是投射模。定义
+\[
+   C_{ai}=[I(L_i):L_a],\qquad K_{ij}=\dim_k\Hom_V(HL_i,HL_j).
+\]
+$C$ 的列按投射模的单底编号。$K$ 使用普通 Hom。若改用稳定 Hom，则 $K$ 恒为单位阵，所需的投射直和项信息会丢失。
+
+\hd{命题与证明}
+设 $D_H\in\mathbb Z^{q\times p}$ 与 $D_J\in\mathbb Z^{p\times q}$ 分别为两个函子在普通模 Grothendieck 群上的矩阵，用单模类作基，按列记录像。则
+\[
+ \boxed{\quad D_JD_H=I_p+C(K-I_p).\quad}                              \tag{1}
+\]
+\textbf{第一步。} 复合双模是正则双模与投射双模的直和。因此
+$JHL_j\simeq L_j\oplus Q_j$，其中 $Q_j$ 投射。写
+$Q_j\simeq\bigoplus_i I(L_i)^{a_{ij}}$。伴随给出
+\[
+  K_{ij}=\dim_k\Hom_U(L_i,L_j\oplus Q_j)=\delta_{ij}+a_{ij},
+\]
+因为 $\soc I(L_i)=L_i$，且每个单模的自同态环为 $k$。
+
+\textbf{第二步。} 对每个 $j$ 取 $JHL_j$ 的组成向量，得到
+$D_JD_H\mathbf e_j=\mathbf e_j+\sum_i a_{ij}C\mathbf e_i$，
+其中 $\mathbf e_i$ 是第 $i$ 个坐标向量。这逐列证明了 (1)。因乘积经 $\Q^q$ 分解，
+\[
+ \rk_{\Q}\bigl(I_p+C(K-I_p)\bigr)\le \rk_{\Q}D_H\le q.                \tag{2}
+\]
+\B{若 $p\ge q$，行列式非零便迫使 $p=q$。若 $p>q$，则 $-1$ 必为 $C(K-I_p)$ 的特征值，几何重数至少为 $p-q$。}
+
+\hd{对最新 Serre 判据的推论}
+若采用《AR-Serre-test》LF11 的构造，一个自入射稳定范畴中的有限长度心若有 $h>0$ 个单对象，便给出一对计数差为 $h$ 的平凡扩张。对这对等价按第 3 页取角，有 $p-q=h$。因而 $I_p+C(K-I_p)$ 的核维数至少为 $h$。该构造尚未覆盖所有稳定等价。
+
+\bt{式 (1) 仅用双模复合与伴随。$H$ 的正合性保证普通 Grothendieck 群上的矩阵有定义。整个计算在有理数上进行，与 $k$ 的特征无关。}
+
+\pg{3}{从主块到计数}{把判据用于未匹配的单模}
+回到第 1 页的 $F$。设 $S_i$ 是 $A$ 的单模，$P_i$ 是其投射覆盖，写 $\soc P_i=S_{\sigma i}$。记 $N_i$ 为 $F(S_i)$ 的无投射项代表。令 $f\in A,\ g\in B$ 分别是未匹配顶点的本原幂等元之和，置 $U=fAf,\ V=gBg$。匹配集对 Nakayama 置换封闭，故这两个角仍自入射，非零时无半单因子。若一端全部匹配，单模像的生成性迫使另一端也全部匹配。下面只考虑 $p,q>0$。
+
+\hd{先取角，再取一次余合痕}
+已匹配的单模在 $F$ 及其逆下逐一对应。由 \href{https://arxiv.org/pdf/1412.7301\#page=11}{Hu--Xi 引理 3.3}，得到角上的 Morita 型稳定等价 $F_0:\sm U\to\sm V$。若 $\,{}_BM_A$ 是 $F$ 的约化双模，则角上的双模为 $gMf$。已匹配的 $S_j$ 满足 $gM\otimes_A S_j=0$，故右投射模 $gM$ 属于 $\add(fA)$。对未匹配的 $i$ 因而有
+\[
+       gMf\otimes_U fS_i \simeq gM\otimes_A S_i\simeq gN_i .
+\]
+第一个同构在 $gM=fA$ 时是乘法同构，在有限直和与直和项上仍成立。$gN_i$ 无投射项见拟遗传稿引理 6。
+
+把源端单模重标为 $L_i=fS_{\sigma i}$，则 $I(L_i)=fP_i$。令 $H$ 为 $F_0\circ\Omega_U^{-1}$ 的约化张量实现。自入射情形的\href{https://www.wemath.cn/~ccxi/Papers/Articles/mstable1.pdf\#page=3}{余合痕是 Morita 型稳定等价}。在稳定范畴中 $F_0$ 与余合痕交换，取无投射项代表后得到
+\[
+    HL_i\simeq \Omega_V^{-1}(gN_{\sigma i})=:Y_i .
+\]
+
+\hd{同一个普通 Hom 矩阵}
+设 $G$ 为转移标准模族的 Euler 矩阵，即第 $x,y$ 项为两对象之间各次 Ext 维数的交错和。记 $u_i$ 为 $\rad P_i$ 的标号。按《QH-AR-mesh》§§11--12 的式 (10)、(11)，
+\[
+    \big((G^{-1})^{\mathsf T}_{u_i,u_j}\big)_{i,j}
+      =\big(\dim_k\Hom_V(Y_i,Y_j)\big)_{i,j}=K .
+\]
+故 (2) 正好适用于原稿的主块。记 $r=\rk_\Q D_H$。若采用《AR-kernels》的 HR3，对 $H$ 所对应的配对，左右核维数分别为 $p-r$ 和 $q-r$。于是 (2) 左端等于 $p$ 时两核同时为零。只比较两张表的差，仍然只会得到 $p-q$。
+
+\bt{主块的识别依赖拟遗传研究稿。若只想使用第 2 页的充分条件，可直接由 $HL_i$ 计算普通 Hom 维数，不必计算 Euler 矩阵。}
+
+\pg{4}{检验与边界}{行列式何时有用，何时失效}
+\hd{例一\quad 原判据失效，新判据适用}
+取 $A=B=k[x,y]/(x^2,y^2)$，$F=\Omega_A^2$。这是局部对称代数，唯一单模为 $S$。令 $J=\rad A$，则 $\dim_k J=3$，$J$ 的顶为二维，底为一维。投射覆盖 $A^2\to J$ 的核为五维，故 $F(S)$ 未匹配。
+此时 $p=q=1$，$H$ 在稳定范畴上为 $\Omega_A$，所以 $HS=J$。由顶到底的两个独立箭与恒等箭给出
+\[
+     K_{11}=\dim_k\Hom_A(J,J)\ge 3,\qquad C=(4).
+\]
+原稿定理 8 的条件 $K=I$ 不成立，而 $1+4(K_{11}-1)\ge9$。这说明新检验确实容许原条件之外的例子。
+
+\hd{例二\quad 即使保数，行列式仍可为零}
+令 $D$ 是两顶点箭图的路径代数模去所有长度二的路。每个顶点各有一个环，另有三支箭 $1\to2$。置 $A=B=D\ltimes\Hom_k(D,k)$，$F=\Omega_A^2$。平凡扩张 $A$ 对称，Cartan 矩阵为 $D$ 的 Cartan 矩阵与其转置之和，
+\[
+    C=\begin{pmatrix}4&3\\3&4\end{pmatrix}.
+\]
+两种不可分解投射模的长度都为 $7$。每个 $\rad P_i$ 的顶至少有两个单因子。事实上 $\rad^2 A$ 在 $D$ 上投影为零，对偶分量在 $\rad D$ 上为零，故原环及其对偶泛函模 $\rad^2 A$ 线性无关。因此 $\Omega_A^2 S_i$ 长度至少为 $14-6=8$，没有匹配，且 $HS_i=\rad P_i$。
+
+任意 $\rad P_i\to\rad P_j$ 都能延拓为 $P_i\to P_j$，因为 $P_j$ 内射。反过来，$P_i\to P_j$ 一定把根基送入根基。限制映射的核为 $\Hom_A(S_i,P_j)$，维数为 $\delta_{ij}$。于是
+\[
+  K=C-I_2=\begin{pmatrix}3&3\\3&3\end{pmatrix},\qquad
+  I_2+C(K-I_2)=(C-I_2)^2=\begin{pmatrix}18&18\\18&18\end{pmatrix}.
+\]
+矩阵奇异，然而 $F$ 是自等价，当然保数。改用 $F'=\Omega_A^{-1} F=\Omega_A$，仍无匹配，但此时 $H$ 稳定同构于恒等函子，约化后的单模像都是单模，故 $K=I_2$，检验通过。
+
+\B{\textbf{下一步}\quad 真正的反例必须在较大端作源的每次可用检验中都给出奇异矩阵。可比较不同合痕平移后重新取角得到的矩阵。一次奇异不会否定稳定 AR。}
+
+\bt{例一沿用拟遗传稿 §14 的代数。例二专门检验式 (2) 的逆向。两例都不涉及普通同调猜想反例，本札记没有证明一般计数相等。}
+\end{document}
+

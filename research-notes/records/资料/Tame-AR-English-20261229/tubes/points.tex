@@ -1,0 +1,338 @@
+\section{The finite points and the completion}\label{sec:points}
+	Keep the notation of Section~\ref{sec:orders}, and choose $L$ prime to the characteristic if it is positive.
+	For a chosen tube $C$ outside the base tubes put
+	\[
+		M_X^C=H(-,X)|_{\add C},\qquad B_C(X)=\End M_X^C,\qquad
+		v_a(X)=h(U_a,X),
+	\]
+	where $U_a$ is the mouth at $a$ and $C$ has direction $i$.
+	We omit the zero rings where $b_i(X)=0$.
+	We use all natural endomorphisms in $B_C(X)$.
+	On $\mathcal W$ we keep the quotient $B_X=\End M_X/\Phi(M_X,M_X)$.
+	The goal is to decompose every finite quotient $A_*/p(z)A_*$ using these two restrictions simultaneously.
+	The resulting decomposition at a given central value will account for possible relations between the different points over that value.
+
+\subsection{The restriction to one tube}
+	Let $r=r_C$ and take the cyclic quiver with arrows $a\to a-1$ on $\Z/r\Z$.
+	We use its nilpotent representations, with the arrow operator acting from top to socle.
+	The interval $[a,b]$ denotes the uniserial representation with successive factors $a,\ldots,b$ starting at the socle, retaining its length when the interval winds around the cycle.
+	By the basis in Lemma~\ref{t:paths}, the finite path quotient of $\add C$ is equivalent to the category of these finite dimensional representations.
+	In fact the descents are the quotients by the socle and the ascents are the inclusions with simple cokernel.
+	A map of intervals is a sum of maps taking a top segment onto a bottom segment, one basis map for each allowed length.
+	The commuting squares and the zero composite at the mouth are precisely the rules for composition.
+	One can obtain the interval decomposition directly by choosing homogeneous Jordan chains for the nilpotent operator, using homogeneous complements in the successive kernel and image filtrations.
+
+	\begin{lemma}\label{t:tubemodel}
+		For $X\in\mathcal V$ the functor $M_X^C$ factors through the finite path quotient and there it is
+		\[
+			\Hom_{\rm cyc}(-,E_X^C),\qquad
+			E_X^C=\bigoplus_{a\in\Z/r\Z} I_a^{v_a(X)},\qquad
+			I_a=\bigcup_{l\ge1}[a,a+l-1] .
+		\]
+		The algebra $B_C(X)$ is isomorphic to $\End_{\rm cyc} E_X^C$.
+		It is the algebra of matrices over $k[[t]]$ with block triangular constant term, in the cyclic order of the mouths after choosing a cut, with block sizes $v_a(X)$.
+		Here $t$ acts by descent through one full turn.
+	\end{lemma}
+	\begin{proof}
+		An infinite radical map within the chosen tubes followed by a map to $X$ is zero, by the pairing of the two infinite radicals as in Lemma~\ref{t:ann}.
+		This proves the assertion about factorization, also for a preceding map from a different chosen tube.
+		On each interval the restriction to the socle mouth is onto since maps to $X$ extend along ascents.
+		Precomposition by descent is injective by Serre duality and lifting along descents, using Lemma~\ref{t:paths} in both cases.
+		Thus we have short exact sequences
+		\[
+			0\to H([a+1,b],X)\to H([a,b],X)\to H(U_a,X)\to0,
+		\]
+		since the dimensions add by \eqref{t:mouthsum}.
+		Here we use the same interval notation for the corresponding object of $C$.
+		Choose a basis at each mouth and compatible extensions up the ascending ray for each basis element.
+		They define a natural transformation from $\Hom_{\rm cyc}(-,E_X^C)$ to $M_X^C$ by Yoneda on the finite bottom segments.
+		Every map from a finite interval has image in a finite segment.
+		Moreover $\Hom_{\rm cyc}(-,I_a)$ is the dual of the space at vertex $a$ on locally nilpotent representations.
+		Indeed a functional there gives the consecutive coefficients by applying it after the successive descents of each vector, which vanish eventually.
+		Thus $I_a$ is injective.
+		The same short exact sequences on the cyclic quiver and induction on length now give the asserted isomorphism.
+
+		A natural transformation on the finite intervals is determined by, and determines, compatible maps on the finite segments of the $I_a$.
+		This gives the endomorphism assertion.
+		The maps $I_a\to I_b$ have one coefficient for every number of descents congruent to $b-a$ modulo $r$, starting with the least nonnegative such number.
+		The numbers of descents add under composition.
+		Taking integer representatives $0,\ldots,r-1$, assign to $b-a+nr$ descents the monomial $t^n$ in the block with row $b$ and column $a$.
+		Then the entries are in $k[[t]]$ for $b\ge a$ and in $t k[[t]]$ for $b<a$.
+		This gives the stated matrix algebra.
+	\end{proof}
+
+	\begin{lemma}\label{t:tubedense}
+		For each nonbase chosen tube $C$ the normalized action of $A_*$ on $M_X^C$ is defined and has dense image in $B_C(X)$ in the $t$-adic topology.
+		Hence the center of $A_*$ acts there by scalar power series.
+	\end{lemma}
+	\begin{proof}
+		For the evaluation $q_X$ the fiber has no summand in $C$.
+		Formula \eqref{t:slope} gives full rank at every height on $C$, and \eqref{t:homlayers} gives equal dimensions for source and target.
+		Thus $M_{q_X}^C$ is invertible, even if $C$ is a shift of a base tube.
+		As $I$ on $\mathcal V$ is zero upon evaluation here, the normalized action as in \eqref{t:matrix} is well defined.
+
+		Take a direct sum $R'$ of finite bottom segments in the copies of $I_a$.
+		The inclusion into $E_X^C$ corresponds by Lemma~\ref{t:tubemodel} to a map $i\colon R'\to X$ in $\mathcal T$.
+		Let $Y$ be its cone.
+		The rank of $H(V,i)$ for $V$ in a chosen tube is $\dim_k\mathcal L(V,R')$, since the finite part acts by the given inclusion and the infinite radical is killed.
+		Summing over layers gives the correction in \eqref{t:slope} contributed by $[R']$ alone.
+		Indeed a summand of quasi-length $m$ contributes $\min(l,m)$ at height $l$ in its own tube.
+		As $\partial i=[R']+[\Omega X]-[\Omega Y]$ and $X\in\mathcal V$, we get $Y\in\mathcal V$.
+		By Corollary~\ref{t:mixedfiber} applied to $X\to Y$ we have $\epsilon(X-Y,Z)=h(R',Z)$ for $Z\in\mathcal V$.
+
+		The kernel of composition with $i$ on $D(X,T^mX)$ is $D(Y,T^mX)$ embedded by precomposition, by exactness and generic invertibility.
+		By \eqref{t:filter} its codimension for large $m$ is $\epsilon(X-Y,X)=h(R',X)$.
+		Thus all maps from $R'$ to $E_X^C$ occur.
+		These tests give the $t$-adic topology by the description of descent coefficients.
+		This proves density, and a central element acts by a scalar since $B_C(X)$ contains $t$ times the full matrix ring.
+	\end{proof}
+
+\subsection{All powers of a central polynomial}
+	\begin{proposition}\label{t:joint}
+		For each nonconstant polynomial $p\in k[z]$ the restrictions give a natural isomorphism
+		\begin{equation}\label{t:jointprod}
+			A_*/p A_*
+			\ \cong\ B_X/p B_X\ \times\
+			\prod_{C} B_C(X)/p B_C(X),
+		\end{equation}
+		where $C$ runs through the nonbase chosen tubes.
+		Only finitely many factors on the right are nonzero for each $p$.
+		The element $p$ is a non-zero-divisor in $B_X$.
+	\end{proposition}
+	\begin{proof}
+		The image of $p$ is central by Lemmas~\ref{t:density} and~\ref{t:tubedense}, since multiplication by a fixed map is continuous.
+		Put $n=L\deg p$.
+		By Lemma~\ref{t:poles} take a representative $g\colon X\to T^nX$ of $p$.
+		It is generically invertible and invertible upon evaluation at all base mouths, since the pole of exact order $n$ of the scalar function cancels the zero of $q_X^n$ there.
+		By \eqref{t:slope} its fiber therefore has the form
+		\[
+			R=R_0\oplus\bigoplus_C R_C\xrightarrow{i} X
+				\xrightarrow{g}T^nX\longrightarrow\Sigma R,\qquad
+			R_0\in\mathcal W,\quad R_C\in\add C .
+		\]
+		Here and below only finitely many summands of an actual object are nonzero.
+
+		In the cyclic model of $C$, let $g_C$ be the endomorphism of $E_X^C$ given by $g$ with the target normalized by $q_X^n$.
+		The map $R_C\to X$ gives a map $R_C\to E_X^C$ in this model.
+		On evaluating $i$ from $C$, the $\mathcal W$ part contributes zero, and the maps through any other chosen tube contribute zero by the infinite radical calculation in Lemma~\ref{t:tubemodel}.
+		Thus the image of $H(-,i)$ on $C$ is the image of the map from this model of $R_C$.
+		For $C$ in direction $j$, exactness and \eqref{t:slope} applied to $g$ give
+		\[
+			\rk H(N_1(C),i)=b_j(X)-\rk H(N_1(C),g)
+			=\sum_{l\ge1}[R_C:C_l] .
+		\]
+		The last sum counts the indecomposable summands of $R_C$ with multiplicities.
+		This is the dimension of the socle in the cyclic model.
+		So the map from $R_C$ is injective on the socle, hence injective.
+		By the long exact Hom sequence on all finite intervals its image is exactly $\ker g_C$.
+
+		The map $g_C$ is onto.
+		For example, after forgetting the vertices each $I_a$ is a sum of $r$ copies of $k((t))/k[[t]]$ as a module with the action of the full turn.
+		A square matrix over $k[[t]]$ on such a sum with determinant zero would have kernel of infinite length.
+		Otherwise its nonzero elementary divisors all act surjectively.
+		This proves surjectivity, also on each vertex.
+		Restricting to the kernel now gives
+		\begin{equation}\label{t:cycdim}
+			\dim_k B_C(X)/B_C(X)g_C
+			=\dim_k\Hom_{\rm cyc}(R_C,E_X^C)=h(R_C,X)
+		\end{equation}
+		by injectivity of $E_X^C$.
+		In particular $g_C$ is a unit whenever $R_C=0$.
+
+		On $\mathcal W$, Corollary~\ref{t:mixedfiber} proves regularity of $p$ and gives
+		\begin{equation}\label{t:allsize}
+			\dim_k B_X/p B_X+\sum_C h(R_C,X)
+			=\epsilon(X-T^nX,X)=n\sum_i b_i^2.
+		\end{equation}
+		The last equality follows by iterating \eqref{t:eval3}.
+		This is the dimension of the left side of \eqref{t:jointprod}, by Lemma~\ref{t:center}.
+
+		It remains essential to check the joint kernel.
+		Let $a\in A_*$ be zero in all the quotients on the right, and take a representative $h\colon X\to T^m X$ with $m\ge n$.
+		On each chosen tube the induced map kills $\ker g_C$.
+		Evaluating at $R_C$ itself gives $hi|_{R_C}=0$.
+		On $\mathcal W$ the induced map restricts on $\ker M_g$ to a map through a finite representable, since its class is a multiple of $p$.
+		Extend the first factor from that kernel to $M_X$ by injectivity and use \eqref{t:yoneda} to subtract a map through $\mathcal W$ from $h$.
+		This preserves $a$ and the vanishing already obtained on the tubes.
+		Now $hi|_{R_0}=0$ by Yoneda.
+		Thus $h=h'g$ for some $h'\colon T^nX\to T^m X$.
+		The normalized element of $A_m$ given by $h'q_X^n$ has pole orders at most $m-n$, and so belongs to $A_{m-n}$ by Lemma~\ref{t:poles}.
+		Multiplying it by $p$ gives $a$.
+		This proves injectivity, and equality of dimensions finishes the proof.
+	\end{proof}
+
+\subsection{Completion of the restrictions}
+	A finite list of visible objects and their direct sum $X$ will be used to study any specified finite collection of maps.
+	By a point on direction $i$ we mean a finite point $x_i=\alpha$ of the corresponding affine line in \eqref{t:polymat}.
+	We use $u_t$ for a uniformizer at a point $t$, and $\mathcal O_t=k[[u_t]]$, $K_t=k((u_t))$.
+	In particular $t$ as a point index is distinct from the full turn parameter used in the cyclic model.
+
+	\begin{theorem}\label{t:order}
+		For each direction $i$ occurring in $X$ there is a nonempty finite set $E_i$ of points such that
+		\begin{equation}\label{t:ordermat}
+			B_X\ \subseteq\ \prod_i\prod_{t\in E_i}\Mat_{b_i(X)}(\mathcal O_t)
+		\end{equation}
+		has finite codimension and contains the product of all sufficiently high powers of the maximal ideals times the matrix rings.
+		The algebra $A_*=\bigcup_n D(X,T^n X)$ embeds densely in $B_X$ as in Lemma~\ref{t:density}, and admits elements supported on a single direction with arbitrary sufficiently high leading matrix as in Lemma~\ref{t:poles}.
+		The rank of a map induced by an actual morphism $f$ between members of the list is $\chi_i(f)$ over $K_t$ at every $t\in E_i$.
+
+		The points can be taken consistently as the list is enlarged, and their directions are independent of the base tubes.
+		There are central elements $c\in E_X=\End M_X$ and $w\in B_X$, with $c$ mapping to $w$, such that
+		\begin{enumerate}
+			\item $w$ has strictly positive finite order at each point, $B_X$ is finite free over $k[[w]]$ and the topology is the $w$-adic topology.
+			\item $c$ belongs to the radical, kills $\Phi(M_X,M_X)$ on both sides, and may be taken so that precomposition by $\Omega c$ kills $\Phi(M_{\Omega X},M_X)$.
+			\item $c=(M_{q_X^s})^{-1}M_{g_0}$ for some actual $g_0\colon X\to T^sX$.
+			Each $c^m E_X$ has finite codimension and is open in $E_X$.
+		\end{enumerate}
+	\end{theorem}
+	\begin{proof}
+		\noindent\emph{The central values contributing to $B_X$.}
+		For all but finitely many $\lambda\in k$ the equation $z_i(x_i)=\lambda$ has $L$ distinct roots for every $i$, since the derivative is not identically zero.
+		We claim that each root occurs on a distinct homogeneous mouth outside the base tubes on which $z-\lambda$ acts by zero.
+		Here we may discard a further finite set of $\lambda$.
+
+		In fact on the transversal in direction $i$, the parameter $x_i$ is a nonconstant rational function of $u_i$.
+		By the description of the localized center in Lemma~\ref{t:center}, it is a quotient of the scalar functions of two elements of $A_*$ supported at $i$.
+		Fix these elements in all directions.
+		On a nonempty open subset of the transversal the matrices of this finite list of elements and of $z$ with the normalization \eqref{t:matrix} specialize to their scalar values, with the required denominators nonzero in the corresponding directions.
+		We can require the modules to be mouths as in Proposition~\ref{t:generic} and avoid the base mouths and their adjacent shifts.
+		For the latter assertion, each fixed isomorphism class has constructible inverse image on the transversal.
+		Such an inverse image cannot be dense since the saturation of the line is dense in a space of general orbit codimension one.
+		All these exclusions cost only finitely many parameter values.
+		The image under $x_i$ of the remaining open set is cofinite.
+		Isomorphic mouths give the same normalized scalar values, so distinct roots in this direction must give distinct mouths.
+		The directions themselves are distinct by their functions $\chi_i$.
+
+		For $p=z-\lambda$ each such mouth contributes at least $b_i^2$ to \eqref{t:allsize}.
+		Indeed $B_C(X)$ at a homogeneous tube is a full matrix algebra over the power series ring and the constant term of the scalar is zero.
+		The $L$ mouths per direction account for the entire right side of \eqref{t:allsize}.
+		Consequently
+		\[
+			E_0=\{\lambda\in k\mid z-\lambda\text{ is not a unit in }B_X\}
+		\]
+		is finite.
+		It is nonempty, since $B_X\ne0$ by \eqref{t:resideal}, and there are finite codimensional open left ideals forming a neighborhood base of zero by Lemma~\ref{t:density}.
+		Indeed the restriction kernels there are left ideals.
+		The eigenvalues of $z$ on any nonzero finite dimensional left quotient must be in $E_0$.
+
+		Put $w_0=\prod_{\lambda\in E_0}(z-\lambda)$.
+		Every one of these open left ideals contains some $w_0^m B_X$ by the eigenvalue argument and centrality.
+		Conversely $w_0^m B_X$ is closed, being a continuous image of a linearly compact space, and has finite codimension by \eqref{t:allsize}.
+		It is therefore open, since the separated finite dimensional quotient has the discrete topology.
+		Completeness and the Chinese remainder theorem give
+		\begin{equation}\label{t:chinese}
+			B_X\cong\prod_{\lambda\in E_0}\varprojlim_j B_X/(z-\lambda)^j B_X .
+		\end{equation}
+
+		\smallskip
+		\noindent\emph{Points over one value.}
+		For any $\lambda\in k$ take the inverse limit of \eqref{t:jointprod} for $(z-\lambda)^j$.
+		The tube factors which occur are precisely those for which $z-\lambda$ has positive order in the full turn parameter.
+		It cannot be zero as a series there, since the quotient in \eqref{t:cycdim} is finite dimensional.
+		A positive order gives the usual topology of the power series ring.
+		Only finitely many such factors occur, already visible for $j=1$.
+		Thus
+		\begin{equation}\label{t:value}
+			\widehat{A_*}_{\,\lambda}
+			\cong \widehat{B_X}_{\,\lambda}\times\prod_{C\ {\rm over}\ \lambda} B_C(X),
+		\end{equation}
+		where the hats denote completion for $z-\lambda$.
+		Here $\widehat{B_X}_{\,\lambda}=0$ outside $E_0$.
+
+		By elementary divisors for the inclusion \eqref{t:polymat} of free $k[z]$-modules of equal rank, its completion is an inclusion of finite codimension into
+		\[
+			\prod_i\prod_{\alpha:\,z_i(\alpha)=\lambda}
+				\Mat_{b_i}\big(k[[x_i-\alpha]]\big).
+		\]
+		It contains the product times a sufficiently high power of $z-\lambda$.
+		A repeated root changes the order of this parameter, and contributes only one factor.
+		On inverting $z-\lambda$ we get the product of the full matrix algebras over the fraction fields.
+		Each factor $B_C(X)$ of \eqref{t:value} then gives one simple matrix algebra by Lemma~\ref{t:tubemodel}.
+		Hence it occupies exactly one of the displayed points.
+		This point belongs to direction $i(C)$.
+		Indeed a scalar supported on another direction has general rank zero in $i(C)$ and is zero on all of $C$ by \eqref{t:slope} for its actual representative.
+		For each direction there is such a supported scalar which is nonzero in its fraction field by Lemma~\ref{t:center}.
+		The valuation for the full turn equals the normalized valuation at the corresponding point, since both valuation rings are the integral closure of $k[[z-\lambda]]$ in the corresponding fraction field.
+		To see this directly, a series of positive order $d$ makes its power series ring finite free of rank $d$ over the ring generated topologically by that series, by successive division using the first $d$ powers of the uniformizer.
+		The ring is integrally closed, giving the claim.
+
+		The remaining points over $\lambda$ are precisely the factors of the fraction algebra of $\widehat{B_X}_{\,\lambda}$.
+		All the orders in \eqref{t:value} embed into their fraction algebras, since the left hand side is torsion free.
+		Thus \eqref{t:value} and \eqref{t:chinese} give \eqref{t:ordermat} with the asserted inclusion of high powers.
+		For every $i$ at least one point remains, since otherwise a nonzero central element supported only on $i$ would vanish in $B_X$, contradicting the injection of $A_*$.
+		The number remaining is finite by finiteness of $E_0$.
+		The matrix rank of an actual arrow at each of these points is its general rank by \eqref{t:matrix}, since the passage through the split matrix algebra over $k(x_i)$ and then extension of scalars preserves rank.
+
+		\noindent\emph{Enlarging the list.}
+		Intrinsic to $B_X$ is its algebra obtained by inverting all regular central elements.
+		It is the product of the matrix algebras over the $K_t$ in \eqref{t:ordermat}.
+		Indeed sufficiently high common powers clear every finite list of denominators, and a central element is regular precisely when its scalar is nonzero in every factor, since the product of the deep matrix lattices is included.
+		Thus the points are the primitive factors of this fraction center.
+		If the list is enlarged, taking the old corner retains precisely the factors with positive old rank and preserves their centers.
+		The product of their valuation rings is the integral closure of the center of $B_X$ in this fraction center.
+		In fact it contains that center and is finite over the common central ring $k[[w_0]]$ by \eqref{t:chinese} and \eqref{t:value}.
+		The reverse inclusion follows from integral closedness in each factor.
+		The argument applies also in the retained corner, so the normalized valuations agree under enlargement.
+		For a fixed list meeting all directions every factor is retained.
+		Such a list exists by Proposition~\ref{t:mesh}, taking the visible summands of the ordinary simples.
+
+		Finally the ranks of actual maps determine the direction of each point.
+		Use an actual map $X\to T^m X$ supported generically in just one direction with full rank there from Lemma~\ref{t:poles}, and include its target and the map $q_X^m$ in a larger list.
+		The restriction of the latter is an isomorphism.
+		Thus the ranks distinguish this direction even in the old corner.
+		This proves independence of the choice of base mouths and of the coordinates used for the fraction center.
+		In particular shift permutes these sets of points according to the permutation of directions.
+		At this stage no assertion about the permutation of points within one direction by $\tau$ is needed.
+
+		\smallskip
+		\noindent\emph{A central lift.}
+		By \eqref{t:chinese} and \eqref{t:value} the element $w_0$ is regular, of positive finite valuation at every remaining point.
+		The algebra $B_X$ is finite torsion free, hence finite free, over $k[[w_0]]$ by the power series calculation and \eqref{t:ordermat}.
+		This freeness is over one common parameter ring.
+		The ranks over distinct central values need not be equal.
+		The geometric series for $1-w_0 b$ shows that $w_0$ belongs to the radical.
+		Take an actual lift $v_0$ of $w_0$ in $E_X$ using a polynomial representative in $A_*$ and the normalization by $M_{q_X^n}$.
+		It belongs to the radical of $E_X$ since $F=\Phi(M_X,M_X)$ is nilpotent.
+		The radical acts nilpotently on each finite dimensional module, by a composition series.
+		Take $b$ such that $v_0^b F=Fv_0^b=0$.
+		As $[v_0,a]\in F$ for $a\in E_X$, we get
+		\[
+			[v_0^m,a]=\sum_{j=0}^{m-1}v_0^j[v_0,a]v_0^{m-1-j}=0
+			\qquad(m\ge2b).
+		\]
+		Increase $m$ so that precomposition by $\Omega v_0^m$ also kills the finite dimensional space $\Phi(M_{\Omega X},M_X)$.
+		Now $c=v_0^m$ and $w=w_0^m$ have the required properties.
+		The actual representative of $c$ is obtained by composing the evaluation squares as in Lemma~\ref{t:density}.
+		The subspace $c^j E_X$ is a continuous image of a linearly compact space, hence closed, and has finite codimension by the result for $w^jB_X$ and the finite dimension of $F$.
+		It is therefore open.
+	\end{proof}
+
+	For an idempotent summand $P$ of $M_X$ let $n_t(P)$ denote its matrix rank over $K_t$ in the above construction.
+	We also write $P_t$ for the corresponding image vector space.
+	For $P_R$, $R\in\mathcal W$, set $(P_R)_t=0$.
+	This gives, on each finite list, functors to vector spaces over $K_t$, by applying the fraction representation and taking idempotent summands.
+	Formula \eqref{t:ordermat} implies
+	\begin{equation}\label{t:point-ranks}
+		b_i(X)=\sum_P m_P(X)n_t(P)\quad\text{for every }t\in E_i,
+	\end{equation}
+	where $m_P(X)$ denotes the multiplicity of an indecomposable summand of $M_X$.
+	The existence of the decomposition used here follows as below.
+
+	\begin{lemma}\label{t:decompose}
+		Every member of $\mathcal A^+$ is a finite direct sum of indecomposables with local endomorphism rings and residue field $k$.
+		In $\mathcal A$ the summands and their multiplicities are unchanged by passing to $\mathcal B$.
+		Every nonzero member of $\mathcal A$ has positive rank at some point.
+	\end{lemma}
+	\begin{proof}
+		For $X$ visible the algebra $B_X$ is complete for the powers of $w$ and its quotient modulo $w$ is finite dimensional.
+		As $w$ is in the radical, the semisimple quotient is finite dimensional.
+		Idempotents lift modulo the nilpotent radical of $B_X/w B_X$ and then successively modulo the powers of $w$.
+		One may use the polynomial $x+(1-2x)(x^2-x)$ at each step to square the error, and take complementary corners for orthogonal idempotents.
+		By nilpotence of $\Phi$ they lift further to $E_X$, and the corresponding primitive corners are local.
+		All finite dimensional residue division rings are $k$.
+		Isomorphisms modulo $\Phi$ lift, since a pair of lifts of mutually inverse maps has both composites invertible.
+		The injection into the product of matrices gives the positivity of the rank of a nonzero idempotent in $\mathcal B$.
+		For a general $M_X$ write it as the sum of its visible restriction and a finite representable, omitting its zero part.
+		Finite representables have the required decompositions by Yoneda.
+		The Krull--Schmidt argument for a finite sum with local endomorphism rings applies also to its direct summands.
+	\end{proof}

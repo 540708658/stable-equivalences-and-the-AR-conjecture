@@ -1,0 +1,600 @@
+% Selections from StAR-1/outputs/AR-Gorenstein.tex. Original page labels and source lines. Not standalone.
+% H1-H17, lines 36577-37086
+\newpage
+\pagenumbering{arabic}\renewcommand{\thepage}{H\arabic{page}}
+\fancyhead[R]{\small\color{teal}相对投射、相对内射与分次稳定等价}
+\pdfbookmark[0]{Proj=Inj 问题与相对 Gorenstein 对称性}{introH}
+\sect{H1}{直接比较相对投射与相对内射}
+本章独立于第 V、S、J、D 章。在 Enomoto 的 Proj=Inj 问题 [Q，Q2、Q5] 中加入一项逼近条件，可得到一个双向的理论等价。本章也给出与通常 $\GSC$ 的逐项比较。
+
+\hd{正合范畴一端}
+给定有限维代数 $R$，取 $R\md$ 中对有限直和、直和项和扩张封闭的非零满子范畴 $\EE$。取继承的短正合列。设
+\begin{enumerate}
+\item $\EE$ 逆变有限，即每个 $R$-模 $Z$ 都有右逼近 $E_Z\to Z$，其中 $E_Z\in\EE$ 且所有从 $\EE$ 到 $Z$ 的箭都经它分解。
+\item $\EE$ 有一个基本相对投射生成元 $P$。即 $\Ext_R^1(P,\EE)=0$，每个 $X\in\EE$ 有列 $0\to X'\to P_X\to X\to0$，$P_X\in\add P$，$X'\in\EE$。
+\end{enumerate}
+对偶地定义基本相对内射余生成元 $I$。第 H3--H7 页将证明 $I$ 自动存在。用 $|Z|$ 表示 $Z$ 的互不同构不可分解直和项数。考虑对上述全部 $\EE$ 要求
+\[
+                    \mathsf{PIC}_{\rm cf}:\qquad |P|=|I|.
+\]
+\hd{定理 E}
+设 $A=\End_R(P)^\op$、$B=\End_R(I)^\op$。存在 Morita 型稳定等价
+\[
+        \smd{\TA(A)}\simeq\ \smd{\TA(B)},\qquad
+        s(\TA(B))-s(\TA(A))=|I|-|P|.
+\]
+这里 $\TA(A)=A\ltimes DA$ 是平凡扩张，乘法为
+$(a,f)(b,g)=(ab,ag+fb)$。而且对 $K_0(\EE)$ 按短正合列取关系，有
+\[
+           \boxed{\quad K_0(\EE)\ \text{是秩为 }
+                   (|P|+|I|)/2\ \text{的自由阿贝尔群}.\quad}
+\]
+\bt{尤其两数的差是偶数。若选左逼近和基本相对内射余生成元作假设，取对偶即有对应结论。反向需要指明稳定等价的范围，见第 H2 页。}
+\stpart{H2}{哪些稳定等价恰好对应这个计数问题}
+对基本代数 $A$，用平凡扩张的标准分次，$A$ 在零次，$DA$ 在一次。令 $\mathcal D_A=\stgr{\TA(A)}$ 是有限维分次左模的稳定范畴，态射为零次态射模掉分次投射分解。$\TA(A)$ 对称，分次投射也是分次内射，故该范畴有三角结构。这里约定 $\sigma_A=\langle1\rangle$ 将原来第 $i$ 次的分量放到 $i+1$ 次，与复形移位 $[1]=\Omega^{-1}$ 区分。
+
+\hd{定理 F}
+对两个基本代数 $A,B$，下列条件等价。
+\begin{enumerate}
+\item 存在第 H1 页的 $\EE,P,I$，使 $A\simeq\End_R(P)^\op$，$B\simeq\End_R(I)^\op$。
+\item 存在 $k$-线性三角等价 $J:\mathcal D_A\to\mathcal D_B$，对所有零次单模 $S$，$JS$ 删掉分次投射直和项后由零次生成。
+\end{enumerate}
+若所有 $JS$ 由同一次生成，先复合一个公共的内部分次移位即可。下面的等价只对\textbf{满足 (2) 的代数对}要求普通稳定 AR 的计数结论。
+\[
+ \boxed{\quad
+     \mathsf{PIC}_{\rm cf}\iff
+         \forall A,B\ \text{满足 (2)},\quad s(\TA(A))=s(\TA(B)).
+    \quad}
+\]
+特别地，完整的 $\ST_{\rm M}$ 蕴涵 $\mathsf{PIC}_{\rm cf}$。这里从 (2) 恢复一对存在 Morita 型稳定等价的代数，无需指定等价双模。
+
+\hd{证明次序}
+第 H3--H9 页证明 $(1)\Rightarrow(2)$ 及未分次的 Morita 型结论。第 H10--H12 页证 $(2)\Rightarrow(1)$。第 H13--H14 页证定理 E 的秩公式。第 H15--H17 页在同一个 $\EE$ 上比较两种相对同调维数和计数，再与通常的 $\GSC$ 比较。第 H18--H20 页检验已有的自正交反例。
+\bt{去掉 (2) 中的生成条件、把两端改成任意代数，都没有在此处证明。与第 M1 页不同，本章要求的稳定 AR 只覆盖一类特定代数对。}
+\stpart{H3}{把一般正合子范畴送入一个模范畴}
+取第 H1 页的 $\EE,P$，置 $A=\End_R(P)^\op$，定义
+\[
+        H_P:\EE\longrightarrow A\md,\qquad
+        H_P Z=\Hom_R(P,Z),\quad f^\op\cdot u=u f .
+\]
+记 $\X$ 为其本质像。下面证明 $H_P$ 是到 $\X$ 的正合等价，且 $\X$ 为 resolving 子范畴，即含全部投射模，并对直和项、扩张和满射核封闭。
+
+\hd{第 1 步\quad 完全忠实}
+$P$ 是相对投射的，所以 $H_P$ 正合。对 $Z$ 连取两步相对投射分解 $P_1\to P_0\to Z\to0$。作用 $H_P$ 得投射展示。对任意 $Z'\in\EE$，有
+\[
+ \Hom_R(P_i,Z')\simeq\Hom_A(H_PP_i,H_PZ')
+\]
+因为 $P_i\in\add P$。分别对展示取 Hom，再取核，得到 $Z,Z'$ 之间的完全忠实。因此 $\X$ 含全部投射模，并对直和项封闭。
+
+\hd{第 2 步\quad 扩张}
+取 $0\to K\to P_0\to Z\to0$，其中 $K\in\EE$。由于 $\Ext_R^1(P_0,Z')=0$，用这列与其像都能把一次扩张写为同一个余核，故
+\[
+            \Ext^1_R(Z,Z')\xrightarrow{\sim}
+                        \Ext^1_A(H_PZ,H_PZ') .
+\]
+这里用到 $\EE$ 扩张封闭，故左侧每个类都能在 $\EE$ 中表示。因而 $\X$ 扩张封闭，且 $H_P$ 也反映正合列。
+
+\hd{第 3 步\quad 满射的核}
+给定满射 $H_PZ\to H_PW$，按完全忠实写成 $H_Pg$。取相对投射满射 $p:P_W\to W$。由投射性及完全忠实，有 $h:P_W\to Z$ 使 $gh=p$，故 $g$ 满射。拉回 $Z\times_W P_W$ 是 $Z$ 被 $\ker p$ 的扩张，属于 $\EE$。向 $P_W$ 投影经 $(h,1)$ 分裂，其核为 $\ker g$，故 $\ker g\in\EE$。作用 $H_P$ 得所求核。\qedm
+\bt{原来的满子范畴 $\EE$ 不必含 $R$，也不必在 $R\md$ 中对满射核封闭。}
+\stpart{H4}{为什么右逼近可以转到新模范畴}
+\hd{第 4 步\quad 有限表示}
+写 $h_U=\Hom_R(-,U)|_\EE$。逆变加性函子 $F:\EE^\op\to\mathrm{Ab}$ 有限表示指存在正合列
+\[
+                     h_U\longrightarrow h_V\longrightarrow F\to0,\quad
+                     U,V\in\EE .
+\]
+$\EE$ 有弱核。对 $\EE$ 中的任一箭，先取普通核，再取该核的右 $\EE$-逼近即可。于是有限表示函子对核封闭。
+
+说明最后一步。若 $F\to G$，写两者的展示为 $h_{U_1}\to h_{U_0}$ 与 $h_{V_1}\to h_{V_0}$。把箭提升到 $h_{U_0}\to h_{V_0}$。对 $U_0\oplus V_1\to V_0$ 的差映射取弱核 $K$，投影到 $U_0$，便得到 $h_K$ 到 $\ker(F\to G)$ 的满射。对 $K\oplus U_1\to U_0$ 的差映射再取弱核，表示该满射的关系。
+
+\hd{第 5 步\quad 在内射模上检验}
+对 $A$-模 $N$，考虑 $\EE$ 上的函子
+\[
+                       Z\longmapsto\Hom_A(H_PZ,N).
+\]
+若 $N=DA$，它同构于 $D\Hom_R(P,Z)$。在 $R$ 上取 $P$ 的有限投射展示，对展示作用 $\Hom_R(-,Z)$ 后取 $D$，便得到由两个内射 $R$-模表示的函子间的余核。对任一本原幂等元 $x\in R$，这里使用
+\[
+            D\Hom_R(Rx,Z)\simeq\Hom_R(Z,D(xR)).
+\]
+
+任一 $R$-模 $W$ 给出的 $\Hom_R(-,W)|_\EE$ 有限表示。先取 $W$ 的右逼近，再取该逼近普通核的右逼近即可。因此上述函子对 $N=DA$ 有限表示，对其任一直和项和有限直和亦然。给任意 $N$ 取内射余表示，利用第 4 步的核封闭性，得到同样结论。
+
+\hd{第 6 步\quad 得到右逼近}
+从表示函子 $h_Z$ 到 $\Hom_A(H_P-,N)$ 的满射，由 Yoneda 给出 $H_PZ\to N$。逐点满射性正是这个箭头为右 $\X$-逼近。所以 $\X$ 逆变有限。\qedm
+\bt{只有在这一步需要原来的右逼近存在。省略它，不能由第 H3 页的正合等价直接推出 $\X$ 逆变有限。}
+\stpart{H5}{逆变有限的 resolving 子范畴与余挠对}
+对满加性子范畴 $\X,\Y\subset A\md$，记 $\Ext_A^q(\X,\Y)=0$ 表示每个 $X\in\X$、$Y\in\Y$ 都有 $\Ext_A^q(X,Y)=0$。余挠对指
+\[
+ \X={}^{\perp_1}\Y,\qquad \Y=\X^{\perp_1},
+\]
+其中两个正交均取 $\Ext^1_A$。遗传性指 $\Ext_A^q(\X,\Y)=0$ 对所有 $q>0$ 成立。完备性指每个 $A$-模 $Z$ 都有两列
+\[
+ 0\to Z\to V_Z\to C_Z\to0,\qquad
+ 0\to E_Z\to L_Z\to Z\to0,\qquad
+ V_Z,E_Z\in\Y,\quad C_Z,L_Z\in\X .
+\]
+两类都对扩张和直和项封闭。$\X$ 包含投射模并对满射的核封闭，$\Y$ 包含内射模并对单射的余核封闭，后两个封闭性由 $\Ext^2_A(\X,\Y)=0$ 和长正合列得到。
+
+\hd{由 $\X$ 得到余挠对}
+现在 $\X$ 如第 H3--H4 页。令 $\Y=\X^{\perp_1}$。取极小右 $\X$-逼近 $u:L_Z\to Z$，它是满射，因为投射覆盖经它分解。令 $E_Z=\ker u$。对 $X\in\X$，给定扩张 $0\to E_Z\to V\to X\to0$，沿 $E_Z\to L_Z$ 推出，得
+\[
+                0\to L_Z\xrightarrow{i}W\to X\to0 .
+\]
+$W\in\X$。取 $W\to Z$ 在 $L_Z$ 上是 $u$、在 $V$ 上为零。由逼近性可写成 $u h$，其中 $h:W\to L_Z$。由 $u h i=u$ 及极小性，$hi$ 可逆。$(hi)^{-1}h$ 使推出列分裂。又 $\Ext^1_A(X,E_Z)\to\Ext^1_A(X,L_Z)$ 单射，因为 $\Hom_A(X,u)$ 满射，故原扩张分裂。于是 $E_Z\in\Y$。
+
+取 $0\to Z\to I\to W'\to0$，其中 $I$ 内射。沿 $L_{W'}\to W'$ 拉回，得到 $0\to Z\to V_Z\to L_{W'}\to0$ 及 $0\to E_{W'}\to V_Z\to I\to0$。于是 $V_Z\in\Y$。若 $\Ext_A^1(Z,\Y)=0$，则 $L_Z\to Z$ 分裂，故 $Z\in\X$。对 $\X$ 作维数平移，得完备遗传余挠对。
+
+\hd{反之}
+任一完备遗传余挠对的 $\X$ 都满足第 H1 页条件，取 $R=A,P=A$。相对内射对象恰为 $\C=\X\cap\Y$。对 $Z\in\X$，上面的 $V_Z$ 在 $\C$ 中，故相对内射对象足够多。
+\bt{还要说明 $\C$ 由有限多个对象生成。选逼近一般不唯一，第 H6--H7 页直接构造正合的逼近函子。}
+\stpart{H6}{把单模上的短正合列同时提升}
+为得到一个在普通模范畴上也正合的函子，需要让第 H5 页各个单模上的逼近相容。以下引理不要求单模上的列极小。
+\hd{提升引理}
+另取 split basic 代数 $R$，令 $J=\rad R$，取完备正交本原幂等元 $e_1,\dots,e_l$，记 $S_i=Re_i/Je_i$。设 $\,{}_AZ_R$ 右投射，记 $Z_i=Z\otimes_R S_i$。逐个给定 $A$-模短正合列
+\[
+ 0\to Z_i\xrightarrow{a_i}V_i\to C_i\to0,
+ \qquad \Ext^2_A(C_i,V_j)=0\quad(1\le i,j\le l).
+\]
+则存在 $A$-$R$ 双模短正合列 $0\to Z\xrightarrow{a}V\to C\to0$，三项均右投射，张量每个 $S_i$ 后得到给定列（相差同构）。
+
+\hd{第 1 步\quad 固定右模及子模}
+选右模同构 $Z\simeq\bigoplus_i Z_i\otimes_k e_iR$ 并使它在顶上给出所选识别。取 $V=\bigoplus_i V_i\otimes_k e_iR$，$a=\bigoplus_i a_i\otimes 1$。此时 $C=V/aZ\simeq\bigoplus_i C_i\otimes_k e_iR$。要构造的是 $V$ 上延伸 $Z$ 的左 $A$ 作用。
+
+\hd{第 2 步\quad 沿 $J$ 的幂提升}
+模 $J$ 的作用由 $V_i$ 给定。设作用已构造到 $V/VJ^r$，$r\ge1$。在 $V/VJ^{r+1}$ 上，先取保幺的 $k$-线性提升 $\rho:A\to\End_R(V/VJ^{r+1})$，限制到 $Z/ZJ^{r+1}$ 时用已给的作用。能如此选取，是因为 $a$ 在右模上有收缩，在逐块矩阵中只需提升补空间对应的列。
+乘法误差 $b(x,y)=\rho(x)\rho(y)-\rho(xy)$ 在 $Z$ 上为零，且像落在 $VJ^r/VJ^{r+1}$，因而取值于
+\[
+ I_r=\bigoplus_{i,j}\Hom_k(C_i,V_j)\otimes_k e_j(J^r/J^{r+1})e_i .
+\]
+两次这样的修正复合为零，因为 $2r\ge r+1$。左乘 $\rho(x)$ 用 $V_j$ 上的作用，右乘 $\rho(x)$ 用 $C_i$ 上的作用。这样 $I_r$ 有真正的 $A$-双模结构。
+\bt{只需 $\Ext^2$ 消失来保证存在性。这里无需逼近的唯一性，后面也不要求所取逼近是极小的。}
+\stpart{H7}{正合逼近与有限的公共部分}
+\hd{第 3 步\quad 消去误差}
+对任意 $x,y,z\in A$，结合律给出
+\[
+ x b(y,z)-b(xy,z)+b(x,yz)-b(x,y)z=0.
+\]
+展开后 $\rho(x)\rho(y)\rho(z)$ 分别带系数 $+1,-1$，$\rho(xy)\rho(z)$、$\rho(x)\rho(yz)$ 与 $\rho(xyz)$ 也各出现一次正号和一次负号。故 $b$ 是规范化的 Hochschild 二余圈。用 $A$ 的 bar 分解，逐项由
+$\Hom_k(A^{\otimes q},\Hom_k(C_i,V_j))\simeq\Hom_k(A^{\otimes q}\otimes_k C_i,V_j)$ 得到
+\[
+ \mathrm{HH}^2(A,I_r)=
+ \bigoplus_{i,j}\Ext_A^2(C_i,V_j)\otimes_k e_j(J^r/J^{r+1})e_i=0.
+\]
+可取 $h:A\to I_r$ 使 $b(x,y)=xh(y)-h(xy)+h(x)y$，且 $h(1)=0$。以 $\rho-h$ 替换 $\rho$，新误差为 $b(x,y)-xh(y)-h(x)y+h(xy)+h(x)h(y)=0$。
+由于 $J$ 幂零，有限次提升即得引理。\qedm
+
+\hd{正合逼近函子}
+以下先取 $A$ 基本。一般情形把余挠对沿 Morita 等价传到基本代表。平凡扩张也保持 Morita 等价，因为对满幂等元 $e$ 有 $e(DA)e\simeq D(eAe)$ 且 $e$ 在 $\TA(A)$ 中仍为满幂等元。
+
+对 $R=A$、$Z={}_AA_A$ 使用提升引理，取各个单模的第一种逼近列。右投射性保证张量后得到正合函子之间的自然短正合列。对对立代数用 $D$ 对偶作第二种构造，得到
+\[
+ 0\to\mathrm{Id}\xrightarrow{\alpha}K\to C\to0,\qquad
+ 0\to E\to L\xrightarrow{\beta}\mathrm{Id}\to0. \tag{1}
+\]
+四个函子从 $A\md$ 到 $A\md$，均为 $k$-线性正合函子。由单模组成列可知 $KZ,EZ\in\Y$，$CZ,LZ\in\X$。任意 $Y\in\Y$ 是 $KY$ 的直和项，因为 $\Ext_A^1(CY,Y)=0$。同理 $X\in\X$ 是 $LX$ 的直和项。
+
+\hd{核的有限性}
+记 $\C=\X\cap\Y$。对任意 $Z$，由 $0\to LZ\to KLZ\to CLZ\to0$ 得到 $KLZ\in\C$。对 $U\in\C$，$U$ 是 $LU$ 的直和项，又是 $KU$ 的直和项，故是 $KLU$ 的直和项。另一方面，$KL$ 正合，且 $\Ext_A^1(\C,\C)=0$，于是 $KLZ$ 沿 $Z$ 的组成列分解为各 $KL(S_i)$ 的直和。由此
+\[
+ \boxed{\quad\C=\add\Big(\bigoplus_{i=1}^{n(A)}KL(S_i)\Big)=\add T.\quad} \tag{2}
+\]
+$T$ 取上式中每个不可分解同构类的一份。式 (2) 也给出从有限输入求 $T$ 的方法。
+\bt{于是第 H1 页的 $I$ 自动存在。由第 H3 页的正合等价，可取 $H_P I\simeq T$，所以 $\End_R(I)^\op\simeq\End_A(T)^\op$。}
+\stpart{H8}{核给出 good Wakamatsu-tilting 双模}
+设 $T$ 如式 (2)，$B=\End_A(T)^{\op}$，按 $t\cdot f^{\op}=f(t)$ 赋予 $T$ 右 $B$ 作用。记
+\[
+ H=\Hom_A(T,-):A\md\to B\md,\qquad F=DT\otimes_A-:A\md\to B\md .
+\]
+本页验证 [Wei] 和 [CW] 所需条件，尤其是第二个代数上逼近的存在性。
+
+\hd{第 1 步\quad 自正交与双中心化}
+$\Ext_A^{>0}(T,T)=0$。对 $X\in\X$，式 (1) 给出 $KX\in\C$ 和 $CX\in\X$。从 $X=A$ 出发迭代得到
+\[
+ 0\to A\to T^0\to T^1\to\cdots,\qquad T^j\in\add T.
+\]
+余核均在 $\X$，所以 $\Hom_A(-,T)$ 给出 $T_B$ 的投射分解。再对该投射分解作用 $\Hom_{B^{\op}}(-,T)$。各个 $T^j$ 的求值同构把所得复形识别为 $T^0\to T^1\to\cdots$。于是正次上同调为零，零次核正是 $A$，识别映射为左乘。因此
+\[
+ A\xrightarrow{\sim}\End_{B^{\op}}(T),\quad x\mapsto(t\mapsto xt),
+ \qquad\Ext_{B^{\op}}^{>0}(T,T)=0 .
+\]
+合并 $B$ 的定义，$\,{}_AT_B$ 是忠实平衡且两侧自正交的 Wakamatsu-tilting 双模。
+
+\hd{第 2 步\quad $H$ 在 $\Y$ 上的限制}
+对 $Y\in\Y$，$0\to EY\to LY\to Y\to0$ 满足 $LY\in\add T$，$EY\in\Y$。所以 $T$ 是 $\Y$ 的 Ext-投射生成元。迭代两次得到 $T_1\to T_0\to Y\to0$，$T_j\in\add T$，经 $H$ 仍正合。由此求值 $T\otimes_B H(Y)\to Y$，$t\otimes f\mapsto f(t)$ 是同构。故 $H:\Y\to H(\Y)$ 是等价，逆为 $T\otimes_B-$。由 [Wei，3.2.4]，$H(\Y)$ 是 resolving 子范畴。
+
+\hd{第 3 步\quad 为何第二侧也完备}
+$K$ 正合且取值在 $\Y$，$H$ 在 $\Y$ 的短正合列上正合。因此 $HK:A\md\to B\md$ 正合，且 $H(\Y)=\add\im(HK)$。由有限模上的 Eilenberg--Watts 定理，$HK$ 由双模 $HK(A)$ 张量实现，右伴随为 $G=\Hom_B(HK(A),-)$。对 $N\in B\md$，余单位 $HK(GN)\to N$ 是右 $H(\Y)$-逼近，因为每个 $HKZ\to N$ 都经它分解。$\Y$ 的左逼近由 $\alpha$ 给出。
+
+因此 [Wei，3.2.6] 适用，$T$ 是 good Wakamatsu-tilting 双模。与 $(\X,\Y)$ 配对的完备遗传余挠对是 $(H(\Y),F(\X))$，其核为 $\add DT$，见 [Wei，3.2.5]。
+\bt{[Wei] 采用右模约定，此处已转换为左模。[CW] 的 (GW1)--(GW4) 分别要求两侧完备遗传、核相应以及上述两类之间的两组等价。}
+\stpart{H9}{为何稳定等价是 Morita 型}
+\hd{定理 E 的稳定等价}第 H5--H8 页的输入给出 $\TA(A)$ 与 $\TA(B)$ 的 Morita 型稳定等价，且 $s(\TA(B))-s(\TA(A))=|T|-n(A)$。
+记 $R=\TA(A)$，$S=\TA(B)$，$U:R\md\to A\md$ 为限制。按 [CW，定理 4.3]，Wakamatsu 函子给出 $\smd R\to\smd S$ 的三角等价。这里还须证明这个函子在普通模范畴上可由一个双侧投射双模实现。
+
+\hd{第 1 步\quad 选取真正的函子}
+写 $Z=UX$，$R$-模 $X$ 的结构映射为 $\varphi:DA\otimes_A Z\to Z$。在 [CW，(3.1)] 中采用式 (1) 的 $\alpha_Z:Z\to KZ$。记
+\[
+ \delta':T\otimes_B DT\xrightarrow{\sim} DA,\qquad
+ \delta'(t\otimes f)(a)=f(at).
+\]
+$\delta'$ 是双中心化同构的对偶。定义 $\Delta_X:FZ\to H(KZ)$ 为下列映射经张量--Hom 伴随对应的态射
+\[
+ T\otimes_B FZ\xrightarrow{\delta'\otimes1}DA\otimes_A Z
+ \xrightarrow{\varphi} Z\xrightarrow{-\alpha_Z}KZ .
+\]
+依 [CW，§3]，令 $DB$ 在 $F(KZ)$ 上作用为零，在 $H(KZ)$ 上通过
+$DB\otimes_B H(KZ)\simeq DT\otimes_A T\otimes_B H(KZ)\to F(KZ)$
+作用，其中同构用 $f\otimes t\mapsto(b\mapsto f(tb))$ 的逆，末箭用求值。取
+\[
+ \mathscr S(X)=\coker\left(
+ FZ\xrightarrow{\binom{\Delta_X}{F(\alpha_Z)}}H(KZ)\oplus F(KZ)\right).
+\]
+对 $R$-模态射 $u:X\to X'$ 选用 $K(Uu)$ 作为延拓，余核映射由 $HK(Uu)\oplus FK(Uu)$ 给出。自然性使恒等和复合都严格保持。其稳定化正是 [CW] 的等价。
+
+\hd{第 2 步\quad 检查正合性}
+$F(\alpha_Z)$ 单射，因为 $\Tor^A_1(DT,CZ)\simeq D\Ext_A^1(CZ,T)=0$。忘掉 $DB$ 的作用，第一项的包含与第二项的投影给出自然短正合列
+\[
+ 0\to HKZ\longrightarrow\mathscr S(X)|_B\longrightarrow FCZ\to0 .
+\]
+左端正合已在第 H8 页证明。右端正合来自 $C$ 正合且 $C$ 取值在 $\X$，而 $\Tor^A_1(DT,\X)=0$。所以 $\mathscr S$ 正合。因其稳定化有定义，$\mathscr S$ 把投射模送到投射模。
+
+\hd{第 3 步\quad 双模}
+取 $\,{}_SM_R=\mathscr S(R)$，右作用由 $R$ 上的右乘给出。则 $\mathscr S\simeq M\otimes_R-$，$M_R$ 投射来自正合性，$\,{}_SM$ 投射来自保持投射。$R,S$ 对称，故伴随双模可用 $DM$，也在两侧投射。半单商可分，[DMV，定理 2.9] 给出
+\[
+ M\otimes_R DM\simeq S\oplus P,\qquad DM\otimes_S M\simeq R\oplus Q
+\]
+其中 $P,Q$ 分别是投射 $S$-$S$、$R$-$R$ 双模。最后 $\TA(A)e$ 含非零子模 $(DA)e$ 且商为 $Ae\ne0$，所以平凡扩张没有投射单模。故 $s(R)=n(A)$，$s(S)=n(B)=|T|$，定理 E 的第一项得证。\qedm
+\bt{[CW，备注 4.4(3)] 给出相应分次等价。按各层取 $K$，再把 $FZ,F(KZ)$ 的分次各提高一，$\Delta_X$ 及余核的结构映射就分别有次数零及一。}
+\stpart{H10}{从分次稳定等价反向恢复余挠对}
+设 $A,B$ 是基本代数，记 $\mathcal D_A=\stgr{\TA(A)}$，$\sigma_A=\langle1\rangle$，
+$\rho_A=[1]\sigma_A=\Phi_A^{-1}$。记 $\mathscr A$ 为集中在零次的 $A$-模在 $\mathcal D_A$ 中的像，以同构封闭。同样定义 $\mathcal D_B,\sigma_B,\rho_B,\mathscr B$。每个稳定对象的极小代表是删掉投射直和项的分次模，按 Krull--Schmidt 定理唯一到同构。
+
+\hd{定理 F 的余挠对表述}
+下列条件等价。
+\begin{enumerate}
+\item 存在 $A\md$ 中的完备遗传余挠对，核为 $\add T$，且 $B\simeq\End_A(T)^{\op}$，其中 $T$ 基本。
+\item 存在 $k$-线性三角等价 $J:\mathcal D_A\to\mathcal D_B$，对每个零次单模 $S_i$，$J S_i$ 的极小代表由零次生成。
+\end{enumerate}
+若生成次数相同，先复合公共移位使其为零。对这样规范化的 $J$，两端的普通平凡扩张存在 Morita 型稳定等价，并且 $T$ 可取为 $J^{-1}(B)$ 的零次代表。
+
+\hd{准备\quad 内部移位自动保持}
+$D\TA(A)\simeq\TA(A)\langle-1\rangle$ 作为分次双模，配对把 $(a,f),(b,g)$ 映到 $f(b)+g(a)$。所以对分次投射模 $P$，有
+$D\Hom_{\rm gr}(P,N)\simeq\Hom_{\rm gr}(N,P\langle-1\rangle)$。
+取投射给出 $P_1\to P_0\to M\to0$，并接上到投射内射模的嵌入 $M\to P_{-1}$。在
+$\Hom_{\rm gr}(P_{-1},N)\to\Hom_{\rm gr}(P_0,N)\to\Hom_{\rm gr}(P_1,N)$
+中，中心同调是稳定 Hom，因为经过投射的映射可沿嵌入延拓。对偶后，中心的核由到 $(\Omega M)\langle-1\rangle$ 的映射给出，像恰为经过投射的映射。由投射分解的比较映射，得到双函子同构
+\[
+ D\Hom_{\mathcal D_A}(M,N)\simeq\Hom_{\mathcal D_A}(N,\Phi_A M).
+\]
+故 $\Phi_A$ 是 Serre 函子。三角等价保持 Serre 函子及 $[1]$，因而保持 $\sigma$。该结论也允许不把保持内部分次移位专门列为假设。
+
+\hd{证明定理 F}
+先证 $(1)\Rightarrow(2)$，再从 (2) 恢复 (1)。
+
+$\arrowp{1}{2}$\quad 取第 H9 页的分次等价。对零次模 $M$ 有 $\varphi=0$，故 $\Delta_M=0$，所得模的第零层为 $H(KM)$，第一层为 $F(CM)$。结构映射是合成
+\[
+ DB\otimes_B H(KM)\simeq DT\otimes_A T\otimes_B H(KM)
+ \longrightarrow DT\otimes_A KM\longrightarrow DT\otimes_A CM .
+\]
+第一支箭用求值，是同构，因为 $KM\in\Y$。第二支箭是满射，故由零次生成，删掉投射直和项后仍成立。\qedm
+\bt{条件 (2) 只检查有限个单模的像。它没有事先指定任何双模、余挠对或逼近函子。结论保证两端存在 Morita 型稳定等价，并未断言给定的 $J$ 一定就是第 H9 页的函子。}
+\stpart{H11}{单模生成条件怎样给出两种逼近}
+$\arrowp{2}{1}$\quad 固定准逆 $G$，定义
+\[
+ \Y=\{Y\in A\md:JY\in\mathscr B\},\qquad
+ \X=\{X\in A\md:JX\in\rho_B\mathscr B\}.
+\]
+两类均对扩张及直和项封闭，因为零次模具有这些性质。对 $JX\simeq\rho_B N$、$JY\simeq N'$，$N,N'\in\mathscr B$，零次模的扩张公式给出
+\[
+ \Ext_A^q(X,Y)\simeq
+ \Hom_{\mathcal D_B}(\sigma_B N,N'[q-1])=0\quad(q>0).
+\]
+最后的消失来自 $\sigma_B N$ 的投射分解只在内部次数 $\ge1$ 处有分量，而 $N'$ 集中在零次。
+
+\hd{第 1 步\quad 确定支撑}
+若一个分次模无投射直和项，单模到它的非零映射在稳定范畴仍非零。否则该映射可延拓到单模的内射包，延拓是单射，迫使内射包成为投射直和项。对偶地，到单模的非零映射也不会消失。因此可在稳定范畴用单模检测底和顶。
+
+对每个 $N\in\mathscr B$ 和 $j\ne0$，
+$\Hom_{\mathcal D_A}(\sigma_A^j S_i,GN)=\Hom_{\mathcal D_B}(\sigma_B^j J S_i,N)=0$，
+因为源由 $j$ 次生成。故 $GN$ 的极小代表的底集中在零次。它嵌入由 $-1$ 次生成的投射内射模，支撑在 $[-1,0]$，从而 $\rho_A GN$ 可用支撑在 $[0,1]$ 的模表示。
+
+\hd{第 2 步\quad 恢复第一种逼近}
+任取 $A$-模 $M$，$JM$ 可由零次生成的模 $Z$ 表示。事实上，按组成列作归纳，三角中的扩张可由分次短正合列实现，而由零次生成对扩张封闭。写 $Z_0,Z_1$ 为两层 $B$-模。由
+$0\to\sigma_B Z_1\to Z\to Z_0\to0$ 得三角
+\[
+ M\longrightarrow GZ_0\longrightarrow \rho_A GZ_1\longrightarrow M[1].
+\]
+对每个 $i$，$\Hom_{\mathcal D_A}(\sigma_A S_i,GZ_0)=0$ 由第 1 步得出，同时
+$\Hom_{\mathcal D_A}(\sigma_A S_i,M[1])=0$ 由内部分次得出。因此 $\rho_A GZ_1$ 的极小代表在内部次数 $1$ 没有底。它只支撑在 $[0,1]$，故其 $1$ 次分量为零。于是 $\rho_A GZ_1$ 和扩张中项 $GZ_0$ 都在 $\mathscr A$。零次模之间的三角扩张来自 $A\md$ 的短正合列，遂得
+$0\to M\to Y_M\to X_M\to0$，$Y_M\in\Y$，$X_M\in\X$。
+
+\hd{第 3 步\quad 恢复第二种逼近}
+取 $M=DA$，第一种逼近分裂，得 $DA\in\Y$。由 $A\simeq\rho_A DA$ 知 $A\in\X$。沿 $\Omega M\to Y_{\Omega M}$ 推出 $0\to\Omega M\to P\to M\to0$，中项 $L$ 同时满足
+$0\to Y_{\Omega M}\to L\to M\to0$ 和 $0\to P\to L\to X_{\Omega M}\to0$。后一列给出 $L\in\X$。再用第 H5 页的分裂论证，两类互为一次正交类，故为完备遗传余挠对。
+\bt{在第 2 步只知道 $Z$ 支撑于 $[0,1]$ 还不够。由零次生成保证了准逆作用后的底集中在零次，从而可以把三角还原为模的短正合列。}
+\stpart{H12}{识别核与零次模间的扩张}
+\hd{第 4 步\quad 核中有多少个对象}
+先证 $GB\in\mathscr A$。由第 H11 页，$GB$ 的极小代表支撑于 $[-1,0]$。对每个单模 $S_i$，
+\[
+ \Hom_{\mathcal D_A}(GB,\sigma_A^{-1}S_i)
+ \simeq\Hom_{\mathcal D_B}(B,\sigma_B^{-1}JS_i)=0 .
+\]
+事实上，取 $JS_i$ 的极小代表 $Z$ 及由零次生成的分次投射覆盖 $P\to Z$。任意 $B\to\sigma_B^{-1}Z$ 对应 $B$-线性映射 $B\to Z_1$，沿 $P_1\to Z_1$ 可提升到 $P_1$。因 $P_1$ 已在最高次，提升给出经过 $\sigma_B^{-1}P$ 的分解。因此 $GB$ 的顶在 $-1$ 次为零，故 $GB$ 是零次模。
+
+在 $\mathcal D_B$ 中有 $\mathscr B\cap\rho_B\mathscr B=B\pr$。一个方向由 $B\simeq\rho_B DB$ 得出。反向，若 $N\in\mathscr B\cap\rho_B\mathscr B$，则第 H11 页的正交计算给出 $\Ext_B^1(N,N')=0$ 对所有 $N'\in B\md$ 成立，所以 $N$ 投射。因而
+\[
+ \X\cap\Y=\add(GB),\qquad
+ \End_A(GB)^{\op}\simeq\End_B(B)^{\op}\simeq B .
+\]
+取 $T=GB$，它是基本模。定理 F 得证。\qedm
+
+\hd{补证第 H11 页的零次模公式}
+任取代数 $C$ 及零次模 $X,Y$。有
+\[
+            \Hom_{\mathcal D_C}(X,Y[q])\simeq\Ext_C^q(X,Y)
+                                             \qquad(q\ge0).
+\]
+零次时，经分次投射分解的箭全为零。事实上只有由零次生成的不可分解分次投射有可能映到 $Y$，而这些投射的底在一次，不能接收从 $X$ 发出的非零箭。正次时，取 $X$ 的极小分次投射分解。它只在非负内部分次有项。取内部零次得到普通 $C$-投射分解。映到 $Y$ 的分次同态只取决于内部零次，任何内部零次的 $C$-模同态补零都是所需分次同态。比较两个 Hom 复形即得结论。
+
+另有 $C\simeq\rho_C DC$，由分次列 $0\to\sigma_C DC\to\TA(C)\to C\to0$ 得到。第 H11 页使用扩张封闭性时，由上式 $q=1$ 的情形可把零次模间每个三角扩张取成零次的短正合列。
+\bt{至此定理 F 两个方向都已证明。第 H10 页的 $\sigma$ 识别用于处理不同次数的移位，不能用未分次等价直接代入。}
+\stpart{H13}{两个正合范畴的秩与单模数之差}
+对 $\X,\Y$ 取从 $A\md$ 继承的正合结构。记 $K_0(\X),K_0(\Y)$ 为相应 Grothendieck 群，$G_0(A)$ 为模范畴的 Grothendieck 群，$K_0^{\rm sp}(\C)$ 表示只取直和关系的群。因 $\Ext_A^1(\C,\C)=0$，$\C=\add T$ 上的正合列全分裂。
+
+\hd{命题}
+以下序列分裂正合
+\[
+ 0\longrightarrow K_0^{\rm sp}(\C)
+ \xrightarrow{\ i\ } K_0(\X)\oplus K_0(\Y)
+ \xrightarrow{\ p\ }G_0(A)\longrightarrow 0,
+\quad
+ \begin{cases}
+ i[U]=([U],[U]),\\
+ p([X],[Y])=[X]-[Y].
+ \end{cases}
+\]
+\hd{证明}
+用第 H7 页的 $0\to E\to L\to\mathrm{Id}\to0$。当 $X\in\X$ 时，$EX$ 为 $\X$ 中满射的核，故 $EX\in\C$。当 $Y\in\Y$ 时，$LY$ 是 $\Y$ 中两项的扩张，故 $LY\in\C$。于是以下公式都由正合函子定义
+\[
+ \begin{aligned}
+ j:G_0(A)&\to K_0(\X)\oplus K_0(\Y),&
+ j[Z]&=([LZ],[EZ]),\\
+ h:K_0(\X)\oplus K_0(\Y)&\to K_0^{\rm sp}(\C),&
+ h([X],[Y])&=[LY]-[EX].
+ \end{aligned}
+\]
+由短正合列得 $pj=1$，$hi=1$，且 $pi=0$。再计算
+\[
+ \begin{aligned}
+ (jp+ih)([X],[Y])
+ &=\big([LX]-[LY]+[LY]-[EX],\\[-3pt]
+ &\hspace{32mm}[EX]-[EY]+[LY]-[EX]\big)\\
+ &=([X],[Y]).
+ \end{aligned}
+\]
+第一坐标用 $\X$ 中 $0\to EX\to LX\to X\to0$，第二坐标用 $\Y$ 中 $0\to EY\to LY\to Y\to0$。这证明分裂正合性。\qedm
+
+\hd{结果}
+两个正合范畴的 $K_0$ 都是有限秩自由群，且
+\[
+ \boxed{\quad s(\TA(B))-s(\TA(A))=
+ \rk K_0(\X)+\rk K_0(\Y)-2n(A).\quad}
+\]
+因此在定理 E 的范围内，证明计数等价于证明右边为零。若能对所有完备遗传余挠对证明右边一律非正，也已足够。事实上，对 $B$ 上第 H8 页的完备遗传余挠对，其核是 $\add DT$，有 $n(A)$ 个不可分解同构类，因为 $\End_B(DT)^{\op}\simeq A$。同一个不等式遂给出反方向。
+\bt{把 $\X,\Y$ 的 $K_0$ 分别直接换成 $G_0(A)$ 需要额外证明。这里没有假设每个模都有有限 $\X$-分解或有限 $\Y$-余分解。}
+\stpart{H14}{普通 Hom 在两侧给出整系数完美配对}
+回到第 H5 页的余挠对。第 H13 页求出了两个秩的和。现在可以分别把两个秩算出来。定义
+\[
+ \chi:K_0(\X)\times K_0(\Y)\longrightarrow\Z,\qquad
+ \chi([X],[Y])=\dim_k\Hom_A(X,Y).
+\]
+$\Ext^1_A(\X,\Y)=0$ 使 $\chi$ 对两侧正合列均可加。
+
+\hd{定理 E 的秩公式}
+配对 $\chi$ 是完美的，即由它给出的两个到对方整对偶群的映射均为同构。因此
+\[
+ \boxed{\quad \rk K_0(\X)=\rk K_0(\Y)=\frac{n(A)+|T|}{2}.\quad}
+\]
+
+\hd{第 1 步\quad 需要表示的整数函数}
+由第 H13 页的分裂正合列，$K_0(\X)$ 是有限秩自由群，且
+\[
+ [X]\mapsto \big([X]_{G_0(A)},-[EX]_{K_0^{\rm sp}(\C)}\big)
+\]
+是到 $G_0(A)\oplus K_0^{\rm sp}(\C)$ 的分裂单射。这是把同构 $(p,h)$ 限制到第一直和项。因此每个整数线性函数都是两类坐标函数的整线性组合。第一类是单模 $S_i$ 在 $X$ 中的重数，等于 $\dim_k\Hom_A(X,(DA)e_i)$。第二类是 $T_j$ 在 $EX$ 中的直和重数，$T=\bigoplus_{j=1}^{|T|}T_j$ 是基本分解。
+
+\hd{第 2 步\quad 用右伴随表示直和重数}
+置 $R=HE:A\md\to B\md$。因 $E$ 正合且取值于 $\Y$，$R$ 正合。当 $X\in\X$ 时，$EX\in\add T$，故 $RX$ 投射。记 $R^*=\Hom_B(R(A),-)$ 为右伴随。
+
+对任一 $B$-模 $N$ 和 $X\in\X$，把 $R$ 作用于 $X$ 的投射分解得到 $RX$ 的投射分解。逐项伴随给出
+\[
+ \Ext_A^q(X,R^*N)\simeq\Ext_B^q(RX,N)=0\qquad (q>0).
+\]
+故 $R^*N\in\Y$。取 $N_j$ 为不可分解投射模 $H(T_j)$ 的顶。由于代数 split，所求的第二类坐标为
+\[
+ [EX:T_j]_{\rm sp}=\dim_k\Hom_B(RX,N_j)=\dim_k\Hom_A(X,R^*N_j).
+\]
+因此 $K_0(\Y)\to\Hom_{\Z}(K_0(\X),\Z)$ 满射。
+
+\hd{第 3 步\quad 对偶}
+对 $A^{\op}\md$ 中的完备遗传余挠对 $(D\Y,D\X)$ 重复上面的证明，再用 $D$ 的全忠实性，得到反方向的满射。有限秩自由群的两个秩遂相等，两满射均为同构。再用第 H13 页及 $\EE\simeq\X$ 即得定理 E 的秩公式。\qedm
+\bt{直接推论是 $s(\TA(B))-s(\TA(A))=2(\rk K_0(\X)-n(A))$。这也从正合范畴给出独立于 Cartan 矩阵铅笔的偶性证明。}
+\stpart{H15}{逐范畴的相对 Gorenstein 对称性}
+对第 H1 页的 $\EE$，按继承的正合结构取维数。记
+\[
+         d_{\EE}=\pd_\EE I,\qquad e_\EE=\idim_\EE P.
+\]
+当 $\EE=R\md$ 时，$d_{\EE}=r(R)$，$e_\EE=\ell(R)$。由第 H3 页，过渡到 $\X$ 后 $P,I$ 分别对应 $A,T$。
+
+\hd{定理 G}
+若 $\min(d_{\EE},e_\EE)=0$，则逐个范畴有
+\[
+ \boxed{\begin{aligned}
+  s(\TA(A))=s(\TA(B))
+       &\iff |P|=|I|\iff\EE\text{ 为 Frobenius}\\
+       &\iff\big(d_\EE<\infty\ \Leftrightarrow\ e_\EE<\infty\big).
+ \end{aligned}}
+\]
+这里 Frobenius 指有足够的投射和内射且两类对象相同。第一箭头是定理 E。设 $e_\EE=0$，则 $\add P\subseteq\add I$，所以计数相等恰好是两类相同。若 $d_\EE<\infty$，取 $I$ 的有限相对投射分解，首项相对内射，故首个单射分裂。逐次缩短得到 $I$ 相对投射。反之两类相同即得两个零维数。$d_\EE=0$ 的情形对偶。\qedm
+
+\hd{下页所需的有限维数不等式}
+若 $\idim_A T<\infty$，则 $|T|\le n(A)$。写 $T=\bigoplus T_i$。把各个 $T_i$ 的有限内射分解中的重数交错和按列写成矩阵 $L$。由自正交性和 Euler 配对，
+\[
+       (C_B)_{ij}=\dim\Hom_A(T_i,T_j)
+                 =\sum_{q\ge0}(-1)^q\dim\Ext_A^q(T_i,T_j)
+                 =(L^{\rm t} C_A L)_{ij}.
+\]
+这里 $C_A$ 的 $(i,j)$ 元也是 $\dim\Hom_A(I_i,I_j)$，$I_i=D(e_i A)$。对代数 $Z$，令 $r_Z$ 为 $C_Z+C_Z^{\rm t}$ 的有理秩。平凡扩张的 Cartan 矩阵是此和，故第 H9 页的正合函子及逆在模去投射的 Grothendieck 群上给出同构，得到
+$n(A)-r_A=n(B)-r_B$。合同式给出 $r_B\le r_A$，结论成立。
+\bt{对 $\EE=R\md$ 的普通正则模与余正则模，计数本来就相同。因而不可将定理 G 的零维数假设直接改为某一侧有限。}
+\stpart{H16}{把两个全称命题写成同一个结论}
+记 $\,{}^{\perp}A=\{X\in A\md:\Ext_A^q(X,A)=0\text{ 对每个 }q>0\}$。本页固定同一类输入
+\[
+      A\pr\subseteq\X\subseteq{}^\perp A,\qquad \X\text{ 是 resolving 子范畴}.
+\]
+这里不预设 $\X$ 逆变有限。所有投射模都是 $\X$ 的内射对象。称 $\X$ 为 Frobenius 正合范畴，是指它有足够多的投射对象和内射对象，且两类对象相同。在这里等价于每个 $X\in\X$ 都有一列
+\[
+                  0\longrightarrow X\longrightarrow P\longrightarrow X'\longrightarrow0,
+      \qquad P\in A\pr,\quad X'\in\X. \tag{3}
+\]
+因为有 (3) 时，每个相对内射对象都是投射模的直和项。
+
+\hd{定理 H}
+对所有上述 $(A,\X)$ 量化。考虑两种假设
+\[
+ \begin{array}{ll}
+ \mathrm{(F)}& \X\text{ 逆变有限},\\
+ \mathrm{(D)}& \text{存在 }r\ge0\text{ 使每个 }A\text{-模 }M\text{ 都满足 }\Omega_A^rM\in\X .
+ \end{array}
+\]
+\begin{enumerate}
+\item 对所有满足 \textup{(F)} 的输入要求 $\X$ 为 Frobenius，等价于在定理 F 中附加 $JA\in B\pr$ 后要求计数相等。
+\item 对所有满足 \textup{(D)} 的输入要求 $\X$ 为 Frobenius，等价于通常的 $\GSC$。
+\item 当 \textup{(D)} 成立时，$\X$ 为 Frobenius 当且仅当 \textup{(F)} 成立。当 \textup{(F)} 与 \textup{(D)} 均成立时，无需假设任何猜想。
+\end{enumerate}
+
+\hd{证明路线}
+先证明 (1)，再证明 $\GSC$ 和 (D) 推出式 (3)，然后在下页证明式 (3) 加 (D) 推出 (F) 和 $A$ 的两侧自内射维数有限。最后证明 (F) 加 (D) 推出式 (3)。
+
+\hd{第 1 步\quad 逆变有限的情形}
+由第 H5 页，(F) 给出完备遗传余挠对，且 $\X\subseteq {}^\perp A$ 恰好表示 $A\in\Y$。第 H10--H12 页给出 $A\in\Y\iff JA\in B\pr$。按第 H15 页，$T=A\oplus M$，计数等式恰好要求 $M=0$。这等价于 $\X$ 的内射对象正好是投射对象，也等价于式 (3)。
+
+\hd{第 2 步\quad 从通常的对称性出发}
+设 (D) 成立。维数平移给出 $\idim({}_AA)\le r$。若 $\GSC$ 成立，每个内射模的投射维数有限。任取 $Z\in{}^\perp A$，嵌入内射模 $I$，再取投射满射 $Q\to I$。核有有限投射维数，而 $Z$ 对所有有限投射维数的模都正次 Ext 正交。故嵌入可提升成 $Z\to Q$ 的单射。
+\bt{定理 H 的两项只交换了对 $\X$ 的假设。这里的稳定 AR 有第 H10 页的生成条件和本页的 $A\in\Y$ 条件。第 (2) 项的 $\GSC$ 则对所有有限维 $k$-代数作量化。}
+\stpart{H17}{为何两种假设的交集不会出现反例}
+在上页的 $Z\to Q$ 上加上由 $\Hom_A(Z,A)$ 的一组基给出的 $Z\to A^h$。所得单射 $Z\to Q\oplus A^h$ 的余核 $Z'$ 属于 $\,{}^\perp A$，因为到 $A$ 的一切映射都能延拓，而更高 Ext 由维数平移消失。迭代 $r$ 次可知 $Z$ 是某个模的第 $r$ 个合痕，至多差一个投射直和项。由 (D) 得 $Z\in\X$，故 $\X={}^\perp A$。刚构造的短正合列也就给出所需的式 (3)。
+
+\hd{第 3 步\quad 用 Frobenius 性造逼近}
+设 (D) 和式 (3) 成立。证明每个 $M$ 存在两列
+\[
+ 0\to W\to X\to M\to0,\qquad 0\to M\to W'\to X'\to0,
+\]
+其中 $X,X'\in\X$ 且 $\pd_A W,\pd_A W'<\infty$。
+对使 $\Omega^l M\in\X$ 的最小 $l$ 归纳。$l=0$ 时第一列取恒等，第二列用式 (3)。对 $l>0$，沿归纳假设给出的 $\Omega M\to W_0'$ 推出投射覆盖列。所得中项 $X$ 是 $X_0'\in\X$ 被投射模的扩张，故 $X\in\X$，同时有 $0\to W_0'\to X\to M\to0$。再把 $X$ 依式 (3) 嵌入投射模 $P$，则
+\[
+  0\to M=X/W_0'\to P/W_0'\to P/X\to0
+\]
+满足第二列的要求。这里 $\pd_A(P/W_0')$ 有限且 $P/X\in\X$。
+
+第一列给出右 $\X$-逼近，因为 $\Ext_A^1(\X,W)=0$。第二列取 $M=DA$ 时分裂，所以 $\pd_A DA<\infty$。因此 $A$ 的两侧自内射维数均有限。
+
+\hd{第 4 步\quad 从全称命题返回 $\GSC$}
+对任何满足 $\idim({}_AA)=r<\infty$ 的 $A$，$\X={}^\perp A$ 是 resolving 子范畴且满足 (D)。若所有满足 (D) 的 $\X$ 都是 Frobenius，第 3 步推出 $\idim(A_A)<\infty$。取对立代数得到反方向。
+
+\hd{第 5 步\quad 两种假设同时成立}
+由 (F) 得到完备遗传余挠对。对 $Y\in\Y$，由 (D) 有
+$\Ext_A^{r+1}(M,Y)=\Ext_A^1(\Omega^r M,Y)=0$ 对所有 $M$ 成立。故 $\idim({}_AT)\le r$。第 H15 页的内射分解计算给出 $|T|\le n(A)$。另一方面 $A\in\Y$，所以 $A\in\add T$。因此 $\add T=\add A$，式 (3) 成立。定理 H 得证。\qedm
+
+\hd{两类可能反例的区别}
+若 $\GSC$ 在 $A$ 上左有限、右无限，则 $\,{}^\perp A$ 满足 (D) 但没有逆变有限性。若第 H16 页 (1) 中的稳定计数失败，则相应 $\X$ 满足 (F)，且对每个 $r$ 都有某个 $M$ 使 $\Omega^r M\notin\X$。
+\bt{在同一个 $\X$ 上同时要求两种假设会消掉所有可能反例。若要证明两个全称命题互推，需要把一种失败转移到另一个输入上，或者给出独立于该归约的证明。}
+% K1-K3, lines 37623-37709
+\newpage
+\pagenumbering{arabic}\renewcommand{\thepage}{K\arabic{page}}
+\fancyhead[R]{\small\color{teal}从一条短正合列到逐对等价}
+\pdfbookmark[0]{一条正合列的检验与普通 Gorenstein 对称性}{introK}
+\sect{K1}{从一个同调反例到稳定计数失败还差什么}
+取任一基本代数 $A$，$S=A/\rad A$，考虑\textbf{一条}左 $A$-模短正合列
+\[
+                 0\longrightarrow U\longrightarrow L
+                          \xrightarrow{u} S\longrightarrow0.                 \tag{7}
+\]
+先只要求
+\[
+        \Ext^1_A(L,U)=\Ext^2_A(L,U)=\Ext^1_A(L,A)=0 .                   \tag{8}
+\]
+第 K2 页证明 $\X={}^{\perp_1}U$ 是逆变有限的 resolving 子范畴且 $\X\subseteq{}^\perp A$。令 $\add T$ 为其相对内射对象，$T=A\oplus N$ 基本，$B=\End_A(T)^\op$。由第 H 章得到 $\TA(A)\sim_{\rm M}\TA(B)$。第 K3 页证明
+\[
+ \boxed{\begin{aligned}
+   s(\TA(A))=s(\TA(B))&\iff\mathsf V_A(L)\\
+          &\iff\underline{\Hom}_A(L,U\oplus DA)=0 .
+ \end{aligned}}
+\]
+其中 $\mathsf V_A(L)$ 为第 R3 页的消失条件。
+
+\hd{逐对比较通常的 Gorenstein 对称性}
+再设 $d=\ell(A)<\infty$，令 $M=\Omega_A^d DA$。在式 (8) 之外只增加一项
+\[
+                  \Ext_A^1(M,U)=0 .                                     \tag{9}
+\]
+第 K4 页证明，无须再加条件已有
+\[
+           s(\TA(A))=s(\TA(B))\ \Longrightarrow\ r(A)<\infty .
+\]
+若还要求 $\X$ 包含所有 Gorenstein 投射模，或只要求 $\X\cap\GP A$ 在 $\GP A$ 内对余合痕封闭，该箭头可反向。第 K5--K6 页把计数差写成 $B$ 上违反左模版广义 Nakayama 猜想的单模数。第 K9--K10 页将 $r(A)<\infty$ 写成左右失败数相同，因而还可用右模版广义 Nakayama 猜想作附加条件。第 K11--K14 页解释共同失败的直和项如何替换。
+
+\hd{负向所需的条件更少}
+若起点已经满足 $d<\infty,r(A)=\infty$，\textbf{任一}满足 (7)--(9) 的列都给出稳定 AR 反例。无需额外要求 $\GP A\subseteq\X$。第 K7 页把存在性写成对一个模和一个扩张类的条件，第 K8 页说明为何不能从单侧有限一般地推出存在。
+\bt{本章使用普通的 $\ell(A),r(A)$。计数比较的两端是 $\TA(A),\TA(B)$。第 H15 页的比较则使用正合范畴的相对维数。}
+\stpart{K2}{用一条列刻画全部所需的子范畴}
+\hd{第 1 步\quad 分开单模}
+设 (7)、(8) 成立。若 $p:S\to S$ 为投到某个单模直和项的幂等元，则 $pu:L\to S$ 可沿 $u$ 提升为 $f:L\to L$，因为 $\Ext_A^1(L,U)=0$。由 Fitting 分解，
+$L=\im f^m\oplus\ker f^m$ 对充分大的 $m$ 成立。$u f^m=pu$，故两项分别满射到 $pS$、$(1-p)S$，且 $U$ 是两核的直和。对余下的直和项迭代，就把列分成
+\[
+              0\to U_i\to L_i\to S_i\to0 ,
+\]
+其中 $S_i$ 遍历单模。所需消失对各直和项成立。
+
+\hd{第 2 步\quad 任意模上的列}
+记 $\Filt(L)$ 为有有限滤过、各因子属于 $\add L$ 的模类。由第 H6--H7 页提升引理的对偶，存在正合函子间的自然正合列
+\[
+       0\to E\to F\to\mathrm{Id}\to0,\qquad ES_i=U_i,\quad FS_i=L_i .
+\]
+确实，给 $A^\op$ 取 $DS_i\to DL_i\to DU_i$，所需二次扩张为
+$\Ext_{A^\op}^2(DU_i,DL_j)=\Ext_A^2(L_j,U_i)=0$。因此 $EZ\in\Filt(U)$，$FZ\in\Filt(L)$。从 (8) 沿滤过得到
+\[
+     \add\Filt(L)\subseteq{}^{\perp_1}U=\X .
+\]
+对 $Z\in\X$，有 $\Ext_A^1(Z,EZ)=0$，故 $FZ\to Z$ 分裂，得到反包含。对任意 $Z$，$FZ\to Z$ 是右 $\X$-逼近，因为 $\Ext_A^1(\X,EZ)=0$。
+
+\hd{第 3 步\quad 封闭性与反向}
+$\X$ 包含投射模，对扩张与直和项封闭。按刚才的滤过与 (8)，$\Ext_A^2(\X,U)=0$。对 $\X$ 内的满射取核，再映入 $U$，长正合列给出核仍在 $\X$。同理有 $\Ext_A^1(\X,A)=0$，再对第一变量移维，得 $\X\subseteq{}^\perp A$。
+
+反过来，给定这样的逆变有限 resolving 子范畴，取第 H5 页 $S_i$ 的第二种逼近列并直和。遗传性给出 (8)。对满足 $\Ext_A^1(Z,U)=0$ 的 $Z$，同一个分裂证明给出 $Z\in\X$，故恢复原子范畴。此时 (9) 正好要求 $M\in\X$。\qedm
+\bt{只要求解一组右逼近。左逼近、相对内射余生成元和正合函子由第 H5--H7 页得到。}
+\stpart{K3}{同一个消失条件怎样检验计数}
+仅假设 (7)、(8)。记 $T=A\oplus N$、$B$ 如第 K1 页。由第 H1、H15 页，
+\[
+     s(\TA(B))-s(\TA(A))=|N|,\qquad
+      N=0\iff \X\text{ 为 Frobenius}.
+\]
+先由 Frobenius 性证明 $\mathsf V_A(L)$，再从该命题推出一个稳定 Hom 消失，最后返回 Frobenius 性。
+
+\hd{第 4 步\quad 从计数到 $\mathsf V_A(L)$}
+若 $\X$ 为 Frobenius，给定 $Y$ 满足 $\Ext_A^i(L,Y)=0$ 对每个 $i\ge m$ 成立，取 $m\ge1$。由于 $\X=\add\Filt(L)$，同一界对所有 $X\in\X$ 都有效。对 $X$ 迭代第 H16 页的 (3) 得
+$0\to X_j\to P_j\to X_{j+1}\to0$，$X_0=X$，$P_j$ 投射，$X_{j+1}\in\X$。于是
+\[
+        \Ext_A^1(X,Y)\simeq\Ext_A^{m+1}(X_m,Y)=0 .
+\]
+特别地，取 $X=L$ 时，$L\to Y$ 的任一箭都可沿 $L\to P_0$ 延拓，因为 $\Ext_A^1(X_1,Y)=0$。故 $\mathsf V_A(L)$ 成立。
+
+\hd{第 5 步\quad 只须检验 $U\oplus DA$}
+因 $U\in\X^{\perp_1}$，$\X$ 对合痕封闭，故 $\Ext_A^{>0}(L,U\oplus DA)=0$。代入 $\mathsf V_A(L)$ 即得所需消失。
+
+\hd{第 6 步\quad 反向}
+设 $\underline{\Hom}_A(L,U\oplus DA)=0$。第 R3 页的分解证明对 $\X$ 内任一短正合列适用，因为 $\Ext_A^1(\X,A)=0$。沿滤过并取直和项，得 $\underline{\Hom}_A(X,U\oplus DA)=0$ 对每个 $X\in\X$ 成立。
+
+给 $X$ 取嵌入 $X\to(DA)^m$。因稳定 Hom 消失，它经投射模分解，故 $X$ 嵌入一个投射模。给此嵌入加上 $\Hom_A(X,A)$ 的一组基得到 $X\hookrightarrow P$，使 $X$ 到所有投射模的箭均沿它延拓。又 $X\to U$ 均经投射分解，所以 $\Hom_A(P,U)\to\Hom_A(X,U)$ 满。故 $\Ext_A^1(P/X,U)=0$，即 $P/X\in\X$。这就是第 H16 页的 (3)。\qedm
+\bt{第 R3 页和本页都是把 $\mathsf V_A(L)$ 化为单个稳定 Hom 消失。第 R3 页取 $L=\Omega^d S$，本页取短正合列的中项。}

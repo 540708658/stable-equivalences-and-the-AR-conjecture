@@ -1,0 +1,160 @@
+\section{Modules with fixed top and radical}\label{sec:states}
+	For a pair of nonnegative integral columns $x=(t,u)$ indexed as in Section~\ref{sec:tame}, set
+	\[
+		P(t)=\bigoplus_i P_i^{t_i},\quad
+		W(t)=P(t)J,\quad R(u)=\bigoplus_{Y\in\mathcal D_0} Y^{u_Y},
+		\qquad \mathcal P(x)=\Hom_A(W(t),R(u)).
+	\]
+	We call $x$ feasible if $\mathcal P(x)$ contains a surjective map.
+	The surjective maps form an open set and $p$ in this set gives the module
+	$P(t)/\ker p$, with top given by $t$ and radical isomorphic to $R(u)$.
+	It is reduced, since a projective summand would contribute its radical to $R(u)$.
+	Conversely every reduced module of this state is obtained in this way.
+	Comparison of projective covers shows that isomorphism classes are precisely the orbits of $\Aut_A P(t)\times\Aut_A R(u)$.
+	The action matrices can be taken to depend linearly or affinely on $p$, by using a fixed section of the top in $P(t)$ and the given vector space of $R(u)$.
+
+	General values will always refer to a dense open subset of such a space, or of a product of such spaces.
+	For several tests the open subset may depend on the given finite collection of tests.
+	This convention is important when $k$ is countable.
+
+\subsection{The dimension of an orbit}
+	For two presentations $p_M\colon W_M\to R_M$ and $p_N\colon W_N\to R_N$, where $W_M=P_MJ$ and $P_M=P(M)$, define $c(M,N)$ to be the dimension of the cokernel of
+	\begin{equation}\label{f:cross}
+		\begin{split}
+			\Hom_A(P_M,P_N)\oplus\Hom_A(R_M,R_N)&\longrightarrow\Hom_A(W_M,R_N),\\
+			(a,b)&\longmapsto bp_M-p_N a|_{W_M}.
+		\end{split}
+	\end{equation}
+	It is additive in each variable and upper semicontinuous for fixed states.
+	The kernel maps onto $\Hom_A(M,N)$ by passage to quotients, since each morphism lifts to projective covers.
+	The kernel of this surjection is $\Hom_A(P_M,\Omega N)$, with $b=0$.
+	Thus for $x_M=x(M)$ we have
+	\begin{align}
+		\dim_k\Hom_A(M,N)&=B(x_M,x_N)+c(M,N),\label{f:bilinear}\\
+		B(x_M,x_N)&=\dim_k\Hom_A(P_M,N)+\dim_k\Hom_A(R_M,R_N)
+			-\dim_k\Hom_A(W_M,R_N).\notag
+	\end{align}
+	This defines a bilinear form on the state vectors, since $d_A(N)$ is linear in $x_N$.
+	Restriction from $W_M$ to $\Omega M$ followed by inclusion in $N$ embeds the cokernel in $\Ext^1_A(M,N)$.
+	Indeed, a map giving zero in this extension group extends on $\Omega M$ to a map $P_M\to N$.
+	Lift the extension to $P_N$ and subtract the appropriate restriction.
+	The difference vanishes on $\Omega M$, so it factors through $p_M$.
+	The two terms in \eqref{f:cross} both give zero in the extension group.
+	In particular
+	\begin{equation}\label{f:climit}
+		0\le c(M,N)\le h(\Omega M,N).
+	\end{equation}
+	The stabilizer of $p_M$ is open in the kernel of \eqref{f:cross} for $M=N$.
+	Consequently $c(M,M)$ is the orbit codimension and the image of \eqref{f:cross} is the tangent space to the orbit.
+
+\subsection{Amplifying a matrix space}
+	\begin{lemma}\label{f:blowup}
+		Let $\mathscr L$ be a linear subspace of a rectangular matrix space over $k$.
+		The maximum rank in $\mathscr L\otimes\Mat_n(k)$ is divisible by $n$.
+	\end{lemma}
+	\begin{proof}
+		This is the regularity lemma for matrix spaces, see \cite[Proposition 1.7]{DM}.
+		Here is the division algebra argument.
+		On $L=k(t_1,\ldots,t_n)$ let $\sigma$ cyclically permute the variables and put $F=L^{\langle\sigma\rangle}$.
+		The extension $L/F$ is cyclic Galois of degree $n$, including in positive characteristic.
+		Form the ring of twisted Laurent series in $u$ with coefficients in $L$ and $u a=\sigma(a)u$.
+		It is a division ring by inversion of the lowest term and a geometric series.
+		With $z=u^n$ its center is $K=F((z))$ and it has dimension $n^2$ over $K$.
+		After scalar extension to $L((z))$ it is the full matrix ring of size $n$.
+		Indeed $L\otimes_F L$ gives the $n$ diagonal idempotents and $u$ permutes them cyclically and is invertible.
+
+		Use a basis of $\mathscr L$ with arbitrary coefficients in this division ring.
+		After splitting, a change of linear coordinates gives exactly the full space of matrix coefficients of size $n$ over the splitting field.
+		The maximum rank is unchanged under scalar extension of infinite fields, by the nonvanishing of a minor.
+		Thus it is attained by coefficients with coordinates in $K$ in a division algebra basis.
+		Eliminating over the division ring and then splitting shows that each pivot contributes $n$ to the rank.
+	\end{proof}
+
+	For fixed finite dimensional vector spaces $B_i,C_j$ and subspaces $\mathscr L_{ji}\subseteq\Hom_k(B_i,C_j)$, consider all matrices from $\bigoplus_i B_i^{a_i}$ to $\bigoplus_j C_j^{b_j}$ with each entry independently in the indicated subspace.
+	Write $m(a,b)$ for the minimum kernel dimension.
+	Then
+	\begin{equation}\label{f:template}
+		\lim_{n\to\infty}\frac{m(na,nb)}n
+		=\max_{V_i\subseteq B_i}
+		\left(\sum_i a_i\dim_k V_i-
+		\sum_j b_j\dim_k\sum_i\mathscr L_{ji}V_i\right).
+	\end{equation}
+	For the lower bound restrict the domain to the copies of $V_i$.
+	For the reverse bound form the incidence of a matrix and a vector in its kernel.
+	The dimension of this incidence is at least the matrix space dimension plus $m(na,nb)$.
+	Stratify by the dimensions of the spans $V_i$ of the vector coordinates in $B_i$ and the dimensions of the indicated image spaces.
+	Choosing the $V_i$ costs a bounded number of parameters independent of $n$.
+	The vectors have at most $n\sum_i a_i\dim_k V_i$ parameters.
+	Each target copy imposes exactly $\dim_k\sum_i\mathscr L_{ji}V_i$ independent conditions on its row of entries because the coordinates span the $V_i$.
+	This proves the upper bound after division by $n$.
+	Only finitely many dimension lists can occur, so the right side is a maximum of finitely many integral linear forms.
+	The minimum cokernel dimension differs by a linear form.
+
+\subsection{General decompositions}
+	\begin{proposition}\label{f:states}
+		For a feasible state $x$ there is a unique multiset of states of the indecomposable summands of a general module of state $x$.
+		The corresponding summands may be chosen independently general in their own presentation spaces.
+		Between distinct summands in this decomposition $c$ vanishes in both directions, and the same holds between two independent general modules of state $x$.
+		The general decomposition for $nx$ consists of $n$ independent copies of the one for $x$.
+
+		For a fixed $Y$ the general values of $\dim_k\Hom_A(M,Y)$ and $h(M,Y)$ extend from feasible states to maxima of finitely many integral linear forms in $x$.
+		For a fixed morphism $f$ the general value $R_f(x)$ of $r_f(M)$ extends to a continuous homogeneous piecewise integral linear function.
+		Write $H_Y=R_{1_Y}$.
+		All these general values are attained by any simultaneous shift of an ordinary simple module under powers of $\Omega$ and $\tau$, in its own state.
+	\end{proposition}
+	\begin{proof}
+		The loci of direct sums of prescribed states and their orbit saturations are constructible, and so is indecomposability, by taking the complement of the finite union of the proper sum loci.
+		The open set of surjections is irreducible.
+		Krull--Schmidt uniqueness now gives a unique dense decomposition type.
+		In the direct sum map followed by all changes of bases for this type, the factors are generally indecomposable.
+		Indeed one can take the product of the indecomposable loci of the indicated types and obtain a dense image.
+		If an indecomposable locus in a factor were not dense, the general decomposable locus in that factor would also give a dense image by dominance of the full map, contradicting uniqueness.
+
+		Let $d_i$ and $d$ be the general orbit dimensions in the summands and in the sum.
+		A fiber of the dominant direct sum map with changes of bases allows independent motion in the summand orbits followed by a choice of an element of the stabilizer of the sum.
+		It follows that
+		\[
+			\dim\mathcal P(x)-d\ \le\
+			\sum_i\big(\dim\mathcal P(x_i)-d_i\big).
+		\]
+		By \eqref{f:cross} the left side is the sum of the $c$ for all ordered pairs of summands, the right side the sum of the diagonal terms.
+		All the off-diagonal terms therefore vanish.
+
+		For a generally indecomposable state the general orbit codimension is at most one.
+		To see this, compare the presentations with the one-parameter families in the definition of tameness by the constructible relation of having isomorphic quotients.
+		Each parameter gives at most one orbit.
+		If $c$ for two independent general presentations of this state were positive, it would be one both generally and on the general diagonal, by upper semicontinuity.
+		On a neighborhood of such a diagonal point \eqref{f:cross} has constant rank.
+		Continue the identity solution in its kernel to a local section and restrict to where the two maps are invertible.
+		This gives an open orbit, contrary to codimension one.
+		Hence the cross term vanishes also for two independent copies of the same summand type.
+		Conversely, when the off-diagonal terms vanish, the differential of the direct sum map with changes of bases is onto.
+		The diagonal blocks come from varying the summands and the other blocks are the images of \eqref{f:cross}.
+		The source and target are smooth here, so the map is dominant.
+		This proves the assertion on positive multiples and on two independent general modules.
+
+		The presentation gives a triangle $W(t)\xrightarrow{p} R(u)\to M\to\Sigma W(t)$, by taking the graph of $p$ in $P(t)\oplus R(u)$.
+		Thus $h(M,Y)$ is the kernel dimension of $H(p,Y)$ plus the cokernel dimension of $H(\Sigma p,Y)$.
+		Each matrix has exactly the form in \eqref{f:template}, by resolving the domain and target into the indicated fixed summands.
+		Their minima are attained on a common dense open set of presentations.
+		For ordinary morphisms the graph sequence gives
+		\[
+			\dim_k\Hom_A(\top M,Y)
+			+\dim_k\ker\big(\Hom_A(R(u),Y)\to\Ext^1_A(\top M,Y)\big)
+		\]
+		for $\dim_k\Hom_A(M,Y)$.
+		The first term is linear and the second again comes from \eqref{f:template}.
+		By the assertion on general decompositions both general Hom dimensions scale by $n$ on $nx$.
+		Hence they already equal their respective limiting formulas.
+
+		For $f\colon U\to V$ let $K_f$ be the ordinary kernel of $(f,p_V)\colon U\oplus P(V)\to V$ for a representative of $f$.
+		Then
+		\begin{equation}\label{f:ordinaryrank}
+			r_f(M)=\dim_k\Hom_A(M,U)-\dim_k\Hom_A(M,K_f)
+				+\dim_k\Hom_A(M,\Omega V).
+		\end{equation}
+		Indeed compute the image of $(f,p_V)$ on ordinary Hom and subtract the image of $p_V$.
+		This gives the assertion on $R_f$.
+		Finally the simultaneous translates of the simple modules form a system as in Lemma~\ref{f:open}.
+		The open orbit of any member pulls back to a nonempty open subset of its presentation space.
+	\end{proof}

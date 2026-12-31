@@ -1,0 +1,178 @@
+{
+  "checks/outputs/check_boundary.py": [
+    "check_radicals",
+    "collections",
+    "sys"
+  ],
+  "checks/outputs/check_branched.py": [
+    "collections",
+    "fractions",
+    "itertools"
+  ],
+  "checks/outputs/check_covers.py": [
+    "collections",
+    "independent"
+  ],
+  "checks/outputs/check_deletion.py": [
+    "fractions"
+  ],
+  "checks/outputs/check_double_cycle.py": [
+    "math"
+  ],
+  "checks/outputs/check_heisenberg.py": [
+    "collections",
+    "independent",
+    "itertools"
+  ],
+  "checks/outputs/check_last_pairs.py": [
+    "collections",
+    "fractions",
+    "itertools"
+  ],
+  "checks/outputs/check_linking.py": [
+    "collections",
+    "fractions",
+    "independent",
+    "itertools",
+    "math"
+  ],
+  "checks/outputs/check_mixed_turns.py": [
+    "collections",
+    "itertools",
+    "math"
+  ],
+  "checks/outputs/check_radicals.py": [
+    "check_covers",
+    "collections",
+    "itertools",
+    "math"
+  ],
+  "checks/outputs/check_rank_two_tilts.py": [
+    "collections",
+    "itertools"
+  ],
+  "checks/outputs/check_shift.py": [
+    "check_covers",
+    "check_radicals",
+    "collections",
+    "independent"
+  ],
+  "checks/outputs/check_small_list.py": [
+    "collections",
+    "independent"
+  ],
+  "checks/outputs/check_string_growth.py": [
+    "check_double_cycle",
+    "collections",
+    "itertools"
+  ],
+  "checks/outputs/check_thresholds.py": [
+    "check_covers",
+    "collections",
+    "functools",
+    "independent"
+  ],
+  "checks/outputs/check_wild_square.py": [
+    "random"
+  ],
+  "checks/outputs/independent.py": [
+    "collections",
+    "itertools",
+    "math"
+  ],
+  "checks/work/boundary.py": [
+    "check_radicals",
+    "collections",
+    "sys"
+  ],
+  "checks/work/cyclic.py": [
+    "collections",
+    "independent",
+    "itertools",
+    "pathlib",
+    "sys"
+  ],
+  "checks/work/d4.py": [
+    "itertools"
+  ],
+  "checks/work/deltest.py": [
+    "fractions"
+  ],
+  "checks/work/exotic.py": [
+    "fractions",
+    "itertools"
+  ],
+  "checks/work/independent.py": [
+    "collections",
+    "itertools",
+    "math"
+  ],
+  "checks/work/radlist.py": [
+    "check_covers",
+    "collections",
+    "functools",
+    "itertools",
+    "math",
+    "pathlib",
+    "sys"
+  ],
+  "checks/work/rank2cores.py": [
+    "collections",
+    "functools",
+    "itertools",
+    "math"
+  ],
+  "checks/work/rank2fill.py": [
+    "fractions",
+    "rank2cores"
+  ],
+  "checks/work/ranks_shift.py": [
+    "check_covers",
+    "check_radicals",
+    "collections",
+    "independent",
+    "sys"
+  ],
+  "checks/work/tilt.py": [
+    "collections"
+  ],
+  "checks/work/weights.py": [
+    "functools",
+    "itertools",
+    "math"
+  ],
+  "checks/other/tame_independent.py": [
+    "collections",
+    "itertools",
+    "math",
+    "os",
+    "sys",
+    "time"
+  ],
+  "checks/other/verify_tame_tubes.py": [
+    "collections"
+  ],
+  "checks/other/StAR-tame-base-check.py": [
+    "collections",
+    "fractions",
+    "itertools"
+  ],
+  "checks/other/StAR-tame-joint-check.py": [
+    "pathlib",
+    "runpy"
+  ],
+  "checks/other/StAR-tame-six-check.py": [
+    "collections",
+    "itertools",
+    "math"
+  ],
+  "checks/other/StAR-tame-topcheck.py": [
+    "check_radicals",
+    "collections",
+    "pathlib",
+    "sys"
+  ],
+  "checks/other/StAR-cover-122-check.py": [
+    "itertools"
+  ]
+}

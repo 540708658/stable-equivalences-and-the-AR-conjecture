@@ -1,0 +1,258 @@
+\section{The reduction for additive equivalences}\label{sec:reduction}
+	We shall prove the following assertion without any restriction on the representation type.
+	In particular, the assertion for $k$-linear equivalences can be used independently of the assertion for additive equivalences.
+	For a reduction in the $k$-linear setting we refer to \cite[Lemmas 3.12 and 5.1]{XZ}.
+
+	\begin{theorem}\label{g:reduction}
+		Let $R$ and $R'$ be basic algebras without nodes or semisimple summands.
+		An additive equivalence $\smod R\simeq\smod R'$ induces an additive equivalence
+		$\smod\varLambda_R\simeq\smod\varLambda_{R'}$, and
+		\[
+			s(R)-s(R')=s(\varLambda_R)-s(\varLambda_{R'}).
+		\]
+		If the given equivalence is $k$-linear, the equivalence between the two Frobenius parts can be taken to be $k$-linear.
+	\end{theorem}
+
+	Our first aim is to recover the simple modules on the paths from the stable category.
+	We have to keep track of a simple projective at the beginning of a path, even though it is zero in the stable category.
+	To do this we use projective presentations and injective copresentations of the same functor.
+
+\subsection{Two multiplicities of a defect}
+	Put $\mathcal M=\mod R$, $\underline{\mathcal M}=\smod R$ and $\overline{\mathcal M}=\ismod R$.
+	We take representatives without projective summands in $\underline{\mathcal M}$ and without injective summands in $\overline{\mathcal M}$.
+	These representatives are unique up to isomorphism in $\mathcal M$ by the Krull--Schmidt theorem.
+	Consider the category
+	\[
+		\mathcal F=\operatorname{fp}(\underline{\mathcal M}^{\op},\mathbf{Ab})
+	\]
+	of finitely presented contravariant additive functors.
+	Write
+	\[
+		H_M=\sHom_R(-,M),\qquad D_N=\Ext^1_R(-,N).
+	\]
+	The use of abelian groups allows us to precompose with any additive equivalence.
+	On one side each value $U(X)$ of $U\in\mathcal F$ is a finite dimensional $k$-space.
+	The scalars act by $U(\lambda 1_X)$, and finite dimensionality follows from a presentation.
+	All structure maps and natural transformations respect these actions on that side.
+
+	The category $\underline{\mathcal M}$ has weak kernels.
+	In fact, for $v\colon V\to W$, add a projective cover of $W$ to $v$ and project the ordinary kernel of $(v,p)\colon V\oplus P(W)\to W$ to $V$.
+	If $vu$ factors through a projective, it factors through $p$, which proves the assertion.
+	Consequently $\mathcal F$ is abelian, with exactness tested pointwise.
+	For completeness, suppose $U\to U'$ is lifted to a map of presentations with last two representables $H_1\to H_0$ and $H'_1\to H'_0$.
+	A weak kernel of $H_0\oplus H'_1\to H'_0$ given by the difference of the two maps yields a representable $K$ mapping onto the desired kernel.
+	The relations on $K$ are obtained by a second weak kernel, this time of $K\oplus H_1\to H_0$.
+	Cokernels are given by adjoining generators of the image to the relations on $U'$.
+	The representables are all the projectives, since idempotents split in $\underline{\mathcal M}$.
+
+	By Auslander--Reiten duality,
+	\[
+		D_N\cong D_k\sHom_R(\tau^{-1}N,-),
+	\]
+	where $\tau\colon\underline{\mathcal M}\to\overline{\mathcal M}$ is the Auslander--Reiten translation.
+	The sequence $0\to N\to I(N)\to I(N)/N\to0$ gives a finite presentation of $D_N$.
+	Dual Yoneda gives $\Hom_{\mathcal F}(U,D_N)\cong D_k U(\tau^{-1}N)$.
+	In particular, $D_N$ is injective and the assignment $N\mapsto D_N$ is fully faithful on $\overline{\mathcal M}$.
+
+	\begin{lemma}\label{g:defect}
+		Every $U\in\mathcal F$ is the defect $\coker H_b$ of a short exact sequence
+		\[
+			0\longrightarrow L\xrightarrow{a} V\xrightarrow{b} W\longrightarrow0
+		\]
+		without a nonzero split exact summand.
+		For any such sequence the following presentation and copresentation are minimal.
+		\[
+			H_V\xrightarrow{H_b}H_W\longrightarrow U\longrightarrow0,
+			\qquad
+			0\longrightarrow U\longrightarrow D_L\xrightarrow{D_a}D_V .
+		\]
+	\end{lemma}
+	\begin{proof}
+		In a presentation add a projective cover to a representative of the first map to make it surjective.
+		Split off all split exact summands.
+		This gives the required sequence, in which both $a$ and $b$ are radical, $L$ has no injective summand and $W$ has no projective summand.
+		Factoring out maps through projectives does not change the ordinary defect since maps through projectives lift along $b$.
+		The copresentation follows from the long exact sequence.
+
+		Since $H_b$ is radical, $H_W\to U$ is a projective cover.
+		Indeed, an endomorphism over $U$ differs from the identity by a map through $H_b$.
+		Dually $U\to D_L$ is an injective envelope.
+		In particular $\mathcal F$ has enough injectives, all of the form $D_N$.
+
+		It remains to check minimality at $H_V$ and $D_V$.
+		If $H_b$ kills a nonzero summand, take a stable section into $V$ representing it, with source $V_1$ having no projective summands.
+		A representative $v\colon V_1\to V$ is a section, since endomorphisms of $V_1$ through projectives are radical.
+		Lift a projective factorization of $bv$ along $b$.
+		This gives $v'$ factoring through a projective with $bv'=bv$.
+		Then $v-v'$ is still a section and has image in $L$.
+		It splits off a nonzero split exact summand, a contradiction.
+		The dual argument applies to the map $a$ modulo injectives.
+		By Fitting's lemma these two tests give the required minimality.
+	\end{proof}
+
+	For an indecomposable nonprojective $M$ and an indecomposable noninjective $N$, define two functions on the objects of $\mathcal F$ by
+	\[
+		u_M(U)=[H_V:H_M],\qquad v_N(U)=[D_V:D_N],
+	\]
+	using direct summand multiplicities in Lemma~\ref{g:defect}.
+	They are intrinsic to the abelian category with the indicated projective and injective.
+
+	\begin{lemma}\label{g:match}
+		Suppose that $R$ has no nodes.
+		Then $u_M=v_N\ne0$ if and only if $M\cong N$ in $\mod R$.
+		In particular, an equivalence on stable categories determines which projectives $H_M$ and injectives $D_N$ come from the same indecomposable module that is neither projective nor injective.
+	\end{lemma}
+	\begin{proof}
+		If $M\cong N$, the two multiplicities both count the copies of $M$ in $V$.
+		A nonsimple indecomposable $X$ occurs by itself as the middle term of a sequence as in Lemma~\ref{g:defect}, by taking a proper nonzero submodule.
+		Thus such an $X$ is distinguished from every other indecomposable.
+
+		A simple projective cannot occur in $V$.
+		If the component of $a$ to it is nonzero, this component is a split epimorphism.
+		If it is zero, that summand survives as a projective summand of $W$.
+		Both possibilities are excluded.
+		Dually no simple injective occurs.
+
+		Let $S$ be a simple module which is neither projective nor injective.
+		Since it is not a node, there is an irreducible morphism $g\colon S\to X$ with $X$ indecomposable and nonprojective.
+		Use $(g,p)\colon S\oplus P(X)\to X$ and split off the split exact summands.
+		The summand $S$ cannot disappear, since then $g$ would factor through a projective.
+		The only nonprojective summand left in the middle is one copy of $S$.
+		This proves nonvanishing and distinguishes the different common simple modules.
+		Together the tests give the assertion.
+	\end{proof}
+
+	Precomposition with a quasi-inverse of the given equivalence induces an equivalence on the categories $\mathcal F$.
+	It preserves projectives, injectives and both multiplicities.
+	We have therefore also recovered the indecomposable noninjective projectives as the parameters of the unmatched indecomposable injectives $D_N$.
+	Their indices are precisely the initial vertices of the paths.
+	For each indecomposable nonprojective $Z$, denote the simple top of $H_Z$ by $\mathfrak s_Z$.
+	The almost split sequence ending at $Z$ gives $\mathfrak s_Z$ as its defect, so its injective envelope is $D_{\tau Z}$.
+	All uses of vector space duality in this argument have been within a single module category.
+
+\subsection{The vertices on the paths}
+	At each vertex of a path we shall recover the pair $(H_{S_i},D_{S_i})$, where either member may be zero.
+	This will give a test for membership in the stable category of the Frobenius part.
+
+	\begin{lemma}\label{g:start}
+		Let $P_i$ be a noninjective projective and $Z=\tau^{-1}P_i$.
+		For $M$ without projective summands there is an isomorphism, natural in stable maps of $M$,
+		\[
+			\Ext^1_{\mathcal F}(\mathfrak s_Z,H_M)\cong (M/MJ)e_i.
+		\]
+		The functor on the left determines whether $P_i$ is simple.
+		If $P_i$ is not simple, it determines $H_{S_i}$.
+	\end{lemma}
+	\begin{proof}
+		Let $0\to P_i\xrightarrow{a} V\xrightarrow{b}Z\to0$ be almost split.
+		The sequence
+		\[
+			0\to H_V\to H_Z\to\mathfrak s_Z\to0
+		\]
+		is exact.
+		Indeed, if $bg$ factors through a projective, lift the factorization to $V$ and subtract it from $g$.
+		The difference factors through $P_i$.
+		Thus the extension group in question is the cokernel of $\sHom_R(Z,M)\to\sHom_R(V,M)$.
+
+		For ordinary morphisms the cokernel is $\Hom_R(P_i,M)$ by restriction along $a$, since any map $P_i\to M$ is not a section.
+		The restrictions of maps through projectives are exactly the sums of composites
+		\[
+			P_i\xrightarrow{u} Q\longrightarrow M
+		\]
+		with $Q$ projective and $u$ radical.
+		This follows in both directions from the left almost split property of $a$.
+		Such a $u$ has image in $QJ$, since a component inducing a nonzero map to the top of an indecomposable projective is a split epimorphism.
+		Conversely, every map from $P_i$ to $MJ$ lifts to $P(M)J$.
+		Taking the quotient gives the formula.
+		A map from a module without projective summands to a projective has image in its radical, so the construction is natural on the stable category.
+
+		The right hand side vanishes for every such $M$ exactly when $S_i=P_i$.
+		Otherwise $S_i$ is the unique indecomposable $M$ on which there is a nonzero element killed by the action of every radical map out of $M$.
+		In fact, a radical map from $S_i$ has image in the radical of its target.
+		For a nonsimple $M$ any given nonzero element in $(M/MJ)e_i$ is detected by some projection to $S_i$, and this projection is radical.
+		This test uses only the additive groups and the maps on them.
+	\end{proof}
+
+	Starting with $D_{P_i}$, take its simple socle $\mathfrak s_Z$ and apply Lemma~\ref{g:start}.
+	If $P_i$ is simple then $H_{S_i}=0$ and $D_{S_i}=D_{P_i}$.
+	Otherwise $H_{S_i}$ is known and Lemma~\ref{g:match} gives $D_{S_i}$, with value zero if the projective functor has no match.
+
+	\begin{lemma}\label{g:next}
+		There is a successor of $i$ if and only if $D_{S_i}$ is nonzero and projective in $\mathcal F$.
+		In this case, if $i\to j$, then $H_{S_j}$ is the injective envelope of the simple top of $D_{S_i}$.
+	\end{lemma}
+	\begin{proof}
+		If $S_i$ is injective it cannot be projective, and $D_{S_i}=0$.
+		Otherwise $0\to S_i\to I_i\to I_i/S_i\to0$ has no split summand.
+		Lemma~\ref{g:defect} shows that $D_{S_i}$ is projective precisely when $I_i$ is projective.
+		Suppose $I_i=P_j=P$ and write $T=\soc P=S_i$.
+		Then
+		\[
+			D_{S_i}\cong H_{P/T},\qquad H_{S_j}\cong D_{\rad P}.
+		\]
+		The second isomorphism follows by applying $\Hom_R(-,-)$ to $0\to\rad P\to P\to S_j\to0$ in the second variable.
+		Here $P$ is injective and all maps through projectives to $S_j$ lift to $P$.
+
+		The projection $P/T\to S_j$ is nonzero in the stable category.
+		Otherwise it would lift to a surjection $P/T\to P$.
+		It kills all radical maps into $P/T$ in the stable category.
+		Indeed, a nonsurjective map has image in $\rad P/T$.
+		If $X\to P/T$ is a nonsplit epimorphism from an indecomposable module, lift $P\to P/T$ to $X$.
+		The lift cannot kill $T$, for then it would give a section of $X\to P/T$.
+		Since $T$ is essential, the lift is a monomorphism and hence splits.
+		Thus $X\cong P$.
+		It follows that the simple top of $H_{P/T}$ embeds in $H_{S_j}$.
+		The latter is indecomposable injective, as required.
+	\end{proof}
+
+	The successor has $P_j$ nonsimple, so Lemma~\ref{g:match} again recovers $D_{S_j}$.
+	This process starts at every initial vertex and recovers all path vertices, including isolated vertices.
+	Applied to an equivalence and its quasi-inverse, it gives corresponding paths and corresponding pairs of functors along them.
+	In particular the numbers of nonprojective simple modules on the paths agree.
+
+\subsection{The stable category of the Frobenius part}
+	\Needspace{4\baselineskip}\phantomsection\label{proof:g:reduction}
+	\begin{proof}[Proof of Theorem~\ref{g:reduction}]
+		Let $E=aRa$ and consider $L=-\otimes_E aR$ as in Lemma~\ref{f:inherit}.
+		Its essential image consists of the modules having a projective presentation with both terms in $\add aR$.
+		Indeed, tensor a presentation over $E$ with $aR$.
+		Conversely, restrict a presentation of the indicated form by $(-)a$ and tensor it back.
+		The counit is an isomorphism on the two terms and hence on their cokernel.
+		Equivalently, one can use the minimal projective presentation, by splitting off redundant projectives.
+		Moreover $L$ induces a fully faithful stable functor.
+		In a factorization between two objects of its image through a projective, lift the second map to the projective cover of the target.
+		This gives a factorization through an object of $\add aR$, and both factors come from maps over $E$.
+
+		For $M$ without projective summands we have
+		\[
+			H_{S_i}(M)\cong\Hom_R(M,S_i),\qquad
+			D_{S_i}(M)\cong\Hom_R(\Omega M,S_i).
+		\]
+		For the first isomorphism, a nonzero map through a projective would lift to a split epimorphism onto $P_i$.
+		For the second, every map $P(M)\to S_i$ vanishes on $\Omega M\subseteq P(M)J$.
+		Consequently the stable image of $L$ is exactly the full subcategory on which both members of every path pair vanish.
+		The test also works at a simple projective, where the first member vanishes identically.
+		The given equivalence preserves this subcategory in both directions, giving the asserted equivalence of Frobenius parts.
+		The two functors $L$ and their quasi-inverses on the images can be chosen $k$-linear.
+
+		Each cycle vertex contributes one nonprojective simple module both in $R$ and in $E$.
+		The count along paths therefore gives the difference formula.
+	\end{proof}
+
+	\begin{corollary}\label{g:return}
+		Suppose that the equality of the numbers of nonprojective simple modules holds for stably equivalent self-injective algebras whenever the first algebra is tame or representation-finite.
+		Then it holds for arbitrary stably equivalent $A,B$ provided $\varLambda_A$ is tame, representation-finite or zero.
+		This implication holds separately for $k$-linear equivalences and for additive equivalences.
+	\end{corollary}
+	\begin{proof}
+		Pass to basic representatives, remove semisimple summands and apply Proposition~\ref{g:separate} on each side.
+		The resulting algebras $A',B'$ are stably equivalent by an equivalence of the specified kind.
+		By Theorem~\ref{g:reduction} their Frobenius parts are stably equivalent by an equivalence of the same kind and
+		\[
+			s(A)-s(B)=s(\varLambda_{A'})-s(\varLambda_{B'}).
+		\]
+		By Proposition~\ref{g:separate} and Lemma~\ref{f:inherit}, $\varLambda_{A'}$ has the required representation type.
+		If one corner is zero then the other has zero stable category and both counts vanish.
+		Otherwise the assertion for self-injective algebras applies.
+		In the $k$-linear case one may alternatively apply \cite[Lemma 5.1(2)]{XZ} after separating the nodes.
+	\end{proof}

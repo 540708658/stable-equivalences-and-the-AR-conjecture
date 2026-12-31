@@ -1,0 +1,213 @@
+\section{The rank one objects orthogonal to a detecting family}\label{np:segments-section}
+	For a detecting family $\mathcal F$ each rank one member is paired by Proposition~\ref{t:paired}, and both partners are present by closure under $\tau$.
+	At each completion point use the matrix description of Theorem~\ref{t:lattices} on a finite set containing $\mathcal F$.
+	Mark the common position of every pair belonging to $\mathcal F$.
+	For each rank two member mark its two occurrences separately, even if both are at the same point.
+	When we refer to the other occurrence of a mark $f$, we mean the second occurrence for a rank two member and $f$ itself for a pair.
+	The open intervals between successive marks will be called segments.
+	There is at least one mark at every point.
+	For just one mark the segment starts immediately after it and ends immediately before it.
+
+\subsection{Morphisms between positions of a segment}
+	\begin{lemma}\label{np:segment-order}
+		Let $X,Y$ be indecomposables of rank one in $\mathcal Z$ outside $\mathcal F$ at distinct positions.
+		Then
+		\[
+			b(X,Y)=
+			\begin{cases}
+				1 &\text{if $X,Y$ are in the same segment with $X$ before $Y$},\\
+				0 &\text{otherwise}.
+			\end{cases}
+		\]
+		Further $b(X,X)=1$ and $b(X,\bar X)=0$ if $X$ is paired.
+		For a rank one object and a rank two indecomposable outside $\mathcal F$ one obtains the dimension in either direction by adding the contributions of the two occurrences of the latter.
+	\end{lemma}
+	\begin{proof}
+		Use a common finite set including all objects under consideration.
+		The morphism lattice between different points for rank one objects is zero.
+		At the same point and for distinct positions, a shortest map from $X$ to $Y$ factors through a member of $\mathcal F$ exactly when the positive open interval from $X$ to $Y$ contains a mark.
+		Indeed the sum of the valuations of the two shortest maps through the mark equals the least possible valuation for $X\to Y$ if the mark is between the positions, and is larger by one otherwise.
+		If the mark comes from a rank two member, the incoming column and outgoing row at the specified occurrence may be taken separately, since the equal diagonal condition is only on endomorphisms of that member.
+		Thus all higher terms always factor since there is at least one mark.
+		The same valuation test applied to one position gives the last two values for the identity and for the map to the partner, whose least valuation is already one.
+		For the rank two case each entry of a map to or from a different object is independent, so the test applies to each occurrence separately.
+	\end{proof}
+
+\subsection{A projective cover at a mark}
+	Let $F$ be the sum of the members of $\mathcal F$ and $E=\mathcal B(F,F)$.
+	For a segment $a$ define a right $E$-module $N_a$ by the row of matrix entries from $F$ to a formal rank one position in $a$.
+	No existence of an object at this position is required.
+	More explicitly, at the given point let $t$ be a local parameter and write the marks in order $1,\ldots,d$ after making a cut which does not separate partners.
+	For the segment after mark $i$, the entry from the column of mark $j$ belongs to
+	\begin{equation}\label{np:segments-lattice}
+		t^{[j>i]}k[[t]] .
+	\end{equation}
+	A mark for a pair contributes two columns with the same index.
+	The other points contribute zero.
+	The inequalities determining these entries are preserved by right multiplication by $E$.
+	Equivalently the row for the segment just before mark $i'$ has exponents $[j\ge i']$, up to a common power of $t$ at the cut.
+	If $X$ is an indecomposable of rank one outside $\mathcal F$ in this segment then $\mathcal B(F,X)\cong N_a$.
+
+	The modules $N_a$ are indecomposable and pairwise nonisomorphic.
+	In fact after passing to the fraction spaces each becomes a simple row module at just one point.
+	The original module is torsion-free over the parameter ring, so no nonzero summand can disappear on taking fractions.
+	At a given point an isomorphism of the fraction rows is multiplication by a scalar in the fraction field.
+	For two different segments the differences between the exponents in~\eqref{np:segments-lattice} are not constant over the columns, which excludes such an isomorphism of the lattices.
+
+	\begin{lemma}\label{np:segment-permutation}
+		If $a$ is the segment just after mark $f$ and $f'$ is its other occurrence, let $\kappa(a)$ be the segment just before $f'$.
+		This is a permutation of the segments and the kernel of a minimal projective cover of $N_a$ is isomorphic to $N_{\kappa(a)}$.
+		If $X\in\mathcal Z$ is an indecomposable of rank one outside $\mathcal F$ in $a$, then the representative of $T_0\Omega X$ without a summand in $\add F$ has rank one and belongs to $\kappa(a)$.
+	\end{lemma}
+	\begin{proof}
+		Taking the other occurrence is an involution of the marks, and both assignments of adjacent segments to a mark are bijective.
+		This proves the permutation assertion.
+		If $f$ is an occurrence of a rank two member $L$, map the indecomposable projective $\mathcal B(F,L)$ to $N_a$ by taking its $f$ row, with a cut immediately before $f$.
+		More explicitly we use the shortest entry from $f$ to the formal position and zero on the other occurrence, choosing the order so this shortest entry is $1$.
+		The $f$ row is arbitrary subject to~\eqref{np:segments-lattice}, since the matching diagonal constant at $f'$ can be chosen to equal the one at $f$.
+		This gives a surjection, necessarily minimal since the source is indecomposable projective with simple top.
+		The kernel has only the $f'$ row remaining.
+		Its own diagonal must have zero constant since the entire $f$ row is zero.
+		All its other entries have their original bounds and are independent.
+		These are precisely the bounds for the segment before $f'$.
+		This calculation also applies to two occurrences at the same point and to adjacent marks.
+
+		If $f$ denotes a pair $L,\bar L$, take the map
+		\[
+			\mathcal B(F,L)\oplus\mathcal B(F,\bar L)\longrightarrow N_a
+		\]
+		adding the two rows, using the same normalization at the cut.
+		At the two columns of the pair each constant term is supplied by just one of the rows.
+		All other columns admit the same entries in both.
+		Thus the map is surjective and minimal.
+		Indeed in the two indicated columns the constants vanish on $N_a\rad E$, since the diagonal constants of the radical are zero and a product through any other position has positive order.
+		The two classes in the top are therefore independent.
+		The kernel consists of opposite rows.
+		The two columns at $f$ must both have positive order, and at all other columns the least allowed orders are unchanged.
+		This gives $N_{\kappa(a)}$, including the case of a single mark, when the exponents change by a common power of $t$.
+
+		For $X$ as stated, take a minimal right approximation and use~\eqref{np:approx-column}.
+		The kernel of the projective cover of $\mathcal B(F,X)$ is $\mathcal B(F,K)$, where $K$ represents $T_0\Omega X$ and has no summand in $\add F$.
+		By the preceding computation $\mathcal B(F,K)\cong N_{\kappa(a)}$.
+		The rank of $K$ at each point is read from the multiplicity of the simple fraction row there, since $\mathcal F$ meets each point.
+		Thus $K$ has rank one and its segment is $\kappa(a)$ by the distinctness of the modules $N_a$.
+	\end{proof}
+
+\subsection{The remaining rank one objects}
+	\begin{proposition}\label{np:first-outside}
+		For $\mathcal F=\mathcal F_0$ the indecomposable rank one objects in $\mathcal Z$ outside $\mathcal F_0$ are precisely the members of $\mathcal E$.
+		For each component of type (2), (3) or (4) its set $\mathcal P$ of full orbits has at most one paired position in any segment.
+	\end{proposition}
+	\begin{proof}
+		Fix $\mathcal P$ as in Proposition~\ref{np:balance}.
+		Use one finite set containing $\mathcal F_0$ and $\mathcal P$ for the matrix calculation.
+		The operations $\Sigma,\tau$ preserve the equivalence relation of lying in the same segment.
+		Indeed they transport the ring $\mathcal B(F,F)$ and the modules $\mathcal B(F,X)$ by autoequivalences preserving $\add F$, and this relation is equality of the isomorphism classes $N_a$.
+		Lemma~\ref{np:segment-permutation} therefore gives the same assertion for $T_0$.
+		All three operations permute $\mathcal P$ and the occupied segments and preserve the dimensions $b(X,Y)$.
+
+		In any one segment the different positions of $\mathcal P$ are linearly ordered by Lemma~\ref{np:segment-order}.
+		For two distinct members in that segment both $b$-values vanish precisely when they are partners.
+		Hence any product of the operations and their inverses preserving this segment gives an order preserving permutation of its finite set of occupied positions.
+		It fixes each such position.
+		If there were two distinct occupied positions, the transitivity in Proposition~\ref{np:balance} would give a product carrying one to the other and preserving this segment.
+		This is a contradiction.
+
+		Let $L$ be a rank one indecomposable in $\mathcal Z$ outside $\mathcal F_0$ and outside $\mathcal P$.
+		It cannot be at a position occupied by $\mathcal P$ since both partners are already in $\mathcal P$.
+		For this comparison we include $L$ in the same finite list from the beginning.
+		If it were in a segment occupied by $\mathcal P$, the two partners there would contribute to just one of the sums in~\eqref{np:group-balance}, and every other segment would contribute zero to both.
+		This contradicts~\eqref{np:group-balance}.
+		The argument includes unpaired $L$.
+		Thus both sums vanish, and $L$ is orthogonal to $\mathcal P$ with respect to $\Phi$ by Proposition~\ref{np:balance}.
+
+		If $L$ were outside $\mathcal E$, this argument for every component would give its orthogonality to all shifts and translates of $\mathcal G$.
+		Proposition~\ref{np:saturation} would put $L$ in a free full orbit, already included in $\mathcal F_0$.
+		Conversely every member of $\mathcal E$ is in $\mathcal Z$ and outside $\mathcal F_0$ by Proposition~\ref{np:detecting-first}.
+	\end{proof}
+
+	For a detecting family $\mathcal D$ let $f(\mathcal D)$ be the number of paired rank one positions in $\mathcal D$.
+	When the rank one indecomposables in $\mathcal Z_{\mathcal D}$ outside $\mathcal D$ are finite in number up to isomorphism and all paired, write $b(\mathcal D)$ for the number of these outside positions.
+	Here $\mathcal Z_{\mathcal D}$ denotes the subcategory orthogonal to $\mathcal D$ with respect to $\Phi$.
+	We distinguish this number from the morphism dimension $b(X,Y)$ of the preceding calculations.
+
+	\begin{proposition}\label{np:concrete}
+		Adjoin to $\mathcal F_0$ in each component of type (3) or (4) any one of the full orbits of that component.
+		The resulting $\mathcal F$ is a detecting family.
+		Its rank one members consist precisely of the free full orbits $F_1$ and the newly chosen full orbits.
+		Every rank one summand contributed by a middle term in the construction of $\mathcal F_0$ already belongs to $F_1$.
+		The rank one indecomposables in $\mathcal Z_{\mathcal F}$ outside $\mathcal F$ are precisely the full orbits with an internal arrow in (2).
+		Consequently, writing $q$ for the common $\nu$-orbit length in each indicated component, we have
+		\begin{equation}\label{np:inside-outside}
+			f_0=f(\mathcal F)=\tfrac12|F_1|+2\sum_{\textup{(3),(4)}}q,\qquad
+			b_0=b(\mathcal F)=2\sum_{\textup{(2)}}q .
+		\end{equation}
+		Moreover
+		\begin{equation}\label{np:concrete-count}
+			2s(A)-\sum_i r_i=\frac{3f_0+b_0}{2}.
+		\end{equation}
+	\end{proposition}
+	\begin{proof}
+		The added full orbits are orthogonal to themselves and to one another with respect to $\Phi$ by Proposition~\ref{np:groups}, and to $\mathcal F_0$ by Proposition~\ref{np:detecting-first}.
+		The other conditions in Definition~\ref{np:detecting} are preserved.
+		The assertion about the rank one members of $\mathcal F_0$ was proved in Proposition~\ref{np:detecting-first}.
+		Each of the other full orbits in the same component as an added orbit has an arrow to or from the latter.
+		As all relative shifts are now tested, none of its members belongs to $\mathcal Z_{\mathcal F}$.
+		All the components of type (2) are still orthogonal to the enlarged family.
+		Proposition~\ref{np:first-outside} therefore proves the assertion about the outside rank one objects.
+		Each full orbit with an arrow consists of $4q$ summands or $2q$ paired positions.
+		This gives~\eqref{np:inside-outside}.
+
+		We calculate $2x-m-o-h_0$ in Proposition~\ref{np:actual-weight} component by component, using $G$ before any additions.
+		Partners, syzygies and arrows never join different components.
+		For a free full orbit $O$ put $\xi(P)=[P\in G]$ and $n(P)=\sum_{j=0}^3\xi(\Sigma^j P)$.
+		By Proposition~\ref{np:saturation}, $n(P)$ is two or three.
+		The indicator has period dividing four under $\Sigma$, and $\Sigma^2P\cong\nu\tau P$.
+		Counting the four adjacent pairs and the two opposite pairs among four indices gives
+		\[
+			\begin{aligned}
+				\sum_{P\in O}\binom{n(P)}2
+				&=4\sum_{P\in O}\xi(P)\xi(\Sigma P)
+				  +2\sum_{P\in O}\xi(P)\xi(\Sigma^2P)\\
+				&=4\big(h_0(O)+o(O)\big),
+			\end{aligned}
+		\]
+		where the notation on the last line denotes the contributions from $O$.
+		Each occurrence is counted, even when some shifts coincide.
+		Since $m(O)=0$, $\sum_{P\in O}n(P)=4x(O)$ and $2n-\binom n2=3$ for $n=2,3$, the contribution from $O$ is $3|O|/4$.
+
+		The other contributions are given in the following table.
+		\[
+			\begin{array}{lrrrrr}
+				\toprule
+				\text{Component in Proposition~\ref{np:groups}}&x&m&o&h_0&2x-m-o-h_0\\
+				\midrule
+				\text{(2)}&q&q&0&0&q\\
+				\text{(3), two }\nu\text{-orbits in }G&2q&q&0&0&3q\\
+				\text{(3), three }\nu\text{-orbits in }G&3q&2q&0&q&3q\\
+				\text{(4)}&3q&3q&0&0&3q\\
+				\bottomrule
+			\end{array}
+		\]
+		Indeed each arrow between $\nu$-orbits contributes $q$ to $m$, including a loop when $q=1$.
+		There is one $\nu$-orbit in each full orbit appearing in $G$, except in (3) with the two successive arrows.
+		In that case two adjacent $\nu$-orbits occur in the same full orbit and give $q$ to $h_0$ in just one direction.
+		No two are partners in any of these cases.
+		Adding these contributions and those from $F_1$ gives $(3f_0+b_0)/2$, which proves~\eqref{np:concrete-count}.
+	\end{proof}
+
+	\begin{corollary}\label{np:no-orthogonal-simples}
+		If there are no simple modules in $\mathcal W$, the set $G$ in this construction is exactly $N$, the set of restrictions of the simple modules using one position.
+		All shifts and translates of a pair occurring together in $N$ belong to $\mathcal F$.
+		The same holds for a pair in the restriction of a simple module using two positions.
+		Every full orbit in (2) coming from $N$ lies outside $\mathcal F$ and contributes $2q$ to $b_0$.
+		These assertions apply also to the original simple modules using one position before the deletion in Proposition~\ref{np:deletion}, via the correspondence of restrictions there.
+	\end{corollary}
+	\begin{proof}
+		In this case $w=0$, hence $R_T=T$ and $G=N$.
+		If two partners occur together in $N$, both have zero $\Phi$ in both directions with $\mathcal G$ and $\tau$ interchanges them.
+		As their sums and their $\nu$-translates are fixed by $\tau$, the same argument as at the start of Section~\ref{np:arcs-section} gives orthogonality after all shifts.
+		Thus they belong to a free full orbit.
+		The argument there already covers a pair in a restriction using two positions.
+		The remaining assertions follow from Propositions~\ref{np:concrete} and~\ref{np:deletion}.
+	\end{proof}

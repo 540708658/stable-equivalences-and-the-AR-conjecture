@@ -1,0 +1,149 @@
+\section{An edge gives a rigid orbit of simple modules with a neighbor}\label{per:edges-section}
+	An edge in the graph may have neither endpoint among the vertices of simple modules of a prescribed realization.
+	We show that the existence of an edge forces a vertex of simple modules with a neighbor in every realization having a rigid orbit of simple modules.
+	The orbit length of this vertex may differ from the length of the longest rigid orbit of simple modules.
+
+\subsection{When both tubes come from the orbit}
+	Suppose for the moment that $d=q$, with no maximality assumption on $q$.
+	Each direction has one available mouth in each of its rank two tubes, and the same visible simple modules occur at these two mouths with value one.
+	We can describe this by assigning to each direction either a simple unit, two simple units with partner restrictions, or a simple module of total rank two shared with one other direction.
+	These alternatives follow from Proposition~\ref{per:simple-count}.
+	The assignment is equivariant under $\nu$, which moves by two steps on the directions.
+	For the directions in a single $\nu$-orbit the same alternative therefore occurs throughout that orbit.
+
+	\begin{lemma}\label{per:assigned}
+		Under these assumptions the following properties hold.
+		\begin{enumerate}
+			\item An internal arrow on the ordinary orbit of a simple unit must come from $\Phi$ between the restrictions.
+			\item If a direction has two simple units, neither has an extension of degree one in either direction with a simple module in $\mathcal W$.
+				Their ordinary orbits are rigid.
+				A simple unit whose restriction has an internal arrow also has no such extension with a simple module in $\mathcal W$.
+			\item A simple module of total rank two has no extension of degree one in either direction with a simple module in $\mathcal W$.
+				If $q$ is even and its two directions lie in the same $\nu$-orbit of directions, its ordinary orbit is rigid.
+		\end{enumerate}
+	\end{lemma}
+
+	\begin{proof}
+		For a visible simple module $S$, the term $d(\nu^j S,\tau S)$ vanishes for every $j$ by Proposition~\ref{t:epsilon} and the absence of oriented cycles.
+		If $S$ is a unit and $d(S,\Sigma\nu^j S)>0$, then $G=\Sigma\nu^j$ preserves its direction.
+		Composing a morphism with nonzero general image from $S$ to $GS$ with its $G$-image would give $d(S,G^2S)>0$, since the spaces on the general fiber in this direction are one-dimensional.
+		But $G^2 S\cong\tau\nu^{2j+1}S$, by $\tau^2S\cong S$.
+		This contradicts the same absence of arrows within the orbit.
+		Equation \eqref{per:three} now proves (1).
+
+		For two units assigned to the same direction the restrictions are partners.
+		Both restrictions are orthogonal for $\Phi$ to all the other simple restrictions, including representables, and have zero $\Phi$ between them and on each diagonal.
+		Since $\phi(L,\Sigma N)=\phi(N,\tau L)$, neither can have an internal arrow on restriction or an arrow to or from a simple representable.
+		This proves the first assertions of (2) by (1) and \eqref{per:three}.
+		When there is an internal arrow on restriction, \eqref{np:matching} proves the last assertion of (2).
+		For (3) use $\tau M_S\cong M_S$ instead of the presence of both partners.
+		If the two directions are in the same $\nu$-orbit and $q$ is even, the odd shifts are supported on the other orbit of directions.
+		Thus $d(S,\Sigma\nu^j S)=0$ as well, proving rigidity.
+	\end{proof}
+
+\subsection{Realizing a vertex with a neighbor}
+	\begin{proposition}\label{per:edge-realization}
+		Assume that the graph has an edge and a given realization has a rigid orbit of simple modules.
+		Then some vertex of simple modules of this realization has a neighbor.
+	\end{proposition}
+
+	\begin{proof}
+		Suppose otherwise and take a rigid orbit of simple modules of maximum length $q$ in this realization, giving $\mathcal X$.
+		Use Proposition~\ref{per:common-period}.
+		There must be at least three positive cycles among the $\rho$ coordinates by Corollary~\ref{per:edge-positive}.
+		Thus
+		\begin{equation}\label{per:three-positive}
+			\rho\geq 6m,\qquad 4s(A)=3\rho+b\geq 18m.
+		\end{equation}
+		If $d=2q$, Corollary~\ref{per:long-isolated} and Lemma~\ref{per:no-free} give $f=0$.
+		The mouth coordinates alone have at most two positive cycles, a contradiction.
+		Therefore $d=q$.
+
+		Suppose first that $q=m$ is odd.
+		The permutation $\nu$ is transitive on the $m$ directions.
+		A partition of all directions into pairs assigned to simple modules of total rank two is impossible since $m$ is odd.
+		If there are two units in each direction then $a=2m$, $c=m$ and $z=0$ by Lemma~\ref{per:assigned} and connectedness.
+		Equation \eqref{per:ordinary-count} gives $s(A)=3m$, contrary to \eqref{per:three-positive}.
+		Hence there is a single simple unit in each direction and they form one orbit of length $m$.
+		If this orbit had an internal arrow, Lemma~\ref{per:assigned} would give $z=0$ and $s(A)=2m$, again impossible.
+		So it is rigid.
+		Let $\mathcal Y$ be its vertex.
+
+		The same argument applies with $\mathcal Y$ in place of $\mathcal X$, since this orbit is also of maximum length.
+		For clarity, the common integer for any choice in Proposition~\ref{per:common-period} must be the length of the endpoints of an existing edge by Corollary~\ref{per:edge-positive}.
+		Thus we again have $d_{\mathcal Y}=m$ and exactly one orbit of visible simple modules, all units.
+		For each $Y\in\mathcal Y$ we have $h(Y,\mathcal X)=2$ by \eqref{per:total-rank} and the action of the shifts.
+		The two vertices have equal cardinality, so $h(X,\mathcal Y)=2$ for $X\in\mathcal X$.
+		The original simple orbit is therefore the unique visible orbit for the family of $\mathcal Y$.
+		All remaining simple modules lie in both orthogonal subcategories, and have no extensions of degree one with either orbit.
+		By connectedness there are no remaining simple modules, giving $s(A)=2m$.
+		This excludes odd $q$.
+
+		We are left with $q=2m$.
+		There are two $\nu$-orbits of directions, each of length $m$.
+		If a simple module of rank two uses a direction in each orbit, its translates account for every direction and none can be repeated by Proposition~\ref{per:simple-count}.
+		There would be no simple units and Lemma~\ref{per:no-free} would give $f=0$, contrary to \eqref{per:three-positive}.
+		Thus each orbit of directions is either partitioned into pairs for simple modules of total rank two, or has one simple unit per direction, or has two simple units per direction.
+
+		We claim that some simple unit has a rigid orbit of length $m$.
+		Suppose this fails.
+		Write $u_1$ for the number of orbits of directions with one simple unit per direction and $u_2$ for the number with two.
+		In the former case the simple units form a single orbit of length $m$ and have an internal arrow, which comes from their restrictions by Lemma~\ref{per:assigned}.
+		In the latter case all the orbits of the units are rigid by the same lemma.
+		Thus the two units per direction must form a single orbit of length $2m$, with $\nu^m$ interchanging the two units in each direction.
+		By Lemma~\ref{per:assigned} and connectedness, $z=0$.
+		We have $a=m(u_1+2u_2)$ and $c=mu_2$, so comparison of \eqref{per:ordinary-count} with \eqref{per:count-formula} gives
+		\[
+			3f+b=2m(u_1+3u_2)\leq 12m
+		\]
+		since $u_1+u_2\leq 2$.
+
+		The mouth coordinates give just one positive and one negative cycle in this case.
+		Two further positive cycles are required, so $f\geq4m$.
+		Equality is forced throughout, with $f=4m$, $b=0$ and $u_2=2$.
+		In particular both cycles in $\mathcal F$ must be positive.
+		Take the restriction $P$ of a simple unit in one of the orbits counted by $u_2$.
+		We have $\nu^mP\cong\tau P$, since the two units in a direction have partner restrictions.
+		The full orbit of $P$ is finite and orthogonal for $\Phi$, by the vanishing of internal arrows on restriction in Lemma~\ref{per:assigned} and the four shifts.
+		Hence \eqref{per:change-unit} gives $\|v(P)\|^2=1$, where $v(P)$ denotes the vector for the family $\mathcal F$.
+		This vector is supported on the positions in $\mathcal F$ because $b=0$.
+		But
+		\[
+			\nu^m v(P)=v(\nu^m P)=v(\tau P)=-v(P)
+		\]
+		by equivariance.
+		This contradicts positivity on both cycles, proving the claim.
+
+		Let $\mathcal Y$ correspond to a rigid orbit of simple units of length $m$.
+		Each $Y\in\mathcal Y$ has $h(Y,\mathcal X)=2$ by \eqref{per:total-rank}.
+		Since $|\mathcal X|=2|\mathcal Y|$, we have $h(X,\mathcal Y)=1$ for $X\in\mathcal X$.
+		Take the family of directions of $\mathcal Y$.
+		The objects of $\mathcal X$ are visible for it, since their sum of morphism dimensions to $\mathcal Y$ is positive and they are distinct from the mouths in $\mathcal Y$.
+		By \eqref{per:total-rank} the new number of directions is $2m$ and every $X\in\mathcal X$ is a unit.
+
+		The vertex $\mathcal Y$ came from a shorter orbit.
+		We verify the period for this choice directly.
+		Take a simple module $X$ of the original orbit and let $P$ be its restriction for the new family.
+		The simple modules $X$ and $\nu^m X$ are distinct and supported on the same direction for this family.
+		If $\nu^m$ interchanges the mouths in the second tube of this direction, the two units have the same value at the first tube and opposite choices in the second.
+		Their mouth parts are orthogonal.
+		The vectors $\alpha(X),\alpha(\nu^m X)$ are also orthogonal, since $d(S_j,\tau S_i)=0$ within a simple orbit by Proposition~\ref{t:epsilon} and simultaneous invariance.
+		Thus the two restriction positions are different, since two rank one summands at a common position would have inner product $1$ or $-1$.
+		It follows that $\Sigma^{2m}$ moves the position of $P$, whereas $\Sigma^{4m}$ fixes it by $\nu^{2m}X\cong X$.
+		The period of this position is exactly $4m$, since the direction has period $2m$.
+		By the rotation argument in Proposition~\ref{per:common-period}, all finite restriction positions have this same period.
+		The mouth positions also have period $4m$ by the calculation for the second line of the table.
+		Using Proposition~\ref{per:corner-count} for $\mathcal Y$ and Corollary~\ref{per:edge-positive} with this verified period, every edge must have orbit length $2m$.
+		This contradicts the already known orbit length $m$ of an edge.
+
+		If $\nu^m$ fixes the two mouths, then $X$ and $\nu^m X$ use the same mouth in the second tube.
+		Their restrictions are partners by Proposition~\ref{per:simple-count}.
+		This gives a position of period $2m$, and all finite restriction positions again have the same period.
+		Both cycles of mouth coordinates are now positive and of length $2m$.
+		By Corollary~\ref{per:edge-positive} at least one more positive cycle must occur in the family $\mathcal F$ for this choice.
+		A rank one summand on that cycle is fixed by $\nu^m$ and its full orbit is orthogonal for $\Phi$.
+		Lemma~\ref{per:unit-neighbor} gives a neighbor of $\mathcal Y$, contradicting our assumption.
+	\end{proof}
+
+	Combining Proposition~\ref{per:edge-realization} with Corollary~\ref{per:unique} proves Theorem~\ref{per:rigid-count} if the graph has an edge.
+	The remainder of its proof concerns the case in which the graph has no edges.

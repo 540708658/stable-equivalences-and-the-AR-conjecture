@@ -1,0 +1,374 @@
+id	path	title	lines
+T1	tame/01-audit.md	稳定 Auslander–Reiten 猜想的独立复核	132
+T2	tame/02-families.md	参数族审计与整系数 Euler 配对的计数界限	216
+T3	tame/03-euler.md	加性稳定等价、Euler 序列群与非周期边界	151
+T4	tame/04-literature.md	文献核查与适用边界	72
+T5	tame/05-char3.md	特征三的自扩张平方与边界环	139
+T6	tame/06-cycles.md	普通势一端给任意另一端的有向圈限制	80
+T7	tame/07-sequence-obstruction.md	序列值 Euler 配对在逐对象周期范畴中的精确退化	74
+T8	tame/08-torsion-pairing.md	从连接态射的秩恢复挠配对及单模数下界	130
+T9	tame/09-tame-index.md	tame 自入射代数的 Cartan 零方向与齐次 Euler 检验	112
+T10	tame/10-nakayama-transfer.md	Nakayama 轨道上的秩配对和计数限制	137
+T11	tame/11-covers.md	从根基模传递 Nakayama 轨长，及两个非对称覆盖的单模数界	110
+T12	tame/12-radical-bound.md	一般 tame 的有限上界及根基切分的分层方程	100
+T13	tame/13-cross-audit.md	交叉切分上界的独立复核	62
+T14	tame/14-finite-relations.md	在同一份有限清单上对齐切分、复合秩和 Cartan 格	133
+T15	tame/15-thresholds.md	四个试金石的清单、下部禁区与最小剩余候选	89
+T16	tame/16-shift-cuts.md	正向切分的障碍、反向切分消元和一般投射根基公式	110
+T17	tame/17-before-cartan.md	在乘 Cartan 矩阵前比较两端的投射分解秩	116
+T18	tame/18-signature.md	折叠签名给出的八整除定理	115
+T19	tame/19-graded-signature.md	单端奇数底次数给出的等数定理	109
+T20	tame/20-heisenberg.md	用 Heisenberg 群分次闭合两组底例、三个覆盖和替换族的稳定单模计数	185
+T21	tame/21-relative-positivity.md	不要求另一端代数实现的相对 Cartan 半正定性	200
+T22	tame/22-nonzero-degree.md	去掉底次数的奇偶限制	80
+T23	tame/23-hybrid.md	三角面与加权圈的分次判据	69
+T24	tame/24-nakayama-positivity.md	一般自入射端的相对正性	125
+T25	tame/25-mixed-orbits.md	非零底次数下恢复非孤立部分的 Nakayama 循环型	95
+T26	tame/26-open-labels.md	稳定正交生成族的开轨道与分次提升	43
+T27	tame/27-filtered-obstruction.md	球面上的滤过障碍，连真实单模像也会失去正交	71
+T28	tame/28-trace-bijection.md	有限清单上的完美整数配对与去底重数	111
+T29	tame/29-relative-hereditary.md	根基清单的极小逼近、相对一次扩张和无环限制	108
+T30	tame/30-two-directions.md	双向整分裂，及缩小 Auslander 生成元后的单模数上界	78
+T31	tame/31-hereditary-quotient.md	由测试族确定的最大遗传商与路径重数限制	90
+T32	tame/32-translation-boundary.md	平移后的清单边界，以及消去重叠部分的限度	72
+T33	tame/33-two-layer-obstruction.md	只保留单模和投射根基的方案必然失败	66
+T34	tame/34-tame-rank-growth.md	一般 tame 自入射代数的稳定 Hom 和复合秩差分界	136
+T35	tame/35-growth-euler.md	一般 tame 上移动窗口的 Euler 配对和可以保留的增长	85
+T36	tame/36-four-period-count.md	四周期下不依赖对端分类的 Euler 秩上界	120
+T37	tame/37-corner-shift.md	Okuyama 变异的投射分解秩公式与负惯性指数	115
+T38	tame/38-finite-group-lifting.md	从根基切分提升到任意有限群分次	97
+T39	tame/39-branched-spheres.md	有限群覆盖给出加权球面上的等数定理	96
+T40	tame/40-cross-review.md	交叉复核　折叠三层、八面体与低度变异	105
+T41	tame/41-relative-three-layers.md	任意稳定正交族的三层参数界	121
+T42	tame/42-eight-sms.md	八个面轨道的任意稳定单模型系统	79
+T43	tame/43-deletion-defect.md	删一点后的投射分解秩与无界的负惯性变化	79
+T44	tame/44-signed-regular.md	折叠箭数取等时同时数出面和固定环	112
+T45	tame/45-all-layers.md	任意稳定正交族的各层重数与相邻两层的约束	104
+T46	tame/46-cubic-return.md	第四层的相对版本和有符号回路	71
+T47	tame/47-inactive-signed.md	一入一出点和零乘积不平衡点的双向等数	121
+T48	tame/48-moving-pairs.md	沿三角形逐点变异与 Cartan 格的二次限制	122
+T49	tame/49-orthogonal-contraction.md	把同构路径的压缩实现为已知端的分次正交族	77
+T50	tame/50-last-pair.md	最后一条连接与判别式的三进赋值	79
+T51	tame/51-spherical-pairs.md	无虚箭球面上用二重分次和变异得到等数	108
+T52	tame/52-unsigned-count.md	无二重分次的计数等式与长圈的排除	84
+T53	tame/53-three-and-parity.md	三次乘积消环、特征二签名与十面球面	84
+T54	tame/54-lifted-pairs.md	在有限覆盖中排除最后一条连接	127
+T55	tame/55-removing-tails.md	有反向箭时的变异公式与非正则部分的消去	103
+T56	tame/56-open-path.md	一条开路与闭路上的组成重数矛盾	77
+T57	tame/57-relative-straight.md	正则稳定单模型系统也有两条直行分支	87
+T58	tame/58-odd-cartans.md	奇数循环分次与相对判别配对	109
+T59	tame/59-coprime-sphere.md	互素权球面的等数与唯一剩余参数	107
+T60	tame/60-socle-systems.md	去单底同构下稳定单模型系统的转移	79
+T61	tame/61-socle-presentation.md	正则实际端的去底呈示与可赋度的自入射实现	87
+T62	tame/62-reverse-three.md	固定环的反向三重覆盖检验	84
+T63	tame/63-large-spheres.md	至少十二个面轨道的无虚箭加权球面等数定理	78
+T64	tame/64-many-paths.md	同时排除多条开路，无需两种秩相等	69
+T65	tame/65-weights-orbits.md	从正则实际代表恢复正整数权和所有单模型系统的轨长	72
+T66	tame/66-finite-transport.md	有限群覆盖中控制两个移位及固定环的分歧	102
+T67	tame/67-periodic-theorem.md	无需两端曲面模型的二阶平移等数定理	82
+T68	tame/68-two-euler-matrices.md	混合 Nakayama 轨道上两种不同的整 Euler 矩阵	87
+T69	tame/69-local-period.md	去掉 Nakayama 在全部对象上有限阶的条件	69
+T70	tame/70-raw-three-colours.md	普通三层矩阵强制长轨和半长轨	70
+T71	tame/71-short-branches.md	短轨投射列成对，固定部分的余核恢复全部短轨数	74
+T72	tame/72-mixed-weights.md	混合轨长的权、转弯和完整直行路径	111
+T73	tame/73-mixed-count.md	正则普通图上的混合 Nakayama 轨长等数定理	86
+T74	tame/74-unfold-short.md	用有限群覆盖展开短轨并解除另一端的正则性	97
+T75	tame/75-tau-difference.md	一般 tame 的平移差 Euler 配对	95
+T76	tame/76-growth-count.md	从增长配对精确数出一部分单模	89
+T77	tame/77-signed-discriminant.md	带符号 Euler 型的判别式与两套正则相对系统的等数	97
+T78	tame/78-saturated-growth.md	增长型达到上界时的稳定等数定理	169
+T79	tame/79-double-cycle-growth.md	一族非 domestic 代数上取等、部分退化及完全消失	81
+T80	tame/80-growth-gap.md	从增长型的最小平方长到普通单模数	127
+T81	tame/81-positive-growth.md	不交错的增长估计与稳定单模数	98
+T82	tame/82-string-growth.md	交错增长为零时仍可用正增长等数	58
+T83	tame/83-growth-dynkin.md	正增长与零增长之间的 Dynkin 图约束	118
+T84	tame/84-corner-period.md	一般 tame 自入射代数中角外投射的限制是周期模	93
+T85	tame/85-all-zero-labels.md	将全部零增长标号计入同一个上界	134
+T86	tame/86-corner-growth.md	角上的增长量可以双向传递到什么程度	91
+T87	tame/87-affine-balance.md	分离图达到二时的齐次对象与逐层缺额	125
+T88	tame/88-deep-affine.md	任意根基层达到二时的齐次对象	133
+T89	tame/89-normal-radical.md	二入二出时根基的一个共同生成关系	102
+T90	tame/90-matrix-blocks.md	二阶矩阵块的高次修正与稳定等数	102
+T91	tame/91-wild-square.md	排除任意特征、任意置换及系数的平方零方向	151
+T92	tame/92-straight-lengths.md	从 Frobenius 配对恢复每个直行圈的长度	80
+T93	tame/93-straight-turns.md	转弯消元及一个不要求周期的等数定理	84
+T94	tame/94-twisted-four.md	全部转弯活跃时的扭转四步分解	105
+T95	tame/95-border-period.md	直接处理单底修正，得到原代数的扭转周期	72
+T96	tame/96-height-filtration.md	用根基的消去长度分离长短箭	96
+T97	tame/97-short-triples.md	长短共存时，短箭的三次型仍有满秩收缩	64
+T98	tame/98-short-triangles.md	短箭三角的唯一分解	57
+T99	tame/99-mixed-turns.md	同时规范长短箭的乘法与单底分次	72
+T100	tame/100-regular-no-depth.md	二入二出箭图的等数判据，无根基层、周期或乘法假设	106
+T101	tame/101-mixed-high.md	两个 Euler 型与混合轨道的高度数消元	89
+T102	tame/102-mixed-low.md	混合低度代表的连接与压缩核查	82
+T103	tame/103-mixed-reduction.md	有短轨时消去一次点，保留标记圈	63
+T104	tame/104-mixed-seven.md	一端混合轨道，七面起等数	81
+T105	tame/105-trident.md	十轨三分支图的排除与等轨长降度	49
+T106	tame/106-nine.md	九轨全零图与两处跨越的排除	55
+T107	tame/107-rank-six.md	折叠秩六起的正则化与普通稳定等数	77
+T108	tame/108-small-marks.md	四面压缩图的标记与两组三次项	50
+T109	tame/109-rank-four.md	等轨长时把正则化和等数门槛降至折叠秩四	59
+T110	tame/110-last-mark.md	末端只有两处的标记连接	65
+T111	tame/111-loop-tilt.md	含环的整轨变异及秩二的正则化	74
+T112	tame/112-five-cartan.md	五轨例外的折叠 Cartan 格	68
+T113	tame/113-first-order.md	有限循环分次只取一次项，排除六轨与五轨例外等价	82
+T114	tame/114-products.md	去单底转移中一次方向的乘积秩	45
+T115	tame/115-four-faces.md	四面球面：小正则端与五轨例外之间的数值比较	60
+T116	tame/116-matrix-period.md	二阶矩阵块的四步分解与有限提升，消去四面比较的最后一对	82
+T117	tame/117-odd-orbits.md	序列值配对为零时排除偶轨与新增的三倍轨	133
+T118	tame/118-three-branch.md	三倍轨长使整块可达同次单底分次	71
+T119	tame/119-mixed-small.md	混合面数至少三，先处理降度和低度中的全部小停止图	59
+T120	tame/120-mixed-turn-order.md	混合短轨的压缩图直接选取普通转弯	65
+T121	tame/121-euler-trace.md	序列值 Euler 型的迹上界，解决两面与一面混合轨长	76
+T122	tame/122-matrix-hearts.md	二阶矩阵块心模的首个乘法修正与分次	99
+T123	tame/123-matrix-twists.md	允许组内互换的二阶矩阵块，所有系统的局部周期	80
+T124	tame/124-general-audit.md	一般计数的三项交叉复核及去底赋度的逆命题	67
+T125	tame/125-rank-jumps.md	用有限多个稳定复合秩逐步检出非齐次标号	73
+T126	tame/126-uniform-convexity.md	一般 tame 标号的统一步长凸性，及非周期必有正线性增长	159
+T127	tame/127-two-tails.md	两尾有理化与全体模的增长二择	90
+T128	tame/128-positive-difference.md	平移二差分的非负整分解与相对 Cartan 恒等式	112
+T129	tame/129-corner-quotient.md	角外限制的扩张与商掉分解箭后的增长上界	103
+T130	tame/130-periodic-ideal.md	商掉周期对象理想以后仍有凸性，且两尾至少保留一半	82
+T131	tame/131-cut-ideal.md	根基切分给出的平方零理想和整 Euler 型	78
+T132	tame/132-periodic-remainder.md	两向切分余量在非周期部分也严格周期	88
+T133	tame/133-zero-remainder.md	非周期标号的对角余量为零，且可同时比较整段远端	74
+T134	tame/134-relative-euler.md	一步相对分解的 Euler 矩阵，可对任意标号系统换底	101
+T135	tame/135-two-tail-lattice.md	两尾斜率落在同一个相对 Euler 格中	121
+T136	tame/136-integral-length.md	全部增长复合秩的最小分母与一个有限长度商	93
+T137	tame/137-generic-growth.md	原始增长向量由有限维齐次族实现	67
+T138	tame/138-all-ranks.md	任意模的一般位置误差有界，以及不交错增长的双线性化	78
+T139	tame/139-finite-rank.md	全体模的不交错增长只需一张有限表	50
+T140	tame/140-common-cone.md	平方根误差，以及所有子列和两个方向共用的线性分段	66
+T141	tame/141-periodic-orthogonal.md	两尾平均增长的共同正交空间	79
+T142	tame/142-saturated-families.md	共同的齐次族清单、饱和格及有限检测	66
+T143	tame/143-periodic-cone.md	合痕不动的可行锥由周期状态张成	75
+T144	tame/144-universal-families.md	任意对象、任意子列的增长都在同一个有限齐次族锥里	92
+T145	tame/145-intrinsic-families.md	有限齐次族清单是普通加性稳定范畴的不变量	37
+T146	tame/146-simple-characters.md	每个一般齐次秩确实就是一个单因子的重数	87
+T147	tame/147-bounded-error.md	整条平移轨道离有限齐次族锥有界	77
+T148	tame/148-directions-count.md	按齐次族方向合并扩张并扣减计数上界	79
+T149	tame/149-joint-growth.md	两侧的零值组成列可以和正值扩张共用一个计数界	105
+T150	tame/150-finite-test-category.md	齐次测试给每套稳定单模型系统一个表示有限的阿贝尔子范畴	100
+T151	tame/151-positive-corner.md	含零增长标号时的表示有限角及其两侧最大对象	99
+T152	tame/152-bridge-count.md	隔着零点的正标号仍要付出的计数代价	82
+T153	tame/153-factor-four.md	齐次测试给出的四倍 Cartan 不等式	85
+T154	tame/154-local-growth.md	平移增长只能发生在对象自身命中的相邻两个方向	76
+T155	tame/155-all-slopes.md	任意对象和任意稳定箭的两向增长都有通常有理极限	85
+T156	tame/156-state-period.md	任意对象的顶与根基分裂列在两尾逐余类仿射	76
+T157	tame/157-intrinsic-trace.md	不用标号作基准的双向自增长迹界	93
+T158	tame/158-trace-ideal.md	四倍 Cartan 界取等与角内的迹理想	80
+T159	tame/159-growth-defect.md	所有箭的双向增长与一个有限整格	130
+T160	tame/160-presentation-rank.md	迹理想中的投射表示余维与合痕反号方向	94
+T161	tame/161-invisible-pair.md	反例　两种实际增长方向在所有对象值上重合	71
+T162	tame/162-growth-kernel.md	两端增长矩阵的列必须同时落在相对 Cartan 扩充阵的核中	88
+T163	tame/163-all-direction-bound.md	所有齐次方向都有稳定端环平方根界	75
+T164	tame/164-restrict-directions.md	任意角上的一般齐次方向限制二择	127
+T165	tame/165-tube-ranks.md	周期管的整秩函数与全部箭的误差	106
+T166	tame/166-periodic-audit.md	删去周期单模后的秩测试同构及四份角稿的独立复核	66
+T167	tame/167-periodic-count.md	条件 (B) 的管只有有限条非齐次管，并给周期标号一个线性上界	77
+T168	tame/168-two-mouth-slots.md	每个满足条件 (B) 的周期标号恰扣掉两个管口位置	62
+T169	tame/169-compress-tubes.md	删去周期单模时有界管怎样改变管秩	123
+T170	tame/170-all-periodic-slots.md	任意周期管的非负余项与总数的有限差公式	92
+T171	tame/171-family-jets.md	一般一参数族的逐阶截断恰给整条齐次管	83
+T172	tame/172-extra-families.md	周期删点丢失的方向在原端仍是一族实际齐次管	80
+T173	tame/173-growth-support-blocks.md	双边增长的支撑分块与周期误差的独立计数	116
+T174	tame/174-isolate-orbits.md	每条合痕轨都能由一个实际对象单独检出	126
+T175	tame/175-unit-defect.md	单轨检测的系数可以取一	51
+T176	tame/176-orbit-weights.md	每条方向轨的增长常数和同时计数的平方和	90
+T177	tame/177-lost-periodic-rank.md	丢失轨的增长秩已经能在原端周期对象上取满	43
+T178	tame/178-all-tube-fibres.md	每条周期管的一般纤维都是一族齐次管口	99
+T179	tame/179-tube-projectives.md	全体周期管的投射补项、相对组成列和整秩关系	102
+T180	tame/180-mouth-rotations.md	非齐次管口的整圈变换与单方向 Euler 式	85
+T181	tame/181-unit-rank-distance.md	单方向取值为一时的整数距离和逐管位置损失	81
+T182	tame/182-signed-motion.md	每个方向的有号平移率与其他方向的统一有界误差	93
+T183	tame/183-position-budget.md	有号率、非齐次管秩和一份跨方向代价	89
+T184	tame/184-exact-compression.md	删除有界管中的周期单模时有号平移率的精确增量	127
+T185	tame/185-periodic-euler-positivity.md	一般箭像的 Euler 不等式也适用于周期对象	116
+T186	tame/186-many-unit-directions.md	同时取单位值的标号在任意独立变换下的全部一般像	66
+T187	tame/187-euler-mesh.md	单方向和联合 Euler 差对全部 AR 网格可加	75
+T188	tame/188-grid-reciprocals.md	双向无限网格上单位方向的平移率一定是正整数的倒数	92
+T189	tame/189-exact-mesh-images.md	每个单方向都精确看见被命中分支的全部网格缺额	66
+T190	tame/190-grid-two-axes.md	双向网格上一条单位方向迫使恰有两条方向	56
+T191	tame/191-grid-both-units.md	部分评价的核丛迫使第二方向也取一	68
+T192	tame/192-partial-lines.md	单个方向重数大于一就必有不可分解性或同构类型的跳跃	37
+T193	tame/193-global-grid-positions.md	网格标号在全部分支间共用同一份管口预算	75
+T194	tame/194-irreducible-cones.md	不可约箭的周期锥必在管口，网格位置给其稳定 Hom 下界	49
+T195	tame/195-actual-position-top.md	两尾比较精确辨认管口的普通顶，无需先有有界管	67
+T196	tame/196-bounded-domestic-audit.md	独立复核　齐次管除有限例外均有界已经迫使 domestic	56
+T197	tame/197-periodic-top-socle.md	一个非零网格位置在全部周期对象上给出顶、底的精确互补	58
+T198	tame/198-active-grid-branches.md	含普通单模的网格上，全部移位有效就强制出现对应的有界管	61
+T199	tame/199-grid-forces-bounded.md	一件稳定砖迫使单位网格的两轴锥管都有界	83
+T200	tame/200-grid-periodic-cones.md	含砖的完整双向网格自动有周期锥，不需要单位重数	95
+T201	tame/201-grid-count-no-unit.md	完整双向网格的两轴计数，无须任何方向预先取一	95
+T202	tame/202-grid-excludes-other-labels.md	完整网格与非有界管标号的分离，闭合这一类系统的总数	43
+T203	tame/203-irreducible-rank-dichotomy.md	不可约箭在全部一般方向上同时单或同时满	53
+T204	tame/204-strict-arrow-simple-descent.md	严格降秩箭迫使更小的标号，单边无限分支可同时删轨	65
+T205	tame/205-d-infinity-tail.md	分叉型 $\mathbb Z D_\infty$ 的长链、方向与交替项	84
+T206	tame/206-local-tube-bounded.md	只在自身及移位闭包内部正交的管，若出现在不可约箭的锥上就自动满足 (B)	82
+T207	tame/207-grid-pure-minimal.md	极小反例中完整网格和分叉长臂的周期锥全部满足 (B)	69
+T208	tame/208-d-infinity-endpoints.md	分叉型的交替项只支撑在自己的两条端点轨	103
+T209	tame/209-d-infinity-count.md	两类无限分支的联合计数及非有界管的奇偶限制	54
+T210	tame/210-unit-pencil.md	单独命中一个方向的稳定砖给出完整二元齐次多项式乘法	57
+T211	tame/211-endpoint-exceptional-lines.md	分叉端点例外线的幂被平移平方固定，单端点接触可迫使无穷多秩二管	69
+T212	tame/212-powers-indecomposable.md	例外线的高次幂必不可分解，去掉端点无自环条件	64
+T213	tame/213-unit-order.md	一个方向的全部单重对象自带成对标号与循环次序	78
+T214	tame/214-single-contact-order.md	单端点接触排除全部附加非齐次管，并锁定唯一的一次箭	74
+T215	tame/215-unit-quotient-lattice.md	单重顶的全部周期核商只有链和菱形，层数可由主位置之外的次序计算	68
+T216	tame/216-all-missing-rank-two.md	非有界管的全部标号都在秩二管口上，不限与非周期标号的距离	72
+T217	tame/217-single-line-all-contacts.md	同一端点的全部接触共用一条线，核的最大角外商只可能漏末层一件	77
+T218	tame/218-four-step-rotation.md	同时变异全部待删标号，四种正交条件禁止跨过另一件保留标号	68
+T219	tame/219-corner-unit-dichotomy.md	非有界标号删点后的单位方向只有两种活跃机制	83
+T220	tame/220-euler-adjunction.md	保留方向的 Euler 配对在任意周期删点下有两侧精确伴随	76
+T221	tame/221-rank-two-independent-deletion.md	无内部一次扩张的非有界秩二标号，删去后只落在新增方向的齐次口	82
+T222	tame/222-loss-and-arrows.md	独立秩二口的删点不改变任何原增长率，新增方向轨和箭数可逐项核算	72
+T223	tame/223-exact-loss-count.md	新增方向增长率的和恰等于删去的非有界秩二单模数	102
+T224	tame/224-tube-approximation.md	一般角外逼近的非周期部分只取管内子区间的并集	92
+T225	tame/225-arbitrary-square-deletion.md	平移平方保持的任意删点集合，增长率差的精确区间式	129
+T226	tame/226-complementary-intervals.md	角内相邻两管的区间数满足整除，左右长度逐点互补	72
+T227	tame/227-quotient-projectives.md	去掉单轨内部无箭假设，投射限制由外点商的投射模控制	85
+T228	tame/228-one-orbit-weight.md	一条秩二单模轨的增长增量与外点商的投射长度	75
+T229	tame/229-mouth-orbit-injectivity.md	角外限制全为管口时，每条管给出不同方向	69
+T230	tame/230-square-action.md	整层限制时，原平移平方在角内等于指定口评价与平移的复合	51
+T231	tame/231-double-top-orbit.md	角外口有两个顶时，整块在原端全周期	61
+T232	tame/232-visible-faithfulness.md	非空正交部分已能判定全部一般零秩箭	92
+T233	tame/233-completion.md	正交部分的函子箭空间是逐次评价后的一般像的完备化	81
+T234	tame/234-affine-order.md	任意有限批对象的逐次评价代数是若干一元多项式矩阵环的有限余维子代数	75
+T235	tame/235-order-euler.md	稳定 Euler 常数项等于多项式矩阵格的精确余维修正	73
+T236	tame/236-local-product.md	中心多项式的每一阶商都精确分为选管因子与正交因子	91
+T237	tame/237-local-euler.md	所有方向的对称 Euler 差可拆成口内积与正交部分的局部余维	47
+T238	tame/238-unit-gluing.md	同时在若干方向取一，所有这些方向只能在同一个点粘合	60
+T239	tame/239-relative-mouth.md	用有限两端的重数商判定正交部分的管口	67
+T240	tame/240-finite-factor-error.md	正交纤维的真实 Hom 由重数商和两个有限维误差精确给出	93
+T241	tame/241-unavoidable-error.md	能逐项读出的正交重数必有非零有限可表误差	108
+T242	tame/242-serial-orbit.md	一支箭能读出全局单重数时，整条轨道孤立且普通单模至多使用半数位置	68
+T243	tame/243-no-finite-component.md	正交限制范畴没有任何非零有限直积分量	97
+T244	tame/244-infinite-euler.md	有非周期对象及非 (B) 管时，数值 Euler 群的秩必无穷	24
+T245	tame/245-central-duality.md	中心参数商的双边对偶，适用于任意幂等直和项	89
+T246	tame/246-one-point.md	每个一般方向恰有一个正交部分的点，至多一条非齐次 (B) 管	79
+T247	tame/247-matrix-fibres.md	任一有限限制清单上的矩阵余核都能从真实周期纤维的固定子空间读回	84
+T248	tame/248-polynomial-review.md	多项式增长输入的稳定单模数　独立审稿与修补	245
+T249	tame/249-orbit-uniqueness.md	同去底商的拟倾斜轨道代数并不唯一	35
+T250	tame/250-integral-defect.md	一般矩阵的初项强制所有方向的平均余维为一	109
+T251	tame/251-paired-error.md	二元限制轨的有限可表误差至多一，非零时隔绝正交标号	79
+T252	tame/252-rank-two-growth.md	二元轨的误差为零迫使非 (B) 秩二管口的稳定端环无界	78
+T253	tame/253-exponential-words.md	从正交限制的三个局部障碍构造指数多个一参数族	92
+T254	tame/254-growth-transfer.md	矩阵余核的指数多个族以线性维数代价传到原代数	85
+T255	tame/255-mixed-exponential.md	有非周期对象的连通自入射端　非 domestic 时的指数下界	48
+T256	tame/256-maximal-tubes.md	多项式增长的全平移周期端　只需一条与自身全部移位相容的管	65
+T257	tame/257-infinite-corner.md	表示无限的真 Nakayama 稳定角给出起始管	63
+T258	tame/258-finite-corner.md	无内部一次箭的轨道与有限型角　含特征二非标准块	96
+T259	tame/259-small-quotients.md	两类小商的指数增长　包括任意特征的循环覆盖	90
+T260	tame/260-last-orbits.md	多项式增长时真角均表示有限的两端比较	97
+T261	tame/261-polynomial-route.md	绕开表示无限总分类的多项式增长计数路线	60
+T262	tame/262-moving-vertices.md	每张有限表为遗传序时，有限表上的单函子已是全局单函子	62
+T263	tame/263-periodic-tests.md	周期测试已足够排除全局单函子　不假定可见限制的平移轨有限	142
+T264	tame/264-local-growth.md	单张有限清单的完备化与指数传递　无需平移等变	85
+T265	tame/265-radical-ranks.md	每个根基直和重数都是一支固定稳定箭的秩	64
+T266	tame/266-periodic-detection.md	非周期对象一定被某条有界管检出　用根基重数秩的短证明	78
+T267	tame/267-mouth-general.md	从管的形式网格到一般管口　两参数跳跃与选管补全	86
+T268	tame/268-short-mixed.md	真角表示有限时，长短箭混合的直接论证	106
+T269	tame/269-corner-audit.md	角分支的复核　从周期检测到整数分次签名	130
+T270	tame/270-uniform-realization.md	正交限制的实现与参数族回传	134
+T271	tame/271-selected-count.md	选管的基础及完全检出的计数证明	173
+T272	tame/272-orthogonal-growth.md	正交部分非空时的指数增长证明	192
+T273	tame/273-polynomial-theorem.md	多项式增长型自入射代数的稳定 Auslander–Reiten 计数	148
+T274	tame/274-finite-corners-count.md	真 Nakayama 稳定角全为表示有限时不再需要增长假设	135
+T275	tame/275-nodal-orders.md	由 tame 直接确定所有正交完备矩阵格	148
+T276	tame/276-nodal-audit.md	矩阵格复核及有向 Euler 配对的适用范围	74
+T277	tame/277-ray-localization.md	正交部分非零时射线商仍遗传，且能算出其 Grothendieck 群的秩	82
+T278	tame/278-shifted-duality.md	任意有限表上的有向对偶及二元对的平移	65
+T279	tame/279-unpaired-test.md	未配对的秩一项不能出现在两套实际标号中	76
+T280	tame/280-directions-and-roots.md	两类平移行为的统一余维式和整根坐标	74
+T281	tame/281-balanced-edges.md	同一完备点的一次扩张隔离律及跨点的循环检验	71
+T282	tame/282-orthogonal-cones.md	不分方向的一次扩张匹配定理	106
+T283	tame/283-square-on-maps.md	平移平方在限制商的有限表上自然同构于恒等	56
+T284	tame/284-periodic-orthogonal-labels.md	正交部分的实际单模必在秩二管口	53
+T285	tame/285-global-square.md	全周期时由局部平移平方恢复实际标号	75
+T286	tame/286-orthogonal-neighbours.md	秩一限制项对正交标号的出入度与插入位置	62
+T287	tame/287-maximal-orthogonal-components.md	极大选管后，每个正交直积分量至多容纳一条单模轨道	73
+T288	tame/288-mixed-roots.md	极大选管同时处理正增长方向和零增长方向	57
+T289	tame/289-exceptional-completion.md	删去正交单轨，把相应的完备点精确换成角内管口	90
+T290	tame/290-orthogonal-orbit-period.md	同一正交分量两端都有标号时，轨长必相同	76
+T291	tame/291-orthogonal-contacts.md	一条正交单轨的全部一次接触与四步计数	75
+T292	tame/292-cyclic-paired-orbits.md	极大选管迫使同一点的全移位正交配对位置只有一个轨道	65
+T293	tame/293-bounded-orthogonal-test.md	极大选管的正交部分不能有任意大的有界正交族	38
+T294	tame/294-independent-branch-ranks.md	全移位正交清单的分支秩列必须线性无关	87
+T295	tame/295-shift-index.md	把中项指数延拓到全部相对移位	58
+T296	tame/296-attachment-forest.md	一张实际标号表中跨位置的扩张至多两条 Nakayama 轨相接	48
+T297	tame/297-return-step.md	两端完备点的返回步数之和为一	45
+T298	tame/298-internal-contact.md	内部箭中项的两处位置以及共用中项的限制	61
+T299	tame/299-detecting-table.md	把有箭的标号两端全部改成中项，仍检测正交部分	47
+T300	tame/300-relative-translation.md	检测表的相对平移，有限可表理想是一个可表双函子	66
+T301	tame/301-gap-equations.md	相对平移的误差层与秩一项的隔离	55
+T302	tame/302-finite-reduction.md	不要求单位秩的有限化，实际系统给出有限的相对范畴	40
+T303	tame/303-full-rank-lattice.md	任意限制项可消去一向误差，有限表生成完整的分支秩格	33
+T304	tame/304-gap-rotation.md	有限相对范畴中每段至多一个配对位置，且按明确置换移动	47
+T305	tame/305-transfer-audit.md	重启核查，有限表的两端适用范围	26
+T306	tame/306-occupied-detection.md	有正交单模的分量也有全移位检测表	52
+T307	tame/307-simple-evaluations.md	全秩一检测表的单位取值检验及有限化	52
+T308	tame/308-euler-parity.md	有单模轨的分量，全秩一换表保持单位取值的存在性	73
+T309	tame/309-orthogonal-roots.md	跨检测表的正交单模仍然给平方范数二的根	92
+T310	tame/310-one-sided-component.md	一端有正交单模时，另一端的检测表被迫全为秩一	56
+T311	tame/311-change-of-table.md	任意检测表下的有向指数，含交叉重数的换表公式	87
+T312	tame/312-actual-change-roots.md	实际标号的换表根与有向复合无圈性	59
+T313	tame/313-intrinsic-positions.md	极大全移位检测表的配对位置给出同一带号置换格	63
+T314	tame/314-preserved-internal-orbits.md	极大扩充不会吞掉有内部箭的位置，换表给出表外下界	49
+T315	tame/315-positive-threshold.md	正方向上的单位限制项，四步表的独立核对	72
+T316	tame/316-positive-comparison.md	全部方向正增长时，极大检测表的两个数给出等数	78
+T317	tame/317-nonmaximal-arrows.md	不要求极大选管的箭组分解	62
+T318	tame/318-positive-without-maximality.md	不扩大有界管时，没有正交单模的分量仍有内在计数	52
+T319	tame/319-exterior-gorenstein.md	平移平方保持的外点商必为至多一维 Gorenstein	65
+T320	tame/320-socle-flag-count.md	把正交标号的实际重数全部移到单底清单	83
+T321	tame/321-disjoint-intervals.md	单底链的区间同合痕区间不交，排除隐藏位置及单独一格	87
+T322	tame/322-nonperiodic-count.md	有非周期对象的 tame 自入射块的稳定单模数	77
+T323	tame/323-count-audit.md	非周期总数式的逆向复核与输入边界	38
+T324	tame/324-two-traces.md	同时杀两侧迹得到遗传商及两向投影	66
+T325	tame/325-unit-projection.md	单位秩对象投向遗传商，非投射投影必为砖	61
+T326	tame/326-periodic-twist.md	有限周期对象族的评价锥给真正的自等价	80
+T327	tame/327-contact-graph.md	一次接触的周期轨可以拼接到同一个实际角	34
+T328	tame/328-subselection.md	全周期时只保留部分方向，旧方向的完备点不变	36
+T329	tame/329-contact-descent.md	有邻点的刚性轨之间，等轨长的一切正接触都能连通	86
+T330	tame/330-contact-rigidity.md	不同含边分量完全正交，轨长无须相同	17
+T331	tame/331-two-occurrences.md	两次出现可以由两个有邻接的秩一项同时检测	67
+T332	tame/332-spanning-component.md	任一含边图分量已经检测整个稳定范畴	56
+T333	tame/333-odd-contact.md	双向奇接触已经强迫同长和邻点	38
+T334	tame/334-maximal-rigid-orbit.md	从最长普通刚性轨读出一次接触与实际单模数	60
+T335	tame/335-rigid-corner-transfer.md	从全周期删普通刚性轨，所得角的全部有界方向和限制函子	62
+T336	tame/336-zero-free-directions.md	无自由秩一项的两个选法，跨端补回重复的计数	76
+T337	tame/337-no-free-count.md	无自由秩一项时，方向数等于轨长的情形也等数	68
+T338	tame/338-regular-budget.md	正交单模不能躲入无自由项的选法，及一般的坐标预算	74
+T339	tame/339-one-sided-transfer.md	任意换表后的有限误差也能分成三份，有向 Euler 式保持原方向	94
+T340	tame/340-repeated-support.md	两层坐标计数的缺额只可能来自同支撑正交对	35
+T341	tame/341-acyclic-order.md	换表后合并的一次箭没有有向圈	36
+T342	tame/342-uniform-period.md	一张实际表的全部坐标有共同的无符号周期	51
+T343	tame/343-edge-propagation.md	折叠四步 Euler 配对把抽象边传回普通单模	41
+T344	tame/344-edge-all-lengths.md	有边时抽象接触在每套有刚性轨的实际系统上出现	47
+T345	tame/345-at-most-two-positive.md	正号和负号位置都能构造刚性顶点	32
+T346	tame/346-odd-longest.md	最长刚性普通轨为奇，负号限制必在一个可达的实际系统上暴露	27
+T347	tame/347-negative-count.md	负号循环数可由长刚性轨的实际双接触读出	57
+T348	tame/348-exterior-witnesses.md	用真实砖逐一标记表外位置，得到无边偶数长轨的总计数	59
+T349	tame/349-no-negative.md	两端都没有负号循环时的计数	27
+T350	tame/350-mixed-cycles.md	两种半周期相遇，长轨双接触限制负号循环至多两条	62
+T351	tame/351-all-internal.md	全部普通轨有内部扩张时至多三轨，三轨直接等数	24
+T352	tame/352-tilt-entire-orbit.md	一次倾斜使两轨直行型的一条轨成为普通刚性轨	55
+T353	tame/353-orbit-collapse.md	有内部箭的剩余轨道与一条八阶判别群排除	45
+T354	tame/354-even-lift-sign.md	剩余一轨、两轨的偶数覆盖，刚性轨会给出过短向量	44
+T355	tame/355-three-cover-rank.md	三层覆盖中的秩一反 Hermite 矩阵排除三的因子	30
+T356	tame/356-tangent-cartans.md	有限循环群环在单位元处求导，刚性轨给主余子式同余	42
+T357	tame/357-mixed-removed.md	长短轨道情形的角内普通 Hom 计数	49
+T358	tame/358-triangle-cofactor.md	三条等长轨道，判别群与三角形的主余子式	42
+T359	tame/359-path-mutation.md	在实际端反复使用主余子式同余，排除所有三点路径	68
+T360	tame/360-tame-selfinjective-synthesis.md	全部 tame 自入射端的稳定单模数　合并及审查入口	73
+T361	tame/361-local-count-audit.md	第 351–359 稿的回查一　消除多余周期和符号输入	51
+T362	tame/362-direct-path-lengths.md	两叶有环路径的 Cartan 阵可由二次乘法直接恢复	53
+T363	tame/363-two-orbits-direct.md	两轨都有内部箭时，从四种三次迹直接分流	62
+T364	tame/364-short-loop-cleanup.md	两轨中一支短环时的三处消元	45
+T365	tame/365-full-cyclic-cover.md	一次取满 $b-3$ 层，再降次，直接恢复覆盖上的两个置换	58
+T366	tame/366-cyclic-lifting.md	只作循环覆盖时，标号提升可用一次移位矩阵	30
+T367	tame/367-audit-orbit-exhaustion.md	反向审稿一　无刚性轨的分流和轨长穷尽性	68
+T368	tame/368-audit-matrix-heart.md	反向审稿二　矩阵型根基商的轨长与赋度	87
+T369	tame/369-cover-period-audit.md	反向审稿三　第 354 稿的单端提升与两个置换	60
+T370	tame/370-signed-euler-audit.md	反向审稿四　第 354–356 稿的三次配对比较	115
+T371	tame/371-two-tilts-mixed.md	两次独立的实际倾斜代替第 357 稿的角分类	77
+T372	tame/372-ordinary-hom-audit.md	反向审稿五　第 357 稿的角内普通 Hom	84
+T373	tame/373-three-orbits-by-tilts.md	三轨端的乘法单射和真实换基	99

@@ -1,0 +1,213 @@
+\section{Completing the comparison for rigid orbits}\label{per:comparison-section}
+	We keep the assumption that there are no edges in the graph and the choices in Proposition~\ref{per:odd-maximal}.
+	By Proposition~\ref{per:outside-count} it remains to compare the realizations when at least one of these choices has no negative cycle.
+
+\subsection{Neither choice has a negative cycle}
+	\begin{proposition}\label{per:positive-only}
+		If $n=0$ for both choices, then $s(A)=s(B)$.
+	\end{proposition}
+
+	\begin{proof}
+		First consider one of these choices with $f>0$.
+		We must have $d=q$, since $d=2q$ would give $f=0$ by Corollary~\ref{per:long-isolated} and Lemma~\ref{per:no-free}.
+		Even $q$ would give a negative mouth cycle.
+		Thus $d=q=m$ is odd and the mouth coordinates constitute one positive cycle.
+		There is a positive cycle in $\mathcal F$, so Proposition~\ref{per:positive-count} gives $p=2$ and $f=2m$.
+		Proposition~\ref{per:lengths} shows that every vertex of the graph has length $R=m$, since the length $2m$ requires a negative cycle.
+		By \eqref{per:signed-count} we have $s\geq3m$.
+
+		The action of $\nu$ is transitive on the odd number of directions.
+		As in the odd case of Proposition~\ref{per:edge-realization}, we have either one or two simple units assigned to each direction.
+		If there are two, then $a=2m$, $c=m$, and $z=0$ by Lemma~\ref{per:assigned} and connectedness.
+		Equation \eqref{per:ordinary-count} gives $s=3m$.
+		Every ordinary orbit is rigid by the same lemma.
+
+		If there is one in each direction, they form a single orbit of length $m$.
+		An internal arrow would give $z=0$ by Lemma~\ref{per:assigned}, and then $s=2m$, a contradiction.
+		Thus this second orbit is rigid.
+		Let $\mathcal Y$ be its vertex and use its directions.
+		If $d_{\mathcal Y}=2m$ then $\mathcal Y$ gives a choice with $f=0$, since its length is maximal and the graph has no edges.
+		Otherwise $d_{\mathcal Y}=m$.
+		The units in $\mathcal Y$ have $h(Y,\mathcal X)=2$, and $h(X,\mathcal Y)=2$ as the vertices have the same size.
+		The original orbit therefore consists of simple units for the choice of $\mathcal Y$, by \eqref{per:total-rank}.
+		If again there is just one in each direction, all other simple modules are in the orthogonal subcategories of both choices.
+		They have no extensions of degree one in either direction with either orbit.
+		Connectedness gives $s=2m$, which is impossible.
+		Hence the new choice has two units in every direction and again $s=3m$, with every ordinary orbit rigid.
+
+		We conclude that each realization either admits a choice with $f=0$ or has $s=3R$ with $R$ odd and all its ordinary orbits rigid.
+		If both admit the first alternative, use Proposition~\ref{per:free-comparison}.
+		If both satisfy the second, the assertion follows.
+		It remains to compare one realization in the second alternative with one having a choice with $f=0$.
+		All vertices have length $R$, by the calculation for the second alternative.
+		In the choice with $f=0$ we have $a=0$ by Lemma~\ref{per:even-rank}.
+		If $d=q=R$, the odd number of directions would require at least one simple unit, since $c=0$ and a partition into pairs is impossible.
+		Thus $d=2R$, and \eqref{per:no-free-count} gives $s=3R$ here also.
+	\end{proof}
+
+\subsection{Only one choice has a negative cycle}
+	Write $V$ for the choice with a negative cycle and $U$ for the choice without one, using subscripts on the numerical data when necessary.
+	Let $\mathcal X$ be the vertex of simple modules giving $V$ and $\mathcal Y$ the vertex giving $U$.
+	By Proposition~\ref{per:odd-maximal},
+	\begin{equation}\label{per:mixed-V}
+		d_V=q_V=R=2m,\qquad m_V=m,\qquad 1\leq p_V\leq2,\qquad n_V\geq1 .
+	\end{equation}
+
+	\begin{lemma}\label{per:mixed-short}
+		We have $d_U=2q_U$, $f_U=0$ and $q_U\in\{R/2,R\}$.
+		If $q_U=R/2$ then the two numbers of simple modules agree.
+		If $q_U=R$ then $\nu^R$ fixes both mouths of each second tube in $U$ and
+		\begin{equation}\label{per:mixed-U}
+			d_U=2R,\qquad m_U=R,\qquad p_U=2,\qquad \rho_U=4R .
+		\end{equation}
+	\end{lemma}
+
+	\begin{proof}
+		Equality $d_U=q_U$ is impossible.
+		For even $q_U$ this would give a negative mouth cycle.
+		For odd $q_U$ all vertices would have the same odd length by Proposition~\ref{per:lengths} and $n_U=0$, whereas $R$ is even.
+		Hence $d_U=2q_U$ and $f_U=0$ by Corollary~\ref{per:long-isolated} and Lemma~\ref{per:no-free}.
+
+		If $\nu^{q_U}$ fixes the two mouths in every second tube, then $m_U=q_U$.
+		All vertices have length at most $q_U$ by Proposition~\ref{per:lengths} and $n_U=0$, so $R=q_U$.
+		If it interchanges the two mouths, then $m_U=2q_U$ and the only possibilities are $R=2q_U$ and $R=q_U$.
+		The latter is impossible in this case.
+		In fact, in the coordinates for $V$, $\nu^R$ acts trivially.
+		By Lemma~\ref{per:mouth-bound}, the mouths of the rank two tubes in $U$ have nonzero vectors in these coordinates and opposite mouths give opposite vectors.
+		Hence $\nu^R$ cannot interchange them.
+		This proves the possibilities for $q_U$ and gives \eqref{per:mixed-U} when $q_U=R$.
+
+		Assume $q_U=R/2$.
+		Then $\rho_U=4q_U=2R$.
+		One mouth from each of the $2R$ tubes of $\mathcal X$ gives an orthogonal basis in the coordinates of $\beta_0$ for $U$, each vector having squared length two.
+		If $f_V>0$, take a unit $L$ from Lemma~\ref{per:cycle-unit} with a positive mouth coordinate for $V$.
+		It belongs to a rigid vertex and satisfies \eqref{per:unit-two}.
+		After transport to the realization for $U$, it is a mouth, and in the coordinates for $U$ its vector $x_L=\beta_0(L)$ has squared length two by Lemma~\ref{per:mouth-bound}.
+		On the other hand, by Lemma~\ref{per:two-coordinates} its inner products with the above basis are $1$ or $-1$ at two representatives and zero elsewhere.
+		The two representatives are distinct even for $R=2$.
+		Expansion in the orthogonal basis gives
+		\[
+			\|x_L\|^2=\frac{1^2+1^2}{2}=1,
+		\]
+		a contradiction.
+		This argument uses \eqref{per:two-maps} only with source $L$, whose orbit need not have length $R$.
+		Thus $f_V=0$, and Proposition~\ref{per:free-comparison} gives the desired equality.
+	\end{proof}
+
+	\begin{lemma}\label{per:mixed-outer}
+		In the case \eqref{per:mixed-U},
+		\[
+			p_V=2,\qquad n_V\geq2,\qquad \kappa_U=\kappa_V=0 .
+		\]
+	\end{lemma}
+
+	\begin{proof}
+		The mouths of the second tubes for $U$ form a vertex $\mathcal Y'$ of length $R$.
+		Indeed the verification in the proof of Lemma~\ref{per:other-vertex} after establishing $d_U=2R$ and fixation of the mouths by $\nu^R$ uses only these properties.
+		More explicitly, each $\nu$-orbit has a single member in each of $R$ distinct directions and the odd shifts occupy the other directions.
+		The only morphisms between the mouths are scalar multiples of identities and almost vanishing morphisms.
+		Thus \eqref{per:rigidity} holds and the full orbit consists of all the second mouths.
+		The vertices $\mathcal Y,\mathcal Y'$ are orthogonal to each other since the two sets of tubes are compatible, disjoint and closed under shifts.
+
+		Use now the coordinates of $V$.
+		Each of $\mathcal Y,\mathcal Y'$ uses one positive and one negative cycle, by Proposition~\ref{per:lengths} and $R=2m$.
+		For either vertex the $2R$ orthogonal vectors obtained by taking one mouth per tube span the coordinate subspace of these two cycles, whose dimension is $2R$.
+		The subspaces are orthogonal by Lemma~\ref{per:mouth-bound} applied to the union of the two families of tubes.
+		So the cycles are disjoint.
+		By Proposition~\ref{per:positive-count} we have $p_V=2$ and $n_V\geq2$.
+
+		If $\kappa_U>0$, then $b_U>0$ and $a_U>0$ by Lemma~\ref{per:no-free}.
+		Take a simple unit in the realization giving $U$.
+		Its orbit has an internal arrow by that lemma.
+		Its direction has $\nu$-period $R$, and the mouth it uses in the second tube is fixed by $\nu^R$ and is used just once since $c_U=0$.
+		Hence the ordinary orbit has length $R$.
+		Testing that ordinary orbit with the family for $V$ gives rigidity by Proposition~\ref{per:lengths}, a contradiction.
+
+		Let $\mathcal L$ be a vertex of length $m$ using the two positive cycles in $V$, as in Proposition~\ref{per:positive-count}.
+		If $\kappa_V>0$, take a brick $E$ of Lemma~\ref{per:bricks} for this choice.
+		Then $h(E,\mathcal L)$ is odd.
+		In the realization for $U$, this object cannot be in the selected tubes.
+		It has $\tau$-period two and the $\nu$-orbit of each selected tube of rank two has length $R$, whereas $\nu^m E\cong E$.
+		As in \eqref{per:zero-two}, its vector has squared length zero or two.
+		There are no outside positions for $U$, and $\nu^m$ acts on each of its two cycles of length $2R$ by moving the positions $R$ steps.
+		The support of the vector of $E$ is therefore empty or consists of two opposite positions on a single cycle.
+		In these same coordinates the vertex $\mathcal L$ has orbit length $m=m_U/2$, so its vector \eqref{per:w} is one modulo two on a single cycle and zero elsewhere, by Proposition~\ref{per:lengths}.
+		In both cases \eqref{per:parity} makes $h(E,\mathcal L)$ even.
+		This contradiction proves $\kappa_V=0$.
+	\end{proof}
+
+\subsection{The relative positions and the signs}
+	\begin{lemma}\label{per:mixed-negative}
+		In the case \eqref{per:mixed-U} we have $n_V=2$.
+	\end{lemma}
+
+	\begin{proof}
+		By Proposition~\ref{per:negative-count} take $n_V$ vertices $\mathcal X_i$ of length $R$ satisfying \eqref{per:two-maps} in pairs.
+		With $\mathcal L$ as in the preceding proof we have
+		\[
+			h(X_i,\mathcal L)\equiv1\pmod2\qquad(X_i\in\mathcal X_i).
+		\]
+		Indeed in the coordinates of $V$ each $X_i$ uses one positive and one negative cycle, and \eqref{per:w} for $\mathcal L$ is one on both positive cycles and zero on the negative cycles modulo two.
+
+		Work now with the two positive cycles $a,b$ in $U$.
+		Here \eqref{per:w} for $\mathcal L$ is one on just one of these cycles.
+		The odd pairing and the squared length two therefore force each $X_i$ to use one position of each cycle.
+		Use $\Ser=\Sigma\tau$ to move one step on the cycles.
+		Since $R=2m$ is even and $\nu^R$ acts trivially on these vectors, we have
+		\[
+			\Ser^{2R}=\Sigma^{2R}=\tau^{-R}\nu^R=1
+		\]
+		on the coordinate space.
+		Start with one coordinate vector on each cycle and take its consecutive $\Ser$-images as basis vectors.
+		In this signed basis $\Ser$ simply moves one step with no change of sign.
+		Write
+		\[
+			x_i=\beta_0(X_i)=\alpha_i\mathbf e_{a,r_i}+\gamma_i\mathbf e_{b,s_i},
+			\quad \alpha_i,\gamma_i\in\{1,-1\},
+			\quad c_i=r_i-s_i\in\Z/(2R).
+		\]
+		The two quantities $c_i$ and $\alpha_i\gamma_i$ are unchanged on replacing the member $X_i$ by another member of $\mathcal X_i$, since $\Ser$ shifts the two positions together and $\tau$ negates both entries.
+
+		For $i\ne j$ take $X_j$ so that the two entries in \eqref{per:two-maps} for $Y=X_i$ are at $X_j,\nu^m X_j$.
+		Lemma~\ref{per:two-coordinates} gives inner product one at
+		\[
+			\Ser^{-\delta_1}X_j,\qquad \Ser^{-\delta_2}\nu^m X_j,
+			\qquad\delta_1,\delta_2\in\{0,1\}.
+		\]
+		Each of the two cycles can give only one overlap with $x_i$ as we pass through the $2R$ tubes of $\mathcal X_j$.
+		So one inner product comes from $a$ and the other from $b$.
+		If $a$ comes first, then, using $\nu^m=(-1)^m\Ser^{2m}$ on these coordinates, we obtain
+		\begin{align*}
+			r_i-r_j&=-\delta_1,\qquad &s_i-s_j&=R-\delta_2\pmod{2R},\\
+			\alpha_i\alpha_j&=1, &\gamma_i\gamma_j&=(-1)^m .
+		\end{align*}
+		If $b$ comes first the two roles are interchanged.
+		In both orders,
+		\begin{equation}\label{per:spacing}
+			c_i-c_j\in\{R-1,R,R+1\}\pmod{2R},\qquad
+			(\alpha_i\gamma_i)(\alpha_j\gamma_j)=(-1)^m .
+		\end{equation}
+
+		For odd $m$, the second relation precludes three indices since their signs cannot be pairwise opposite.
+		This includes $m=1$.
+		For even $m$ we have $R\geq4$.
+		Three positions on the circle of length $2R$ satisfying the first relation would have three successive gaps each of length at least $R-1$.
+		This would imply $2R\geq3(R-1)$, which is impossible.
+		Thus $n_V\leq2$ and Lemma~\ref{per:mixed-outer} gives equality.
+	\end{proof}
+
+	\Needspace{4\baselineskip}\phantomsection\label{proof:per:rigid-count}
+	\begin{proof}[Proof of Theorem~\ref{per:rigid-count}]
+		If the graph has an edge, Proposition~\ref{per:edge-realization} and Corollary~\ref{per:unique} give the assertion.
+		Otherwise make the choices of Proposition~\ref{per:odd-maximal}, preserving both numbers of simple modules.
+		If both choices have a negative cycle, use Proposition~\ref{per:outside-count}.
+		If neither does, use Proposition~\ref{per:positive-only}.
+		In the remaining case Lemma~\ref{per:mixed-short} gives the result unless \eqref{per:mixed-U} holds.
+		Under that condition, Lemmas~\ref{per:mixed-outer} and \ref{per:mixed-negative} give $p_V=n_V=2$ and $\kappa_U=\kappa_V=0$.
+		Equation \eqref{per:signed-count} gives
+		\[
+			2s_V=m(3\cdot2+3\cdot2)=6R=R(3\cdot2)=2s_U ,
+		\]
+		where $s_V,s_U$ are the respective numbers of simple modules.
+		This proves the theorem.
+	\end{proof}

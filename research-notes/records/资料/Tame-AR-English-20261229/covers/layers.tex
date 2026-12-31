@@ -1,0 +1,126 @@
+\section{The coverings with two and three layers}\label{cov:layers}
+	We shall show that $H$ is relatively prime to six.
+	All the dimensions used on a covering refer to its stable category.
+	We omit the hats on the functors when the covering is fixed.
+	For a lifted label $P$ and any $Y$, Proposition~\ref{cov:two-periods} and Serre duality give
+	\begin{equation}\label{cov:reverse}
+		h(\Omega^2 P,Y)=h(\Omega Y,\nu^{-1}P),\qquad
+		h(\Omega^3 P,Y)=h(Y,\nu^{-1}P).
+	\end{equation}
+	In particular, the reverse of an arrow is counted with a change of target by $\nu^{-1}=J^3T^{-1}$.
+
+\subsection{Substitution in the two variables}
+	For $m=2,3$ put
+	\[
+		F(P,R)=\sum_{t=0}^{q-1}\chi_4(P,T^tR),\qquad
+		\chi_4(P,R)=\sum_{j=0}^3(-1)^j h(\Omega^jP,R).
+	\]
+	For a label $R$ from either lifted system the sum of the $T^tR$ in this formula is four-periodic under $\Omega$, since $\Omega^4 R\cong J^6T^{-2}R$ and $m\mid 6$.
+	Thus $F(-,R)$ is additive on triangles by the first assertion of Lemma~\ref{per:folded-four}.
+	Moving $T^t$ to the other variable gives additivity of $F(P,-)$ for a fixed label $P$.
+	The same assertions hold for the difference $F(P,R)-F(P,JR)$.
+
+	Both lifted systems generate the integral Grothendieck group by Lemma~\ref{f:graded-count}.
+	For either of the two functions, write $D,D'$ for its tables on all labels of the first and second systems.
+	Choose any integral expressions of the second set of classes in terms of the first, and let $U$ have the coefficients as columns.
+	First substitute in the first argument keeping a label fixed in the second.
+	Then substitute in the second argument keeping a label fixed in the first.
+	This gives
+	\[
+		D'=U^tDU .
+	\]
+	The reverse substitution is also possible, with a possibly different rectangular matrix.
+	Consequently the two tables have the same rational rank and represent the same set of integral values on the diagonal of the associated bilinear forms.
+	We need no additivity with an arbitrary object held fixed.
+
+\subsection{Two layers}
+	\begin{proposition}\label{cov:two}
+		In both cases \textup{(I)} and \textup{(II)}, $b$ is even.
+	\end{proposition}
+	\begin{proof}
+		Suppose that $2\mid H$.
+		Use the function $F(P,R)-F(P,JR)$ on the covering with two layers.
+		Translating either label by $T$ preserves the value, and translating it by $J$ changes the sign.
+		On the ordinary simples take one representative in degree zero of each original orbit.
+		Write $R_0$ for the matrix of first extension dimensions with targets summed over the $T$-orbits of these representatives, minus the same matrix with the targets moved to the other layer.
+		As all these orbits have length $q$, the table on the representatives is
+		\[
+			2I-R_0-R_0^t.
+		\]
+		In fact the terms of degree zero contribute $I$.
+		Those of degree three also contribute $I$, since $\nu^{-1}=JT^{-1}$ in \eqref{cov:reverse} changes the layer.
+		The same change of layer in degree two gives the minus sign on $R_0^t$.
+		Every ordinary arrow has degree one.
+		The resulting tables in the two cases are respectively
+		\[
+			\begin{pmatrix}4&2\\2&4\end{pmatrix},\qquad [6].
+		\]
+		All other rows and columns are repetitions up to sign.
+		The first table gives the values $4(x^2+xy+y^2)$ and the second gives $6x^2$ on integral vectors.
+
+		The second system has a rigid orbit of length $q$ on the base, by Propositions~\ref{int:case-I} and~\ref{int:case-II}.
+		Take a lifted label on that orbit.
+		The terms of degrees one and two vanish in its self-pairing by rigidity and \eqref{cov:reverse}.
+		The terms of degrees zero and three again contribute one each, since the orbit has no degree change on return under $T$.
+		This represents two, a contradiction.
+		The calculation uses no lift of a short orbit in the self-pairing.
+	\end{proof}
+
+\subsection{Three layers and reversed edges}
+	Suppose now that $3\mid b$, so $3\mid H$.
+	On the three-layer covering we have $T=\nu$.
+	Every orbit has zero degree change on return by Proposition~\ref{cov:two-periods}.
+	Choose a lift of one label from each underlying orbit and take all its $T$-translates as the lifts in layer zero.
+	Their translates by $J^a$ are the lifts in layer $a$.
+	For the ordinary simple modules choose the representatives of ordinary degree zero.
+	For the second system these layer numbers refer to the choices of lifts.
+	They have no prescribed relation to the degrees in their tops.
+
+	Write $\ell_i$ for the underlying lengths, $\Delta=\operatorname{diag}(\ell_i)$ and $Y_i$ for the chosen representatives.
+	For either system form the integer matrices $Q_a$ by
+	\[
+		(Q_a)_{ij}=\sum_{u=0}^{\ell_j-1} h(\Omega Y_i,J^aT^uY_j),
+		\qquad Q(z)=\sum_{a=0}^2 Q_a z^a .
+	\]
+	By \eqref{f:forget}, $Q(1)$ is the corresponding folded arrow matrix on the base.
+	We use the normalized matrix $M(z)=\Delta^{1/2}Q(z)\Delta^{-1/2}$.
+
+	\begin{lemma}\label{cov:rank-one}
+		Let $\zeta$ be a primitive cube root of unity in $\mathbb C$.
+		For the second system the matrix $M(\zeta)^*-M(\zeta)$ has rank one.
+		For any edge incident with a rigid orbit, the arrows in each direction have a common layer difference, and the two layer differences on this edge sum to zero modulo three.
+	\end{lemma}
+	\begin{proof}
+		Use $F$ and retain one representative of each $T$-orbit in every layer.
+		Repetitions of rows and columns do not affect rank.
+		Divide a target column from orbit $j$ by $q/\ell_j$ to count that orbit just once.
+		By \eqref{cov:reverse} the degrees zero and three cancel.
+		The remaining matrix is the incoming arrow matrix minus the outgoing arrow matrix, still distinguishing the three layers.
+		Indeed for each pair of orbits the incoming count at a fixed vertex of the first orbit is $\ell_j/\ell_i$ times the outgoing count in the opposite direction at a fixed vertex of the second.
+		This follows by summing over both orbits.
+		The layer difference changes sign on reversing the arrow.
+
+		For ordinary simple modules the outgoing matrix is a cyclic permutation of the layers tensored with the all-ones matrix of size two in case \textup{(I)} or with $[2]$ in case \textup{(II)}.
+		Its difference from its transpose has rank two.
+		The substitution above gives rank two for the second system as well.
+		Conjugating by $\Delta^{1/2}$ in each layer and decomposing the three-cycle over $\mathbb C$ gives the three blocks
+		\[
+			M(z)^*-M(z),\qquad z=1,\zeta,\overline\zeta .
+		\]
+		The first vanishes by Lemma~\ref{int:other-quiver}.
+		The last two are complex conjugates and each has rank one.
+		This change of scalars applies to the integer table in every characteristic of $k$.
+
+		A rank-one Hermitian matrix with a zero diagonal entry has zero row at that entry.
+		Apply this to $\sqrt{-1}(M(\zeta)^*-M(\zeta))$ at a rigid orbit.
+		In case \textup{(I)} each of the two directions of an edge has just one arrow per source.
+		In case \textup{(II)} there are two arrows from a short vertex to the long orbit.
+		They have the same layer difference, since $T^h$ fixes the source, interchanges the two possible targets and preserves the layer.
+		The entries of the normalized matrix on an edge are therefore powers of $\zeta$ multiplied by the same positive weight in the two directions.
+		The zero row proves the last assertion.
+	\end{proof}
+
+	If all orbits are rigid, the rank assertion is already impossible.
+	In the other cases we need nonzero products containing the loops of the folded quiver.
+	Only the first extension dimensions have so far been compared with the quiver of $B$.
+	We next obtain the required products in the category in which the covering was constructed.

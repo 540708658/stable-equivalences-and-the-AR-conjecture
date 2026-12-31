@@ -1,0 +1,221 @@
+\section{Lifting the labels to a covering}\label{sec:gradings}
+	Let $G$ be a group and let $A=\bigoplus_{g\in G}A_g$ be a grading for which the vertex idempotents have degree $1$ and $\rad A$ is homogeneous.
+	We use graded right modules of finite total dimension.
+	Thus $Y_s A_g\subseteq Y_{sg}$.
+	We denote by $gY$ the left translate which puts $Y_s$ in degree $gs$, and by $U$ the forgetful functor.
+	For a cyclic group written additively the translate by one will also be denoted by $J$ when no radical is denoted by that letter.
+
+\subsection{Homogeneous morphisms}
+	\begin{lemma}\label{f:graded}
+		The category of graded modules with degree preserving morphisms is Frobenius.
+		The graded projective covers and injective envelopes remain covers and envelopes after forgetting the grading.
+		For graded modules $Y,Z$ we have
+		\begin{equation}\label{f:forget}
+			H(UY,UZ)=\bigoplus_{g\in G}H_{\rm gr}(gY,Z).
+		\end{equation}
+		The corresponding decompositions hold for ordinary morphisms and for maps through projectives.
+		The graded Nakayama functor $\widehat\nu$ commutes with left translates, and $U\widehat\nu Y\cong\nu UY$.
+		If the socle of $e_iA$ has degree $d_i$ when its top has degree $1$, then
+		\[
+			\widehat\nu(gP_i)\cong(gd_{\nu i}^{-1})P_{\nu i}.
+		\]
+	\end{lemma}
+	\begin{proof}
+		The radical and socle filtrations are homogeneous.
+		The graded simples are the ordinary simples placed in single degrees.
+		Their projective covers are the corresponding translates of $e_iA$.
+		The graded dual of a left module puts the dual of its component of degree $s$ in degree $s^{-1}$.
+		Thus the indecomposable injectives are translates of the $D_k(Ae_i)$ with the prescribed socle degree.
+		Each $e_jA$ is the injective envelope of its graded socle.
+		Indeed one may extend a degree preserving map by ordinary injectivity and take the degree preserving component.
+		This proves the Frobenius assertion and the statements on covers and envelopes.
+		The Nakayama functor is tensor product with the graded bimodule $D_k A$, with $(D_k A)_s=D_k(A_{s^{-1}})$.
+		The formula follows by matching the socle of the injective with the top of the projective.
+		More explicitly, for the degree preserving Hom spaces we have
+		\[
+			\Hom_{\rm gr}(gP_i,Y)\cong Y_g e_i,\qquad
+			\Hom_{\rm gr}(Y,\widehat\nu(gP_i))\cong D_k(Y_g e_i).
+		\]
+		These are the evaluation and dual evaluation isomorphisms, natural also in the graded projective by the tensor description.
+		Thus the rank proof of \eqref{f:pdual} applies in the graded category even when $G$ is infinite.
+
+		For an ordinary map $UY\to UZ$ collect all its components $Y_s\to Z_{gs}$ with fixed $g$.
+		They form a module map since multiplication on the right preserves this left difference.
+		If the map factors through a projective, give the intervening projective a grading and decompose the two factors.
+		Collecting products of homogeneous components with fixed total difference gives maps through graded projectives, translating the intervening object where necessary.
+		This proves \eqref{f:forget}.
+	\end{proof}
+
+	For finite $G$ this category is the module category of the finite dimensional covering algebra with vertices $(i,g)$ and blocks from $(i,g)$ to $(j,s)$ given by $e_i A_{g^{-1}s} e_j$.
+	Multiplication is induced by $A$.
+	This description also gives a locally bounded category when $G$ is infinite.
+	The functor $U$ is exact and sends projectives to projectives, hence induces a triangle functor.
+	It preserves reduced representatives by the socle criterion.
+	Two lifts of an indecomposable ordinary module differ by a left translate.
+	Indeed, decompose an isomorphism and its inverse into homogeneous parts.
+	In the component of their composite of degree $1$ at least one product is invertible, by locality.
+	The corresponding homogeneous map is an isomorphism.
+
+	\begin{lemma}\label{f:graded-count}
+		Suppose every $X_i$ in a system of labels has a graded lift $\widehat X_i$.
+		All translates of these lifts are pairwise orthogonal stable bricks, and every nonzero graded stable object admits a sequence as in Definition~\ref{f:system}(2) with these labels.
+		The functor $\widehat\nu$ permutes them.
+		If $G$ is finite, they form a system $\widehat{\mathcal X}$ and
+		\begin{equation}\label{f:sumlayers}
+			\sum_{g\in G} d_{\widehat{\mathcal X}}(Y)_{(i,g)}
+			=d_{\mathcal X}(UY)_i .
+		\end{equation}
+	\end{lemma}
+	\begin{proof}
+		Apply \eqref{f:forget} first to a pair of labels and then to a nonzero map $X_i\to UY$.
+		The identity of a label uses the entire dimension at degree $1$, so all its distinct translates are orthogonal.
+		A nonzero homogeneous component of a map to $UY$ gives a step whose cone, on forgetting degrees, has length $\ell(UY)-1$.
+		This proves termination, as well as the stated equality by counting these steps.
+		The assertion about $\widehat\nu$ follows from uniqueness of lifts up to translation.
+	\end{proof}
+
+	In particular, when $\mathcal X$ is obtained from the ordinary simples of $B$, possibly followed by Proposition~\ref{f:socle}, we have
+	\begin{equation}\label{f:actualsum}
+		\sum_{g\in G}
+		\big(d_{\widehat{\mathcal X}}(\widehat X_i)
+			+d_{\widehat{\mathcal X}}(\widehat\Omega\widehat X_i)\big)_{(j,g)}
+		=[e_iB:S_j].
+	\end{equation}
+	Here the source has one chosen lift, and the sum is over the lifts of the target.
+	This argument does not require the stable equivalence with $B$ to lift.
+
+\subsection{The restriction of a projective cover}
+	\begin{lemma}\label{f:radicalsplit}
+		Let $X=X_i$ be a nonsimple label and put $P_0=P(X)$, $W=\rad P_0$, $R=\rad X$.
+		Let $a\colon W\to R$ be the restriction of the cover.
+		Then
+		\begin{equation}\label{f:radicalclass}
+			H(X_j,a)\text{ is an isomorphism for all }j,\qquad
+			d(R)-d(W)=e_i .
+		\end{equation}
+		For $l\ge1$ and $b\colon W^l\to R^l$, if all $H(X_j,b)$ are isomorphisms, then $\cone(b)\cong X_i^l$ in $\mathcal T_A$.
+	\end{lemma}
+	\begin{proof}
+		Consider the triangle
+		\[
+			W\xrightarrow{a} R\longrightarrow X\longrightarrow\top X .
+		\]
+		The last map is nonzero stably since its components to the simple summands of the top survive.
+		By orthogonality it is injective on all $H(X_j,-)$.
+		This proves surjectivity of $H(X_j,a)$.
+		For injectivity, the dual of the preceding map on $H(X_j,-)$ is, up to shift, the map
+		\[
+			H(\top X,\nu X_j)\longrightarrow H(X,\nu X_j).
+		\]
+		It is zero, since $\nu$ permutes the labels and a map through the semisimple top cannot be a stable isomorphism of $X$.
+		Indeed a stable inverse would split $X$ off a semisimple module.
+		Now \eqref{f:ddefect} gives \eqref{f:radicalclass}.
+
+		By Lemma~\ref{f:open} and the proof of Proposition~\ref{f:socle}, the orbit of $a$ under $\Aut_A(P_0)\times\Aut_A(R)$ in $\Hom_A(W,R)$ is open.
+		The stabilizer is open in the kernel of the linear map
+		\[
+			\End_A(P_0)\oplus\End_A(R)\longrightarrow\Hom_A(W,R),
+			\qquad (s,t)\longmapsto ta-a(s|_W).
+		\]
+		The dimension formula for the orbit therefore shows that the linear map is onto.
+		It is still onto for $a^{\oplus l}$ by applying it to each matrix entry, so $a^{\oplus l}$ has dense open orbit.
+		This argument works in arbitrary characteristic.
+
+		For a variable map $b$, the number $h(X_i,\cone(b))$ is the sum of the cokernel dimension of $H(X_i,b)$ and the kernel dimension of $H(X_i,\Sigma b)$.
+		These depend upper semicontinuously on $b$, since the two induced maps depend linearly on $b$.
+		The sum is $l$ on the open orbit and hence at least $l$ everywhere.
+		Under the hypothesis on $b$, \eqref{f:ddefect} gives $d(\cone(b))=le_i$.
+		Choose $l$ independent maps from $X_i$ to this cone.
+		They define a relative monomorphism $X_i^l\to\cone(b)$ with cone of length zero.
+		This proves the direct sum assertion, including when $X_i$ has self-extensions.
+	\end{proof}
+
+\subsection{Finite group gradings}
+	\begin{proposition}\label{f:lift}
+		Let $G$ be finite.
+		If $G$ is cyclic and $\rad X_i$ is gradable for every nonsimple label, all the labels lift to the covering.
+		For an arbitrary finite group the same conclusion holds if every indecomposable summand of each $\rad X_i$ is gradable.
+		There is no restriction on $\operatorname{char}k$.
+	\end{proposition}
+	\begin{proof}
+		Simple labels have lifts.
+		For a fixed nonsimple $X_i$ use $W,R$ from Lemma~\ref{f:radicalsplit}.
+		Give $R$ a grading and $W$ the one obtained by grading $P_0$.
+		We first construct a lift of a direct sum of copies of $X_i$.
+
+		When $G=\Z/H\Z$, write $u=\sum_g u_g$ in $\Hom_A(W,R)$, where $u_g$ increases degrees by $g$.
+		There is a degree preserving map
+		\[
+			B\colon\bigoplus_s J^sW\longrightarrow\bigoplus_t J^t R,\qquad
+			B_{ts}=u_{s-t}.
+		\]
+		After forgetting the grading, put the cyclic permutation matrix into upper triangular form.
+		The diagonal blocks of $B$ are $\sum_g \xi^{-g}u_g$ for the eigenvalues $\xi$ of the permutation matrix, counted with multiplicities.
+		For each $\xi$ this sum is obtained from $u$ by an invertible linear change of coordinates in the ordinary Hom space.
+		The conditions that $H(X_j,-)$ on all these blocks be isomorphisms thus hold simultaneously for some $u$, by intersection of finitely many nonempty open sets.
+		Consequently $H(X_j,UB)$ is an isomorphism for every $j$, and the cone of $B$ lifts $X_i^H$ after removing projectives.
+		Only upper triangular form was used, so this includes the case $\operatorname{char}k\mid H$.
+
+		For general $G$, choose a homogeneous basis $a_\alpha\colon g_\alpha W\to R$ of $\Hom_A(W,R)$.
+		Fix $j$ and let $B_\alpha=H(X_j,a_\alpha)$ after forgetting degrees.
+		The source $V$ and target $V'$ of these maps have the same dimension and some linear combination is invertible.
+		In the space of linear maps $\bigoplus_s V\to\bigoplus_t V'$ take the matrix space $\mathscr L$ spanned by the single blocks $B_\alpha$ at positions $(t,tg_\alpha)$.
+		This is the image, on applying the given test, of the space of degree preserving maps between the sums of translates.
+
+		We check that $\dim\mathscr L Y\ge\dim Y$ for every subspace $Y$ of the source, where $\mathscr L Y$ is the sum of all images.
+		Replacing $Y$ by the sum of its coordinate projections increases its dimension without changing $\mathscr L Y$.
+		For $Y=\bigoplus_s Y_s$ maximize
+		\[
+			\delta(Y)=\sum_s\dim Y_s-\sum_t\dim\sum_\alpha B_\alpha Y_{tg_\alpha}.
+		\]
+		Since the image of an intersection is contained in the intersection of the images and sums are preserved,
+		$\delta(Y)+\delta(Z)\le\delta(Y+Z)+\delta(Y\cap Z)$.
+		The sum of all left translates of a maximizer is therefore a maximizer with all $Y_s=Y_0$.
+		The invertible linear combination shows that its value is at most zero.
+
+		By the matrix space criterion for full noncommutative rank \cite[Sections 1.3--1.4, Theorems 2, 3 and 7]{IQS}, some $\mathscr L\otimes\Mat_l(k)$ contains an invertible map.
+		The zero dimensional tests impose no condition.
+		Take a common multiple of the finitely many $l$ and use direct sums.
+		The resulting open conditions for the different $j$ hold simultaneously on the same affine space of degree preserving maps.
+		Lemma~\ref{f:radicalsplit} now gives a lift of $X_i^{l|G|}$.
+
+		We next remove the multiplicity.
+		Choose a nonzero indecomposable graded summand $Y$ of the reduced lift.
+		Then $UY\cong X_i^r$ with $r\ge1$.
+		By \eqref{f:forget} the matrix algebra $\Mat_r(k)$ is the direct sum of the spaces $H_{\rm gr}(gY,Y)$.
+		The categorical radicals in these spaces form a proper two-sided ideal in their direct sum, since multiplication consists of translating and composing maps of indecomposables.
+		The ideal is zero.
+		Hence the support is the subgroup $H_0=\{g\mid gY\cong Y\}$, each nonzero component is one dimensional and all its nonzero elements are invertible.
+		In particular $|H_0|=r^2$.
+		For cyclic $G$ the whole algebra is spanned by the powers of one homogeneous unit.
+		It is commutative, so $r=1$.
+
+		In the general case, if $p=\operatorname{char}k>0$ then $p$ does not divide $|H_0|$.
+		Otherwise take a cyclic subgroup $D$ of order $p$ and scale a homogeneous unit of generator degree so that its $p$-th power is one.
+		The resulting subalgebra is $kD$, and the matrix algebra is free over it on either side, by taking cosets.
+		Inducing the trivial $kD$-module to the matrix algebra and restricting back gives a projective $kD$-module.
+		But the sum of the homogeneous components outside $D$ is a $kD$-bimodule complement to $kD$.
+		The restriction therefore contains the trivial module as a summand, impossible over $kD\cong k[t]/(t^p)$.
+
+		No $1\ne g\in H_0$ can fix a graded module whose underlying ordinary module is indecomposable.
+		Indeed, a homogeneous isomorphism of this degree permutes its homogeneous spaces by $s\mapsto gs$.
+		Multiplying the spaces around each such cycle by successive powers of a primitive $\operatorname{ord}(g)$-th root of unity conjugates this isomorphism, as a linear transformation, to a nontrivial scalar multiple of itself.
+		An automorphism of an indecomposable module has a single eigenvalue, which is nonzero.
+		This is a contradiction.
+
+		Both $\rad Y$ and $\widehat\Omega\top Y$ are fixed by $H_0$ up to isomorphism.
+		All indecomposable summands of their underlying modules are gradable, the second group being radicals of indecomposable projectives.
+		Here $\rad P_j$ is indecomposable because its socle is simple.
+		Whenever the ordinary summands are gradable, the graded indecomposable summands are lifts of them.
+		To see this, take a graded lift of one ordinary summand and decompose a split embedding and a retraction into homogeneous parts.
+		Some product of complementary components is a unit in the local endomorphism ring, so a translate splits off in the graded category.
+		Induct on the remaining dimension.
+		The free action just proved shows that every ordinary multiplicity in each of $U\rad Y$ and $U\widehat\Omega\top Y$ is divisible by $|H_0|$.
+		Apply $d$ to their difference in the split Grothendieck group.
+		By \eqref{f:radicalclass} the result is $r e_i$.
+		Thus $r^2=|H_0|$ divides $r$, proving $r=1$ in this case as well.
+	\end{proof}
+
+	If the covering is disconnected, each lift belongs to one component.
+	The lifted labels in that component satisfy the same three conditions there, since a nonzero morphism used for a composition series cannot join distinct components.
+	Consequently any equality of the two counts proved in each component can be summed before cancelling the factor $|G|$.

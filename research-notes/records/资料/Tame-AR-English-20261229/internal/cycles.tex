@@ -1,0 +1,128 @@
+\subsection{Excluding the factors with radical square zero}
+
+	\begin{proposition}\label{int:square-zero}
+		The algebra $A/J^3$ cannot have the quiver and relations in \textup{(3)} of Proposition~\ref{int:long-types}, irrespective of the lengths assigned to the arrows.
+	\end{proposition}
+
+	\begin{proof}
+		We construct a family of modules for $A/J^3$ for which the number of parameters after passing to isomorphism classes exceeds the bound given by tameness.
+		In this proof write $r=r_0$ and put
+		\[
+			s=p^{-1}r,\qquad t=p^{-1}r^2,\qquad \mu_i=\lambda_{p^{-1}i}.
+		\]
+		Let $n$ be the number of vertices.
+		All the $W_i$ below are copies of a fixed vector space $W$.
+		Put $V_i=W_i\oplus W_{r^{-1}i}$, and at vertex $i$ take the space
+		\[
+			V_i\oplus V_{p^{-1}i}\oplus V_{p^{-2}i}.
+		\]
+		We use matrices acting on columns.
+		Let $X_i$ send the first and second summands by the identity to the second and third summands at $pi$, respectively, and kill the third summand.
+		Let
+		\[
+			Y_i=\begin{pmatrix}0&0&0\\N&0&0\\Z_i&\mu_i N&0\end{pmatrix},
+			\qquad N=\begin{pmatrix}0&0\\1&0\end{pmatrix},
+			\qquad Z_i:V_i\longrightarrow V_{si}.
+		\]
+		The paths $X_iY_{pi}$ and $Y_iX_{pri}$ have only the lower left block, given by $\mu_{pi}N$ and $N$, respectively.
+		As $N^2=0$, all the defining relations hold for arbitrary $Z_i$.
+
+		Any isomorphism from the module given by $Z$ to that given by $Z'$ commutes with the maps $X_i$.
+		Its matrix at $i$ therefore has the form
+		\[
+			\begin{pmatrix}
+				g_i&0&0\\ f_i&g_{p^{-1}i}&0\\ h_i&f_{p^{-1}i}&g_{p^{-2}i}
+			\end{pmatrix},
+			\qquad g_i\text{ invertible}.
+		\]
+		Commuting with the $Y_i$ gives
+		\begin{equation}\label{int:eq-z}
+			g_{ri}N=Ng_i,\qquad
+			Z'_i g_i-g_{si}Z_i=f_{ri}N-\mu_iN f_i.
+		\end{equation}
+		The first equality gives the following form of $g_i$.
+		We now restrict the parameters $Z_i$ to the indicated subspace.
+		\[
+			g_i=\begin{pmatrix}A_i&0\\ B_i&A_{r^{-1}i}\end{pmatrix},
+			\qquad
+			Z_i=\begin{pmatrix}0&M_i\\0&L_i\end{pmatrix}.
+		\]
+		In the second equality of \eqref{int:eq-z} take the upper right block.
+		Also add to the lower right block $\mu_i$ times the upper left block of the equality indexed by $r^{-1}i$.
+		The $f$ terms cancel, giving
+		\[
+			A_{si}M_i=M'_iA_{r^{-1}i},\qquad
+			L'_iA_{r^{-1}i}=A_{p^{-1}i}L_i+B_{si}M_i-\mu_i M'_{r^{-1}i}B_{r^{-1}i}.
+		\]
+		Keep $D_j=M_{rj}:W_j\to W_{tj}$ fixed and write $K_j=L_{rj}:W_j\to W_{sj}$.
+		The necessary conditions for isomorphism become
+		\begin{equation}\label{int:eq-k}
+			A_{tj}D_j=D_jA_j,\qquad
+			K'_j A_j=A_{sj}K_j+B_{tj}D_j-\mu_{rj}D_{r^{-1}j}B_j.
+		\end{equation}
+
+		Regard $D$ as a representation of the oriented cycles given by $t$ and let $E=\End(D)$.
+		The first equality says that $(A_j)_j$ belongs to $E^\times$.
+		Put
+		\[
+			\mathcal V=
+			\frac{\displaystyle\bigoplus_j\Hom_k(W_j,W_{sj})}
+			{\displaystyle\{(B_{tj}D_j-\mu_{rj}D_{r^{-1}j}B_j)_j
+				\mid B_j:W_j\to W_{r^{-1}j}\}} .
+		\]
+		By the first equality of \eqref{int:eq-k}, the substitutions $K_j\mapsto A_{sj}K_j A_j^{-1}$ preserve the denominator and define an action of $E^\times$ on $\mathcal V$.
+		Right multiplication of the $B$ terms in \eqref{int:eq-k} by $A_j^{-1}$ replaces each $B_j$ by $B_jA_j^{-1}$ in the denominator.
+		Hence the classes of $K$ and $K'$ belong to the same orbit.
+
+		Pair $K$ with $H_j:W_{sj}\to W_j$ by $\sum_j\tr(H_jK_j)$.
+		The vanishing of the coefficient of each $B_j$ is equivalent to
+		\[
+			D_{t^{-1}j}H_{t^{-1}j}=\mu_{rj}H_jD_{r^{-1}j}.
+		\]
+		Substitute $j=tl$ to see that $\mathcal V^*=\Hom(D^\sharp,D)$, where $D^\sharp$ has space $W_{sl}$ at $l$ and arrow map $\mu_{rtl}D_{sl}$ out of $l$.
+		The dual action is $H_j\mapsto A_jH_j A_{sj}^{-1}$.
+
+		For $d=2,4$, let $U_{j,d}$ be the representation given by a chain of $d$ basis vectors starting at $j$ and following $t$, the last vector being sent to zero.
+		Take
+		\[
+			D=\bigoplus_j(U_{j,2}\oplus U_{j,4})^{a}
+		\]
+		for a positive integer $a$.
+		Then $\dim_k W_j=6a$ and $D^\sharp\cong D$.
+		Indeed, $s$ commutes with $t$, so the relabeling permutes the initial vertices of the chains, and a nonzero scaling on each step can be absorbed in the basis of a chain.
+		Under such an isomorphism $\mathcal V^*$ becomes $E$ with the action $H\mapsto A H\theta(A)^{-1}$ for an algebra automorphism $\theta$ of $E$.
+		In particular, with $\mathfrak b=\rad E$, the action on $\mathfrak b/\mathfrak b^2$ factors through $(E/\mathfrak b)^\times$.
+
+		We claim that
+		\[
+			\dim_k E/\mathfrak b=2na^2,\qquad
+			\dim_k \mathfrak b/\mathfrak b^2\geq4na^2 .
+		\]
+		A homomorphism between two chains is determined by the image of the first vector.
+		For source and target lengths $d,d'$, its possible target positions $b$, numbered from zero, must lie at the source vertex and satisfy $b\geq\max\{0,d'-d\}$.
+		The maps to single positions form a basis, even if a vertex occurs several times.
+		Composition adds the positions or gives zero.
+		The position zero maps between chains of the same length and starting vertex give $2n$ copies of $\Mat_a(k)$.
+		All other basis maps span a nilpotent ideal, since among these maps position zero is possible only from length four to length two, so that two such steps cannot be consecutive.
+		This ideal is precisely $\mathfrak b$.
+		For each target starting vertex and each pair of copies, we have the following positions outside $\mathfrak b^2$.
+		\[
+			\begin{array}{cccc}
+				d&d'& b &\text{lower bound for a composite of two radical maps}\\ \hline
+				2&2&1&2\\
+				4&4&1&2\\
+				4&2&0&1\\
+				2&4&2&3
+			\end{array}
+		\]
+		The bounds follow by considering the two possible intermediate lengths.
+		The source starting vertex is prescribed by the target position.
+		This proves the claim.
+
+		Extend functionals on $\mathfrak b/\mathfrak b^2$ linearly to $E/\mathfrak b^2$, and choose a linear section giving representatives $K$ of the resulting elements of $\mathcal V$.
+		If two members of this family are isomorphic, the original functionals lie in a single orbit under $(E/\mathfrak b)^\times$, by restricting back to $\mathfrak b/\mathfrak b^2$.
+		Each isomorphism class thus occupies a set of dimension at most $2na^2$ in a family of dimension at least $4na^2$.
+		All modules have dimension $36na$.
+		Applying the parameter bound from tameness to the constructible isomorphism relation as in the proof of Lemma~\ref{int:three}, we get $4na^2\leq36na+2na^2$.
+		This fails for $a>18$.
+	\end{proof}

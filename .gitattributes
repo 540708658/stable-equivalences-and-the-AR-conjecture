@@ -1,0 +1,9 @@
+# Keep the original bytes of the research notes for SHA-256 verification.
+research-notes/** -text
+
+# Use LF for the manuscripts, statements and repository files.
+/*.md text eol=lf
+tex/*.tex text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.pdf binary

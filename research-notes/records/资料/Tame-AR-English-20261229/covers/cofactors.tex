@@ -1,0 +1,107 @@
+\section{A congruence for the cofactors of the folded Cartan matrix}\label{cov:cofactors}
+	We keep the hypotheses of cases \textup{(I)} and \textup{(II)}.
+	By Propositions~\ref{cov:two} and~\ref{cov:three} we have
+	\[
+		\gcd(H,6)=1,\qquad H=b-3 .
+	\]
+	If $H=1$, the congruence below carries no information.
+	We shall allow this value in case \textup{(II)} and deal with it separately.
+	For the rest of this section suppose $H>1$.
+
+\subsection{The Cartan identity with degrees}
+	Use the $\Z/H\Z$-covering of $A_0$ and the second system of lifted labels.
+	Put $Z=J^3$, a generator of the translations by the coprimality just proved.
+	We continue to write $\Omega,\nu$ on the covering, so that $T=Z\nu$.
+	As $H$ is odd, Proposition~\ref{cov:two-periods} allows us to choose representatives $Y_i$ of the orbits on the base and their lifts, denoted by the same letters, with
+	\[
+		T^{\ell_i}Y_i\cong Y_i,\qquad
+		\{Z^a T^uY_i:0\le a<H,\ 0\le u<\ell_i\}
+	\]
+	giving exactly the lifted labels over orbit $i$.
+	For a module $M$ let $d_{j,u,a}(M)$ be its relative multiplicity at $Z^aT^uY_j$.
+	We use matrices with the source in the row over the group ring $\mathscr R=\Z[z]/(z^H-1)$.
+	Define
+	\begin{align*}
+		Q_{ij}(z)&=\sum_{a,u} h(\Omega Y_i,Z^aT^uY_j)z^a,\\
+		C_{ij}(z)&=\sum_{a,u}\big(d_{j,u,a}(Y_i)+d_{j,u,a}(\Omega Y_i)\big)z^a,
+	\end{align*}
+	where the ranges are $0\le a<H$ and $0\le u<\ell_j$.
+	In particular
+	\begin{equation}\label{cov:augmentation}
+		Q(1)=\overline Q_B,\qquad C(1)=G_B=:G
+	\end{equation}
+	by \eqref{f:forget} and \eqref{f:actualsum}.
+	These formulas do not use a grading on $B$.
+
+	\begin{lemma}\label{cov:identity}
+		With $\Delta=\operatorname{diag}(\ell_i)$ we have
+		\begin{equation}\label{cov:ring}
+			\big((1-z)I-Q(z)+zQ^\dagger(z)\big)C(z)=(1-z^2)I,
+			\qquad Q^\dagger(z)=\Delta^{-1}Q(z^{-1})^t\Delta .
+		\end{equation}
+		The entries of $Q^\dagger$ are integral.
+	\end{lemma}
+	\begin{proof}
+		For $d\ge0$ let $B_d(z)$ be the matrix of the relative composition vectors of $\Omega^d Y_i$, with targets summed as for $C(z)$.
+		Let $L_d(z)$ be formed in the same way with the relative tops, whose entries before summing are $h(\Omega^dY_i,Z^aT^uY_j)$.
+		Writing \eqref{f:shiftd} with row vectors gives
+		\[
+			B_d(z)+B_{d+1}(z)=L_d(z)C(z).
+		\]
+		Indeed \eqref{f:projectivecolumn} gives the rows of the relative Cartan matrix.
+		Translating the intermediate label by $Z^aT^u$ translates its entire row, since the functors preserve the lifted system and take the triangles defining the composition vectors to triangles of the same kind.
+		Summation over the target orbit removes $T^u$ and adds $a$ to the target degree.
+		This is precisely convolution in $\mathscr R$, with no factor for the length of the source orbit.
+
+		We have $L_0=I$ and $L_1=Q(z)$.
+		For $L_2$ use \eqref{cov:reverse} and $\nu^{-1}=ZT^{-1}$ to obtain
+		\[
+			[z^a](L_2)_{ij}
+			=\sum_{u=0}^{\ell_j-1} h(\Omega Z^aT^uY_j,ZT^{-1}Y_i)
+			=\frac{\ell_j}{\ell_i}[z^{1-a}]Q_{ji}(z) .
+		\]
+		The coefficient notation refers to residues modulo $H$.
+		The last equality follows by also summing over the $\ell_i$ translates of the source.
+		The resulting sum counts every reversed pair once.
+		This proves integrality and gives $L_2=zQ^\dagger(z)$.
+		The other equality of \eqref{cov:reverse} gives $L_3=zI$.
+		Finally $B_0=I$ and $B_4=z^2I$, since $\Omega^4Y_i\cong Z^2T^{-2}Y_i$.
+		Alternating the four equations gives \eqref{cov:ring}.
+	\end{proof}
+
+\subsection{Taking the first moment of the degrees}
+	\begin{proposition}\label{cov:K}
+		Let $G=G_B$ and put $K=2G^{-1}$ over $\Z/H\Z$.
+		Then
+		\begin{equation}\label{cov:entries}
+			K_{ii}=1\ \text{if orbit $i$ is rigid},\qquad
+			K_{ij}=0\ \text{if $i\ne j$ and there is no edge between them}.
+		\end{equation}
+		In case \textup{(I)} the principal cofactor at a rigid orbit is congruent to six modulo $H$ and $\det K=2/3$ in $\Z/H\Z$.
+		In case \textup{(II)} the diagonal entry of $G$ at the shorter orbit is congruent to three modulo $H$.
+	\end{proposition}
+	\begin{proof}
+		For $U=\sum_a n_a z^a$ in $\mathscr R$ put
+		\[
+			\partial U=\sum_a a n_a\pmod H .
+		\]
+		This is well defined independently of the chosen exponents and
+		$\partial(UV)=(\partial U)V(1)+U(1)\partial V$ modulo $H$.
+		The first factor in \eqref{cov:ring} has augmentation zero by the weighted symmetry in Lemma~\ref{int:other-quiver}.
+		Hence, using \eqref{cov:augmentation} and changing signs, we obtain
+		\begin{equation}\label{cov:derivative}
+			\big(I-\overline Q_B+\partial Q+\Delta^{-1}(\partial Q)^t\Delta\big)G
+			\equiv 2I\pmod H .
+		\end{equation}
+		In the weighted transpose we first cancel the common divisor of the two orbit lengths over the integers.
+		The only ratios left are $1,2,1/2$, and $2$ is a unit modulo $H$.
+		In particular we do not invert the orbit lengths in $\Z/H\Z$.
+
+		By Propositions~\ref{int:case-I} and~\ref{int:case-II} the determinant of $G$ is respectively $4b$ and $2b$.
+		Both are units modulo $H$ because $b\equiv3$ and $\gcd(H,6)=1$.
+		The first factor in \eqref{cov:derivative} is therefore $K$.
+		Entries of $Q(z)$ with zero augmentation vanish because their coefficients are nonnegative.
+		This proves \eqref{cov:entries}.
+		The cofactor at a rigid vertex is $\det G/2$ modulo $H$, giving the two congruences.
+		In case \textup{(I)} the determinant of $K$ is $8/(4b)=2/3$ modulo $H$.
+	\end{proof}

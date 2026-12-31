@@ -1,0 +1,200 @@
+\section{The two extrema and the nonperiodic count}\label{np:extrema-section}
+	We return to a connected representation-infinite tame self-injective algebra with nonperiodic objects and take all tubes satisfying \textup{(B)}.
+	Assume $\mathcal W\ne0$ and that there is a unit.
+	For the first extremum we consider all detecting families $\mathcal D$ in Definition~\ref{np:detecting}.
+	For the second extremum we consider only those attaining the first and for which the set of rank one indecomposables in $\mathcal Z_{\mathcal D}$ outside $\mathcal D$ is finite up to isomorphism and consists of paired members.
+	There is no finiteness condition on the rank two objects outside the family.
+
+	\begin{theorem}\label{np:count}
+		The two extrema
+		\[
+			f=\max_{\mathcal D} f(\mathcal D),\qquad
+			b=\min_{\substack{\mathcal D\text{ as above}\\ f(\mathcal D)=f}} b(\mathcal D)
+		\]
+		exist and are attained by the family of Proposition~\ref{np:concrete} after the operations of Propositions~\ref{np:contacts} and~\ref{np:deletion}, taking the union over the resulting blocks.
+		With the original principal tube ranks we have
+		\begin{equation}\label{np:final-count}
+			2s(A)=\sum_i r_i+\frac{3f+b}{2}.
+		\end{equation}
+	\end{theorem}
+
+	The operations just mentioned preserve the restriction category, the conditions on the families and the expression $2s-\sum_i r_i$.
+	For tilting this follows from the induced triangle equivalence and Proposition~\ref{np:contacts}.
+	For deletion it follows from Proposition~\ref{np:deletion}.
+	The restriction categories over different blocks are orthogonal direct summands of the resulting category.
+	Indeed the orthogonal subcategory is the direct sum of the corresponding subcategories of the blocks, and a restriction functor is the sum of its restrictions to these subcategories extended by zero.
+	The same holds for the direct summands of the functors, and the completion points separate by blocks.
+	Thus a detecting family is a union of such families on the blocks.
+	The numbers of positions add, and equality in the first upper bound requires equality on every block.
+	It suffices to work in a single block after deletion, as in Proposition~\ref{np:concrete}.
+
+\subsection{The upper bound for the number of positions in a family}
+	Fix the detecting family $\mathcal F$ of Proposition~\ref{np:concrete}.
+	Write $\mathcal P$ for any one full orbit of type (2) in Proposition~\ref{np:groups}.
+	The union of all these $\mathcal P$ is the set of the rank one indecomposables in $\mathcal Z_{\mathcal F}$ outside $\mathcal F$.
+	No such orbit can occur in a family closed under all shifts and translates with zero $\Phi$ between its members, since an internal arrow gives a nonzero $\Phi$ after one shift.
+
+	\begin{lemma}\label{np:first-maximum}
+		For every detecting family $\mathcal D$ we have $f(\mathcal D)\le f_0$.
+	\end{lemma}
+	\begin{proof}
+		For $P\in\mathcal D$ take the sequence~\eqref{np:change-sequence} relative to $\mathcal F$.
+		By~\eqref{np:phi-split} all the $X_P$ and their shifts and translates are mutually orthogonal with respect to $\Phi$.
+		Hence no $X_P$ can have a rank one summand in an orbit $\mathcal P$.
+		Since $X_P\in\mathcal Z_{\mathcal F}$, every rank one summand of $X_P$ belongs to $\mathcal F$.
+		There may be further rank two summands, which contribute zero to $\lambda(X_P)$.
+		Consequently $v_{\mathcal F}(P)$ is supported on the positions of the pairs in $\mathcal F$.
+
+		For $P,Q\in\mathcal D$ we have $e_{\mathcal F}(P,Q)\le\phi(P,\Sigma Q)=0$.
+		By~\eqref{np:orthogonal-form},
+		\[
+			(v_{\mathcal F}(P),v_{\mathcal F}(Q))=(\lambda(P),\lambda(Q)).
+		\]
+		All rank one members of $\mathcal D$ are paired by Proposition~\ref{t:paired}.
+		Each pair in $\mathcal D$ therefore gives two opposite integral unit vectors, and distinct pairs give orthogonal vectors.
+		This proves the bound.
+	\end{proof}
+
+\subsection{Rank two summands outside the chosen family}
+	In this subsection use the relative translation and the categories $\mathcal C,\mathcal B_{\mathcal F}$ for the enlarged family $\mathcal F$ of Proposition~\ref{np:concrete}.
+	The middle terms of the arrows of each $\mathcal P$ are still in $\add\mathcal F$, and $\mathcal P$ is orthogonal to $\mathcal F$ with respect to $\Phi$.
+	Thus Proposition~\ref{np:balance} applies with $T_0^3Y\cong\Ser Y$ for $Y\in\mathcal P$.
+	In particular $T_0$ permutes all outside rank one isomorphism classes in $\mathcal Z_{\mathcal F}$.
+	It must therefore permute all the outside rank two isomorphism classes as well, since the only indecomposables in $\mathcal Z_{\mathcal F}$ are of these two ranks.
+	For these statements we use the correspondence between indecomposables outside $\mathcal F$ and nonzero indecomposables of $\mathcal C$.
+
+	\begin{lemma}\label{np:rank-two}
+		Let $L$ be a rank two indecomposable in $\mathcal Z_{\mathcal F}$ outside $\mathcal F$.
+		If $\Phi$ vanishes between all shifts and translates of $L$, then $L$ is orthogonal with respect to $\Phi$ to every $\mathcal P$.
+	\end{lemma}
+	\begin{proof}
+		Otherwise Proposition~\ref{np:balance} gives $Y,Y'\in\mathcal P$ such that
+		\[
+			b(L,Y)>0,\qquad b(Y',L)>0.
+		\]
+		Since $\mathcal P$ is one full orbit, choose a product $g$ of powers of $\Sigma,\tau$ such that $gY'\cong T_0Y$.
+		By Lemma~\ref{np:relative-errors} and invariance under the shifts and translates, we have
+		\[
+			b(T_0L,T_0Y)>0,\qquad b(T_0Y,gL)>0 .
+		\]
+		In a common finite matrix description, Lemma~\ref{np:segment-order} gives an occurrence of $T_0L$, the position of $T_0Y$ and an occurrence of $gL$ in strict increasing order in one segment.
+		Choose the cut at the beginning of this segment.
+		The two corresponding shortest matrix units have a product which is a shortest matrix unit between the specified occurrences of $T_0L$ and $gL$.
+		Any map through $\mathcal F$ has valuation at least one greater in this entry, since no mark intervenes.
+		If $T_0L\cong gL$, the two occurrences must be distinct by the strict order.
+		In this case the product is an allowed strictly triangular matrix unit and the equality of diagonal constants places no condition on it.
+		We conclude that $b(T_0L,gL)>0$, hence $\mathcal C(T_0L,gL)\ne0$.
+		By~\eqref{np:representability} we would have $\Phi(L,gL)\ne0$, a contradiction.
+	\end{proof}
+
+	\begin{lemma}\label{np:outside-projection}
+		Let $\mathcal D$ be a detecting family and $Y\in\mathcal P$.
+		The vector $v_{\mathcal D}(Y)$ has zero coordinates at all paired positions of $\mathcal D$.
+	\end{lemma}
+	\begin{proof}
+		Fix a rank one $P\in\mathcal D$ and use its sequence~\eqref{np:change-sequence} relative to $\mathcal F$.
+		By the proof of Lemma~\ref{np:first-maximum}, any summand of $X_P$ outside $\mathcal F$ has rank two and its whole orbit has zero $\Phi$ internally.
+		By Lemma~\ref{np:rank-two}, $X_P$ is therefore orthogonal to $\mathcal P$ with respect to $\Phi$.
+		The same is true of $C_P\in\add\mathcal F$.
+		Applying $\Nat(Y,-)$ to the sequence gives
+		\begin{equation}\label{np:two-lattices}
+			0\longrightarrow\mathcal B(Y,C_P)
+			\xrightarrow{(f_P)_*}\mathcal B(Y,X_P)
+			\xrightarrow{(p_P)_*}\Nat(Y,\Sigma P)\longrightarrow0 .
+		\end{equation}
+		The first two spaces of natural transformations coincide with their quotients by $\Phi$ by the vanishing just proved.
+		Injectivity follows on the fraction spaces, and surjectivity from $\Phi(Y,\Sigma C_P)=0$ since the next map is induced by $\Sigma a_P$.
+
+		We claim that
+		\begin{equation}\label{np:same-row}
+			\phi(Y,\Sigma P)=\phi(\tau Y,\Sigma P).
+		\end{equation}
+		In~\eqref{np:two-lattices}, $\Phi(Y,\Sigma P)$ is the kernel of the map from the last term to the corresponding fraction spaces.
+		By exactness on these spaces, it is the intersection of the second lattice with the fraction span of the image of the first, modulo this image.
+		Use one finite matrix description containing $Y,\tau Y,C_P,X_P$ and take a cut which does not separate the two members of the pair $Y,\tau Y$.
+		Neither member occurs in $C_P$ or $X_P$.
+		The two members have exactly the same bounds on the entries of maps to $C_P$ and to $X_P$, including both occurrences of any rank two summand.
+		Using the same isomorphism of the one-dimensional fraction spaces of the sources for both targets gives isomorphisms of the two lattices commuting with postcomposition by $f_P$.
+		The intersection quotients therefore have the same dimension, proving~\eqref{np:same-row}.
+
+		Duality gives $\phi(Y,\Sigma P)=\phi(P,\tau Y)$ and $\phi(\tau Y,\Sigma P)=\phi(P,Y)$ since $\tau^2 Y\cong Y$.
+		Neither $Y$ nor $\tau Y$ can occur in $\mathcal D$, because $\mathcal D$ has zero $\Phi$ after all relative shifts.
+		Now apply~\eqref{np:projection-coordinate} with the family $\mathcal D$ and $L=Y$.
+		The right hand side vanishes for each rank one $P\in\mathcal D$.
+		The paired positions of $\mathcal D$ are permuted by $\Sigma$, so $v_{\mathcal D}(Y)$ itself has zero coordinates there.
+	\end{proof}
+
+\subsection{The lower bound for the outside positions}
+	\begin{lemma}\label{np:second-minimum}
+		For every detecting family $\mathcal D$ for which $b(\mathcal D)$ is defined we have $b(\mathcal D)\ge b_0$.
+	\end{lemma}
+	\begin{proof}
+		Put $v=v_{\mathcal D}$ and $e=e_{\mathcal D}$.
+		By Lemma~\ref{np:outside-projection}, each $v(Y)$ for $Y\in\mathcal P$ is supported on the outside paired positions of $\mathcal Z_{\mathcal D}$.
+		Indeed $C_Y$ lies in $\add\mathcal D$, $X_Y$ lies in $\mathcal Z_{\mathcal D}$ and the rank two summands have zero restriction coordinates.
+		In $\mathcal P$ take the original $\nu$-orbit $O$ in $G$ of length $q$.
+		Its members are mutually orthogonal with respect to $\Phi$, and different members occupy different positions.
+		By~\eqref{np:orthogonal-form},
+		\begin{equation}\label{np:outside-units}
+			\begin{aligned}
+				\|v(Y)\|^2&=1-2e(Y,Y) &&(Y\in O),\\
+				(v(Y),v(Z))&=-e(Y,Z)-e(Z,Y) &&(Y,Z\in O,\ Y\ne Z).
+			\end{aligned}
+		\end{equation}
+		The squared length in the first equality is a nonnegative integer and $e(Y,Y)$ is a nonnegative integer.
+		Thus $e(Y,Y)=0$ and $v(Y)$ is an integral unit vector, also when $q=1$ and the arrow is a loop.
+		All these inner products are calculated in an integral lattice, in arbitrary characteristic.
+
+		For distinct members a nonzero inner product can occur only along an internal arrow since $e(Y,Z)\le\phi(Y,\Sigma Z)$.
+		The internal arrows form a cycle of length $q$ by $3a\equiv1\pmod q$ in Proposition~\ref{np:groups}.
+		If $q\ge3$ and any consecutive inner product is negative, then all of them are negative by $\nu$-invariance.
+		Consecutive unit vectors must be opposite.
+		The first and third among three consecutive vectors then have inner product one, contrary to the second line of~\eqref{np:outside-units}.
+		For $q=2$ the two ordered pairs are exchanged by $\nu$, so $e(Y,Z)=e(Z,Y)$ by~\eqref{np:change-e}.
+		A negative inner product would then be at most $-2$, also impossible.
+		We conclude that the $q$ vectors of $O$ occupy distinct positions.
+
+		The vectors for $\Sigma O$ also occupy $q$ distinct positions by equivariance of $v$.
+		Suppose that the position of $\Sigma v(Y)$ coincides with that of $\nu^j v(Y)$ for some $Y\in O$ and $j\in\Z$.
+		On positions $\nu$ acts by $\Sigma^2$ since $\tau$ interchanges the two members at a position.
+		Thus the odd power $\Sigma^d$ with $d=1-2j$ preserves the position of $v(Y)$.
+		Its square fixes the signed unit vector.
+		But $\nu^d=\tau^d\Sigma^{2d}$ sends it to its negative.
+		If $\nu^dY\cong Y$ this contradicts equivariance.
+		Otherwise it contradicts orthogonality within $O$.
+		Hence $O$ and $\Sigma O$ together require $2q$ outside positions.
+
+		For different components of type (2) the original full orbits are orthogonal with respect to $\Phi$ after all relative shifts and have disjoint positions.
+		Both $e$ terms in~\eqref{np:orthogonal-form} therefore vanish between their members, and their vectors are orthogonal.
+		Summing the lower bounds $2q$ proves $b(\mathcal D)\ge b_0$ by~\eqref{np:inside-outside}.
+	\end{proof}
+
+	\Needspace{4\baselineskip}\phantomsection\label{proof:np:count}
+	\begin{proof}[Proof of Theorem~\ref{np:count}]
+		By Lemma~\ref{np:first-maximum} and Proposition~\ref{np:concrete}, $f=f_0$ and the family $\mathcal F$ attains this maximum.
+		For this family $b(\mathcal F)$ is defined and equal to $b_0$.
+		Lemma~\ref{np:second-minimum} gives the reverse bound for every family admitted in the second extremum.
+		Hence $b=b_0$.
+		Formula~\eqref{np:concrete-count}, added over the blocks and transported by~\eqref{np:unchanged}, proves~\eqref{np:final-count}.
+	\end{proof}
+
+	\Needspace{21\baselineskip}\phantomsection\label{proof:np:comparison}
+	\begin{proof}[Proof of Theorem~\ref{np:comparison}]
+		After the initial reductions the two algebras have corresponding families of all tubes satisfying \textup{(B)}, with corresponding directions and general ranks.
+		When the orthogonal subcategory is zero the assertion follows from Theorem~\ref{t:complete}.
+		Otherwise the ranks $r_i$ agree by Proposition~\ref{np:principal}, and the existence of a unit is preserved since it is detected by the general ranks and the decomposition into indecomposables.
+		In the absence of a unit Proposition~\ref{np:no-unit} proves the assertion.
+
+		In the remaining case apply Theorem~\ref{np:count} on both sides.
+		We explain why the two extrema use only data preserved by the additive stable equivalence.
+		By Proposition~\ref{t:additive} the equivalence transports the orthogonal subcategories, their restriction functors and direct summands, the ideal $\Phi$, the ranks at the completion points and the pairing of rank one summands.
+		The members of a detecting family have rank two or are paired of rank one.
+		On their isomorphism classes $\tau$ fixes the former and exchanges the two members of each pair, by Theorem~\ref{t:lattices}.
+		The Serre action on restriction summands is also transported on isomorphism classes by Proposition~\ref{t:additive}, so the condition of closure under $\Sigma=\Ser\tau^{-1}$ is preserved.
+		Detection of the objects of $\mathcal W$ is preserved by evaluation, and coverage of completion points by the ranks.
+		The outside condition uses only the two $\Phi$ vanishings, rank one and pairing.
+		Thus the detecting families on the two sides correspond with the same $f(\mathcal D)$ and the same admissibility and value of $b(\mathcal D)$.
+		This comparison takes place on the original restriction categories.
+		The auxiliary tilting equivalences, idempotent subalgebras and ordinary submodule inclusions used in computing the extrema need not correspond.
+		The two sides of~\eqref{np:final-count} now give $s(A)=s(B)$.
+	\end{proof}

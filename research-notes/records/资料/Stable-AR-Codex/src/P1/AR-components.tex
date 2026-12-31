@@ -1,0 +1,534 @@
+\IfFileExists{simsun.ttc}{\PassOptionsToClass{fontset=windows}{ctexart}}{\PassOptionsToClass{fontset=fandol}{ctexart}}
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+\usepackage[left=22.5mm,right=22.5mm,top=23.7mm,bottom=22.5mm,headsep=7mm,headheight=17pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,booktabs,tabularx,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{17304A}\definecolor{teal}{HTML}{00675C}\definecolor{rulegray}{HTML}{C1D1D9}
+\hypersetup{colorlinks=true,bookmarksopen=true,bookmarksopenlevel=0,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={稳定等价的 AR 猜想与 Gorenstein 对称猜想}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}稳定等价的 AR 猜想与同调猜想}\fancyhead[R]{\small\color{teal}主文\quad 稳定等价与自内射维数}
+\fancyfoot[C]{\small\color{ink}\thepage}\renewcommand{\headrulewidth}{.4pt}
+\linespread{1.55}\setlength{\parindent}{0pt}\setlength{\parskip}{.72em}\setlength{\emergencystretch}{2em}\raggedbottom
+\setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=2em,topsep=.25em,itemsep=.25em,parsep=0pt}
+\newcommand{\sect}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\bfseries\color{teal}#1}\hspace{.72em}{\LARGE\bfseries\color{ink}#2}\par\vspace{.3em}}
+\newcommand{\hd}[1]{\par\smallskip{\bfseries\color{ink}#1}\quad}
+\newcommand{\bt}[1]{\par\vfill{\color{rulegray}\hrule height .6pt}\vspace{.45em}{\small #1\par}}
+\newcommand{\qedm}{\hfill$\square$}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\md}{\mbox{-}\mathrm{mod}}
+\newcommand{\pr}{\mbox{-}\mathrm{proj}}
+\newcommand{\smd}[1]{\underline{#1\md}}
+\newcommand{\stgr}[1]{\underline{#1\mbox{-}\mathrm{grmod}}}
+\newcommand{\X}{\mathcal X}\newcommand{\Y}{\mathcal Y}\newcommand{\C}{\mathcal C}
+\newcommand{\U}{\mathcal U}\newcommand{\W}{\mathcal W}
+\newcommand{\HR}{\mathcal H}\newcommand{\TA}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\FF}{\mathbb F}
+\newcommand{\Db}{\mathrm D^b}\newcommand{\Kb}{\mathrm K^b}
+\DeclareMathOperator{\Ext}{Ext}\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\pd}{pd}\DeclareMathOperator{\idim}{id}
+\DeclareMathOperator{\domdim}{domdim}\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Tor}{Tor}\DeclareMathOperator{\add}{add}\DeclareMathOperator{\Filt}{Filt}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\thick}{thick}\DeclareMathOperator{\per}{per}
+\newcommand{\ST}{\mathsf{StAR}}\newcommand{\GSC}{\mathsf{GSC}}
+\newcommand{\cx}[1]{\textup{#1}}
+\newcommand{\arrowp}[2]{\underline{\textup{(#1)}\Rightarrow\textup{(#2)}}}
+\newcommand{\Gr}{\mathrm G}
+\newcommand{\Ga}{\mathsf G}
+\newcommand{\Rf}{\mathsf P}
+\newcommand{\Gfam}{\mathfrak G}
+\newcommand{\Tf}{\mathsf T}
+\newcommand{\ud}{\underline{\End}}
+\newcommand{\rh}{\mathbf R\!\Hom}
+\newcommand{\stpart}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\DX}{\mathcal D}
+\newcommand{\scrF}{\mathscr F}
+\newcommand{\Cat}{\mathcal C}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\Gsym}{\operatorname{Sym}}
+\newcommand{\resAR}{\mathsf{StAR}_{\rm res}}
+\newcommand{\perpAR}{\mathsf{StAR}_{\perp}}
+\newcommand{\ufhom}{\underline{\Hom}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\ftpart}[2]{\newpage\sect{F#1}{#2}}
+
+\newcommand{\GP}{\operatorname{Gproj}}
+\newcommand{\okX}{\mathcal R}
+\newcommand{\Cond}{\mathsf{Exist}}
+\newcommand{\minAR}{\mathsf{StAR}_{\rm min}}
+\newcommand{\graAR}{\mathsf{StAR}_{\rm Gp}}
+\newcommand{\rtpart}[2]{\newpage\sect{R#1}{#2}}
+\newcommand{\Syz}{\mathcal S}
+\newcommand{\fC}{\mathcal H}
+\newcommand{\ffinj}{\mathcal I_{\rm f}}
+\newcommand{\lvl}{\mathsf L}
+\newcommand{\tocjump}[2]{\hyperlink{sec#1.1}{#2}}
+\newcommand{\gotop}{\hyperlink{introVG.0}{\small\color{teal}稳定等价的 AR 猜想与同调猜想}}
+\fancyhead[L]{\gotop}
+\begin{document}
+\fontsize{12pt}{16pt}\selectfont
+\newpage
+\pagenumbering{arabic}\renewcommand{\thepage}{VG\arabic{page}}
+\fancyhead[R]{\small\color{teal}稳定等价和表示簇的开集}
+\pdfbookmark[0]{单模像占据哪些不可约分支}{introVG}
+\newcommand{\vgpart}[2]{\newpage\sect{VG#1}{#2}}
+\newcommand{\vgU}{\mathcal U}
+\newcommand{\vgV}{\mathcal V}
+\newcommand{\vgM}{\mathcal M}
+\newcommand{\vgN}{\mathcal N}
+\newcommand{\vgX}{\mathcal X}
+\newcommand{\vgY}{\mathcal Y}
+\newcommand{\vgA}{\mathbb A}
+\newcommand{\vgL}{\mathbb L}
+\newcommand{\vgZ}{\mathsf Z}
+\newcommand{\vgS}{\mathsf S}
+\newcommand{\vgF}{\mathsf F}
+\newcommand{\vgG}{\mathsf G}
+\newcommand{\vgT}{\mathsf T}
+\newcommand{\vgP}{\mathsf P}
+\newcommand{\vgQ}{\mathsf Q}
+\newcommand{\vgR}{\mathsf R}
+\newcommand{\vgRep}{\operatorname{Rep}}
+\newcommand{\vgGL}{\operatorname{GL}}
+\newcommand{\vgtr}{\operatorname{tr}}
+\newcommand{\vgann}{\operatorname{Ann}}
+\newcommand{\vgso}{\operatorname{soc}}
+\newcommand{\vgtop}{\operatorname{top}}
+\newcommand{\vgIrr}{\operatorname{Irr}}
+\newcommand{\vgdim}{\underline{\dim}}
+\newcommand{\vgk}{\overline k}
+\begin{center}
+ {\LARGE\bfseries\color{ink}单模像占据哪些不可约分支}\\[6pt]
+ {\large\color{teal}Morita 型稳定等价、表示概形和两侧的迹}\\[4pt]
+ {\small 研究稿\quad 2026 年 12 月 16 日}
+\end{center}
+取代数闭域 $k$ 上无半单块的非零有限维基本自入射代数 $A,B$。用有限生成左模。给定约化的 Morita 型稳定等价
+\[
+         F:A\md\to B\md,\qquad G:B\md\to A\md.
+\]
+约化指两支张量双模没有投射双模直和项。记 $S_i,T_b$ 为两端的单模，种数分别为 $n,m$。记 $\vgdim$ 为按各顶点取的维数向量，取
+\[
+          D=[\vgdim FS_i]_i,\qquad
+          \bar B=B/\vgso B,\qquad
+          C=A/\textstyle\sum_b\vgtr_{G T_b}A .
+\]
+迹是到正则模的全部同态的像之和。写 $\vgRep_R(x)$ 为固定各顶点向量空间的表示概形，$\iota_R(x)$ 为其不可约分支数。
+
+\hd{定理一}
+给定 $y$，每个非负整数向量 $x$ 满足 $Dx=y$ 时，$\vgRep_C(x)$ 的像经 $F$ 及所有基变换得到 $\vgRep_{\bar B}(y)$ 的开集 $\vgU_x$。不同 $x$ 给出的开集两两不交，并且
+\[
+   \boxed{\qquad
+        \iota_{\bar B}(y)\ \ge\ \sum_{x\ge0,\ Dx=y}\iota_C(x)
+                 \ \ge\ \#\{x\in\mathbb N^n:Dx=y\}.
+           \qquad}                                                     \tag{VG1}
+\]
+特别，若 $n>m$，存在一条严格正的整数射线 $t y_0$，使得 $\iota_{\bar B}(t y_0)$ 至少按 $t^{n-m}$ 增长。
+\bt{第 VG2 页给出概形层面的局部乘积分解，比点集和维数的不等式更强。第 VG11--VG13 页说明一侧的满迹不足以保证另一侧的满迹。这里 $\mathbb N$ 包含零。}
+\vgpart{2}{把开集和原表示概形直接比较}
+\hd{允许任意中间商}
+记 $F=M\otimes_A-$，$J_A=\rad A$，$N=\bigoplus_i FS_i$。任取双侧理想
+\[
+      \vgso B\subseteq I\subseteq\vgann_B N,\qquad H=B/I.
+\]
+以 $I^F$ 表示使得 $I M\subseteq M I^F$ 的最小双侧理想。取 $C_I=A/I^F$，它保留全部 $A$ 顶点。$I=\vgso B$ 时 $C_I=C$。这一形式也允许把 $H$ 取为 $N$ 的忠实商。第 VG1 页定理以 $H,C_I$ 替代 $\bar B,C$ 仍成立。
+
+设 $GF=1\oplus P$，$FG=1\oplus Q$，余项由投射双模给出。写 $P(x)$ 为 $PX$ 的普通投射模同构类，$X$ 是任一维数向量为 $x$ 的 $A$-模。定义
+\[
+       h(x)=\dim_k\Hom_A(X,P(x)),\qquad
+                  \vgGL_x=\prod_i\vgGL_{x_i}.
+\]
+这两个数值数据只由 $x$ 决定，因为 $P(x)$ 投射内射。
+
+\hd{定理二}
+选定张量函子的基。对 $y=Dx$，下列映射满到 $\vgU_x$，且在其上 Zariski 局部为一个乘积投影，纤维恒为 $\vgGL_x\times\vgA^{h(x)}$。
+\[
+ \boxed{\qquad
+   \vgGL_y\times\vgRep_{C_I}(x)\longrightarrow\vgU_x,\qquad
+                    (g,X)\longmapsto g\cdot FX .
+       \qquad}                                                        \tag{VG2}
+\]
+因此两边的表示概形在对应点有相同的局部环性质，允许各自添上光滑因子。对应不可约分支的维数差为
+\[
+          \dim\vgGL_y-\dim\vgGL_x-h(x).
+\]
+\bt{这个结论保留表示方程可能有的幂零元。这里的开集取对应的开子概形，并未先对方程取根理想。}
+\vgpart{3}{一个商在张量下的逆像}
+\hd{第 1 步\quad 矩阵系数}
+选 $M_A$ 在各 $B$ 点的投射分解为若干个 $e_i A$ 的直和。$B$ 作用矩阵的各项属于某个 $e_i A e_j$。$I$ 的全部矩阵系数生成 $I^F$，由定义中的包含关系可知这不依赖分解。作用在 $X$ 上变为各系数对 $e_j X\to e_i X$ 的作用。故
+\[
+        I FX=0\iff I^F X=0,\qquad I^F\subseteq J_A .
+\]
+这些等式对任意交换 $k$-代数上的模族逐项成立。因此张量给出普通表示概形之间的态射。$D$ 为组成向量上的作用，因为 $F$ 正合。
+
+\hd{第 2 步\quad 去底商}
+由\href{https://arxiv.org/pdf/1412.7301\#page=8}{Hu--Xi，引理 3.1}，$F,G$ 互为左右伴随，单模像没有投射直和项。对自入射基本代数，一个模无投射项当且仅当被正则模的底杀掉。确实，若某个底基的作用非零，从对应的不可分解投射模出发就有一支在底上非零的箭，必为分裂单射。
+
+记 $\mathcal P(X,Y)$ 为通过投射模分解的箭。一个单模到没有投射项的模的这类箭都为零，用不可分解投射模的单底即可。因此
+\[
+ \begin{aligned}
+    (\vgso B)FX=0
+      &\iff\mathcal P_B(T_b,FX)=0\quad(\forall b)\\
+      &\iff\mathcal P_A(GT_b,X)=0\quad(\forall b)\\
+      &\iff\big(\textstyle\sum_b\vgtr_{G T_b} A\big)X=0 .
+ \end{aligned}
+\]
+中间用伴随以及两边保投射。分别取两个商的正则模作 $X$，知对应的两个理想相等。
+\bt{因为 $GF$ 含恒等项，若 $FX$ 无投射项，则 $X$ 也无投射项。$C_I$ 的任一模都满足这一条件。}
+\vgpart{4}{从底基的秩识别一个开集}
+\hd{第 3 步\quad 投射部分的重数}
+以 $\alpha(x),\beta(y)$ 分别表示 $P(x),Q(y)$ 在各自不可分解投射基上的重数向量。二者只依赖维数向量，因为投射双模是若干 $Ae_i\otimes_k e_j A$ 或对应 $B$ 版本的直和。$D_p$ 表示 $F$ 在投射基上的非负整数矩阵，无零列。
+
+对任一 $Y\in\vgRep_H(y)$，记 $\rho(Y)$ 为 $GY$ 的投射直和项重数。各分量都是下半连续的。事实上取 $s_i$ 为 $Ae_i$ 的底基，则
+\[
+               \rho_i(Y)=\rk\big(s_i: GY\to GY\big).
+\]
+底基对无投射项部分为零，在每一份 $Ae_i$ 上秩恰为一。故每个下界都是子式定义的开条件。
+
+\hd{第 4 步\quad 正好用尽全部投射项}
+$F GY=Y\oplus Q(y)$，其中 $Y$ 没有投射项，故
+\[
+               D_p\rho(Y)\le\beta(y).
+\]
+若 $Y=FX$，$X\in\vgRep_{C_I}(x)$，则 $GY=X\oplus P(x)$，所以 $\rho(Y)=\alpha(x)$。计算 $FGFX$ 并消去 $FX$ 可得
+\[
+                   D_p\alpha(x)=\beta(Dx).
+\]
+令 $Dx=y$，则因 $D_p$ 没有零列，
+\[
+         \rho(Y)\ge\alpha(x)\quad\Longrightarrow\quad
+                \rho(Y)=\alpha(x).
+\]
+此时取 $GY=X'\oplus P(x)$，$X'$ 维数向量是 $x$，可用同维数的半单模比较。再用 $FGY$ 的分解消去全部投射项，得 $FX'\simeq Y$，故 $X'$ 是 $C_I$-模。
+\bt{因此 $\vgU_x=\{Y:\rho(Y)\ge\alpha(x)\}$。不同 $x$ 对应的开集不交，因为 $GY$ 去投射项后维数向量唯一。这只在点上计算了像，下两页还需在概形上局部拆开投射项。}
+\vgpart{5}{在开集上局部拆开投射项}
+\hd{第 5 步\quad 拆出常值族}
+在 $\vgU_x$ 上取泛模族 $\vgY$。固定一个闭点 $Y$ 和分解 $GY=X\oplus P(x)$。可以在点的某开邻域内把该分解扩张为
+\[
+                    G\vgY=\vgX\oplus P(x),
+\]
+右边第二项为常值族，此后省略与结构层的张量。确实从 $P(x)$ 出发的包含可局部延拓，因为 $P(x)$ 投射，Hom 只需取若干顶点分量。到 $P(x)$ 的投影也可延拓，因为它内射，Hom 只需取若干顶点分量的向量丛对偶。复合在 $Y$ 处为恒等，限制到行列式可逆的开集并乘逆矩阵即可。
+
+将 $\vgX$ 在各顶点的向量丛局部平凡化。写 $u:\vgX\to G\vgY$ 为包含，取伴随 $F\dashv G$ 下的箭
+\[
+                        \theta:F\vgX\longrightarrow\vgY .
+\]
+在点 $Y$ 上，$u_Y$ 在稳定范畴可逆，余单位也在稳定范畴可逆，故 $\theta_Y$ 在稳定范畴可逆。其两端都无投射项，因 $FX\simeq Y$。所以它是普通同构。这里使用无投射项模的投射因子化自同态都在根基中，此事可在不可分解分块上逐项验证。
+
+\hd{第 6 步\quad 逆像条件在整个局部族上成立}
+由 $\theta$ 的行列式可逆，缩小邻域后 $F\vgX\simeq\vgY$。因此 $I F\vgX=0$，由第 VG3 页知 $I^F\vgX=0$。这一步直接在结构层上进行，所以 $\vgX$ 是 $C_I$-模族。以上闭点邻域覆盖了整个开集，因为有限型 $k$-概形上非空闭集必含闭点。
+\bt{若只在每个闭点删去投射项，就不能保证 $I^F$ 在一个非约化基底上仍为零。这里的实际同构和矩阵系数描述同时解决这一点。}
+\vgpart{6}{所有提升由一个图像和一组基参数化}
+\hd{第 7 步\quad 计算整个原像}
+在上页开邻域 $V$ 中取 $Y$，可允许任意基底上的点。映到 $Y$ 的 (VG2) 的点等价于一个 $C_I$-模 $X'$ 及一个同构 $\theta':FX'\to Y$，各顶点空间都已定基。取伴随得到
+\[
+       u':X'\longrightarrow GY=\vgX_Y\oplus P(x).
+\]
+记 $w$ 为投到 $\vgX_Y$ 后的箭。在每个几何点上，$u'$ 是稳定同构，因为单位和 $G\theta'$ 都在稳定范畴可逆。所以 $w$ 是没有投射项的两个模之间的稳定同构，故为同构。再由行列式判据，$w$ 在任意基底上均为同构。
+
+因此所有数据恰可写成
+\[
+         w\in\vgGL_x,\qquad
+         z\in\Hom_A(\vgX_Y,P(x)),\qquad
+         u'=\binom{1}{z}w.
+\]
+反向先沿 $w$ 搬回 $\vgX_Y$，得到 $X'$，再取 $u'$ 对应的伴随箭。它在每个几何点上是无投射项模之间的稳定同构，因此在整个基底上可逆。两组操作互逆，并对基变换自然。
+
+\hd{第 8 步\quad 纤维}
+$\Hom_A(\vgX,P(x))$ 是秩 $h(x)$ 的向量丛，由内射项的说明即可。局部平凡化后，得到概形同构
+\[
+        (\vgGL_y\times\vgRep_{C_I}(x))\big|_V
+                     \simeq V\times\vgGL_x\times\vgA^{h(x)} .
+\]
+这证明定理二。\qedm
+\bt{在两侧都保留全部基变换。未取模空间的粗商，也不要求被作用的模只有标量自同态。若 $x=0$，按平凡群及零维仿射空间解释。}
+\vgpart{7}{分支、维数和有限域上的点数}
+\hd{第 9 步\quad 不可约分支}
+(VG2) 是局部乘积，纤维非空且几何不可约。每个不可约分支的整个原像不可约。这可把它和各开邻域相交，利用局部乘积以及任意两个非空开集都相交看出。分支间不发生包含，因为映射满。再用 $\vgGL_y$ 不可约，得到双射
+\[
+              \vgIrr\vgRep_{C_I}(x)
+                     \ \longleftrightarrow\ \vgIrr\vgU_x .
+\]
+取闭包就得到 $\vgRep_H(y)$ 中与 $\vgU_x$ 相交的全部分支。一个不可约分支不可能同时与两个不交开集相交，故 (VG1) 成立。由局部乘积计算，若 $Z$ 对应于 $Z'$，则
+\[
+                \dim Z'-\dim Z=\sum_b y_b^2-\sum_i x_i^2-h(x).
+\]
+
+\hd{第 10 步\quad 计数形式}
+在域上有限型约化簇的 Grothendieck 环中写 $[V]$ 为取约化后的类，$\vgL=[\vgA^1]$。由有限开覆盖及剪切关系，
+\[
+      [\vgGL_y][\vgRep_{C_I}(x)]
+                  =[\vgU_x][\vgGL_x]\vgL^{h(x)} .
+\]
+若代数、双模和分解都定义在有限域上且两个基本代数 split，同样有对每个有限扩域 $\mathbb F_q$ 的点数式
+\[
+    |\vgU_x(\mathbb F_q)|
+       =\frac{|\vgGL_y(\mathbb F_q)|}{q^{h(x)}|\vgGL_x(\mathbb F_q)|}
+                                      |\vgRep_{C_I}(x)(\mathbb F_q)|.
+\]
+这里可对每个有理点直接应用第 VG4--VG6 页，分裂投射项和选基都在该域完成。
+\bt{第一式只乘不除，避免对簇的 Grothendieck 环作无依据的消去。计数形式中的分母是普通非零整数。}
+\vgpart{8}{普通 Hom 和一次扩张的比较}
+\hd{第 11 步\quad 轨道维数}
+对 $C_I$-模 $X,X'$，由伴随
+\[
+       \Hom_H(FX,FX')
+         \simeq\Hom_{C_I}(X,X')\oplus\Hom_A(X,PX').
+\]
+第二项的维数只依赖两个维数向量。令 $X=X'$，得两端的轨道维数之差，恰为第 VG7 页的分支维数之差。因而轨道与每个经过它的分支之间的余维均保持。
+
+\hd{第 12 步\quad 一次扩张}
+张量给出自然同构
+\[
+           \boxed{\quad
+           \Ext^1_{C_I}(X,X')\simeq\Ext^1_H(FX,FX').
+           \quad}                                                     \tag{VG3}
+\]
+事实上在大代数 $A,B$ 之间就有一次 Ext 同构。用稳定 Hom 从一次合痕出发即可，因为 $F$ 正合保投射，且为稳定等价。由商代数向原代数延拓作用时，一次扩张的比较总为单射，因为分裂箭仍然线性。故只须满性。
+
+给定 $H$ 上的扩张，在 $B$ 上取它的原像扩张
+\[
+                         0\to X'\to Y\to X\to0 .
+\]
+这个原像先在 $A$ 上取。因 $FY$ 与所给扩张的中项同构，$I F Y=0$，故 $I^F Y=0$，所取列已在 $C_I$ 上。这就证明 (VG3)。
+\[
+  C_I\text{ 半单}\iff
+   \Ext^1_H(N,N)=0,\qquad N=\bigoplus_i FS_i.
+\]
+此时 $\vgU_x$ 恰是 $\bigoplus_i(FS_i)^{x_i}$ 的单个开轨道。其闭包给出一条不可约分支。
+\bt{(VG3) 没有声称涉及二次或更高次 Ext 的商代数比较仍为同构。高次扩张不再由一只中项决定。}
+\vgpart{9}{还能得到二次扩张的单射}
+\hd{第 13 步\quad 沿中项提升}
+对 $X,Y\in C_I\md$ 有
+\[
+        \Ext^2_{C_I}(X,Y)\ \lhook\joinrel\longrightarrow\
+                          \Ext^2_H(FX,FY) .                            \tag{VG4}
+\]
+取短正合列 $0\to Z\to U\to X\to0$，$U$ 为 $C_I$-投射模。所给二次类可由某个 $\xi\in\Ext^1_{C_I}(Z,Y)$ 经连接映射得到。若它到右端为零，则 $F\xi$ 是 $\Ext^1_H(FU,FY)$ 中某个元素的限制。由 (VG3) 的满性，后者来自 $\Ext^1_{C_I}(U,Y)=0$。再用 (VG3) 的单性得 $\xi=0$。
+
+因此例如 $H$ 为遗传代数时 $C_I$ 也遗传。此时 $\vgRep_H(y)$ 是箭上矩阵的仿射空间，(VG1) 还给出 $D$ 的列线性无关。
+
+\hd{第 14 步\quad 大小关系}
+取 $r=\rk_\mathbb Q D$，$h=n-r$。对任一各分量严格正的整数向量 $u$，令 $y_0=Du$。此向量也严格正，因为 $B$ 是 $F G B$ 的直和项，而 $A$ 的每个有限模有组成列。取整数核的一组整基 $w_1,\ldots,w_h$。则
+\[
+                tu+\sum_{j=1}^h d_jw_j,\qquad
+                  0\le d_j\le \varepsilon t,\quad d_j\in\Z
+\]
+在 $\varepsilon>0$ 取得充分小后均非负，且皆映到 $ty_0$。由 (VG1)，
+\[
+                  \iota_H(t y_0)\ \ge\
+                              (\lfloor\varepsilon t\rfloor+1)^{n-r}.
+\]
+因 $r\le m$，第 VG1 页最后一句得证。\qedm
+\bt{维数向量的不同分解直接给出不同的不可约分支。若在某条这样的射线上分支数有界，就得到 $n\le m$。反向比较需要另一条不等式。}
+\vgpart{10}{只选出秩达到上界的分支}
+\hd{第 15 步\quad 哪些分支来自原像}
+先回到 $H=\bar B$。对固定 $y$，记 $\mathcal C_y$ 为 $\vgRep_{\bar B}(y)$ 中满足下式的不可约分支
+\[
+                    D_p\rho(Y)=\beta(y)
+           \qquad\text{对该分支的一个一般点 }Y .                       \tag{VG5}
+\]
+这里“一般点”指某个非空 Zariski 开子集中的点。各秩在这样的开集上恒定。
+
+当 (VG5) 成立，取 $GY$ 的无投射项代表 $X$，比较 $FGY$ 可知 $FX\simeq Y$，故此分支来自 $\vgU_x$，其中 $x=\vgdim X$。反向由第 VG4 页得证。第 VG7 页因此给出精确公式
+\[
+                  |\mathcal C_y|=\sum_{Dx=y}\iota_C(x).
+\]
+若 $C$ 半单，则 $\mathcal C_y$ 中每个分支都有一条稠密开轨道。对任意各坐标严格正的 $u$，
+\[
+   0<\liminf_{t\to\infty}
+       \frac{|\mathcal C_{tDu}|}{t^{n-r}}
+       \le \limsup_{t\to\infty}\frac{|\mathcal C_{tDu}|}{t^{n-r}}<\infty.
+\]
+下界由第 VG9 页。上界因 $D$ 无零列，每个非负原像的每个坐标都是 $O(t)$，而选定 $n-r$ 个自由坐标后至多一个解。
+
+\hd{若两侧的迹都为根基}
+此时相反方向也有同样的增长公式。设 $E$ 为 $G$ 的组成矩阵。由伴随 $E=D_p^{\mathsf T}$。即使 Cartan 矩阵奇异，仍有 $\rk E=r$。事实上
+\[
+        C_A:\ker D_p\to\ker D,\qquad
+          -\alpha:\ker D\to\ker D_p
+\]
+由 $D C_A=C_BD_p,\ D_p\alpha=\beta D$ 良定义，且由 $ED=1+C_A\alpha,\ E_pD_p=1+\alpha C_A$ 互逆。于是两种增长次数之差为
+\[
+                         (n-r)-(m-r)=n-m .
+\]
+\bt{只比较全部分支数可能把不满足 (VG5) 的分支也算入。次数公式没有说明这两类经筛选的分支数总是相同。}
+\vgpart{11}{一侧迹为根基，另一侧恰少一支箭}
+\hd{第 16 步\quad 一个二十四维对称代数}
+令 $U$ 为下列箭图及关系给出的代数。乘积 $ba$ 表示先走 $a$ 再走 $b$。
+\[
+       1\ \overset{a_1,a_2}{\longrightarrow}\ 
+       2\ \overset{b_1,b_2,b_3}{\longrightarrow}\ 3,\qquad
+       b_3a_1=b_2a_2=0.
+\]
+$U$ 有三个顶点、五支箭和四条非零长度二路径。取
+\[
+          R=U\ltimes\Hom_k(U,k),\qquad J=\rad R,\qquad S=R/J .
+\]
+这是维数二十四的对称代数。四条长度二路径的对偶给出四支新箭 $c_j:3\to1$。下表按\textbf{行进次序}列出全部非零三次路径至循环置换。
+\[
+      (a_1,b_1,c_1),\quad(a_2,b_1,c_2),\quad
+      (a_1,b_2,c_3),\quad(a_2,b_3,c_4).
+\]
+每对相邻箭的乘积给出余下那支箭的对偶，同一箭的两个对偶表示取相等。未出现的连续两箭的乘积为零。这些规定直接来自平凡扩张中的双模作用。故
+\[
+        (\dim S,\dim J/J^2,\dim J^2/J^3,\dim J^3)=(3,9,9,3),
+                  \qquad J^3=\vgso R .
+\]
+
+\hd{定理三}
+取极小合痕和极小余合痕，有
+\[
+       \boxed{\begin{aligned}
+          \vgtr_{\Omega^2 S}R &=J^2+\sum_{a\ne b_1} k a,\qquad
+                       \dim\vgtr_{\Omega^2 S}R=20,\\
+          \vgtr_{\Omega^{-2}S}R&=J .
+       \end{aligned}}                                                 \tag{VG6}
+\]
+第一行 $a$ 跑遍九支箭中除 $b_1$ 外的全部。故两端即使相同又对称，只看一个方向也不足以推出另一个方向。
+\bt{此处取二次合痕的两个相反方向。没有和两端同时扩大以后再取更高合痕的双向迹结论冲突。}
+\vgpart{12}{从二次关系逐个读出迹}
+\hd{第 17 步\quad 左模剥掉第一支箭}
+$S$ 的一次合痕是 $J$，其投射覆盖为
+\[
+               \bigoplus_{a:i\to j} R e_j\longrightarrow J,\qquad
+                           (x_a)\longmapsto\sum_a x_a a .
+\]
+$\Omega^2 S$ 就是核。因为 $R$ 自入射，任一从核到 $R$ 的箭都可延拓到中间投射模。故核的各坐标像再取右倍之和即为迹。模 $J^2$ 时，坐标 $x_a$ 的一次部分恰由二次关系去掉第一支箭后的系数给出。没有更长的关系可以改变一次部分，因为 $R$ 如上按路径长度分次。
+
+逐类验证哪些箭出现。
+\begin{enumerate}
+ \item $a_1,a_2$ 分别可接在 $c_2,c_1$ 之后得到零。
+ \item $b_2,b_3$ 分别可接在 $a_2,a_1$ 之后得到零。以 $b_1$ 为第二支的两条二次路径均非零，分别是 $c_1,c_2$ 的对偶，且都无另一种表示。所以 $b_1$ 不出现。
+ \item 四支 $c_j$ 各可选一支 $b_i$ 接在前面得到零。
+\end{enumerate}
+任何长度二路径至少用到一支已出现的箭。故迹包含 $J^2$，得到 (VG6) 第一行。
+
+\hd{第 18 步\quad 右模剥掉最后一支箭}
+每支箭作为第一支都可接一支使乘积为零。对 $a_i$ 用给定关系，对 $b_i$ 选一支不相邻的 $c_j$，对 $c_j$ 选另一支 $a_i$。故右二次合痕的迹为整个 $J$。
+
+对 Frobenius 代数，迹为根基当且仅当零化子为底。取 Frobenius 型 $t$，因 $t\circ\Hom_R(X,R)$ 给出 $X$ 的全对偶，$bX=0$ 当且仅当 $t(b\vgtr_X R)=0$。由此及右模对偶即得 (VG6) 第二行。\qedm
+\bt{第一行的迹是双侧理想。某支箭出现时在本例可直接取单个为零的路径作证，无须由一次投影反推整个理想。}
+\vgpart{13}{在去底商上的方向不可交换}
+\hd{第 19 步\quad 真实的 Morita 型输入}
+在第 VG11 页取 $A=B=R$。用 $R$ 的极小双模分解中二次余合痕及二次合痕作张量双模。它们在两侧分别投射。与任意两侧投射的双模张量时，正合且把投射双模送到投射双模，故由 Schanuel 引理，两种次序的乘积都稳定同构于 $R$。正则双模没有投射双模直和项，故得到 Morita 型稳定等价。
+
+极小性和第 VG3 页说明在单模上
+\[
+          F S_i=\Omega^{-2}S_i,\qquad G S_i=\Omega^2 S_i
+\]
+是无投射项的实际代表。由 (VG6)，$N=F S$ 的忠实商就是 $H=R/\vgso R$，而逆向的迹给出
+\[
+         C=R/\vgtr_{G S}R\simeq k\times k(2\longrightarrow3).
+\]
+故由 (VG3) 得
+\[
+   \dim_k\Ext^1_H(FS_i,FS_j)=
+       \begin{cases}1&(i,j)=(2,3),\\0&\text{其余},\end{cases}
+   \qquad
+   \Ext^1_H(GS_i,GS_j)=0\quad(\forall i,j).
+\]
+
+\hd{直接检算}
+配套脚本 \texttt{AR-trace-check.py} 不使用 (VG3)。先在投射覆盖中取核，再将 $H$ 的关系在扩张的右上块线性化，减去换截面的秩。按行列出三个模的维数向量为
+\[
+  \Omega^2:\begin{pmatrix}3&2&2\\10&8&3\\4&5&15\end{pmatrix},
+       \qquad
+  \Omega^{-2}:\begin{pmatrix}15&10&4\\2&3&5\\2&3&8\end{pmatrix}.
+\]
+在有理数域及特征 $2,3,5,7,101$ 均得到上式。适用于任意特征的结论来自理想与扩张的证明。
+\bt{这里特意比较同一个去底商上的两批模。$G S$ 在该商上不忠实，所以不能把比较说成两端各在自己的忠实商上。}
+\vgpart{14}{秩一时恰有线性多个分支}
+\hd{第 20 步\quad 一组可核对全部分支的输入}
+取两点循环 $1\xrightarrow{a}2\xrightarrow{b}1$ 的路径代数模箭理想的三次方，记为 $R$。这是对称 Nakayama 代数。令 $A=B=R$，取约化双模给出的 $F=\Omega$ 和 $G=\Omega^{-1}$。两侧单模像都是两个长二不可分解模，均为 $\bar B$ 的不可分解投射模。它们的迹之和为根基，故 $C$ 半单，
+\[
+                    D=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+给定 $y=(t,t)^{\mathsf T}$，表示簇由两个 $t$ 阶矩阵组成，
+\[
+              (L,M),\qquad LM=ML=0.
+\]
+记 $p=\rk L,\ q=\rk M$。两个像分别包含在另一矩阵的核中，故 $p+q\le t$。选各个像的基，再扩充到核和全空间，就得到同构类的完整分解
+\[
+       (\bar B e_1)^p\oplus(\bar B e_2)^q
+                        \oplus T_1^{t-p-q}\oplus T_2^{t-p-q}.
+\]
+每对 $(p,q)$ 正好给一个轨道。若 $p+q<t$，把一份 $T_1\oplus T_2$ 上的 $a$ 改成一个参数，$b$ 仍取零，就从 $(p+1,q)$ 的轨道退化到当前轨道。也可以交换两支箭。
+
+因此全部不可约分支就是 $p+q=t$ 对应的轨道闭包。由秩条件，它们两两不包含。于是
+\[
+            \iota_{\bar B}(t,t)=t+1=|\mathcal C_{(t,t)}|.
+\]
+增长次数确为 $n-\rk D=1$，尽管 $n=m=2$。
+\bt{因此某一方向有无界多个分支并不检测非零差值。需要比较两侧的增长次数，或者另行控制组成矩阵的核。}
+\vgpart{15}{余标准滤过还允许不同分支}
+\hd{第 21 步\quad 同时要求忠实与刚性}
+取
+\[
+   H=k(1\xrightarrow{a}2\xrightarrow{b}3)/(ba),\qquad 3<2<1.
+\]
+记 $P_i,T_i$ 为不可分解投射模和单模。标准模为 $P_i$，余标准模为 $T_i$，因而 $H$ 左强拟遗传，每个模都有余标准滤过。考虑
+\[
+       X=P_1\oplus T_3,\quad Y=T_1\oplus P_2,\quad K=P_1\oplus P_2,
+       \qquad X'=X\oplus K,\quad Y'=Y\oplus K .
+\]
+$P_1,P_2$ 都投射内射，$T_3$ 投射。由 $\Omega T_1=T_2$，有
+\[
+         \Ext_H^1(X'\oplus Y',X'\oplus Y')=0 .
+\]
+$K$ 上各顶点和两支箭作用均非零，且对应的五个矩阵位置线性无关，故 $X',Y'$ 都忠实。二者维数向量同为 $(2,3,2)$，余标准重数也相同。
+
+然而 $(\rk a,\rk b)$ 在两点分别是 $(2,1)$ 和 $(1,2)$。若处于同一个不可约分支，该分支上 $\rk a\ge2$ 和 $\rk b\ge2$ 两个非空开集必相交。因 $ba=0$，有
+\[
+                     \rk a+\rk b\le3 ,
+\]
+矛盾。故没有一个不可约分支同时经过两点。
+
+\hd{这个例子排除了哪一步}
+在假设 $C_I$ 半单时，(VG3) 给出刚性。即使再有左强拟遗传和余标准滤过，单凭这几条性质，也不能把一个给定维数的全部上述开轨道放进同一分支。
+\bt{这里没有声称 $X',Y'$ 是某个稳定等价的半单模像。实际输入还有稳定正交性和第 VG4 页的秩关系。}
+\vgpart{16}{投射表示上的加强条件}
+写 $X_i=FS_i$。令 $H$ 如第 VG2 页，取每个 $X_i$ 在 $H$ 上的极小投射表示
+\[
+                L_i\xrightarrow{d_i}P_i\longrightarrow X_i\to0.
+\]
+考虑所有 $i$ 的条件
+\[
+        \Hom_H(P_i,N)\longrightarrow\Hom_H(L_i,N)
+                  \quad\text{满射},\qquad N=\bigoplus_i X_i.            \tag{VG7}
+\]
+这是 $\tau$-刚性的投射表示判据，见
+\href{https://arxiv.org/pdf/1210.1036\#page=9}{Adachi--Iyama--Reiten，命题 2.4}。
+
+\hd{第 22 步\quad 为何能直接比较种数}
+若 (VG7) 成立，则 $n\le m$。为完整起见，记 $d:L\to P$ 为这些表示任意重数的直和。每个 $z:L\to P$ 投影到余核后可由 (VG7) 写成某支箭与 $d$ 的复合。将那支箭提升至 $P$，余下部分像落入 $\im d$，再提升到 $L$。故
+\[
+                   \Hom_H(L,P)=(\End_H P)d+d(\End_H L).
+\]
+两边的自同构群作用在 $d$ 处切映射满，所以轨道开。取全部重数为一时，由极小性，上式还说明 $P,L$ 无公共不可分解项。若两组非负重数给出相同的投射类差 $[P]-[L]$，则 $P,L$ 分别同构。在同一个仿射空间中两个开轨道必相交，余核同构。由 $X_i$ 两两不同且不可分解，两组重数相等。故 $n$ 个投射类差线性无关，得证。
+
+取 $H=B/\vgann_B N$ 时，(VG7) 恰好等价于
+\[
+                   C_I\text{ 半单}\quad\text{且}\quad \pd_H N\le1 .
+\]
+确实由忠实性 $L_i$ 嵌入 $N$ 的有限和。(VG7) 迫使 $d_i$ 单射，余下正是 (VG3)。
+\bt{这里的开轨道在同一对投射模之间的全部同态空间中。第 VG15 页的两个轨道只在带关系的表示簇内开。}
+\vgpart{17}{去底商上这个加强条件有多强}
+\hd{第 23 步\quad 一次合痕必须为单模}
+取 $H=\bar B$，不必假设双向的迹条件。对每个固定 $i$，有
+\[
+   \boxed{\quad
+    \Hom_H(P_i,N)\to\Hom_H(L_i,N)\text{ 满}
+       \iff X_i\text{ 是 }H\text{ 的投射模}
+       \iff \Omega_B X_i\text{ 是单模} .\quad}                         \tag{VG8}
+\]
+取 $B$ 上投射覆盖 $P\to X_i$，核为 $K$。因 $X_i$ 没有投射项，$\vgso P\subseteq K$。$K$ 是无投射项的不可分解模，因为 $B$ 自入射，合痕为稳定自等价。若 $K$ 单，则 $K=\vgso P$，且 $P$ 不可分解，所以 $X_i$ 是 $H$-投射模。反向同理。
+
+若 $K$ 非单，则 $\vgso P\subseteq\rad K$，否则 $K$ 有一个单直和项。因此将 $K$ 的 $B$-投射覆盖与 $P$ 同时模去底，仍给出 $X_i$ 的极小 $H$-投射表示。到 $N$ 的 Hom 均不变。若 (VG8) 的第一条成立，则
+\[
+            0=\Ext_B^1(X_i,N)\simeq\Ext_A^1(S_i,A/J_A),
+\]
+迫使 $S_i$ 投射，矛盾。这证明 (VG8)。
+
+\hd{第 24 步\quad 如果对全部 $i$ 都成立}
+此时 $\Omega_B F$ 把全部单模送到互不同构的单模。不能漏掉任何一个 $B$-单模 $T$。否则它到这些像的稳定 Hom 都为零，而它在逆等价下的无投射项代表有一个简单商，到该商的满射不可能经投射模分解。故 $n=m$。
+\bt{在双向迹为根基、因而 $H=\bar B$ 是忠实商时，直接要求 $\pd_H N\le1$ 已迫使全部像都是去底投射模。一次扩张的消失本身远弱于此条件。}
+\end{document}

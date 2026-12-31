@@ -1,0 +1,146 @@
+"""Check the quadratic prefix presentation and its extension equations.
+Runs with ordinary Python only. 0x11b defines the field with 256 elements.
+The images at the seven generators, including endpoint projections,
+are differentiated directly, independently of the splitting argument.
+"""
+from itertools import product
+
+
+def gf256mul(a, b):
+    z = 0
+    while b:
+        if b & 1:
+            z ^= a
+        a <<= 1
+        if a & 256:
+            a ^= 0x11b
+        b >>= 1
+    return z
+
+
+def test(binary, b):
+    if binary:
+        p, c, q = 256, 2, 2
+        add = [[i ^ j for j in range(p)] for i in range(p)]
+        mul = [[gf256mul(i, j) for j in range(p)] for i in range(p)]
+        neg = list(range(p))
+    else:
+        p, c, q = 127, 1, 2
+        add = [[(i+j) % p for j in range(p)] for i in range(p)]
+        mul = [[(i*j) % p for j in range(p)] for i in range(p)]
+        neg = [-i % p for i in range(p)]
+    inv = [0]+[row.index(1) for row in mul[1:]]
+    alpha = {(): c}
+    for n in range(1, b+2):
+        for w in product((0, 1), repeat=n):
+            alpha[w] = add[mul[q][alpha[w[:-1]]]][w[-1]]
+    assert len(set(alpha.values())) == len(alpha)
+
+    def plus(row, i, y):
+        if not y:
+            return
+        z = add[row.get(i, 0)][y]
+        if z:
+            row[i] = z
+        else:
+            row.pop(i, None)
+
+    def rank(rows):
+        piv = {}
+        for row in rows:
+            while row:
+                k = min(row)
+                if k not in piv:
+                    f = inv[row[k]]
+                    piv[k] = {j: mul[f][v] for j, v in row.items()}
+                    break
+                f = neg[row[k]]
+                for j, v in piv[k].items():
+                    plus(row, j, mul[f][v])
+        return len(piv)
+
+    # generator numbers x, u0, u1, v0, v1, e, f, identity
+    n = b+1
+    m = n*n
+    words = list(product((0, 1), repeat=b))
+    rep = {}
+    for w in words:
+        blocks = [{} for _ in range(8)]
+        for j in range(n):
+            blocks[0][j, j] = alpha[w[:j]]
+            blocks[7][j, j] = 1
+        for j, i in enumerate(w):
+            blocks[1+i][j+1, j] = blocks[3+i][j, j+1] = 1
+        blocks[5][0, 0] = blocks[6][b, b] = 1
+        rep[w] = blocks
+    rels = []
+    for i in (0, 1):
+        u, v = 1+i, 3+i
+        rels.append([(1, 0, u), (neg[q], u, 0), (neg[i], u, 7)])
+        rels.append([(1, v, 0), (neg[q], 0, v), (neg[i], v, 7)])
+    rels += [
+        [(1, 5, 7), (neg[1], 7, 7), (1, 1, 3), (1, 2, 4)],
+        [(1, 0, 5), (neg[c], 5, 7)],
+        [(1, 6, 7), (neg[1], 7, 7), (1, 3, 1), (1, 4, 2)],
+        [(1, 6, 6), (neg[1], 6, 7)],
+    ]
+
+    def entry(a, i, j):
+        return a*m+i*n+j
+
+    def dimensions(A, B):
+        # upper triangular action with diagonal A,B. The off-diagonal is unknown.
+        system = []
+        for rel in rels:
+            check = {}
+            rows = [{} for _ in range(m)]
+            for k, u, v in rel:
+                for (i, r), x in A[u].items():
+                    f = mul[x][k]
+                    for j in range(n):
+                        plus(check, i*n+j, mul[f][A[v].get((r, j), 0)])
+                        if v != 7:
+                            plus(rows[i*n+j], entry(v, r, j), f)
+                if u != 7:
+                    for (r, j), x in B[v].items():
+                        f = mul[x][k]
+                        for i in range(n):
+                            plus(rows[i*n+j], entry(u, i, r), f)
+            assert not check
+            system += rows
+        deriv = 7*m-rank(system)
+        comm = [{} for _ in range(7*m)]
+        for a in range(7):
+            for (i, r), x in A[a].items():
+                for j in range(n):
+                    plus(comm[entry(a, i, j)], r*n+j, x)
+            for (r, j), x in B[a].items():
+                for i in range(n):
+                    plus(comm[entry(a, i, j)], i*n+r, neg[x])
+        inner = rank(comm)
+        return m-inner, deriv-inner
+
+    for w in words:
+        for s in words:
+            assert dimensions(rep[w], rep[s]) == (int(w == s), 0)
+    U = []
+    U2 = []
+    for i in range(8):
+        for j in range(8):
+            row = {}
+            for idx, blocks in enumerate(rep.values()):
+                for (a, z), x in blocks[i].items():
+                    for (z2, h), y in blocks[j].items():
+                        if z == z2:
+                            plus(row, entry(idx, a, h), mul[x][y])
+            if j == 7:
+                U.append(row.copy())
+            U2.append(row)
+    print('field', p, 'b', b, 'arrows', rank(U), 'dim U^2', rank(U2),
+          'pairs', len(words)**2, 'Hom=delta, Ext1=0')
+
+
+if __name__ == '__main__':
+    for binary in (False, True):
+        for b in range(1, 5):
+            test(binary, b)

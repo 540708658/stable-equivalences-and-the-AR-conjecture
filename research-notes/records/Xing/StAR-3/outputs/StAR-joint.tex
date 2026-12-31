@@ -1,0 +1,120 @@
+\documentclass[UTF8,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[a4paper,left=22mm,right=22mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref}
+\definecolor{ink}{HTML}{172F45}\definecolor{sea}{HTML}{006E69}\definecolor{mut}{HTML}{435970}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={稳定 AR 猜想的合并归约与 Q47 的矩阵判据}}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{.57em}\linespread{1.30}
+\newcommand{\hd}[1]{\par\smallskip{\color{sea}\heiti\large #1}\par\nobreak}
+\newcommand{\tit}[2]{\pdfbookmark[0]{#1}{#2}{\heiti\LARGE #1}\par\smallskip}
+\newcommand{\src}[1]{\par\vfill{\small\color{mut}#1}}
+\newcommand{\op}{\mathrm{op}}\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\End}{\operatorname{End}}
+\newcommand{\rad}{\operatorname{rad}}\newcommand{\soc}{\operatorname{soc}}\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\coker}{\operatorname{coker}}\newcommand{\St}{\mathsf{StAR}}
+\newcommand{\FF}{\overline{\mathbb F}_p}
+\begin{document}
+\color{ink}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\tit{完整稳定 AR 可以怎样缩小范围}{summary}
+本文用 $\St_k$ 表示代数闭域 $k$ 上有限维代数的加性稳定等价保持非投射单模种数，$\St$ 表示对所有这样的 $k$ 同时成立。模取左模。下列结论依赖各项目研究稿的归约，尚待独立复核。第 2 页核对跨稿衔接，第 3、4 页给出两组可检验的推论。
+
+\hd{一 \quad 一个受限的第一有限维数猜想}
+在连通基本非半单代数 $A$ 上，令 $\mathcal P$ 为投射内射模子范畴，$[\mathcal P]$ 为经其中对象分解的态射理想，$r$ 为不可分解投射内射模的种数。定义 $\mathcal V_k$ 为存在 $m\le r$ 个有限生成模 $X_1,\ldots,X_m$ 满足下列两条的代数类。
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\topsep}{1pt}
+\item $\dim_k(\Hom_A(X_i,X_j)/[\mathcal P](X_i,X_j))=\delta_{ij}$ 对所有 $i,j$ 成立。
+\item 对每个单模 $S$，有 $Q_S\in\mathcal P$ 使 $S\oplus Q_S$ 有有限滤过，层商均取自这族 $X_i$。
+\end{itemize}
+记 $f(A)$ 和 $F(A)$ 分别为有限生成左模、任意左模中有限投射维数的上确界。按《AR-Gorenstein》IN7、IN12--15，固定 $k$ 时有
+\[
+\begin{aligned}
+\St_k&\iff \mathcal V_k\text{ 中所有代数都自入射}\\
+&\iff \forall A\in\mathcal V_k,\quad f(A)=F(A)\\
+&\iff \nexists A\in\mathcal V_k,\quad (f(A),F(A))=(2,3).
+\end{aligned}
+\]
+原稿用内射包的投射部分 $J(X_i)$ 写出第三个条件 $J(X_i)\simeq Q\oplus I_i$，各 $I_i$ 为互不同构的不可分解投射内射模。这立即推出 $m\le r$。反向选择这样的 $I_i$，取 $Q=\bigoplus_i J(X_i)$，给 $X_i$ 加上 $Q$ 中其余项及 $I_i$。商同态不变。每个滤过层新增的直和项都可同时加到总模上，逐层并入该滤过，故两种写法等价。
+
+\hd{二 \quad 底域可以先缩小，再使用上述等价}
+沿用各稿从加性计数到自入射代数间 Morita 型稳定等价计数的全称归约。若存在反例，先特化有限维代数及双模的有限矩阵数据，得到某个 $\FF$ 上的计数反例，然后在该域应用上式。故
+\[
+\boxed{\quad\St\iff\text{对每个素数 }p,\ \mathcal V_{\FF}\text{ 中均无 }(2,3)\text{ 的例子。}\quad}
+\]
+特化只涉及有限维数据。对 split basic 自入射代数的 Morita 型计数，若改用有限域表述，须允许所有 $\mathbb F_{p^a}$，$a\ge 1$。
+\src{核对依据 \quad 《morita-ar-scope》定理 1，《AR-ungraded》NZ9--10，《AR-Gorenstein》IN7、IN12--15。限制 $\mathcal V_k$ 至关重要。这个判据不声称一般代数上大小有限维数相等。}
+\newpage
+\tit{把三项结构限制放在同一对代数上}{joint}
+\textbf{跨稿推论。} 沿用第 1 页的归约，若 $\St$ 失败，则在某个 $k=\FF$ 上存在连通基本非半单自入射代数 $A,B$ 及 Morita 型稳定等价 $F$，且单模种数 $n(A)\ne n(B)$。可同时要求
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $\det C_A=\det C_B=1$，其中 $C_D=(\dim_k e_iDe_j)_{ij}$ 为普通 Cartan 矩阵。
+\item 两端每个整数分次都来自顶点换度。即取齐次本原幂等元后，各 $e_iDe_j$ 集中于次数 $a_i-a_j$，其中 $a_i$ 为整数。
+\item 取 $A$ 各单模在 $B$ 端的无投射项代表 $X_i$。商 $H=B/\Ann_B(\bigoplus_i X_i)$ 左强拟遗传，未匹配的 $X_i$ 都有余标准滤过。
+\end{itemize}
+\hd{第一步 \quad 先消去外分次，再作分层构造}
+先用《AR-ungraded》NZ1--10 得到前述分次限制，记此时的目标代数为 $S$。应用《QH-reduction》主定理，计数差不变并取得忠实商条件。校验分次时，令 $J=\rad S$，分层代数第 $(i,j)$ 块在 $i\le j$ 时为 $J^{j-i}$，在 $i>j$ 时为 $S/\soc^{i-j}S$，层号从 0 开始。共轭后取各层各顶点的幂等元为零次，先将第 0 层角换度至零次。
+
+假设第 $i$ 层角已为零次。相邻下块的每一行 $e_a S/e_a\soc S$ 是非零且顶简单的不可分解右 $S$-模。各次分量均为子模，故每行只占一个次数。对第 $i+1$ 层各顶点换度可将下块置于零次。将相邻上块 $J$ 的元素右乘下块中 $1$ 的类，得到第 $i$ 层的同一元素，故上块也为零次。反向乘积张成新层根基，加上顶点即得整个新角。更远的上块由根基乘积张成，下块由相邻商块乘积张成。归纳完成。另一端用 NZ9 的分次传递。
+
+\hd{第二步 \quad 最后调整两个行列式}
+依《AR-Cartan》CU3--9 调整行列式。CU5 的旧对象在新增顶点上取零，新对象逐一为匹配单模。旧角仍按原来的作用，新顶点幂等元可单独投到各新单模上，故作用像恰为 $H\times k^u$，其中 $u$ 是新增顶点数。CU9 加倍、连接后同理得到 $H\times H\times k^v$，$v$ 计两轮的新增单模。直积保留左强拟遗传性和原有余标准滤过。CU9 同时保留分次限制，并把非零差 $d$ 变为 $2d$，两端行列式均为 $+1$。
+\hd{对分次方法的限制}
+若 $M$ 为这类 $A$ 上的基本生成元，则 $\End_A(M)$ 的每个整数分次也来自顶点换度。确实，令 $A$ 对应的角集中在零次。对每个不可分解项 $M_j$，$\Hom_A(A,M_j)$ 作为该角的右模不可分解，故只占一次，换度后置于零次。任意非零的 $M_i\to M_j$ 都能被某个 $A\to M_i$ 检测，故其齐次分量只能在零次。这样得到的分次 Cartan 行列式恒为常数，无法直接用下一页的次数公式读出一般计数差。
+\src{范围 \quad 拟遗传性属于单模像的忠实商。两端自入射代数本身没有被要求拟遗传。上述检查只补充构造间的兼容性，依赖原稿中各个构造本身成立。}
+\newpage
+\tit{Q47 可以先检查两张普通 Cartan 矩阵}{beta}
+取代数闭域 $k$。在有限维 $k$-代数 $R$ 的有限生成模范畴中，取函子有限、扩张及直和项封闭的满加性子范畴 $\mathcal E$。令 $P,I$ 分别为不可分解相对投射、相对内射的各同构类代表的直和，种数分别为 $p,i$，取两者有限的情形。\href{https://haruhisa-enomoto.github.io/questions/}{Enomoto 的 Q47} 在此问 $d=p-i$ 是否必为零。置
+\[
+ C=\End_R(P)^\op,\quad E=\End_R(I)^\op,\quad T(D)=D\ltimes\Hom_k(D,k).
+\]
+$T(D)$ 的两个直和项分别置于零次和一次。下文只用《AR-Q47-Cartan》CG1--5 的一项输入，即 $T(E)$ 与 $T(C)$ 之间有与内移交换的分次稳定三角等价。对一般的加性等价须另行核实所需的余核同构。
+
+\hd{判据 \quad 辅助系数域可以任取}
+取任意域 $K$，将普通 Cartan 矩阵 $M_D=(\dim_k e_a D e_b)_{ab}$ 的整数项映到 $K$ 中。对 $M=M_D$，记 $n=n(D)$ 为矩阵的阶。定义 $K^n$ 的子空间
+\[
+ W_0=0,\qquad W_{j+1}=M^{\mathsf T}(M^{-1}W_j),\qquad
+ \beta_K(M)=\dim_K W_n.
+\]
+这里 $M^{-1}W_j$ 表示原像。子空间递增，至迟在第 $n$ 步稳定。第 4 页的论证给出
+\[
+ \boxed{\quad d=2\big(\beta_K(M_C)-\beta_K(M_E)\big).\quad}
+\]
+这是整数等式，特征二也适用。由定义，$\beta_K(M)=0$ 当且仅当 $M^{\mathsf T}\ker M=0$，按核维数相等，这又等价于 $\ker M=\ker M^{\mathsf T}$。
+
+\textbf{用法。} 若 $p>i$，则对每一个辅助素数 $\ell$，$M_C$ 在 $\mathbb F_\ell$ 上的左右核都必须不同。找到一个使两核相等的 $\ell$ 即排除这个方向。若 $i>p$ 则改查 $M_E$。两端可以分别使用不同的辅助域。$\ell$ 无须等于 $\operatorname{char} k$，也不用更换原代数的底域。
+
+\hd{与置顶项目的分次特征标对照}
+设 $\Gamma$ 为 CG1 的有限整体维数辅助代数，$D(t)=C_\Gamma(t)$ 为分次 Cartan 矩阵。按两组的公式 $\det D(t)=(-t)^{d/2}$。置顶稿《morita-ar-reductions》对逐点固定本原幂等元 $e_u$ 的代数自同构 $g$ 定义特征标
+\[
+ \omega_\Gamma(g)=\prod_{u,v}\det\nolimits_k(g|_{e_u\Gamma e_v})^{(D(1)^{-1})_{vu}}.
+\]
+令 $a\in k^\times$，$\lambda(a)$ 在 $j$ 次分量上乘 $a^j$。则 $\omega_\Gamma(\lambda(a))=a^{d/2}$，其整数权为 $\operatorname{tr}(D(1)^{-1}D'(1))$。取任意 $N\ge 1$，模 $N$ 的循环覆盖的普通 Cartan 行列式为
+\[
+ \prod_{\zeta^N=1}(-\zeta)^{d/2}=(-1)^{Nd/2+(N-1)d/2}=(-1)^{d/2}.
+\]
+\src{因此全部这些普通行列式合起来只能区分 $d\bmod 4$。若要用特征标途径证明 $d=0$，还须独立证明伸缩上的特征标恒为一。仅在某一个有限域的有理点上成立一般只给出整除性。}
+\newpage
+\tit{矩阵判据的证明}{proof}
+\hd{第一步 \quad 分次稳定 Grothendieck 群给出的数据}
+以 $t$ 表示将模的次数提高一的内移。分次模的 Grothendieck 群以各零次单模为 $\mathbb Z[t,t^{-1}]$-基，转到分次稳定范畴要除去各分次投射模的类。因为 $T(D)$ 自入射，稳定三角关系来自短正合列。一次部分为 $D$ 的对偶，所以投射类的列矩阵恰为 $M_D+t M_D^{\mathsf T}$。与内移交换的三角等价给出两端余核同构。张量到 $L=K[t,t^{-1}]$ 保持余核，故只需计算
+\[
+ Z(M)=\coker\big(M+tM^{\mathsf T}:L^n\longrightarrow L^n\big).
+\]
+
+\hd{第二步 \quad 用稳定子空间分块}
+写 $V=K^n$，$W=W_n$，$U=M^{-1}W$，$b=\dim_K W$，$h=\dim_K U-b$。由稳定性 $W=M^{\mathsf T}U$。对 $x,y\in U$，有有限链 $x=x_0,x_1,\ldots$ 与 $y=y_0,y_1,\ldots$，尾部为零，满足 $Mx_j=M^{\mathsf T}x_{j+1}$ 以及 $My_j=M^{\mathsf T}y_{j+1}$。因此
+\[
+ y_j^{\mathsf T}Mx_j=x_{j+1}^{\mathsf T}My_j=y_{j+1}^{\mathsf T}Mx_{j+1}=0,
+\]
+其中最后一个等号由尾部向前递推。这给出 $U\subseteq W^\perp$，正交按标准配对取。选 $V=U\oplus V_0\oplus V_1$，使 $U\oplus V_0=W^\perp$。以此分解为列、对偶分解为行，矩阵为
+\[
+ \begin{pmatrix}0&0&A(t)\\0&H(t)&*\\B(t)&*&*\end{pmatrix},
+ \qquad A(t)=tB(t^{-1})^{\mathsf T}.
+\]
+前三个零块由 $M U\subseteq W$、$M^{\mathsf T}U=W$ 得到。$B(t)$ 到 $W\otimes_K L$ 满射，因为 $(M+tM^{\mathsf T})x_j=M^{\mathsf T}x_{j+1}+tM^{\mathsf T}x_j$，从链尾反推即得全部 $M^{\mathsf T}x_0$ 在像中。
+
+\hd{第三步 \quad 读取自由秩与扭部分}
+$B(t)$ 分裂满，故 $A(t)$ 分裂单。消去末行以及首行中 $A(t)$ 的像，得到 $Z(M)\simeq L^h\oplus\coker H(t)$。若 $x\in V_0$ 满足 $H(0)x=0$，则 $Mx$ 湮没 $V_0$ 和 $U$，故 $Mx\in W$，从而 $x\in U\cap V_0=0$。于是 $H(0)$ 可逆，且 $H(t)=H(0)+tH(0)^{\mathsf T}$。行列式常数项非零、次数为 $\dim V_0=n-2b-h$。由 Smith 标准形，扭部分的 $K$-维数恰为这个数，空块取零。两端 $Z(M)$ 同构给出相同的 $h$ 和 $n-2b-h$，因此
+\[
+ n=\operatorname{rank}_L Z(M)+\dim_K Z(M)_{\rm tors}+2\beta_K(M).
+\]
+对 $M_C,M_E$ 的两式作差，前两项抵消，便得第 3 页的整数公式。
+\src{检验边界 \quad 全部计算容许 $M+tM^{\mathsf T}$ 恒奇异。若两端的 $\beta$ 都非零，仍需额外论证两者相等。这个判据没有解决一般 Q47，也没有把完整稳定 AR 归约到 Q47。}
+\end{document}
+

@@ -1,0 +1,149 @@
+\section{The fourth syzygy on the cyclic coverings}\label{cov:periods}
+	We now exclude the two cases of Propositions~\ref{int:case-I} and~\ref{int:case-II}.
+	Throughout the comparison $A$ will remain fixed.
+	Later we will also apply the arguments to algebras obtained by tilting on the $B$-side.
+	It is important that the calculations on the covering involve just one of the two algebras.
+
+	Let $A_0$ be the algebra obtained from $A$ by the changes in the products in those propositions.
+	We use two systems of labels over $A_0$.
+	The first consists of its ordinary simple modules.
+	The second, denoted by $\mathcal X$, is obtained from the images of the simple $B$-modules by Proposition~\ref{f:socle}.
+	They have the following properties.
+	\begin{enumerate}
+		\item On each system we have $\Omega^4\nu^2 X\cong X$ and $\nu^qX\cong X$.
+		Indeed these statements hold before the change of multiplication, by $\tau^2 X\cong X$ on both sets of ordinary simples, Proposition~\ref{f:stable} and the orbit lengths.
+		Now apply Proposition~\ref{f:socle} to each system.
+		\item The numbers $h(\Omega X_i,X_j)$ for the second system are the arrow multiplicities of $B$.
+		Its relative Cartan matrix is $C_B$, by Propositions~\ref{f:cartan} and~\ref{f:socle}.
+		We will calculate the products of extensions of the $X_i$ directly over $A_0$.
+	\end{enumerate}
+
+	Put $H=b-3$ as before.
+	For $m\mid H$ give the arrows degree one in $\Z/m\Z$.
+	Let $J$ denote translation by one in the grading, let $\widehat\nu$ denote the Nakayama functor on the covering and put
+	\[
+		T=J^3\widehat\nu .
+	\]
+	We use $\mathfrak r$ for the radical in this section.
+	The lifts exist for $m=H$, by Propositions~\ref{int:case-I}, \ref{int:case-II} and~\ref{f:lift}.
+	For the other values of $m$ we take their images under reduction of degrees.
+	Each lifted system includes all translates of each chosen lift, as in Lemma~\ref{f:graded-count}.
+
+\subsection{The degrees in a resolution}
+	\begin{lemma}\label{cov:ordinary}
+		For the ordinary simple module at vertex $i$ and degree $u$ we have
+		\[
+			\widehat\Omega^4 S_{i,u}\cong S_{\pi^2 i,u+6},\qquad
+			\widehat\nu S_{i,u}\cong S_{\pi^{-1}i,u-3}.
+		\]
+	\end{lemma}
+	\begin{proof}
+		The second assertion follows from Lemma~\ref{f:graded} since the socle has degree three.
+		For the first it suffices to consider $u=0$.
+		Forgetting degrees gives
+		\[
+			\Omega^4 S_i\cong S_{\pi^2 i},\qquad
+			\Omega^3 S_i\cong P_{\pi i}/\soc P_{\pi i}.
+		\]
+		Write $P^d$ for the projective cover of $\Omega^d S_i$.
+		The first two terms $P^0,P^1$ have tops in degrees zero and one.
+		The kernel $\Omega^3 S_i$ contains the socle of $P^2$, since the differential between projectives has radical entries.
+		Thus $P^2$ is its injective envelope.
+		The socle of $P_{\pi i}/\soc P_{\pi i}$ has length two, by the two arrows ending at $\pi^2 i$.
+		Consequently $P^2$ has precisely two indecomposable summands, counted with multiplicities.
+
+		At each source there are two independent quadratic initial terms of relations.
+		For \eqref{int:eq-matrix} they are the differences through the two intermediate vertices, one for each endpoint.
+		For \eqref{int:eq-I} use the first two relations at one source and the last two at the other, with initial term $wv$ in the last relation.
+		These give two independent elements in the image of $\Omega^2 S_i$ in $P^1\mathfrak r/P^1\mathfrak r^2$, as in the proof of Lemma~\ref{int:three}.
+		Both have degree two, and $\Omega^2 S_i\mathfrak r$ maps to zero there.
+		Hence they account for the whole top of $P^2$.
+
+		The map $P^3=P_{\pi i}\to P^2$ has a component of radical degree one.
+		Otherwise it would kill the whole second socle layer as well as the socle of $P_{\pi i}$.
+		In fact the left and right annihilators of $\mathfrak r^2$ coincide.
+		If $v\mathfrak r^2=0$ and $x\in\mathfrak r^2$, a Frobenius form $\lambda$ with automorphism $\sigma$ gives $\lambda(xvy)=\lambda(vy\sigma(x))=0$ for every $y$, whence $xv=0$.
+		The converse follows in the same way.
+		Since the kernel is just the socle, a component of degree one modulo $\mathfrak r^2$ is necessary.
+		It puts the top of $P^3$ in degree three and the kernel in degree six.
+	\end{proof}
+
+\subsection{Twists fixing the ordinary simple modules}
+	\begin{lemma}\label{cov:twist}
+		Suppose $H>1$ and take $m=H$.
+		A twist of the covering algebra fixing the ordinary simple modules up to isomorphism fixes every member of each lifted system up to isomorphism.
+	\end{lemma}
+	\begin{proof}
+		The pairs of vertices on the base are indexed cyclically modulo $q$ in case \textup{(I)} and modulo $h$ in case \textup{(II)}.
+		In both cases this number divides $H$.
+		Every arrow increases both the pair index and the degree by one.
+		Each component of the covering therefore has $H$ consecutive pairs, indexed by $a\in\Z/H\Z$, with arrows from either vertex in one pair to both in the next.
+		Conjugate by a unit so that the twist fixes every vertex idempotent and work in the socle quotient of a component.
+		This suffices since the lifted labels are reduced.
+
+		There is just one arrow from $(a,i)$ to $(a+1,j)$, where $i,j\in\{0,1\}$.
+		Write $r^a_{ij}\in k^\times$ for its coefficient in its image.
+		Terms of higher length must have length $1+H=b-2$, since $1+2H>b-1$ and all paths of length $b$ vanish in the quotient.
+		The relations of length two modulo $\mathfrak r^3$ give
+		\[
+			r^a_{i1}/r^a_{i0}=r^{a+1}_{0j}/r^{a+1}_{1j}.
+		\]
+		For \eqref{int:eq-I} we have initially three of the four equalities, and they equate all four ratios.
+		Writing the common value as $z_a$, we have
+		$r^a_{ij}=r^a_{00}z_a^j z_{a-1}^{-i}$.
+		Diagonal conjugation at the vertices removes both powers of $z$.
+		Let $\lambda_a$ be the remaining common factor on the arrows from pair $a$ and put $\mu=\prod_a\lambda_a$.
+
+		For \eqref{int:eq-I} the only possible higher term occurs on $x$, since paths of length at least three surviving modulo the socle are powers of $x$.
+		Apply the automorphism to $wv\in k^\times x^{b-1}$.
+		The scalar on the longer path differs from that on the shorter one by a factor of $\mu$, since the difference in lengths is $H$.
+		The path $x^{b-1}$ is nonzero in the quotient, so $\mu=1$.
+
+		For \eqref{int:eq-matrix} write the higher terms as $\lambda_a w^a_{ij}P^a_{ij}(b-2)$ and the coefficient in that equation as $c^a_{ij}$.
+		The same notation applies on the covering by using the indices above the corresponding pairs.
+		Comparing the terms of length $b-1$ in the socle quotient gives
+		\[
+			w^a_{i1}-w^a_{i0}+w^{a+1}_{1j}-w^{a+1}_{0j}
+			=(\mu-1)c^a_{ij}.
+		\]
+		Here we used that all paths of length $b-1$ with fixed endpoints agree.
+		The mixed difference in $i,j$ of the left hand side vanishes.
+		That of $c^a_{ij}=s_{a+1}\rho_a(i)j$ is nonzero even in characteristic two.
+		This proves $\mu=1$ also in this case.
+
+		A further diagonal conjugation, constant on the two vertices of each pair, now makes all the $\lambda_a$ equal to one.
+		Multiplying the remaining corrections by any $t\in k$ gives an automorphism of the socle quotient.
+		Indeed the product of two corrections is zero, and a correction in a path of length at least three gives a path of length at least $b$.
+		Thus the image of every relation is affine linear in $t$ and vanishes at $0$ and $1$.
+		The resulting endomorphisms are invertible by their action on the arrows modulo $\mathfrak r^2$.
+		Each lifted label has open orbit by Lemma~\ref{f:open}, applied to the system of Lemma~\ref{f:graded-count}.
+		Its twists along this affine line also have open orbits.
+		Their inverse images in the line are disjoint open sets covering the line, so just one is nonempty.
+		This proves the assertion.
+	\end{proof}
+
+	\begin{proposition}\label{cov:two-periods}
+		For each $m\mid H$ and each lifted label $Y$ of either system one has
+		\begin{equation}\label{cov:period-formula}
+			\widehat\Omega^4\widehat\nu^2Y\cong Y,\qquad T^qY\cong Y .
+		\end{equation}
+		If the underlying label has orbit length $\ell$ under $\nu$, then $T^\ell Y\cong J^d Y$ for a unique $d$ modulo $m$, and $(q/\ell)d=0$ in $\Z/m\Z$.
+	\end{proposition}
+	\begin{proof}
+		For $H=1$ we already proved both assertions on the base.
+		For $m=H>1$, Lemma~\ref{cov:ordinary} shows that both functors in \eqref{cov:period-formula} fix the ordinary simple modules.
+		The first acts stably by a twist by Lemma~\ref{f:twist}, applied to the covering algebra.
+		The second is induced by an automorphism as well, since the degree translation permutes the copies of the vertices and the Nakayama functor of a basic self-injective algebra is a twist.
+		Apply Lemma~\ref{cov:twist}.
+
+		Reduction of degrees modulo $m$ preserves projective covers and reduced representatives, as is seen by forgetting the grading.
+		It commutes with $J$ and with $\widehat\nu$ by the description using the graded dual bimodule in Lemma~\ref{f:graded}.
+		This proves \eqref{cov:period-formula} for every $m$.
+		Finally $T^\ell Y$ lifts the same underlying object as $Y$.
+		All its different translates are mutually orthogonal and it is one of the translates of $Y$.
+		Apply $T^\ell$ a total of $q/\ell$ times to obtain the asserted congruence.
+	\end{proof}
+
+	In particular a label on a long orbit, of length $q$, returns under $T^q$ with degree unchanged.
+	For the orbit of length $h$ in case \textup{(II)} we have only $2d=0$.
+	We will use the stronger conclusion $d=0$ for this orbit only when $m$ is odd.

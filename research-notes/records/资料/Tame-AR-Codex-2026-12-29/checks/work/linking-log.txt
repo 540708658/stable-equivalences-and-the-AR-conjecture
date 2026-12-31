@@ -1,0 +1,10 @@
+Smith(1 + cyclic shift), periods 1..18: passed
+A n = 9   (order, self-linking) = (1, 0), (2, 0), (4, 3/4), (4, 3/4)
+B n = 8   (order, self-linking) = (1, 0), (2, 0), (2, 1/2), (2, 1/2)
+AA n = 12   (order, self-linking) = (1, 0), (2, 0), (2, 0), (2, 0)
+BB n = 10   (order, self-linking) = (1, 0), (2, 0), (2, 1/2), (2, 1/2)
+AAAA n = 18   (order, self-linking) = (1, 0), (2, 0), (2, 1/2), (2, 1/2)
+BBBB n = 14   (order, self-linking) = (1, 0), (2, 0), (2, 1/2), (2, 1/2)
+AAAAAAAA n = 30   (order, self-linking) = (1, 0), (2, 0), (2, 1/2), (2, 1/2)
+BBBBBBBB n = 22   (order, self-linking) = (1, 0), (2, 0), (2, 1/2), (2, 1/2)
+Direct Cartan checks on 510 words: passed

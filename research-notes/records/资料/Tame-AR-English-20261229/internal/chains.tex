@@ -1,0 +1,240 @@
+\subsection{Quotients of the hearts of projectives}\label{int:matrix-hearts}
+
+	We keep the multiplication of Proposition~\ref{int:matrix-form}, with $s_a\ne0$ for all $a$.
+	We need both a divisibility assertion for the orbit lengths and a grading for the passage to a cyclic covering.
+	We prove them together.
+	Put $n=b-2$, so that $n\geq2$ and $h\mid n-1$.
+
+	\begin{proposition}\label{int:matrix-chains}
+		Let $Y$ be an indecomposable quotient of a finite direct sum of the $\mathcal H(P_j)$.
+		Then $Y$ admits a $\Z/(n-1)\Z$-grading for which every arrow has degree one.
+		If $\nu^e Y\cong Y$ for some $e>0$, then $h\mid e$.
+	\end{proposition}
+
+	We first describe the linear maps which determine $Y$.
+	We may assume $Y$ is not simple, since both assertions hold for simple modules.
+	For $i=0,1$, write $Y_{a,i}=Ye_{a,i}$ and put
+	\[
+		F_{ai}:Y_{a,i}\longrightarrow Y_{a+1,0}\oplus Y_{a+1,1},
+		\qquad y\longmapsto (yx^a_{i0},yx^a_{i1}).
+	\]
+	Let $W_{a+1}=\Im F_{a0}+\Im F_{a1}$ and $W=\bigoplus_a W_a$.
+	Denote the two projections from $W_a$ to $Y_{a,i}$ by $p_i$.
+	Every path of length $b-1$ annihilates $Y$, since it annihilates each $\mathcal H(P_j)$.
+	It follows from \eqref{int:eq-matrix}, applied after the first arrow, that
+	\[
+		D|_{W_a}=F_{a0}p_0=F_{a1}p_1:W_a\longrightarrow W_{a+1}
+	\]
+	is well defined.
+	Indeed, the equality holds on each $\Im F_{a-1,i}$.
+	We have $D^n=0$, since one arrow has already been applied in forming $W$.
+	In this subsection put
+	\[
+		T=\ker D,\quad K_i=\ker p_i,\quad G=W/DW,\quad
+		G_l=(\ker D^l+DW)/DW .
+	\]
+	We use the sum over $a$ for the maps $p_i$ and write $[w]$ for the class of $w$ in $G$.
+	Then $K_0,K_1\subseteq T$ and $K_0\cap K_1=0$.
+	Write $U_i$ for the subspace of $G$ whose component at $a+1$ is the image of $\Im F_{ai}$ in $G$.
+	All these subspaces respect the direct sums indexed by $a$.
+
+	\begin{lemma}\label{int:reconstruct}
+		The data $W,D,K_0,K_1,U_0,U_1$ with the indicated indices determine $Y$ up to isomorphism.
+		A direct sum decomposition of $W$ respecting the indices and $D$, and splitting the two $K_i$ and the two $U_i$ on the corresponding spaces, gives a direct sum decomposition of $Y$.
+		Each nonzero summand of $W$ gives a nonzero summand of $Y$.
+	\end{lemma}
+
+	\begin{proof}
+		At $(a,i)$ the radical of $Y$ is $p_iW_a$, and $F_{ai}$ maps this space onto $D W_a$.
+		Any vector in $\ker F_{ai}$ outside the radical would span a simple direct summand, by taking a projection through the top.
+		Hence $F_{ai}$ induces an isomorphism from the top at $(a,i)$ to $(U_i)_{a+1}$.
+		To recover $Y$, take $W_a/(K_i)_a$ as its radical at this vertex and $(U_i)_{a+1}$ as a complement.
+		On the radical apply $D$ and then the two coordinate projections.
+		On the complement lift the class to $W_{a+1}$ and then apply the projections.
+		Two choices of linear lift differ by a map to $D W_a$, which can be absorbed by changing the representatives of the top in $Y_{a,i}$.
+		All these choices can be made separately on each summand of a decomposition as in the statement.
+		The last assertion follows from $K_0\cap K_1=0$.
+	\end{proof}
+
+	To describe the restrictions on $U_0,U_1$, consider a summand $\mathcal H(P_{a-2,i})$ in a given surjection onto $Y$.
+	The two generators represented by $x^{a-2}_{i0}$ and $x^{a-2}_{i1}$ map to vectors at $(a-1,0)$ and $(a-1,1)$.
+	Apply $F_{a-1,0}$ and $F_{a-1,1}$ to their images and write $w_0,w_1\in W_a$ for the results.
+	Put $z=w_1-w_0$.
+	If $\rho_{a-2}(i)=0$, then $z=0$.
+	Otherwise, with $s=s_{a-1}$, we have
+	\begin{equation}\label{int:eq-boundary}
+		z\in K_0,\qquad z-sD^{n-1}w_0\in K_1 .
+	\end{equation}
+	Indeed, in the heart itself the first coordinate of the difference is zero and the second is $s$ times the path of length $b-1$ ending at second index one.
+	The two coordinates of $D^{n-1}w_0$ are represented by the corresponding paths of length $b-1$, by continuing through second index zero.
+	The initial arrow representing the generator of the heart is included in this length.
+	These identities pass to $Y$ under the given surjection.
+	All the pairs giving \eqref{int:eq-boundary} in a fixed $W_a$ have the same nonzero $s$.
+	As we vary the summands, the classes $[w_i]$ span $U_i$.
+
+\subsection{Splitting off chains while preserving the kernels}
+
+	We work first at a fixed index $a$, suppressing the subscript $a$ on subspaces of $G$.
+	Let $L\subseteq G_1$ be spanned by the $[z]$ just obtained, and put
+	\[
+		L_i=L\cap U_i,\qquad C=L/(L_0+L_1).
+	\]
+	We have $G=U_0+U_1=U_0+L=U_1+L$.
+	For $g\in G$, choose $u_i\in U_i$ with $u_i-g\in L$, and define
+	\[
+		\eta(g)=u_1-u_0+(L_0+L_1)\in C.
+	\]
+	This is well defined, vanishes on $L$, and is surjective since $\eta([w_0])$ is the class of $[z]$ in $C$.
+	Let $\lambda:G\to C$ be zero on $U_0$ and the natural quotient map on $L$.
+	It is well defined and $\lambda|_{U_1}=\eta|_{U_1}$.
+	Here $\lambda$ is a linear map of these spaces only.
+
+	Choose a basis $(c_j)_j$ of the whole space $C$.
+	Represent each $c_j$ by a linear combination of the $[z]$ coming from \eqref{int:eq-boundary}.
+	Let $z_j,w_j$ be the same combinations of $z,w_0$, respectively.
+	Then
+	\begin{equation}\label{int:eq-chosen}
+		\begin{gathered}
+			[w_j]\in U_0,\qquad [w_j+z_j]\in U_1,\qquad
+			\eta([w_j])=\lambda([z_j])=c_j,\\
+			z_j\in K_0,\qquad z_j-sD^{n-1}w_j\in K_1.
+		\end{gathered}
+	\end{equation}
+	Make these choices at every index and extend the coordinate functions $\lambda_j$ of $\lambda$ by zero on the other indices.
+
+	\begin{lemma}\label{int:projection}
+		The chains $w_j,Dw_j,\ldots,D^{n-1}w_j$ and the one-term chains $z_j$ span a direct summand of $W$ as a space with operator $D$.
+		There are projections onto the individual pairs of chains which commute with $D$ and preserve the indices and both $K_i$.
+		The head space $G_R$ of the common kernel $W_R$ of these projections satisfies
+		\[
+			\lambda(G_R)=0,\qquad L\cap G_R=L_0+L_1
+		\]
+		at each index.
+	\end{lemma}
+
+	\begin{proof}
+		Choose a linear functional $\chi_j$ on $T$ supported at the index of $w_j$ by first prescribing
+		\begin{equation}\label{int:eq-chi}
+			\chi_j|_{K_0}=0,\qquad
+			\chi_j(v)=-s\lambda_j([v])\quad(v\in K_1).
+		\end{equation}
+		This is possible since the kernels have zero intersection.
+		For $w_l$ at the same index, substituting $z_l-sD^{n-1}w_l$ gives
+		\[
+			-s\chi_j(D^{n-1}w_l)=-s\delta_{jl}.
+		\]
+		Thus $\chi_j(D^{n-1}w_l)=\delta_{jl}$, also for distinct indices since $h\mid n-1$.
+		The terminal vectors of the long chains are independent.
+		By applying successive powers of $D$, the nonterminal positions are independent and their span has zero intersection with $T$.
+		Extend $\chi_j$ to $W$, still supported at its index, taking zero on all these nonterminal positions.
+		Define
+		\begin{equation}\label{int:eq-projection}
+			E_j(v)=\lambda_j([v])z_j+
+			\sum_{d=0}^{n-1}\chi_j(D^{n-1-d}v)D^d w_j .
+		\end{equation}
+		This operator commutes with $D$ by $D^n=0$, $Dz_j=0$ and $[Dv]=0$.
+		It preserves the indices since $h\mid n-1$.
+		By \eqref{int:eq-chosen} and the normalization of $\chi_j$, it fixes the $j$-th pair of chains and kills all the other chosen pairs.
+		On $K_0$ it takes values in $kz_j$.
+		On $K_1$ it takes $v$ to $\lambda_j([v])(z_j-sD^{n-1}w_j)$.
+		This proves the projection assertions, including their mutual orthogonality.
+
+		Now $W_R=\bigcap_j\ker E_j$ is a $D$-stable complement, and $G_R=W_R/DW_R$ is a subspace of $G$.
+		By \eqref{int:eq-projection} all $\lambda_j$ vanish on it.
+		Thus $L\cap G_R\subseteq L_0+L_1$.
+		Conversely, each element of $L_0+L_1$ is represented by a linear combination of the original $z$ in $K_0$.
+		All $\lambda_j$ vanish on this element, so its representative is killed by every $E_j$.
+	\end{proof}
+
+\subsection{The terminal index and the grading}
+
+	\Needspace{4\baselineskip}\phantomsection\label{proof:int:matrix-chains}
+	\begin{proof}[Proof of Proposition~\ref{int:matrix-chains}]
+		The projections in Lemma~\ref{int:projection} split the two kernels.
+		We still have to split $U_0$ and $U_1$ compatibly.
+		In each component of $G_R$ take a basis adapted to $G_R\cap G_l$ and to $\ker(\eta|_{G_R})$.
+		More explicitly, at level $l$ extend the basis of the kernel in this filtration and then lift a basis of the new image modulo the previous image.
+		Thus the nonzero $\eta(g)$ of these basis vectors are linearly independent.
+		Change the basis of $C$ so that each of these images is a distinct $c_j$.
+		Make the same change on the $w_j,z_j$ and the dual change on the $\chi_j,\lambda_j$.
+		The sum of the projections \eqref{int:eq-projection} is unchanged, and hence so is $W_R$.
+
+		To a basis vector $g$ first occurring at level $l$, assign length $l$.
+		It lifts to a vector in $W_R\cap\ker D^l$ of the same index, by applying $1-\sum_jE_j$ to a lift in $\ker D^l$.
+		These lifts generate $W_R$ under $D$ since their classes span $G_R$ and $D$ is nilpotent.
+		They give a basis of chains, since the differences of the dimensions of $G_R\cap G_l$ count the Jordan chains of each length.
+		In particular, the sum of their lengths is $\dim_k W_R$.
+
+		For every such $g$ of length $l>1$, let $\zeta_g=z_j$ if $\eta(g)=c_j$, and $\zeta_g=0$ otherwise.
+		We may add an element of $L_0+L_1$ to $g$ so that
+		\begin{equation}\label{int:eq-adjusted}
+			g\in U_0,\qquad g+[\zeta_g]\in U_1.
+		\end{equation}
+		Indeed, take $u_i\in U_i$ congruent to $g$ modulo $L$.
+		Then $u_0-g\in L_0+L_1$ since both are killed by $\lambda$.
+		Also $u_1-u_0-[\zeta_g]\in L_0+L_1$ by the definition of $\eta$.
+		Add its $L_0$ component to $u_0$ and subtract its $L_1$ component from $u_1$.
+		This gives \eqref{int:eq-adjusted}.
+		The added elements lift to $T\cap W_R$ by the last part of Lemma~\ref{int:projection}.
+		Thus this operation does not change the terminal vectors of the chains of length greater than one.
+
+		Group the chains in $W_R$ according to the index $a$ of their last vector.
+		Whenever $\eta(g)=c_j$ put the two chosen chains of $w_j,z_j$ in the same summand as the chain of $g$.
+		If no such $g$ occurs for $j$, put these two chains in the summand indexed by the index of $w_j$.
+		This is a direct sum decomposition of $W$ respecting $D$ and the indices of the individual vectors.
+		It splits both $K_i$, since Lemma~\ref{int:projection} splits off the chosen pairs and the kernels in $W_R$ lie in the span of the terminal vectors, graded by their indices.
+
+		To check $U_0$ and $U_1$, first subtract the components along the chosen $[w_j]$ using $[w_j]\in U_0$ and $[w_j+z_j]\in U_1$, respectively.
+		Then subtract the components of every remaining head of length greater than one by \eqref{int:eq-adjusted}.
+		All the subtracted vectors belong to single summands by construction.
+		What remains in $U_0$ has no $[z_j]$ components since $\lambda$ vanishes on $U_0$ and on $G_R$.
+		It is a combination of one-term chains of $W_R$ at the given index.
+		What remains in $U_1$ can also have the $[z_j]$ components prescribed by $\eta$ on these one-term chains, since $\lambda|_{U_1}=\eta|_{U_1}$ and $\eta(L)=0$.
+		All these components again belong to the summand of this index.
+		This proves the required splitting.
+
+		We now give $W$ a grading modulo $n-1$.
+		Assign degree zero to each terminal vector of the chains in $W_R$, decreasing the degree by one at each step backwards along a chain.
+		If $\eta(g)=c_j$ for $g$ of length $l$, assign degree $1-l$ to both $w_j$ and $z_j$, and degree zero to these two vectors when there is no such $g$.
+		The successive applications of $D$ raise degree by one.
+		In a chosen pair the vector $D^{n-1}w_j$ has the same degree as $z_j$.
+		Consequently both kernels are graded.
+		The verification for $U_i$ just given also respects the degrees, since $g$ and $[\zeta_g]$ in \eqref{int:eq-adjusted} have the same degree when $\zeta_g\ne0$.
+		In Lemma~\ref{int:reconstruct} use the quotient grading on the radical and place the top vectors one degree below the corresponding vectors of $U_i$.
+		Homogeneous lifts now give all arrows degree one.
+
+		Finally, indecomposability and Lemma~\ref{int:reconstruct} imply that only one of the summands indexed by terminal indices is nonzero.
+		If there are chains of length strictly between $1$ and $n$, they all occur in $W_R$ and have the same terminal index.
+		If there are none, every chain has its initial and terminal indices equal, since $h\mid n-1$.
+		In this case even the chosen pairs are assigned to their own terminal index, and there is just one terminal index for all chains.
+
+		We must check that such an index can be read from $Y$, since the automorphism giving $\nu$ need not preserve our chosen arrows.
+		For $l\geq1$ and either $i$,
+		\begin{equation}\label{int:eq-end-index}
+			\dim_k(D^lW)_a=
+			\dim_k(YJ^l)_{a-1,i}
+			-\dim_k(YJ^l\cap\soc Y)_{a-1,i}.
+		\end{equation}
+		Indeed, $(YJ^l)_{a-1,i}=p_i(D^{l-1}W)_{a-1}$ by induction, and $F_{a-1,i}$ maps this space onto $(D^lW)_a$ with kernel the indicated socle part.
+		The number of chains of length at least $m\geq2$ ending at index $a$ equals
+		\[
+			\dim_k(D^{m-1}W)_a-\dim_k(D^mW)_{a+1}.
+		\]
+		Taking differences recovers the number for each exact length.
+		Use an intermediate length if one occurs, and otherwise use length $n$ if present.
+		If every chain has length one, the unique index is read from the support of $YJ$.
+		This includes the case $n=2$ where no intermediate length is possible.
+		By \eqref{int:eq-end-index} the index so obtained moves by $-b\equiv-3\pmod h$ under $\nu$, irrespective of any interchange of the two vertices of a pair.
+		Hence $\nu^eY\cong Y$ implies $h\mid3e$, and $h\mid e$ by Proposition~\ref{int:matrix-form}.
+	\end{proof}
+
+	\begin{corollary}\label{int:matrix-periods}
+		In the remaining case of Proposition~\ref{int:matrix-form}, the indecomposable summands of the radical of each label admit a grading for the arrow degrees one modulo $b-3$.
+		If the vertex orbits have lengths $h,h$, all label orbits have length $h$.
+		If there is one vertex orbit of length $2h$, the possible label orbit lengths are $h$ and $2h$.
+	\end{corollary}
+
+	\begin{proof}
+		Apply Proposition~\ref{int:matrix-chains} to the quotients in the proof of Lemma~\ref{int:divisibility}.
+		The divisibility by $h$ and the upper bound in Lemma~\ref{int:matrix-upper} give the assertions.
+	\end{proof}

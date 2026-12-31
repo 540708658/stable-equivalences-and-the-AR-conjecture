@@ -1,0 +1,220 @@
+\section{Detection on the ascending rays}\label{sec:rays}
+	We now prove the count when $\mathcal W=0$.
+	We shall also need the triangularity of an integral matrix when $\mathcal W\ne0$.
+	For this reason we first compute the morphism kernel and prove triangularity without assuming $\mathcal W=0$.
+
+\subsection{The quotient}
+	For a mouth $U$ of $\mathcal U$ write
+	$U=U_1\to U_2\to\cdots$ for its ascending ray.
+	Define
+	\[
+		\Psi_U(F)=\varinjlim_l\Hom_{\mathcal F}(F,H_{U_l}),\qquad
+		\mathcal R=\mathcal F/\bigcap_U\ker\Psi_U,\qquad
+		PX=\text{image of }H_X\text{ in }\mathcal R .
+	\]
+	The functors $\Psi_U$ are contravariant exact, since the representables are injective and filtered colimits of vector spaces are exact.
+	They descend to exact functors which detect the zero object jointly in $\mathcal R$.
+	The functor $P$ takes triangles to long exact sequences.
+
+	\begin{lemma}\label{t:raykernel}
+		The kernel of $P$ on morphisms is $I$.
+		All the functions $\chi_i$ descend to $\mathcal R$, and the quotient by their common kernel is $\mathcal Q$.
+	\end{lemma}
+	\begin{proof}
+		For $f\colon X\to Y$, the space $\Psi_U(\Im H_f)$ is the colimit of the images of $H(Y,U_l)\to H(X,U_l)$ by injectivity and Yoneda.
+		Postcomposition with an ascent is injective on $D(X,U_l)$.
+		For $X\in\mathcal U$ this is the finite path basis.
+		For $X\in\mathcal V$ apply Serre duality, since all maps $U_l\to\Ser X$ belong to the infinite radical and extend along the ascent by Lemma~\ref{t:paths}.
+		On the other hand, every member of $I(X,U_l)$ is killed by sufficiently many ascents.
+		Only the part of $X$ in $\mathcal U$ needs to be considered.
+		Pair the composite with an arbitrary map back to $\Ser X$.
+		The long ascent followed by the latter map is in the infinite radical for the fixed endpoints $U_l,\Ser X$ once the length is large enough.
+		The pairing of the two infinite radicals is zero.
+		It follows that $I$ is killed by $P$.
+
+		If $f$ is nonzero in $D$, we may take indecomposable endpoints.
+		When the target belongs to $\mathcal U$, the identity on it gives a nonzero class in the corresponding colimit.
+		Otherwise both endpoints lie in $\mathcal V$.
+		Take a homogeneous mouth $G$ and $u\colon G\to X$ with $fu\ne0$ by \eqref{t:kerneltest} and Proposition~\ref{t:generic}.
+		Serre duality gives $v\colon Y\to\Ser G$ with $vf\ne0$.
+		This last map is nonzero in $D(X,\Ser G)$, so it survives the ascents.
+		This proves the kernel assertion.
+		Every object of $\mathcal F$ is an image $\Im H_f$, and all maps in $I$ have zero general ranks.
+		The rest follows from \eqref{t:qdef}.
+	\end{proof}
+
+\subsection{An integral triangular matrix}
+	\begin{proposition}\label{t:epsilon}
+		For all objects,
+		\[
+			\epsilon(X,Y)=-\epsilon(Y,\tau X),\qquad
+			J(X,\Sigma Y)\cong D_k D(Y,\tau X).
+		\]
+		Let $\mathcal Z$ be a system of labels, and delete the labels lying in $\mathcal W$ to obtain $\mathcal Z'$.
+		The directed graph on $\mathcal Z'$ with an arrow $X\to Y$ if $d(Y,\tau X)>0$ has no oriented cycle, including loops.
+		In a suitable order on each of the two successive lists $\mathcal Z'$ and $\Sigma\mathcal Z'$, the matrix of $\epsilon$ on the concatenated list is upper triangular with diagonal entries one.
+	\end{proposition}
+	\begin{proof}
+		The formulas follow from translation invariance and \eqref{t:pairings}.
+		The matrix of $d$ on $\mathcal Z'$ is the identity, by orthogonality and the survival of the identities in $D$.
+		Further $H(Z,\Omega Z')\cong D_kH(\nu^{-1}Z',Z)$ for $Z,Z'\in\mathcal Z$.
+		When nonzero this space is spanned by an almost vanishing map.
+		The same applies to $H(Z',\Ser Z)$.
+		Such maps are in $I$.
+		In $\mathcal U$ they have zero finite path part, by factoring through arbitrary long ascents, or by pairing with the infinite radical in \eqref{t:ideals}.
+		For endpoints in $\mathcal V$ use \eqref{t:kerneltest}, since no map from $\mathcal U$ onto the source is a retraction.
+		Hence $d(\Sigma Z,Z')=d(Z',\tau\Sigma Z)=0$.
+
+		In each chosen tube cut the cyclic order at a mouth of $J_C$ from Proposition~\ref{t:mesh}.
+		The intervals of its labels avoid this mouth.
+		Number the remaining positions $1,\ldots,r_C-1$ in ascending order.
+		A finite path from $Y$ to $\tau X$ for two such labels requires
+		\[
+			a(Y)\le a(X)-1\le d(Y)\le d(X)-1
+		\]
+		by the descent followed by the ascent.
+		Here $d(Y)$ with one argument denotes the final position of the interval.
+		If $a(X)=1$, the initial position of $\tau X$ is the cut position and there is no such path.
+		Thus no cycle occurs within $\mathcal U$.
+		No arrow goes from $\mathcal V$ to $\mathcal U$ by the table.
+
+		If there is a cycle in the visible labels, follow it repeatedly in reverse order and choose nonzero maps
+		$\eta_j\in J(A_{j+1},\Sigma A_j)$.
+		Begin with $L_1=A_1$, $v_1=1$.
+		For $j\ge2$ take triangles
+		\begin{equation}\label{t:chain}
+			L_{j-1}\longrightarrow L_j\xrightarrow{v_j} A_j
+			\xrightarrow{\delta_{j-1}}\Sigma L_{j-1},
+			\qquad
+			\delta_{j-1}\in J,\quad
+			(\Sigma v_{j-1})\delta_{j-1}=\eta_{j-1}.
+		\end{equation}
+		At each stage $Pv_{j-1}$ is an epimorphism by Lemma~\ref{t:raykernel}.
+		So precomposition maps $D(A_{j-1},\tau A_j)$ injectively to $D(L_{j-1},\tau A_j)$.
+		Duality gives the required lift.
+
+		The vectors $b$ add in these triangles.
+		Inductively $L_j\in\mathcal V$, since the two relevant connecting maps have endpoints in $\mathcal V$, are in $I$ and therefore vanish on the chosen mouths.
+		The mouth dimensions add as well, excluding a new summand in $\mathcal U$ by \eqref{t:homlayers}.
+		On the other hand, writing also $\mathcal Z$ for the sum of the entire original system, we have $h(\mathcal Z,L_j)=1$.
+		Indeed the nonzero map $\delta_{j-1}$ detects the one identity component into $A_j$, and all maps from the labels to $\Omega A_j$ are zero or almost vanishing.
+		The map $\Omega\delta_{j-1}$ kills them since it belongs to $I$ and cannot be a section from the shift of a visible label.
+		This proves the assertion by the long exact sequence.
+		Lemma~\ref{f:relativebounds} now bounds the dimensions of all $L_j$.
+		For a fixed direction occurring on the cycle, $b_i(L_j)$ is unbounded, contrary to $b_i(L_j)=h(G_i,L_j)$ at a fixed homogeneous mouth of this direction.
+		This excludes the last possible cycles.
+		Ordering by the arrows in each list proves the proposition.
+	\end{proof}
+
+\subsection{The count when the orthogonal is zero}
+	\begin{theorem}\label{t:complete}
+		If $\mathcal W=0$, the category $\mathcal R$ is hereditary and the functor $P$ is full and essentially surjective.
+		Every system $\mathcal Z$ of labels satisfies
+		\begin{equation}\label{t:twice}
+			2|\mathcal Z|=\rk K_0(\mathcal R).
+		\end{equation}
+		In particular two additively equivalent stable categories have the same number of ordinary simple modules in the corresponding blocks if one admits this choice.
+	\end{theorem}
+	\begin{proof}
+		By \eqref{t:surplus} and Lemma~\ref{t:ann} we have $I=J$ and $I^2=0$.
+		We give the details of the abelian category argument since fullness uses this equality.
+
+		\smallskip
+		\noindent\emph{Fullness.}
+		Let $Pa\colon PL\to PX$ be an epimorphism, and take a triangle
+		\[
+			K\xrightarrow{i}L\xrightarrow{a}X\xrightarrow{\delta}\Sigma K.
+		\]
+		Then $\delta\in I$ and its shifts also belong to $I$.
+		Consequently $Pi$ is a kernel of $Pa$ and $P\Ser i$ is a monomorphism, using $\Ser\delta\in I$ as well.
+		In particular $D(Y,\Ser K)\to D(Y,\Ser L)$ is injective.
+		If $g\colon L\to Y$ satisfies $gi\in I$, we can subtract a member of $I(L,Y)$ from $g$ so that $gi=0$, by duality and $I=J$.
+		Thus $Pg$ factors through $Pa$ by a map induced by an actual $X\to Y$ in $\mathcal T$.
+
+		Represent any morphism $PX\to PY$ by a map from a subobject of $H_X$ to a quotient of $H_Y$ as in Section~\ref{sec:ideals}.
+		Take a representable $H_L$ mapping onto the subobject and lift the composite to $H_Y$ by projectivity.
+		This gives maps $a,g$ as above with $Pa$ epic and $P(gi)=0$.
+		The factorization just proved and epimorphy of $Pa$ give fullness.
+
+		\smallskip
+		\noindent\emph{Closure of the image.}
+		The same exact sequence shows that the essential image of $P$ is closed under kernels of epimorphisms, and the dual argument treats cokernels of monomorphisms.
+		It is closed under summands, since idempotents lift modulo the square-zero ideal $I$ and split in $\mathcal T$.
+		Explicitly if $x^2-x\in I$, then $x+(1-2x)(x^2-x)$ is an idempotent with the same image.
+
+		Let $0\to PY\to M\to PX\to0$ be exact.
+		Take an epimorphism $PL\to M$, possible since every object is the image of a $Pf$.
+		Apply fullness and the triangle above to the composite $PL\to PX$.
+		The given extension is a pushout of the resulting short exact sequence with first term $PK$ along a map $PK\to PY$.
+		Lift this map to $u\colon K\to Y$.
+		Since $(\Sigma u)\delta\in I$, its triangle gives another short exact sequence under $P$.
+		Comparison of triangles shows that it realizes that pushout.
+		This proves closure under extensions.
+
+		\smallskip
+		\noindent\emph{Essential surjectivity.}
+		Write $\mathcal L_0=\bigcap_i\ker\chi_i$ inside $\mathcal R$.
+		If $\Im Pf$ lies in $\mathcal L_0$, projection onto the part of its target coming from $\mathcal V$ is zero by the table \eqref{t:ideals} and the vanishing of the general ranks.
+		Hence it embeds into $PU'$ for some $U'\in\mathcal U$.
+		For $U'$ indecomposable of quasi-length $m$ the proof of Lemma~\ref{t:raykernel} and the finite path basis give
+		\[
+			\sum_U\dim_k\Psi_U(PU')=m.
+		\]
+		Indeed the finite paths into a sufficiently high full layer of its tube have altogether $m$ possible lowest positions, preserved by ascent.
+		Each element of the infinite radical dies in the colimit.
+		Thus $PU$ is simple at a mouth by joint detection, and the objects $PU'$ have finite length.
+		The connecting maps of meshes in the chosen tubes lie in $I$.
+		The resulting short exact sequences in $\mathcal R$ give by induction that the factors of each $PU'$ are mouth objects.
+		Then all of $\mathcal L_0$ is in the image by closure under extensions.
+
+		An arbitrary object embeds in some $PX$.
+		Taking the intersection with the summand coming from $\mathcal U$ and then projecting to the other summand reduces the problem to $M\subseteq PX$ with $X\in\mathcal V$.
+		Now $PX$ has no nonzero subobject in $\mathcal L_0$, since by fullness it receives no nonzero map from a mouth.
+		By Lemma~\ref{t:raykernel} the further quotient is $\mathcal Q$.
+		There, take a complement to the image of $M$ in $\overline X$ using Proposition~\ref{t:semisimple}, and lift the complement to a subobject $N\subseteq PX$.
+		We have $M\cap N=0$ and $PX/(M\oplus N)\in\mathcal L_0$.
+		The two closure properties for kernels and summands show that $M$ belongs to the image.
+
+		\smallskip
+		\noindent\emph{Extensions.}
+		The connecting maps give natural isomorphisms
+		\begin{equation}\label{t:rayext}
+			\Ext^1_{\mathcal R}(PX,PY)\cong I(X,\Sigma Y)
+			\cong D_k D(Y,\tau X).
+		\end{equation}
+		In detail, a connecting map in $I(X,\Sigma Y)$ gives a short exact sequence.
+		The assignment commutes with pullbacks and pushouts by comparison of triangles and hence is additive by the direct sum description of the Baer sum.
+		The pushout construction above gives surjectivity onto extensions.
+		If the sequence splits, lift a section to $s$ by fullness.
+		Then $as-1\in I$, whence $\delta=\delta as=0$ by $I^2=0$.
+		The second isomorphism follows from \eqref{t:pairings}.
+		In particular an epimorphism in the second variable induces a surjection on $\Ext^1$, by duality with precomposition in $D$.
+		In a product of two short extensions the second one can thus be lifted along the epimorphism in the first one, so the Yoneda product is zero.
+		This proves heredity.
+
+		\smallskip
+		\noindent\emph{Counting the labels.}
+		Consider the lists $P\mathcal Z,P\Sigma\mathcal Z$ in $D^b(\mathcal R)$.
+		By Proposition~\ref{t:epsilon} and \eqref{t:rayext} they form an exceptional sequence in the given order.
+		Indeed within a list the Hom matrix is the identity and the first extensions point strictly forward.
+		From the second to the first list both spaces vanish.
+		All other degrees between objects of the heart vanish by heredity.
+		If $PY$ belongs to the common right orthogonal in all derived degrees, then
+		\[
+			D(Z,Y)=0,\qquad D(Y,\Ser Z)=0\quad(Z\in\mathcal Z)
+		\]
+		by the Hom from the first list and the first extensions from the second.
+		Using $I=J$ gives $H(Z,Y)=0$ for all $Z$, so $Y=0$.
+		By essential surjectivity and the splitting of bounded complexes into their shifted cohomology objects, the entire right orthogonal is zero.
+		The latter splitting follows by truncation, since the connecting maps involve extensions of degrees at least two.
+
+		For any bounded complex take successively, in reverse order, the cones of the full basis evaluations by each exceptional object in every derived degree.
+		Only finite sums occur, by \eqref{t:rayext} and the splitting just proved.
+		Each cone is right orthogonal to the object just used, and the orthogonality to the later objects is preserved.
+		The final cone is zero.
+		Thus the classes of the two lists generate $K_0(D^b(\mathcal R))=K_0(\mathcal R)$, the equality being given by alternating cohomology.
+		The Euler matrix is upper triangular with ones on the diagonal by Proposition~\ref{t:epsilon}.
+		This proves independence and \eqref{t:twice}.
+		For the comparison use the ordinary simples and the inverse images of the ordinary simples on the other side as two systems in this same $\mathcal T$.
+		The symbol $\Sigma$ throughout these lists denotes the stable suspension before applying $P$.
+	\end{proof}

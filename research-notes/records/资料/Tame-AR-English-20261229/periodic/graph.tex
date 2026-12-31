@@ -1,0 +1,195 @@
+\subsection{The graph of rigid orbits}
+	For a rigid orbit $\mathcal O$ put
+	\[
+		\mathcal X=\bigcup_{a=0}^3\Sigma^a\mathcal O,\qquad q=|\mathcal O|.
+	\]
+	Here and in what follows we take sets of isomorphism classes, choosing representatives when forming a direct sum.
+	We write $h(\mathcal X,Y)$ for $\sum_{X\in\mathcal X}h(X,Y)$, and use a similar convention in the second variable.
+
+	\begin{lemma}\label{per:four}
+		The set $\mathcal X$ consists of $4q$ objects and satisfies the assumptions of Proposition~\ref{per:twist}.
+		These objects are exactly the mouths of $2q$ distinct tubes of rank two.
+		The tubes form a compatible family on which $\Sigma$ acts transitively.
+	\end{lemma}
+
+	\begin{proof}
+		For $P,Q\in\mathcal O$, Serre duality gives
+		\[
+			h(P,\Sigma^2Q)=h(Q,\Omega^3\nu P)=h(Q,\Sigma\nu^{-1}P)=0,
+		\]
+		where $\Omega^4\nu^2P\cong P$ was used in the second equality.
+		Moreover $\Sigma^2Q\cong\tau^{-1}\nu Q$, $\Sigma^3Q\cong\Ser\nu Q$ and $\Sigma^4Q\cong\nu^2Q$.
+		The first two vanishing conditions, in degrees one and two, separate the first three orbits.
+		If $\Sigma^3\mathcal O$ met $\mathcal O$, applying $\Sigma$ would make $\Sigma\mathcal O$ meet $\mathcal O$.
+		Thus the four orbits are disjoint.
+		In degree three the only nonzero morphisms from $\mathcal O$ are the scalar multiples of the almost vanishing morphisms to the Serre images.
+		This proves \eqref{per:internal-H} for the whole set, and $\Ser X\not\cong X$.
+
+		For $P\in\mathcal X$ we have $\tau P\not\cong P$ since $h(P,\tau P)=0$, and $\tau^2P\cong P$.
+		The tube of $P$ has rank two.
+		The sum of the dimensions of the spaces of finite paths from $P$ to the two members of its $\tau$-orbit is its quasi-length, by Lemma~\ref{t:paths}.
+		This sum is at most $h(P,P)+h(P,\tau P)=1$.
+		Thus $P$ is a mouth and $\mathcal X$ contains both mouths of this tube.
+		For any two of the mouths, the two finite path contributions in Lemma~\ref{t:paths} already give the full value in \eqref{per:internal-H}.
+		The remaining term $E$ vanishes for each pair, and hence on the entire tubes by additivity on meshes.
+		This is compatibility.
+		Finally $\nu=\tau\Sigma^2$, so $\nu$ and $\Sigma^2$ act by the same permutation on the tubes.
+		The assertion about transitivity follows.
+	\end{proof}
+
+	Consider the graph whose vertices are these sets $\mathcal X$.
+	Two distinct vertices $\mathcal X$ and $\mathcal Y$ are joined by an edge if
+	\begin{equation}\label{per:edge-condition}
+		(h(X,Y))_{X\in\mathcal X,\,Y\in\mathcal Y}
+			\quad\text{is a permutation matrix}.
+	\end{equation}
+	Distinct vertices are disjoint since each is the orbit of any one of its members under $\Sigma$ and $\tau$.
+	The condition is symmetric by Serre duality.
+	For each vertex we call $q=|\mathcal X|/4$ its orbit length.
+	Proposition~\ref{f:stable} shows that an additive stable equivalence induces an isomorphism of these graphs preserving the orbit lengths.
+	We call a vertex a vertex of simple modules in a given realization if one of its four $\nu$-orbits consists of simple modules of that realization.
+
+	\begin{lemma}\label{per:align}
+		Suppose $\mathcal X$ and $\mathcal Y$ belong to the same connected component of the graph.
+		For any choice of a $\nu$-orbit in each of the two vertices, there is a triangle autoequivalence of $\smod A$ which maps the chosen orbit in $\mathcal Y$ onto that in $\mathcal X$.
+	\end{lemma}
+
+	\begin{proof}
+		Along each edge the bijection of Corollary~\ref{per:twist-pair} commutes with the permutation induced by $\nu=\tau\Sigma^2$.
+		Compose the autoequivalences of that corollary along a finite path.
+		The chosen orbit is sent to a $\nu$-orbit in the last vertex, and a further suspension takes it to the specified one.
+	\end{proof}
+
+	For a vertex $\mathcal X$, let $\mathcal U_{\mathcal X}$ denote the family of tubes obtained by taking all the directions of its $2q$ tubes and completing these directions.
+	Use $\mathcal W_{\mathcal X}$ for the corresponding orthogonal subcategory.
+	Theorem~\ref{t:directions} gives this family, which extends to a maximal compatible family since a union of a chain of such families is compatible.
+	By assumption the latter family has nonzero orthogonal subcategory.
+	Thus $\mathcal W_{\mathcal X}\ne 0$, and Lemma~\ref{per:smaller} applies.
+	All the directions are in case (2) of Lemma~\ref{per:directions}, and they form one orbit under suspension.
+	If $d$ is their number, transitivity on the $2q$ tubes and the bound of two nonhomogeneous tubes per direction give
+	\begin{equation}\label{per:d}
+		d=q\quad\text{or}\quad d=2q.
+	\end{equation}
+	In the first case both nonhomogeneous tubes in each direction have their mouths in $\mathcal X$.
+	In the second case exactly one of them does.
+	Consequently, for a visible object $Z$ relative to this family,
+	\begin{equation}\label{per:total-rank}
+		h(\mathcal X,Z)=h(Z,\mathcal X)
+			=\frac{2q}{d}\sum_i b_i(Z).
+	\end{equation}
+	The first equality follows from Serre duality.
+	The second follows by summing the mouth values in each tube.
+
+\subsection{Deleting an orbit of simple modules}
+	Fix a realization and let $\mathcal O=\{S_j\mid j\in J\}$ be a rigid orbit of simple modules, of length $q$.
+	Put $e=1-\sum_{j\in J}e_j$ and $D=eAe$.
+	We use $F,I',K$ for induction, coinduction and the image of the natural map $F\longrightarrow I'$ as in Proposition~\ref{f:corner}, and $R=(-)e$ for restriction of modules.
+	The subscript $D$ or $A$ on a functor will be used when necessary to specify the algebra.
+	Put $P_j=e_jA$ and $W_j=RP_j$ for $j\in J$.
+	The symbol $D$ for the corner will always be distinguished from the morphism spaces $D(X,Y)$ by the arguments.
+
+	\begin{proposition}\label{per:delete}
+		The algebra $D$ is a connected representation-infinite tame self-injective algebra without simple projective modules.
+		It has a nonperiodic indecomposable module.
+		Moreover $K$ induces an additive equivalence
+		\begin{equation}\label{per:corner-equivalence}
+			\smod D\simeq\{Z\in\smod A\mid h(\mathcal O,Z)=h(Z,\mathcal O)=0\}.
+		\end{equation}
+		For $j\in J$ we have
+		\begin{equation}\label{per:corner-values}
+			\begin{aligned}
+				FW_j&\cong\Omega_A S_j,& I'W_j&\cong\Sigma_A S_{\nu^{-1}j},\\
+				KW_j&\cong\rad P_j/\soc P_j,&
+				K\Omega_D W_j&\cong\tau_A S_{\nu^{-1}j},\\
+				\tau_D W_j&\cong W_j,&
+				\Omega_D^2W_j&\cong W_{\nu^{-1}j}.
+			\end{aligned}
+		\end{equation}
+		The $2q$ modules $W_j,\Omega_D W_j$ are the mouths of distinct homogeneous tubes satisfying \textup{(B)}.
+	\end{proposition}
+
+	\begin{proof}
+		The idempotent $e$ is nonzero, since otherwise all extensions of degree one between simple modules would vanish.
+		It is invariant under the Nakayama permutation.
+		Proposition~\ref{f:corner} and Lemma~\ref{f:inherit} give self-injectivity and the assertion on representation type, allowing for the moment the possibility of finite type.
+		We have $\soc D=e(\soc A)e\subseteq\rad D$, so $D$ has no simple projective modules.
+		By Proposition~\ref{f:corner}, $K$ is fully faithful on stable categories and its image consists of the reduced modules whose top and socle are supported on $e$.
+		Since a nonzero morphism from a simple module to a reduced module or from a reduced module to a simple module cannot factor through a projective, we obtain \eqref{per:corner-equivalence}.
+		Each of the directions of $\mathcal U_{\mathcal X}$ contains infinitely many homogeneous tubes, by Theorem~\ref{t:directions}.
+		Their mouths are orthogonal in both directions to $\mathcal O$, by compatibility and the finite path formula.
+		Thus $D$ is representation-infinite.
+
+		The algebra $A/AeA$ is semisimple by rigidity, and $\Ext_A^2(S_j,S_l)=0$ for $j,l\in J$ by the calculation in the proof of Lemma~\ref{per:four}.
+		The image of the multiplication map $FW_j\longrightarrow P_j$ is $P_j eA=\rad P_j$.
+		Its kernel $N$ is supported on $J$.
+		Since the top of $FW_j$ is supported on $e$, the exact sequence gives an injection
+		\[
+			\Hom_A(N,S_l)\longrightarrow\Ext_A^1(\rad P_j,S_l)
+				\cong\Ext_A^2(S_j,S_l)=0
+			\qquad(l\in J).
+		\]
+		Thus $N=0$ and $FW_j\cong\Omega_A S_j$.
+		The dual argument with $\soc P_j=S_{\nu^{-1}j}$ gives $I'W_j\cong\Sigma_A S_{\nu^{-1}j}$.
+		The image of the comparison map gives $KW_j\cong\rad P_j/\soc P_j$.
+		By Proposition~\ref{f:corner},
+		\[
+			K\Omega_D W_j\cong\Omega_A FW_j
+				\cong\Omega_A^2S_j\cong\tau_A S_{\nu^{-1}j}.
+		\]
+		Using $\tau_A^2 S_j\cong S_j$ we also obtain
+		\[
+			I'\tau_D W_j\cong\tau_A FW_j
+			\cong\tau_A^{-1}\Omega_A S_j
+			\cong\Sigma_A S_{\nu^{-1}j}\cong I'W_j .
+		\]
+		Here the isomorphism $I'\tau_D\cong\tau_A F$ follows from the syzygy and Nakayama formulas of Proposition~\ref{f:corner}.
+		Full faithfulness gives $\tau_D W_j\cong W_j$.
+		As $\nu_D$ sends $W_j$ to $W_{\nu j}$, this proves the last formula of \eqref{per:corner-values}.
+
+		Each $W_j$ is annihilated by $\soc D$ and hence has no projective summand.
+		By the formula for $FW_j$ and full faithfulness of $F$ we have
+		\[
+			h_D(W_j,W_l)=h_A(S_j,S_l)=[j=l].
+		\]
+		In particular these modules are nonzero, indecomposable and pairwise nonisomorphic.
+		They belong to one block since $\nu_D$ permutes them transitively and preserves each block.
+		Every block of $D$ must contain one of them.
+		Indeed, if a block with identity $e'$ met none of them, then $(1-e)Ae'=0$ and hence $e'A(1-e)=0$ by Nakayama duality and invariance of both sets of vertices.
+		Together with the block decomposition of $D$ this would give a decomposition of $A$.
+		Thus $D$ is connected.
+
+		By Proposition~\ref{f:corner-tubes} the tubes containing the $W_j$ satisfy (B).
+		Each of these tubes is homogeneous since $\tau_D W_j\cong W_j$, and the finite path bound together with $h_D(W_j,W_j)=1$ gives quasi-length one.
+		None of the tubes is its own Serre image, by the two finite path contributions for its mouth.
+		The same assertions hold for the $\Omega_D W_j$.
+		To distinguish these two groups of mouths, consider the exact sequence
+		\[
+			0\longrightarrow\rad P_j\longrightarrow
+			P_j\oplus(\rad P_j/\soc P_j)\longrightarrow P_j/\soc P_j
+			\longrightarrow 0.
+		\]
+		The last map is the sum of the quotient map and the natural inclusion.
+		Its kernel is a copy of $\rad P_j$, and the sequence does not split since neither end term can have $P_j$ as a summand.
+		Now $\tau_A(P_j/\soc P_j)\cong\tau_A\Sigma_A S_{\nu^{-1}j}\cong\rad P_j$ and the stable endomorphism ring of $P_j/\soc P_j$ is $k$.
+		Thus the extension space has dimension one by Auslander--Reiten duality, so this is the almost split sequence.
+		In the stable category its first term is the mouth $\Omega_A S_j$.
+		Thus $KW_j$ has quasi-length two in the tube of $\Omega_A S_j$, whereas $K\Omega_D W_l$ has quasi-length one by \eqref{per:corner-values}.
+		They cannot be isomorphic.
+		This gives the stated $2q$ tubes.
+
+		If all indecomposable $D$-modules were periodic, the slope of one of these tubes on every simple module would vanish by (B).
+		This contradicts Proposition~\ref{t:mesh}.
+		Thus $D$ has a nonperiodic indecomposable module.
+	\end{proof}
+
+	\begin{corollary}\label{per:common}
+		If a vertex of simple modules of one realization and a vertex of simple modules of the other realization lie in the same connected component of the graph, the two realizations have the same number of simple modules.
+	\end{corollary}
+
+	\begin{proof}
+		By Lemma~\ref{per:align} we can compose the given additive equivalence with an autoequivalence on one side so that the two chosen orbits of simple modules correspond as sets.
+		In particular the two orbit lengths are equal.
+		By \eqref{per:corner-equivalence} the two corners obtained by deleting these orbits are additively stably equivalent.
+		Proposition~\ref{per:delete} verifies the hypotheses of Theorem~\ref{np:comparison} for these corners.
+		Applying that theorem and adding back $q$ simple modules on both sides gives the result.
+	\end{proof}

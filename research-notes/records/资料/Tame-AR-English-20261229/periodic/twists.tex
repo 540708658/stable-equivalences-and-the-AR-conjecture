@@ -1,0 +1,199 @@
+\section{Rigid orbits and evaluation triangles}\label{per:rigid-section}
+	In the rest of the periodic case we assume that there exists a nonempty compatible family closed under suspension and that every maximal such family has nonzero orthogonal subcategory.
+	If a maximal family detects all the indecomposables, Theorem~\ref{t:complete} already gives the required equality.
+	By Theorem~\ref{per:periodic-simples}, all simple modules of every realization lie at mouths of tubes of rank two.
+
+	Let $\mathcal O$ be a finite $\nu$-orbit of indecomposable objects such that $\tau^2 P\cong P$ for all $P\in\mathcal O$.
+	We call $\mathcal O$ rigid if
+	\begin{equation}\label{per:rigidity}
+		h(P,Q)=[P\cong Q],\qquad h(P,\Sigma Q)=0
+		\qquad(P,Q\in\mathcal O).
+	\end{equation}
+	For an orbit of simple modules this means that there is no extension of degree one between any two of its members, including self-extensions.
+	We shall prove the following result.
+
+	\begin{theorem}\label{per:rigid-count}
+		Let $A$ and $B$ be two realizations in the above situation.
+		If each has a rigid orbit of simple modules, then $s(A)=s(B)$.
+	\end{theorem}
+
+	An orbit of simple modules in one realization may have no simple module among its images in the other realization.
+	We first construct autoequivalences which take one rigid orbit to another when a matrix of morphism dimensions is a permutation matrix.
+	This leads to a graph on the rigid orbits and their shifts.
+	Deleting a rigid orbit of simple modules gives a corner with nonperiodic modules.
+	We apply Proposition~\ref{np:no-unit} or Theorem~\ref{np:count} to each block of this corner, according to whether it admits a unit.
+	We express the resulting count in terms of the directions of the given rigid orbit and a finite family of restrictions.
+	To compare the numbers obtained from different vertices of the graph, we use the integral form on the restrictions and the signed permutations of its coordinates induced by $\nu$.
+	We treat separately the cases in which these vertices have neighbors and in which they are isolated.
+
+\subsection{The evaluation functor}
+	The following construction works in the stable category of any finite dimensional self-injective algebra.
+	We use it within a single realization.
+
+	\begin{proposition}\label{per:twist}
+		Let $\mathcal X$ be a finite set of pairwise nonisomorphic indecomposable objects of $\smod A$, closed under $\Sigma$ and $\Ser$ up to isomorphism.
+		Suppose that $\Ser X\not\cong X$ for $X\in\mathcal X$ and
+		\begin{equation}\label{per:internal-H}
+			h(X,X')=[X\cong X']+[X'\cong\Ser X]
+			\qquad(X,X'\in\mathcal X).
+		\end{equation}
+		There is a $k$-linear triangle autoequivalence $T_{\mathcal X}$ with natural triangles
+		\begin{equation}\label{per:evaluation}
+			EZ=\bigoplus_{X\in\mathcal X}H(X,Z)\otimes_k X
+			\xrightarrow{u_Z}Z\xrightarrow{q_Z}T_{\mathcal X}Z
+			\xrightarrow{v_Z}\Sigma EZ,
+		\end{equation}
+		where $u_Z$ is the evaluation.
+		For $X\in\mathcal X$ we have $T_{\mathcal X}X\cong\tau^{-1}X$.
+		On $\mathcal X^\perp$, the maps $q_Z$ give a natural isomorphism from the identity functor to $T_{\mathcal X}$.
+	\end{proposition}
+
+	\begin{proof}
+		First we construct the functor and the triangles.
+		We use cochain complexes and the equivalence given by taking cycles in degree zero from the homotopy category of acyclic complexes of finitely generated projective $A$-modules to $\smod A$.
+		Indeed, a complete resolution of a module is obtained by joining a projective resolution and an injective resolution.
+		A morphism of the cycles extends in both directions to a chain map, by projectivity in one direction and injectivity in the other.
+		If the morphism of cycles factors through a projective, extend the first factor to the whole term in degree zero and lift the second to the term in degree $-1$ of the target.
+		Subtracting the resulting null-homotopic map makes the map on cycles zero.
+		The remaining map is null-homotopic by extending over successive inclusions of cycles and lifting along successive projections onto cycles.
+		Conversely, a null-homotopic map induces a map of cycles through a projective.
+		The shift of complexes induces the cosyzygy, and the triangle of a mapping cone induces the stable triangle of the corresponding morphism of cycles.
+		For the last assertion, the cycles of the cone are obtained by pushing out the inclusion of the cycles of the source in its term of degree zero along the map of cycles, with the sign fixed by the convention for the cone.
+
+		For each $\Sigma$-orbit in $\mathcal X$ take a representative with a complete resolution $L$.
+		If the orbit has length $d$, we can take $L$ strictly periodic as a sequence of modules and differentials, by repeating a segment of a minimal projective resolution.
+		Indeed, the reduced representatives of the module and its $d$-th syzygy are isomorphic as modules.
+		Multiply the periodicity map $L^n\longrightarrow L^{n+d}$ by $(-1)^{dn}$.
+		The resulting invertible map $z$ of degree $d$ satisfies $d_Lz=(-1)^dz d_L$.
+		We use $R=k[z,z^{-1}]$ as an associative graded algebra with zero differential.
+		In particular this construction also applies when $d$ is odd.
+
+		For a complex $P$ put
+		\[
+			E_L(P)=\Hom_A^\bullet(L,P)\otimes_R L .
+		\]
+		Here the degree $j$ part of the Hom complex is the product of the spaces $\Hom_A(L^n,P^{n+j})$ over $n\in\Z$, and the tensor product is totalized by direct sums.
+		The right action of $z$ on the Hom complex is precomposition and the left action on $L$ is the one just defined.
+		The evaluation $g\otimes l\longmapsto g(l)$ is balanced and is a morphism of complexes, since
+		\[
+			(d_Pg-(-1)^{|g|}g d_L)(l)+(-1)^{|g|}g(d_Ll)=d_P(g(l)).
+		\]
+		Take the sum over the chosen orbits and form the cone of this natural evaluation of complexes.
+		This defines an exact functor on the homotopy category, initially allowing arbitrary direct sums of projectives in the terms.
+		In detail, the Hom complex and the total tensor product commute with the formation of mapping cones.
+		The square of evaluations for a chain map induces the diagonal map on the two cones, and a homotopy induces the corresponding homotopy with the negative sign on the shifted summand.
+		To check the signs, write $E$ for the sum of the $E_L$, $u$ for the evaluation and $T$ for its cone.
+		For a chain map $f\colon P\longrightarrow Q$, order the terms of $T(\cone f)$ as $Q,P[1],(EQ)[1],(EP)[2]$.
+		Its differential is
+		\[
+			\begin{pmatrix}
+				d_Q&f&u_Q&0\\
+				0&-d_P&0&u_P\\
+				0&0&-d_{EQ}&-Ef\\
+				0&0&0&d_{EP}
+			\end{pmatrix}.
+		\]
+		The differential of $\cone(Tf)$ in this order differs only by the signs of $u_P$ and $Ef$.
+		The isomorphism given by changing the sign of the last summand carries the cone triangle to the required triangle, with the suspension isomorphism $T(P[1])\longrightarrow (TP)[1]$ given by $(1,-1)$.
+
+		Every graded right $R$-module is free on a homogeneous basis obtained by taking $k$-bases in degrees $0,\ldots,d-1$, since multiplication by $z$ is invertible.
+		Choose graded complements to the boundaries in the cycles and to the cycles in the Hom complex.
+		The latter complement maps isomorphically by the differential onto the boundaries, with degree increased by one.
+		Thus the Hom complex splits into its cohomology and a contractible complex of graded $R$-modules.
+		The contracting homotopy extends under the tensor product with $L$.
+		For $P$ a complete resolution with finitely generated terms the cohomology in each of the $d$ degrees in question is finite dimensional.
+		A closed representative in degree $j$ gives a morphism $L[-j]\longrightarrow P$, and the $d$ residues give each member of the chosen orbit once.
+		Consequently $E_L(P)$ is homotopy equivalent to a finite sum of shifts of $L$ and its evaluation is the full evaluation for this orbit.
+		The choices of closed representatives give the same morphism in the homotopy category, since their differences are boundaries and a homotopy can be chosen on a homogeneous basis and extended over $R$.
+		The same argument applied to a map of complexes proves naturality of this description.
+		Both the evaluation source and its cone thus belong to the essential image of the category of acyclic complexes of finitely generated projectives.
+		We obtain a triangle functor $T=T_{\mathcal X}$ and the triangles \eqref{per:evaluation} in $\smod A$.
+
+		We prove that $T$ is an equivalence.
+		For $X\in\mathcal X$, the evaluation at $X$ has one identity component and one almost vanishing component from $\Ser^{-1}X$.
+		Splitting off the identity gives
+		\[
+			TX\cong\Sigma\Ser^{-1}X\cong\tau^{-1}X.
+		\]
+		The assertion on $\mathcal X^\perp$ follows at once from the triangle.
+
+		Fix $X\in\mathcal X$ and let $U=\Ser^{-1}X$.
+		The map $H(Y,u_Z)$ is surjective for every $Y\in\mathcal X$.
+		Applying $H(\Sigma U,-)$ to \eqref{per:evaluation} and using this surjectivity at $\Sigma U$, we get
+		\[
+			H(\Sigma U,TZ)\cong
+			\ker\big(H(U,EZ)\longrightarrow H(U,Z)\big).
+		\]
+		Choose a nonzero almost vanishing morphism $\rho\colon U\longrightarrow X$.
+		By \eqref{per:internal-H}, a map from $U$ to $EZ$ is given by the component in $H(U,Z)$ on the identity of $U$ and the component in $H(X,Z)$ on $\rho$.
+		The map to $H(U,Z)$ sends $(a,b)$ to $a+b\rho$.
+		Projection to $b$ gives a natural isomorphism of the kernel with $H(X,Z)$.
+		For $Z=X$ the identity of $TX$ maps to a nonzero multiple of $\id_X$ under the resulting isomorphism.
+		By naturality we obtain an isomorphism
+		\begin{equation}\label{per:twist-source}
+			H(X,Z)\xrightarrow{T}H(TX,TZ).
+		\end{equation}
+
+		The map $H(Z,X)\longrightarrow H(TZ,TX)$ is also an isomorphism.
+		In fact a nonzero morphism $Z\longrightarrow X$ has nonzero composite with some $U\longrightarrow Z$ by Serre duality.
+		The image of this composite is nonzero by \eqref{per:twist-source}.
+		Thus the map is injective.
+		The equality of dimensions follows from Serre duality and \eqref{per:twist-source}, since $\Ser^{-1}TX\cong TU$.
+
+		Let $g\colon TM\longrightarrow TN$ be a morphism, where $M$ and $N$ are any two objects.
+		For $X\in\mathcal X$, we have $H(X,q_{M})=0$ by the evaluation triangle and hence $H(q_{M},X)=0$ by Serre duality.
+		Therefore $v_{N}gq_{M}=0$ and we can choose $f\colon M\longrightarrow N$ with $q_{N}f=gq_{M}$.
+		By naturality, $g-Tf$ factors through $\Sigma E M$.
+		Since $T$ permutes $\mathcal X$, the two isomorphisms just proved show that every map factoring through $\add\mathcal X$ belongs to the image of $T$.
+		This proves fullness.
+
+		Apply the construction in the opposite category, using module duality and the opposite algebra.
+		The Serre functor there is $\Ser^{-1}$, and \eqref{per:internal-H} holds with the arrows reversed.
+		This gives a full functor $T'$ whose value on $Z$ is the fiber of the coevaluation
+		\[
+			Z\longrightarrow\bigoplus_{X\in\mathcal X} H(Z,X)^*\otimes_k X.
+		\]
+		On $\mathcal X$ the functors $T$ and $T'$ induce inverse permutations.
+
+		Suppose that $Z$ has no summand in $\mathcal X$.
+		We check that $v_Z\colon TZ\longrightarrow\Sigma EZ$ is a coevaluation.
+		For $X\in\mathcal X$, precomposition with $v_Z$ induces an epimorphism
+		\[
+			H(\Sigma EZ,X)\longrightarrow H(TZ,X)
+		\]
+		since $H(q_Z,X)=0$.
+		The dimension of the target is
+		\[
+			h(TZ,X)=h(\Ser^{-1}X,TZ)
+			=h(\tau\Ser^{-1}X,Z)=h(\Omega X,Z)
+		\]
+		by \eqref{per:twist-source}.
+		This is the multiplicity of $X$ in $\Sigma EZ$.
+		Every map in the kernel factors through $\Sigma u_Z$, so it belongs to the radical, since $Z$ has no summand in $\mathcal X$.
+		The radical in $H(\Sigma EZ,X)$ has codimension equal to the multiplicity just computed.
+		Hence the kernel is precisely the radical, and the projections of $v_Z$ to the copies of $X$ give a basis of $H(TZ,X)$.
+		It follows that $T'TZ\cong Z$.
+		Together with the computation on $\mathcal X$, this gives $T'TZ\cong Z$ for all $Z$.
+		Dually $TT'Z\cong Z$ for all $Z$.
+		Fullness of the two functors gives the two opposite inequalities for the dimensions of the morphism spaces of a pair and of its image.
+		They are finite, so $T$ is faithful as well.
+		This proves the proposition.
+	\end{proof}
+
+	\begin{corollary}\label{per:twist-pair}
+		Let $\mathcal X$ and $\mathcal Y$ be disjoint sets satisfying the assumptions of Proposition~\ref{per:twist}.
+		If $(h(X,Y))_{X\in\mathcal X,\,Y\in\mathcal Y}$ is a permutation matrix, then for each corresponding pair $X,Y$ we have
+		\[
+			T_{\mathcal Y}T_{\mathcal X}Y\cong\Sigma X.
+		\]
+	\end{corollary}
+
+	\begin{proof}
+		The bijection given by the matrix commutes with the permutations induced by $\Sigma$ and $\Ser$, since both preserve $h$.
+		Write the evaluation triangle for $Y$ as $X\longrightarrow Y\longrightarrow Z\longrightarrow\Sigma X$.
+		By Serre duality, the only member of $\mathcal Y$ admitting a nonzero map to $X$ is $\Ser^{-1}Y$, and this morphism space has dimension one.
+		The composite with $X\longrightarrow Y$ of a nonzero such map is nonzero by the perfect pairing and spans the space of almost vanishing maps to $Y$.
+		The corresponding assertion for $\Sigma X\longrightarrow\Sigma Y$ holds by suspension.
+		Applying $H(Y',-)$ for all $Y'\in\mathcal Y$, we obtain exactly one basis morphism from the family $\mathcal Y$ to $Z$, namely $Y\longrightarrow Z$.
+		Its cone is $\Sigma X$.
+	\end{proof}

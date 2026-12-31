@@ -1,0 +1,228 @@
+\section{Changing the family of restriction summands}\label{np:change-section}
+	We return in this section to the assumptions of Section~\ref{np:extension-section}, allowing also the case when all modules are periodic.
+	Let $\mathcal F$ be any finite set of nonrepresentable indecomposable restriction summands closed under $\Sigma,\tau$ and their inverses, with $\Phi(\mathcal F,\mathcal F)=0$.
+	The two detection conditions in Definition~\ref{np:detecting} are unnecessary here.
+	Let $\mathcal Z_{\mathcal F}$ be its orthogonal subcategory for $\Phi$, allowing representable objects when they satisfy the orthogonality conditions.
+
+\subsection{Approximations by maps in the ideal}
+	\begin{lemma}\label{np:change-approx}
+		For $L\in\mathcal A^+$ there is a left minimal morphism $a_L\colon L\to C_L$ in $\Phi$, with $C_L\in\add\mathcal F$, through which every map from $L$ to $\add\mathcal F$ in $\Phi$ factors.
+		There is a pointwise exact sequence, continued by shifts,
+		\begin{equation}\label{np:change-sequence}
+			L\xrightarrow{a_L}C_L\xrightarrow{f_L}X_L\xrightarrow{p_L}Q_L=\Sigma L
+			\xrightarrow{\pm\Sigma a_L}\Sigma C_L
+		\end{equation}
+		with $X_L\in\mathcal Z_{\mathcal F}$ and with a short exact sequence $0\to (C_L)_z\to(X_L)_z\to(Q_L)_z\to0$ on each fraction space.
+		For indecomposable $L$ the isomorphism class of $X_L$ is determined by $L$ and $\mathcal F$.
+		The choices can be made additively on direct sums, and the isomorphism classes of $C_L$ and $X_L$ commute with shifts and translates.
+	\end{lemma}
+	\begin{proof}
+		Write $F$ for the sum of the members of $\mathcal F$.
+		Take a minimal projective cover of the finite length left $\Nat(F,F)$-module $\Phi(L,F)$.
+		As in the proof of Proposition~\ref{np:relative-translation}, the endomorphism ring is semiperfect and the projective is of the form $\Nat(C_L,F)$.
+		Evaluation on the projections of $C_L$ gives $a_L$ in $\Phi$ inducing the cover by precomposition.
+		Thus $a_L$ has the required property and is unique up to isomorphism of its target.
+		For the empty set or a zero module $\Phi(L,F)$ take $C_L=0$.
+		Apply Lemma~\ref{np:connecting-morphism} with endpoints $C_L,\Sigma L$ to obtain~\eqref{np:change-sequence} and the short exact sequences on fraction spaces.
+
+		For $h\in\Phi(X_L,F)$ we have $hf_L=0$ since $\Phi(C_L,F)=0$.
+		Thus $h=b p_L$ for a natural transformation $b\colon Q_L\to F$.
+		As $p_L$ is surjective on all fraction spaces and $h$ is zero there, $b\in\Phi$.
+		It factors through $\Sigma a_L$ by the approximation property and the closure under shifts, so $h=0$.
+		Duality gives $\Phi(F,X_L)=0$ as well.
+
+		Suppose $L$ is indecomposable and $a_L\ne0$.
+		Any endomorphism $b$ of $X_L$ fixing $f_L$ is invertible.
+		Indeed if $b$ were not invertible, in the semisimple quotient of the endomorphism ring there would be a nonzero row annihilating its image.
+		Lift this row to a map $r\colon X_L\to Z$ to an indecomposable summand of $X_L$.
+		Then $r(1-b)$ is a split epimorphism, since some entry to a copy of $Z$ is invertible modulo the radical.
+		It kills $f_L$ and so factors through $p_L$ by injectivity of $Z$.
+		This would give a split epimorphism from the indecomposable $Q_L$ to $Z$ and force $p_L$ to split, contrary to $\Sigma a_L\ne0$.
+		For two choices of the sequence with the same $a_L$, the two embeddings of $C_L/\Im a_L$ extend to maps of the two $X_L$ in both directions by injectivity.
+		The composites fix the corresponding $f_L$ and hence are invertible.
+		For $a_L=0$ take $C_L=0$ and $X_L=\Sigma L$.
+		This proves uniqueness up to isomorphism.
+		The projective covers and the exact sequences can be summed over the indecomposable summands of $L$.
+		Transporting a minimal approximation by any shift or translate gives another minimal approximation, which proves the last assertion.
+	\end{proof}
+
+	For the sequences~\eqref{np:change-sequence} define
+	\begin{equation}\label{np:change-def}
+		\begin{aligned}
+			v_{\mathcal F}(L)&=\lambda(C_L)-\lambda(X_L),\\
+			e_{\mathcal F}(L,N)&=\dim_k\{p_N g a_L\mid g\in\Nat(C_L,X_N)\}.
+		\end{aligned}
+	\end{equation}
+	We use the coordinates of~\eqref{np:index-sum}, including unpaired coordinates when present.
+	The second expression counts a subspace of $\Phi(L,\Sigma N)$.
+	The vector is additive and the second expression is biadditive on direct sums with multiplicities, by taking the direct sums of the sequences.
+	In this section abbreviate $v_{\mathcal F},e_{\mathcal F}$ to $v,e$ when the family is clear.
+
+	\begin{proposition}\label{np:change}
+		For any $L,N\in\mathcal A^+$ the number $e(L,N)$ is independent of the choices of the sequences and invariant under simultaneous shifts and translates.
+		More precisely,
+		\begin{equation}\label{np:change-e}
+			e(L,N)=\dim_k\{\beta a_L\mid\beta\colon C_L\to\Sigma N,\ (\Sigma a_N)\beta=0\}.
+		\end{equation}
+		We have
+		\begin{equation}\label{np:phi-split}
+			\phi(L,N)=\phi(X_L,X_N)+e(L,\Omega N)+e(N,\tau L).
+		\end{equation}
+		Use the indices of~\eqref{np:index-sum}, choosing lattices in the fraction spaces of $C_L,Q_L$ and any splitting to give the direct sum lattice for $X_L$, and similarly for $N$.
+		Extending $\delta$ biadditively to differences, we have
+		\begin{equation}\label{np:change-index}
+			\delta(X_L-C_L,X_N-C_N)-\delta(Q_L,Q_N)=e(L,N)-e(N,\tau L).
+		\end{equation}
+		Consequently
+		\begin{equation}\label{np:change-form}
+			\begin{aligned}
+				(v(L),v(N))={}&(\lambda(L),\lambda(N))-e(L,N)-e(N,L)\\
+				&+e(N,\tau L)+e(L,\tau N).
+			\end{aligned}
+		\end{equation}
+		In particular if $\Phi(L,N)=0=\Phi(N,L)$, then
+		\begin{equation}\label{np:orthogonal-form}
+			(v(L),v(N))=(\lambda(L),\lambda(N))-e(L,N)-e(N,L),
+		\end{equation}
+		and $X_L,X_N$ are orthogonal with respect to $\Phi$.
+	\end{proposition}
+
+	\begin{proof}
+		By exactness after applying $\Nat(C_L,-)$ to the sequence for $N$, a map $\beta$ as in~\eqref{np:change-e} lifts along $p_N$, and conversely.
+		Thus~\eqref{np:change-e} holds and only the two minimal approximations are involved.
+		This proves the independence and invariance of the ordered number $e(L,N)$.
+		In particular we can use shifted sequences in its computation without making simultaneous choices on orbits.
+
+		For brevity write $C,X,Q,a,f,p$ for the terms and maps for $L$, and $C',X',Q',a',f',p'$ for those for $N$.
+		Put
+		\[
+			r=\dim_k p'\Phi(Q,X').
+		\]
+		There is a surjection
+		\[
+			p'\Phi(Q,X')\longrightarrow\Phi(X,X'),\qquad p'v\longmapsto vp .
+		\]
+		To see that it is well defined, suppose $p'v=0$.
+		Then $v=f'd$ for some $d\colon Q\to C'$.
+		As $f'$ is injective on fraction spaces and $v\in\Phi$, we have $d\in\Phi$.
+		Thus $dp\in\Phi(X,C')=0$.
+		For surjectivity, any member of $\Phi(X,X')$ vanishes on $f$ since $\Phi(C,X')=0$.
+		It therefore factors through $p$, with second map in $\Phi$ since $p$ is surjective on fraction spaces.
+		The kernel consists of the images under $p'$ of the maps $v$ with $vp=0$, namely $v=g\Sigma a$, which all belong to $\Phi$.
+		It has dimension $e(\Sigma L,N)=e(L,\Omega N)$.
+		We have proved
+		\begin{equation}\label{np:split-image}
+			r=\phi(X,X')+e(L,\Omega N).
+		\end{equation}
+
+		In the perfect pairing of $\Phi(Q,Q')$ with $\Phi(Q',\Ser Q)$ the annihilator of $p'\Phi(Q,X')$ consists of the maps $u\in\Phi(Q',\Ser Q)$ with $up'=0$.
+		This follows from compatibility with composition and the perfect pairing for $\Phi(Q,X')$.
+		By the exact sequence for $N$, after applying $\Omega$ these maps have the form
+		$g a'\colon N\to\Ser L$ with $g\colon C'\to\Ser L$.
+		For any such $g$, $a_{\Ser L} g$ belongs to $\Phi$ between two members of $\add\mathcal F$ and hence is zero.
+		Equivalently $(\Sigma a_{\tau L})g=0$ up to the isomorphism between the targets of the minimal approximations.
+		By~\eqref{np:change-e} the dimension of the annihilator is $e(N,\tau L)$.
+		Since $\phi(Q,Q')=\phi(L,N)$, we get
+		\begin{equation}\label{np:ann-image}
+			\phi(L,N)=r+e(N,\tau L).
+		\end{equation}
+		Combining with~\eqref{np:split-image} proves~\eqref{np:phi-split}.
+
+		We give the two index calculations separately.
+		For $M\in\mathcal Z_{\mathcal F}$ the first variable gives an exact sequence
+		\[
+			0\longrightarrow\mathcal B(Q,M)\xrightarrow{p^*}\mathcal B(X,M)
+			\xrightarrow{f^*}\mathcal B(C,M)
+			\longrightarrow\mathcal B(C,M)a\longrightarrow0.
+		\]
+		The last term is computed in natural transformations, using $\Phi(C,M)=0$.
+		Precomposition with $p$ is injective on fraction spaces.
+		If the composite with $f$ vanishes in $\mathcal B$, it vanishes in natural transformations since $\Phi(C,M)=0$.
+		This gives exactness by the long sequence.
+		Comparison with the full split matrix lattices as in Proposition~\ref{np:extensions} yields
+		\begin{equation}\label{np:first-variable}
+			\delta(X-C-Q,M)=\dim_k\mathcal B(C,M)a .
+		\end{equation}
+		For $M=C'$ the right side equals $\phi(L,C')$ by approximation.
+		For $M=X'$ denote it by $t$.
+
+		For the second variable use natural transformations before taking the quotient, in the sequence
+		\[
+			\Nat(Q,C')\xrightarrow{f'_*}
+			\Nat(Q,X')\xrightarrow{p'_*}
+			\Nat(Q,Q').
+		\]
+		It is exact in the middle.
+		Write $k_0$ for the dimension of the kernel on the left, and
+		$s=\dim_k(\Sigma a')\Nat(Q,Q')$ for the cokernel dimension on the right.
+		The kernel lies in $\Phi(Q,C')$ by injectivity of $f'$ on fraction spaces.
+		The index of a natural transformation space with respect to a full matrix lattice is $\delta-\phi$, since the kernel $\Phi$ contributes with a minus sign.
+		Thus
+		\[
+			\delta(Q,X'-C'-Q')=k_0+s+\phi(Q,X')-\phi(Q,C')-\phi(Q,Q').
+		\]
+		For clarity, one may multiply the split short exact sequence of full matrix lattices by sufficiently high powers of the local parameters so that it is contained in the three morphism lattices in $\mathcal B$.
+		Choose a linear lift at the left, and lift the small lattice at the right through the middle one using the chosen fraction splitting.
+		These lifts, together with the image of the left lift, give a short exact sequence of subspaces of the three natural transformation spaces.
+		After factoring it out one has a finite dimensional sequence with the same end kernel and cokernel and no middle homology.
+		The dimensions of the two end spaces minus the middle dimension therefore give $k_0+s$.
+		This argument includes zero fraction ranks.
+		Since $f'$ is injective on fraction spaces, exactness gives
+		\[
+			f'_*\Phi(Q,C')=\ker\big(p'_*\colon\Phi(Q,X')\to\Phi(Q,Q')\big).
+		\]
+		Its dimension is both $\phi(Q,C')-k_0$ and $\phi(Q,X')-r$.
+		We obtain
+		\begin{equation}\label{np:second-variable}
+			\delta(Q,X'-C'-Q')=s+r-\phi(Q,Q').
+		\end{equation}
+
+		The kernel of $p'_*$ on $\mathcal B(C,X')a$ is precisely $f'_*\Phi(L,C')$.
+		Indeed any lift of a member of this kernel through $f'$ belongs to $\Phi$ by injectivity on fraction spaces.
+		Conversely every member of $\Phi(L,C')$ factors through $a$ by approximation.
+		The kernel of $f'_*$ on $\Phi(L,C')$ is $a'\Nat(L,N)$ by exactness, of dimension $s$ after shifting.
+		Consequently
+		\[
+			e(L,N)=t-\phi(L,C')+s .
+		\]
+		Subtract~\eqref{np:first-variable} for $M=C'$ from that for $M=X'$ and add~\eqref{np:second-variable}.
+		This gives
+		\[
+			\begin{aligned}
+				\delta(X-C,X'-C')-\delta(Q,Q')
+				&=e(L,N)+r-\phi(L,N)\\
+				&=e(L,N)-e(N,\tau L)
+			\end{aligned}
+		\]
+		by~\eqref{np:ann-image}.
+
+		Finally add the equality for the reversed ordered pair, using the same adapted lattices for each occurrence.
+		The changes of basis in the two index sums cancel by~\eqref{np:index-sum}.
+		The products of fraction ranks also cancel since the rank vector of $X-C$ equals that of $Q$, and similarly for $X'-C'$.
+		The remaining terms give~\eqref{np:change-form} since $\Sigma$ preserves the scalar product of the $\lambda$ vectors by permuting the coordinates and possibly changing their signs.
+		If both $\Phi$ spaces vanish,~\eqref{np:phi-split} gives both orthogonality of the resulting objects and the simplification~\eqref{np:orthogonal-form}.
+	\end{proof}
+
+	We also need the coordinates of $v_{\mathcal F}(L)$ at members of $\mathcal F$ even when $L$ is not orthogonal to $\mathcal F$ with respect to $\Phi$.
+	Write $\Sigma$ as well for its signed action on the restriction coordinates, so $\lambda(\Sigma L)=\Sigma\lambda(L)$.
+
+	\begin{corollary}\label{np:inside-coordinate}
+		For $L\in\mathcal A^+$ and $P\in\mathcal F$ we have
+		\begin{equation}\label{np:projection-coordinate}
+			(-\Sigma^{-1}v_{\mathcal F}(L),\lambda(P))
+			=(\lambda(L),\lambda(P))+\phi(P,L)-\phi(P,\tau L).
+		\end{equation}
+	\end{corollary}
+	\begin{proof}
+		With $M\in\mathcal F$, the first variable calculation~\eqref{np:first-variable} gives
+		$\delta(X_L-C_L-Q_L,M)=\phi(L,M)$.
+		For the second variable calculation take $M$ as the source and use the sequence for $L$.
+		Both $s$ and $r$ in~\eqref{np:second-variable} vanish since $\Phi(M,\Sigma C_L)=0=\Phi(M,X_L)$.
+		Thus $\delta(M,X_L-C_L-Q_L)=-\phi(M,\Sigma L)$.
+		Adding and using~\eqref{np:index-sum} gives
+		\[
+			(v_{\mathcal F}(L)+\lambda(\Sigma L),\lambda(M))
+			=\phi(L,M)-\phi(M,\Sigma L).
+		\]
+		Set $M=\Sigma P$ and use $\phi(L,\Sigma P)=\phi(P,\tau L)$ to obtain~\eqref{np:projection-coordinate}.
+	\end{proof}

@@ -1,0 +1,118 @@
+\section{Tilting and the two unequal orbit lengths}\label{cov:unequal}
+	We return to the given algebras $A,B$ and put $J=\rad B$.
+	From now on all quivers and projectives on the $B$-side are those of actual algebras.
+	The following observation will allow us to use the congruence more than once.
+
+	\begin{lemma}\label{cov:repeat}
+		Replace $B$ by the basic algebra obtained by a finite sequence of tilts as in Proposition~\ref{f:tilt}, each time at a nonempty proper union of Nakayama orbits.
+		In case \textup{(I)} or \textup{(II)} the resulting comparison is again in the same case with the same $A,b,q$.
+		In particular the folded quiver restrictions, the rigidity of the long orbit in case \textup{(II)} and, if $H>1$, Proposition~\ref{cov:K} all apply to the new algebra.
+	\end{lemma}
+	\begin{proof}
+		At each tilt we have a basic connected representation-infinite tame self-injective algebra, the same Nakayama permutation on the indices of the simples, and the condition $\tau^2 S\cong S$ for each ordinary simple module, by Proposition~\ref{f:tilt}.
+		Compose the stable equivalence supplied there with the additive stable equivalence to $A$.
+		The hypotheses defining the two comparisons in Section~\ref{int:comparison} are preserved.
+		Thus Lemmas~\ref{int:other-quiver} and~\ref{int:long-rigid} apply whenever their respective orbit lengths occur.
+		The hypotheses for lifting the images of the new simples are properties of the products on $A$ and of a system of labels, by Propositions~\ref{int:case-I} and~\ref{int:case-II}.
+		We may therefore carry out the proof of Proposition~\ref{cov:K} afresh.
+		We do not require a lift of any of the tilting complexes to a covering.
+	\end{proof}
+
+\subsection{An estimate at a rigid orbit}
+	Let $o$ be a rigid orbit in either case.
+	For the folded arrow matrix write $m_{uv}=(\overline Q_B)_{uv}$.
+	Thus $m_{uv}$ counts arrows from one vertex of $u$ to the orbit $v$.
+	Put $f=\sum_{i\in o} e_i$, $e=1-f$, $D=eBe$.
+	Use $G=G_B$ with one source in each row.
+
+	\begin{lemma}\label{cov:estimate}
+		We have
+		\begin{equation}\label{cov:bounds}
+			1+\sum_{v\ne o}m_{ov}m_{vo}\ \le\ G_{oo}\
+			\le\ 2+\sum_{v\ne o}m_{vo}(G_{ov}-m_{ov}) .
+		\end{equation}
+		If $\sum_{v\ne o}m_{ov}m_{vo}=2$, then for each $j\in o$
+		\[
+			e_jJ^2 e=e_jJ^3 e,\qquad
+			e_jB/e_jJfB\cong e_jB/e_jJ^2 .
+		\]
+	\end{lemma}
+	\begin{proof}
+		Since the first extensions within $o$ vanish, so do the second extensions by Serre duality and $\tau^2S\cong S$.
+		Lemma~\ref{int:three} now shows that all two-step paths starting at $j$ and ending in $o$ are independent modulo $J^3$.
+		They give $\sum_v m_{ov}m_{vo}$ composition factors in $o$ in the second radical layer of $P_j$.
+		Counting the top as well gives the lower bound.
+
+		For the other bound let $W_j=e_jBe$ as a right $D$-module.
+		Its top is given by the arrows from $j$, since the first step from $j$ always ends in $e$ and longer paths ending there belong to $W_j\rad D$.
+		Consider the map
+		\[
+			e_jJf\longrightarrow
+			\bigoplus_{\alpha:\, i\to t,\ i\in o}(W_j\rad D)e_t,
+			\qquad u\longmapsto (ue_i\alpha)_\alpha .
+		\]
+		Every nontrivial path from $j$ to $i\in o$ passes through a retained vertex in $e$.
+		After the arrow $\alpha$ is appended the remaining part from this vertex is a nontrivial path in $eJe=\rad D$.
+		This proves that the stated target is valid.
+		The kernel consists of the $u$ with $uJ=0$, so it equals the one-dimensional socle of $P_j$, which is supported in $o$.
+		Each vertex of $v\ne o$ is the target of $m_{vo}$ arrows from $o$, by weighted symmetry and transitivity.
+		The dimension of the domain is $G_{oo}-1$ and that of the target is the sum on the right in \eqref{cov:bounds}.
+		This gives the upper bound.
+
+		In the last assertion the diagonal entry at $o$ of the second radical layer matrix on normalized orbit sums is two.
+		Lemma~\ref{int:layers} implies that all other entries in that row and column vanish.
+		This gives $e_jJ^2e=e_jJ^3e$.
+		For $N_j=e_jB/e_jJfB$ we obtain $N_jJ^2=N_jJ^3$ and hence $N_jJ^2=0$.
+		Conversely $e_jJfB\subseteq e_jJ^2$ by rigidity.
+	\end{proof}
+
+\subsection{Excluding case \textup{(II)}}
+	\begin{proposition}\label{cov:exclude-II}
+		Case \textup{(II)} of Proposition~\ref{int:case-II} is impossible.
+	\end{proposition}
+	\begin{proof}
+		Write $L,T$ for the long and short orbits in that order.
+		By \eqref{f:folded} and Proposition~\ref{int:case-II} we have
+		\[
+			\Delta=h\begin{pmatrix}2&0\\0&1\end{pmatrix},\quad
+			\overline Q_B=\begin{pmatrix}0&1\\2&\epsilon\end{pmatrix},\quad
+			G=\begin{pmatrix}a&r\\2r&c\end{pmatrix},\quad
+			\det G=2b .
+		\]
+		At the rigid orbit $L$, Lemma~\ref{cov:estimate} gives
+		\begin{equation}\label{cov:long}
+			3\le a\le2r,\qquad r\ge2 .
+		\end{equation}
+		These inequalities hold again after tilting by Lemma~\ref{cov:repeat}.
+
+		First tilt at $T$.
+		Each retained vertex $j\in L$ gives a module $N_j$ with just its top and one factor in $T$, by Lemma~\ref{cov:estimate}.
+		By the multiplicity formula in Proposition~\ref{f:tilt}, $P_j$ occurs once in the sum of the approximation targets for the whole orbit $T$.
+		The matrix of columns for the new orbit sums and the new folded Cartan matrix are therefore
+		\[
+			X_T=\begin{pmatrix}1&1\\0&-1\end{pmatrix},\qquad
+			G_T=\Delta^{-1}X_T^t\Delta GX_T
+			=\begin{pmatrix}a&a-r\\2(a-r)&2a-4r+c\end{pmatrix}.
+		\]
+		Apply \eqref{cov:long} on this new algebra to get $a\le2(a-r)$.
+		Together the two upper bounds give $a=2r$.
+
+		Now tilt at $L$ starting with the original $B$.
+		Since $L$ has no internal arrows, a path from a retained vertex to $L$ of length at least two already passes through a retained vertex after the start.
+		Thus only the arrows into $L$ contribute to the approximation.
+		Each short vertex gives two such arrows, and \eqref{f:foldtilt} gives
+		\[
+			X_L=\begin{pmatrix}-1&0\\2&1\end{pmatrix},\qquad
+			G_L=\begin{pmatrix}a-4r+2c&c-r\\2(c-r)&c\end{pmatrix}.
+		\]
+		By \eqref{cov:long} we have $s=c-r\ge2$.
+		Hence
+		\[
+			b=rs,\qquad c=r+s,\qquad r,s\ge2 .
+		\]
+		If $r=s=2$, every entry of $G$ is even.
+		Its cokernel modulo two then has dimension two, whereas $\coker G^t$ is cyclic of order $2b$ by Proposition~\ref{f:pairing} and $G_A=[2b]$.
+		This excludes $b=4$.
+		Otherwise $3<r+s<rs$, since $(r-1)(s-1)>1$.
+		This contradicts $c\equiv3\pmod{b-3}$ from Proposition~\ref{cov:K}.
+	\end{proof}

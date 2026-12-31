@@ -1,0 +1,646 @@
+\IfFileExists{simsun.ttc}{\PassOptionsToClass{fontset=windows}{ctexart}}{\PassOptionsToClass{fontset=fandol}{ctexart}}
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=16pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,fancyhdr,booktabs,enumitem,xcolor,hyperref}
+\definecolor{ink}{HTML}{152F46}\definecolor{sea}{HTML}{006960}\definecolor{edge}{HTML}{94B1BE}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={双向的迹、刚性与加点代数的二次关系}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}稳定 AR 猜想\enspace /\enspace 去底商与二次关系}\fancyhead[R]{\small\color{sea}\rightmark}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.60em}\linespread{1.39}
+\setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=2em,topsep=.15em,itemsep=.12em}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\partp}[3]{\clearpage\markright{#2}\phantomsection\pdfbookmark[1]{#1 #3}{P#1}{\Large\bfseries\color{sea}#1}\hspace{.8em}{\LARGE\bfseries\color{ink}#3}\par\smallskip}
+\newcommand{\hd}[1]{\par\smallskip{\bfseries\color{ink}#1}\quad}
+\newcommand{\ft}[1]{\par\vfill{\color{edge}\hrule height .6pt}\vspace{.55em}{\small #1\par}}
+\newcommand{\qedm}{\hfill$\square$}
+\newcommand{\op}{\mathrm{op}}\newcommand{\md}{\text{-}\mathrm{mod}}
+\newcommand{\smd}[1]{\underline{#1\md}}
+\newcommand{\CA}{\mathcal A}\newcommand{\CB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}\newcommand{\XX}{\mathcal X}\newcommand{\YY}{\mathcal Y}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\AR}{\mathsf{StAR}_{\rm M}}
+\DeclareMathOperator{\End}{End}\DeclareMathOperator{\Ext}{Ext}\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\soc}{soc}\DeclareMathOperator{\add}{add}
+\DeclareMathOperator{\pd}{pd}\DeclareMathOperator{\idim}{id}\DeclareMathOperator{\gld}{gl.dim}
+\DeclareMathOperator{\domd}{dom.dim}\DeclareMathOperator{\im}{im}\DeclareMathOperator{\tr}{tr}
+\newcommand{\uHom}{\underline{\Hom}}\newcommand{\uEnd}{\underline{\End}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{D_k}
+\newcommand{\Th}{\Theta}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\TS}{\mathsf T}
+\newcommand{\sm}{\mathcal S}
+\newcommand{\WG}{\mathcal W}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\Om}{\Omega}
+\newcommand{\fp}{\varphi}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\topm}{top}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\cok}{coker}
+\DeclareMathOperator{\Filt}{Filt}
+
+\newcommand{\DB}{\mathrm D^{\mathrm b}}
+\newcommand{\hh}{\mathsf H}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\lft}{\mathcal L}
+\newcommand{\ex}{\mathcal E}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\uF}{\underline F}\newcommand{\uG}{\underline G}
+\newcommand{\RHom}{\mathbf R\!\Hom}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\uA}{\underline A}
+\newcommand{\tj}{\mathsf J}
+\newcommand{\uu}{\mathcal U}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\ttt}{\mathcal T}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\thick}{thick}
+\DeclareMathOperator{\Ker}{ker}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\boxth}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{.75em}\colorbox{sea!6}{\parbox{\dimexpr\linewidth-1.5em\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\ctx}[1]{\hspace{.3em}{\color{sea}\bfseries #1}\hspace{.3em}}
+\begin{document}
+\fontsize{12.7pt}{15.6pt}\selectfont
+
+
+\newcommand{\La}{\mathcal L}
+\newcommand{\aP}{\mathbf a}
+\newcommand{\ab}{\mathbf b}
+\newcommand{\av}{\mathbf v}
+\newcommand{\au}{\mathbf u}
+\newcommand{\az}{\mathbf z}
+\newcommand{\cz}{\mathcal Z}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\Ah}{H_A}
+\newcommand{\Bh}{H_B}
+\newcommand{\Ai}{\mathfrak a}
+\newcommand{\Bi}{\mathfrak b}
+\newcommand{\er}{\mathfrak r}
+\newcommand{\tto}{\twoheadrightarrow}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\Prj}{\operatorname{proj}}
+\newcommand{\Inj}{\operatorname{inj}}
+\newcommand{\DA}{\Delta}
+\newcommand{\NB}{\nabla}
+\newcommand{\fid}{\operatorname{findim}}
+\newcommand{\Ind}{\operatorname{ind}}
+\newcommand{\Dsg}{\mathrm D_{\rm sg}}
+\newcommand{\Dco}{\mathrm D_{\rm co}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\PI}{\mathcal P}
+\newcommand{\homd}{\operatorname{Hom}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\tot}{\operatorname{Tot}}
+\newcommand{\Eul}{\mathsf E}
+\newcommand{\Nrm}{\mathsf N}
+\newcommand{\idc}{\mathrm{Id}}
+\newcommand{\injc}{\mathrm{inj}}
+\newcommand{\pc}{\mathrm{pr}}
+\newcommand{\res}{\mathrm{res}}
+\newcommand{\nuA}{\nu_A}
+\newcommand{\nuB}{\nu_B}
+\newcommand{\kh}{\mathsf K}
+\newcommand{\sS}{\mathsf S}
+\newcommand{\sI}{\mathsf I}
+\newcommand{\sP}{\mathsf P}
+\newcommand{\sH}{\mathsf H}
+\newcommand{\Ae}{A_{\rm s}}
+\newcommand{\Be}{B_{\rm s}}
+\newcommand{\Cl}{\mathsf C}
+\newcommand{\cf}{\mathsf F}
+\newcommand{\ct}{\mathsf T}
+\newcommand{\pr}{\mathrm p}
+\newcommand{\inr}{\mathrm i}
+
+
+\newcommand{\jb}{J_B}
+\newcommand{\jc}{J_C}
+\newcommand{\tb}{\overline B}
+\newcommand{\tc}{\overline C}
+\newcommand{\ta}{\overline A}
+\newcommand{\llg}{\operatorname{LL}}
+\newcommand{\kkk}{\mathcal K}
+\newcommand{\htp}{\mathcal H}
+\newcommand{\rev}{\mathcal U}
+\markright{主要结论}
+\begin{center}
+{\LARGE\bfseries\color{ink}双向的迹、刚性与加点代数的二次关系}\\[8pt]
+{\large\color{sea}在稳定等价的两个方向同时控制单模像}\\[4pt]
+{\small 数学研究记录\qquad 2026 年 12 月}
+\end{center}
+
+\hd{保留计数差的归约}
+从基本自入射代数间的 Morita 型稳定等价出发。可以在两端各增加两个单模，再用一次合痕函子的幂调整等价，使每个单模像单独在去底商上忠实。反向也同时成立。像在任一顶点的顶和底重数可以同时大于任何预先给定的数。
+
+\boxth{\textbf{返回拟遗传分层}\quad 记 $T$ 为调整后一个方向的单模像之和，$\tb=B/\soc B$。有
+\[
+                       \Ext^1_{\tb}(T,T)=0.
+\]
+按底列作左强拟遗传扩大后，各项仍然刚性，并有余标准滤过。在投射和内射两族的加点构造中，原来的二部遗传商可以一开始就取成半单代数。}
+
+\hd{一个可以精确算出的误差}
+在另一侧取 $\End_B(T)$ 的交换子，通常比 $\tb$ 大得多。本文证明所多出来的箭全部来自各项的顶到底的线性映射，并逐点算出它们在加点代数中给出的二次关系。即使等价来自合痕自等价，这些关系也能任意多。
+
+\hd{计数的状态}
+这些限制可以同时要求，且没有沿用旧的不等式假设。尚未从限制推出两端的单模种数相等。
+\ft{第 2--4 节复核同调组《AR-join-approx》第 JP18--26 页用到的构造。第 5 节起给出反向再加点、双向刚性以及双中心化的计算。}
+
+\partp{1}{设定与结论}{把两个方向同时放到去底商上}
+取代数闭域 $k$，有限维基本自入射 $k$-代数 $A,B$ 均非零且没有半单直积因子。模取有限维左模。$F:A\md\to B\md$ 和 $G:B\md\to A\md$ 为给出 Morita 型稳定等价的双模张量函子。记 $S_i,T_b$ 为两端单模，种数为 $n,m$。对代数 $D$ 记 $J_D=\rad D$，$\overline D=D/\soc D$。
+
+\boxth{\textbf{定理 1}\quad 任取 $r\ge3$。可构造连通基本自入射代数 $A_2,B_2$ 与 Morita 型稳定等价 $F_2,G_2$，两端的单模种数分别为 $n+2,m+2$。对任意 $s\ge3$，取
+\[
+        F_s'=\Omega^s_{B_2} F_2,\qquad
+        G_s'=\Omega^{-s}_{A_2}G_2
+\]
+的极小双模实现。记 $Y$ 为任一方向的任一单模像，$D$ 为它所在的代数。则
+\[
+   \Ann_D Y=\soc D,\qquad
+     \tr_Y D=J_D,\qquad \tr_{\dd Y}D^{\op}=J_{D^{\op}} .              \tag{1}
+\]
+每个单模在 $\topm_D Y$ 和 $\soc_D Y$ 中重数至少 $(r-1)^{s-2}$。同一方向所有像的直和在 $\overline D$ 上没有一次自扩张。}
+
+\hd{约定}
+迹为全部同态的像之和，最后一个迹在对立代数上取。$\dd=\Hom_k(-,k)$。合痕、余合痕均极小。极小双模实现指删掉投射双模直和项后的张量函子。定理中两个代数可以固定，增大 $s$ 只改变等价。
+\ft{由此，若一个计数差能在上述范围出现，则在 (1) 和任意统一的有限重数下界下仍会出现。同样的结论可对任意有限段相邻的 $s$ 同时使用。}
+
+\partp{2}{复核所用的扩大}{把原等价实现为限制与诱导}
+先删掉实现 $F,G$ 的双模中的投射双模直和项。因正则双模没有投射直和项，余下的仍给出 Morita 型稳定等价。这对正合函子互为左右伴随，见 \href{https://arxiv.org/pdf/1412.7301\#page=8}{Hu--Xi，引理 3.1}。
+
+各单模像都没有投射项。例如实现 $F$ 的双模为 $U$，若 $F S_i$ 含投射项 $Q$，把该包含沿 $Ue_i\to F S_i$ 提起。由此得到
+$Q\otimes_k e_i A\to U$，在右侧取顶后是单射。两边右投射，提升顶上的左逆即知这是单射。源是内射双模，发生分裂，矛盾。
+
+\hd{包含一个角的代数}
+令
+\[
+        W=\End_A(GB)^{\op},\qquad H=\Hom_A(GB,-).
+\]
+由 $A\mid GFA$，$GB$ 是投射生成元，$H$ 给出 Morita 等价。由右乘得到 $B\subset W$，单性因 $G$ 忠实。沿此包含限制 $H$ 即 $F$，诱导 $W\otimes_B-$ 即 $HG$。故有双模分解
+\[
+           W=B\oplus P,\qquad W\otimes_B W=W\oplus K_0 ,              \tag{2}
+\]
+其中 $P,K_0$ 分别为两端投射双模。第一式可取子代数为所写直和项，第二式可取乘法为投影。
+
+确实，包含和乘法为诱导与限制的单位与余单位，稳定可逆。把它们与任一上述分解的恒等部分复合，得到的中心元在各非投射单模上可逆，因无半单块而可逆。调整分解即可。以下取 $K_0$ 为乘法核，并在 $W$ 内固定 $B$-双模补 $P$。
+\ft{本节到第 4 节只用同调组构造的自入射特例。第二次扩大时，$B$ 的位置将由第一次扩大的一端占据。}
+
+
+
+\partp{3}{复核所用的扩大}{从一个角扩大到整个代数}
+给定基本自入射 $S$ 及幂等元 $e$，满足 $eSe=B$ 和 $\add Se=\add\dd(eS)$。置
+\[
+      D=S\oplus(Se\otimes_B P\otimes_B eS).
+\]
+$S$ 为含幺子代数，第二项有自然的两侧作用。记 $[x,u,y]$ 为纯张量。两张量相乘时，先在 $W$ 中计算 $w=u(yx')v$，再令
+\[
+           [x,u,y][x',v,y']=x w_B y'+[x,w_P,y'] .                   \tag{3}
+\]
+投影为 $B$-双线性，乘法良定义。三个新元素相乘，两种括法均把中间的 $u(yx')v(y'x'')z$ 在 $W$ 中分解，再左乘 $x$、右乘 $y''$，故结合。于是
+\[
+ eDe=W,\quad De=Se\otimes_B W,\quad eD=W\otimes_B eS,\quad
+                D/DeD=S/SeS .
+\]
+
+\hd{乘法分裂}
+对 $V\in\add\dd(eS)$，$V\to\Hom_B(eS,eV)$ 为同构，这在 $\dd(eS)$ 上用张量伴随即得。故
+\[
+     \Hom_W(eD,W)=\Hom_B(eS,W)
+           \simeq \Hom_B(eS,B)\otimes_B W\simeq De.
+\]
+于是 $De$ 左内射，$eD$ 对偶地右内射。乘法核有双模同构
+\[
+          De\otimes_W K_0\otimes_W eD
+                \xrightarrow{\sim}\ker(D\otimes_S D\longrightarrow D)
+\]
+由两侧乘法给出。模去第二因子的 $S$ 部分，右端变为 $D\otimes_S(D/S)$。同样 $K_0$ 作为左 $W$ 右 $B$ 双模为 $W\otimes_B P$。两边均化为 $De\otimes_B P\otimes_B eS$，代入 $1\otimes u-u\otimes1$ 即得恒等。
+\ft{因此乘法核为投射内射双模，乘法列分裂。又 $D/S$ 为投射双模，故限制与诱导给出 Morita 型稳定等价。$D$ 为左内射，因为 $D\mid\Hom_S(D,D)$，而 $D$ 在 $S$ 上投射内射。}
+
+\partp{4}{添一个顶点}{同时安排箭、环和单模的像}
+以下用 $x:j\to i$ 表示 $x\in e_i S e_j$。记 $\soc Be_b=T_{\pi b}$，取底基 $s_b\in e_{\pi b}Be_b$。添 $g=1-e$，令
+\[
+   gSg=kg\oplus\bigoplus_{t=1}^r k c_t\oplus k\epsilon,\qquad
+                         c_t c_u=\delta_{tu}\epsilon.
+\]
+对各 $b$ 添 $a_{b,t}:b\to g,\ b_{b,t}:g\to b$，$1\le t\le r$。交叉箭之间仅下列乘积非零
+\[
+            b_{\pi b,t}a_{b,t}=s_b,\qquad a_{b,t}b_{b,t}=\epsilon .
+\]
+两角的根基杀掉交叉箭，$\epsilon$ 杀掉根基。含新增箭或环的三个根基元素乘积为零，故结合。取各 $s_b$ 和 $\epsilon$ 上为一、交叉箭上为零的线性型。旧角上它在每一单底非零，新角和交叉箭间的配对亦非退化。因此 $S$ 自入射，底置换为原置换加固定点 $g$。
+
+\hd{新代数的单模}
+现在 $eSgSe\subseteq\soc B$，故 $eDgDe=W(eSgSe)W$ 杀掉每个 $W$-单模。这里用第 2 节各限制像无投射项，从而被 $\soc B$ 杀掉。每个 $W$-单模在 $g$ 分量补零就是 $D$-单模。另有商 $S/SeS$ 的唯一单模，记为 $L_g$。取角和取商已列出全部单模。特别地 $g$ 在 $D$ 中仍本原。
+
+对 $D$ 基本化得 $A_1$，记 $B_1=S$，限制和诱导记为 $F_1,G_1$。在 $F_1$ 下旧单模像为 $FS_i$ 补零，新单模像为 $L_g$。又 $D\otimes_S L_g=L_g$，故 $g$ 双向匹配。
+\ft{各限制像均无投射项。旧像若有投射项，必来自 $Se$，取 $e$ 分量便矛盾。限制保投射，所以 $D$ 无半单块。}
+
+\partp{5}{第二次添点}{先在旧角中选对本原幂等元}
+第 4 节的 $F_1$ 已无投射双模项，因为全部单模像无投射项。若将 $G_1$ 极小化，所得与 $F_1$ 为双伴随，故由左伴随唯一性知 $G_1$ 也已极小。令 $C=A_1$，仍用 $g$ 表示 $C$ 上对应的本原幂等元。有
+\[
+                   G_1(B_1g)=Cg,\qquad \soc Cg=S_g .                 \tag{4}
+\]
+第一式由基本化前 $D\otimes_S Sg=Dg$ 得到。第二式用 $F_1\dashv G_1$，因为 $B_1g$ 是 $L_g$ 的内射包，$F_1S_i$ 只在 $i=g$ 时含 $L_g$，且恰含一次。
+
+\hd{反向用第 2 节}
+现在取 $G_1$ 为限制方向，令
+\[
+                W=\End_{B_1}(F_1 C)^{\op}\supset C.
+\]
+取 $g'\le g$ 为 $W$ 中对应 $B_1$ 上 $g$ 的本原幂等元。这样的项存在，因为这个 $W$-单模限制到 $C$ 恰为 $S_g$。$Wg'$ 的限制由 (4) 同构于 $Cg$。它的 $W$-顶限制后是单模 $S_g$，故 $g'$ 生成此限制模。于是
+\[
+      Cg\xrightarrow{\sim}Wg',\quad x\longmapsto xg',
+     \qquad J_W g'=J_C g',\quad \soc Wg'=k s_g g'.                    \tag{5}
+\]
+这里 $s_g$ 取在 $\soc Cg$。最后一式用 $W$-底同样限制为单模 $S_g$。
+
+右边也有 $g'W\simeq gC$ 和 $g'J_W=g'J_C$。确实两边右理想分别对偶于对应左理想，因为 $g$ 为底置换固定点，随后仍可用生成元 $g'$。
+\ft{一般不能从 $(W/C)\otimes_C S_g=0$ 得到 $(W/C)g=0$。直接把 $g$ 当成 $W$ 中的本原项会把其他投射项一起算入。}
+
+\partp{6}{第二次添点}{保留第一个点的半单中层}
+按第 4 节在 $C$ 上添 $h$ 得 $A_2=S$，旧点之和为 $e$。按第 3 节扩大得 $D$，取其基本代数为 $B_2$。这次 $G_2$ 为限制，$F_2$ 为诱导。第 4 节对单模的描述说明
+\[
+ J_D=
+       \begin{pmatrix}J_W&eDh\\ hDe&\rad(hDh)\end{pmatrix}.
+\]
+旧角的 $Wg'$ 来自 $B_1g$，故 $J_W^2g'=k s_g g'$。再由 (5)
+\[
+ \begin{aligned}
+   hDg'&=hSe\otimes_C Wg'\simeq hSg,&
+             hDe J_Wg'&=0,\\
+   eDhDg'&=W(eShSg)g'=k s_g g',&
+             \rad(hDh)hDg'&=0 .
+ \end{aligned}                                                        \tag{6}
+\]
+最后一个等式中，$\rad(hSh)$ 杀掉 $hSg$，其余项来自 $hDeDh$，而 $hDe$ 杀掉 $s_g g'$。故
+\[
+                        J_D^2g'=k s_g g',\qquad J_D^3g'=0 .
+\]
+基本化保留根基列。$B_2 g'$ 的中间层在旧点上仍取 $B_1g$ 的重数，在 $h$ 上另有 $r$ 份。它的底在 $g'$。右模的断言由对偶得到。
+
+\hd{检查单模像}
+$G_2$ 的各旧单模像在 $h$ 上为零，$h$ 匹配。旧 $S_i$ 经 $F_2$ 后取 $e$ 即 $W\otimes_C S_i$，对应 $F_1S_i$。故 $i\ne g$ 时 $g'$ 分量为零。对 $S_g$，由 $G_1F_1 S_g=S_g$ 得 $(W/C)\otimes_C S_g=0$，所以诱导结果正是 $g'$ 单模。
+\ft{两端均连通。$A_2$ 中 $h$ 与各点相连，$B_2$ 中 $g'$ 与各点相连。下文用 $g$ 统称需要的那个点，在反向计算时取 $A_2^{\op}$ 的 $h$。}
+
+
+
+\partp{7}{极小合痕中的子模}{每次取核都会留下足够的箭}
+令 $D$ 基本自入射，$J=J_D$。设 $g$ 为本原幂等元，
+\[
+               J^2g=\soc Dg\simeq L_g,\qquad
+       [Jg/J^2g:L_j]\ge r\quad\text{对每个 }j .                      \tag{7}
+\]
+于是 $gJ^2=\soc(gD)$，且从每点到 $g$ 也至少有 $r$ 支箭。对 $e_j Jg/e_jJ^2g$ 和 $gJ e_j/gJ^2e_j$，乘法到 $k s_g=J^2g$ 给非退化配对。事实上任一非零箭与根基相乘不可能恒零，而非零乘积只能在该底中。
+
+\hd{起点}
+取非零模 $L$，满足 $gL=0$ 或 $L=L_g$。在 $L$ 的极小投射覆盖中选一个顶坐标 $j$。从 $j$ 到 $g$ 的 $r$ 支箭在此坐标内都属于核，当 $L=L_g$ 时取环。它们模覆盖源的根基平方线性无关，故在 $\Omega L$ 的顶中也无关。
+
+\hd{继续取核}
+若上一步得到的一个箭向量为 $z$，终点为 $g$，则 $Jz$ 是原坐标的单底，因为 $J^2z=0$ 且 $z$ 不在底中。可把 $z$ 取为下一次覆盖中一份 $Dg$ 的顶像。对任一点 $j$，$e_j Jg$ 中至少有 $r-1$ 支模根基平方无关的箭杀掉 $z$。它们给出下一个核的独立顶向量。
+
+在各个 $g$ 坐标中分别作此选择，可知对 $u\ge2$，$\topm\Omega^u L$ 在每点的重数都至少为 $(r-1)^{u-1}$，并能以上述箭作代表。这些坐标可以继续用来取覆盖。
+\ft{对 $u\ge2$，$\Omega^u L$ 的底等于上一步覆盖源的底。因为到无投射项模的箭在每个投射项上都杀掉单底，覆盖源的整个底都在核中。}
+
+\partp{8}{两支箭的共同核}{得到比迹等于根基更强的性质}
+取 $s\ge3$，$Y=\Omega^s L$。对每个 $j$，在 $\Omega^{s-1}L$ 的同一个 $Dg$ 坐标中选上页两支箭 $z_1,z_2\in e_j Jg$。它们可同时作为两个覆盖坐标的顶像。记
+\[
+                    H_{jv}=\{x\in J e_j:x z_v=0\},\quad v=1,2.
+\]
+两个左子模都嵌入 $Y$，由覆盖坐标投影到 $D e_j$ 分别得到原来的包含。
+
+\boxth{\textbf{引理 2}\quad 这些子模满足
+\[
+             H_{j1}+H_{j2}=Je_j,\qquad
+             J(H_{j1}\cap H_{j2})=J^2 e_j .                          \tag{8}
+\]}
+
+\hd{证明}
+第一式因 (7) 的非退化配对，两个核为不同的超平面。两核之交包含 $J^2 e_j$ 及一切终点不同于 $g$ 的箭。它还包含至少一支通往 $g$ 的非零箭 $a$，因为 $r\ge3$。由 $J^2a=0$ 及 $a$ 不在单底，$Ja=\soc De_j$。缺少的箭也都通往 $g$，其左乘根基的像落入同一单底，故没有少掉 $J^2 e_j$ 的任何部分。\qedm
+
+\hd{双向的迹}
+由坐标投影和 (8) 第一式，$\tr_Y D$ 包含 $J$。反包含由 $Y$ 无投射项。取 Frobenius 泛函 $t$，则
+\[
+        bY=0\quad\Longleftrightarrow\quad t(b\,\tr_Y D)=0
+\]
+因为 $t\circ\Hom_D(Y,D)=\dd Y$。从而 $\Ann_D Y=\soc D$。对立侧同一配对给出 $\tr_{\dd Y}D^{\op}=J_{D^{\op}}$。
+\ft{第一个等式控制一次因子化，第二个等式将在第 13 节把局部定义的两个线性映射拼成同一支右模箭。}
+
+\partp{9}{双向迹与单模像}{完成定理 1 的重数及刚性断言}
+先对 $B_2$ 和 $L=F_2 S_i$ 用第 6--8 节，再对 $A_2^{\op}$ 和 $L=\dd G_2 T_b$ 用同一论证。对偶交换极小合痕与极小余合痕，故迹和重数断言同时成立。合痕自等价由正则双模的合痕给出，余合痕同理。把两条双模短正合列分别张量，再用 Schanuel 引理和自入射性，即得两个复合均为正则双模加投射双模。去掉投射双模项后，单模的实际像就是所需的极小代表。
+
+\hd{把两边的迹合起来用}
+以下重记调整后的输入为 $A,B,F,G$，$N_i=FS_i,M_b=GT_b$，$n,m$ 为当下的单模种数。对任一 $A$-模 $X$，
+\[
+   FX\text{ 没有投射项}
+   \ \Longleftrightarrow\ \PP_B(T_b,FX)=0\quad(\forall b)
+   \ \Longleftrightarrow\ \PP_A(M_b,X)=0\quad(\forall b).            \tag{9}
+\]
+$\PP$ 表示经投射模分解的箭。第一步因投射模的单底可检测投射项，第二步用两侧都保投射的伴随。最后一个条件等价于 $(\tr_{M_b} A)X=0$ 对所有 $b$，即 $X$ 半单。
+
+\hd{刚性}
+取 $\tb$ 上任一扩张 $0\to N_j\to Y\to N_i\to0$。在 $B$ 上，一次扩张由 $F$ 从 $S_i,S_j$ 间的一次扩张唯一送来，因为这是稳定三角等价。设其原像中项为 $X$，则 $FX\simeq Y$，无投射项。由 (9)，$X$ 半单，故原扩张分裂，分裂箭也在 $\tb$ 上。对另一方向同理，定理 1 得证。\qedm
+\ft{本页的刚性在去底商上成立。原自入射代数上的一次扩张仍可非零，且与另一端单模之间的一次扩张对应。}
+
+
+
+\partp{10}{回到左强拟遗传商}{保留一次扩张的消失}
+取 $T=\bigoplus_i T_i'$ 为第 9 节正向的全部像，用撇号区别于 $B$ 上的单模 $T_b$。现在每一项单独在 $H=\tb$ 上忠实。记 $\mathfrak a=\rad H$，$L^j=\Ann_{H\ {\rm right}}(\mathfrak a^j)=\{h:\mathfrak a^j h=0\}$。选 $d\ge\llg(H)$，用前稿《拟遗传归约》第 12--14 节的商
+\[
+      D_{ij}=(\mathfrak a^{\max(j-i,0)}+L^i)/L^i,\quad 0\le i,j<d ,
+      \qquad X(Y)_i=Y/\soc^i Y .
+\]
+按代表元相乘，去掉零幂等元。$D$ 左强拟遗传，$X(Y)$ 有余标准滤过。为复核这两条，记 $P_{ia}$ 为第 $i$ 列的 $a$ 项。该列的更高层迹就是 $P_{i+1,a}$ 的逐行包含，商在 $i$ 行为一个单模，在更高行取零。若下一项为零就直接取零。按层升序得标准模的长至多一的投射分解。在 $X(Y)$ 上取 Hom 时相邻映射都是自然满射，这给出余标准滤过。
+
+\boxth{\textbf{推论 3}\quad
+ $\Ext_D^1(X(T),X(T))=0$。任一 $X(T_i')$ 单独都是忠实 $D$-模。}
+
+\hd{证明}
+$X(Y)$ 是从第零层取中间扩张所得，顶和底均只在第零层。此条件对扩张封闭。从该子范畴限制到第零层全忠实，因为诱导到对象的箭满，对象到余诱导的箭单，二者复合的像只由限制模决定。故一次扩张在第零层分裂时原扩张也分裂。由第 9 节即得第一句。再由 $\mathfrak a^i bT_j'=0$ 蕴涵 $\mathfrak a^i b=0$，逐块知作用忠实。\qedm
+\ft{原先扩大时可能另有不出现的标号，计入其匹配单模得到半单直积因子。这里的忠实和刚性都针对所显示的 $D$ 及未匹配像。}
+
+\partp{11}{像的自同态代数}{根基的乘积可任意指定中间标号}
+在第 10 节的 $T$ 上置
+\[
+       \Delta=\End_B(T)^{\op},\qquad I=\rad\Delta,\qquad
+       T^*=\Hom_B(T,B),\qquad J=J_B.
+\]
+设 $p_i$ 为对应 $T_i'$ 的幂等元。$T$ 是 $B$-$\Delta$ 双模。因各项稳定正交，$I$ 恰由投射因子化组成，$\Delta/I=k^n$。由 (1)
+\[
+       TI=JT,\qquad \{x:xI=0\}=\soc_B T .                            \tag{10}
+\]
+确实 $I$ 的作用由 $x\mapsto\phi(x)y$ 给出，其中 $\phi\in T^*,y\in T$。若 $xI=0$，则所有 $\phi(x)$ 均在 $\Ann_B T=\soc B$，所以 $Jx=0$。反向包含因所有这些同态杀掉底。
+
+\hd{任意指定经过的顶点}
+对 $q\ge1$，$I^q$ 是所有
+\[
+                 x\longmapsto\phi(x)a y,\qquad a\in J^{q-1}
+\]
+的线性张成。事实上两支这样的箭复合时中间插入 $\psi(y)$，它们张成 $J$。而且只取任意一个 $T_i'$ 已经足够。因此对每列任意选定的中间标号，
+\[
+     I^q= I p_{i_1} I p_{i_2}\cdots I p_{i_{q-1}} I .                \tag{11}
+\]
+特别地删掉一个顶点后，剩余的商的根基平方为零。
+
+\hd{列长}
+由 (10) 有 $TI^q=J^q T$。若 $\ell=\llg(B)$，则 $J^{\ell-1}T=0$，而 $J^{\ell-2}T\ne0$，因为 $J^{\ell-2}$ 不包含于 $\soc B$。右作用忠实，故 $\llg(\Delta)=\ell-1$。
+\ft{删除一个顶点的商中并未保留全部单模像。只算这些商的顶点数不能直接比较两个方向。}
+
+\partp{12}{双中心化}{把多出的箭精确写出来}
+令 $D'=\End_{\Delta^{\op}}(T)$，即全部与右 $\Delta$ 作用交换的线性自同态。按左乘把 $\tb$ 嵌入 $D'$。记
+\[
+   \rev=\bigoplus_i\Hom_k(\topm_B T_i',\soc_B T_i'),
+            \qquad Z_2=\{b\in B:bJ^2=0\}.
+\]
+$\rev$ 的每一项均按顶商、线性映射和底嵌入作普通线性自同态，其他分量为零。这里无需 $B$-线性。
+
+\boxth{\textbf{定理 4}\quad 对定理 1 中用正次合痕得到的 $T$，
+\[
+ \begin{aligned}
+     D'&=\tb+\rev,\qquad \tb\cap\rev= Z_2/\soc B,\\
+     \rev^2&=0,\qquad
+     \dim_k(D'/\tb)
+        =\sum_i(\dim_k\topm T_i')(\dim_k\soc T_i')-\dim_k J/J^2 .
+ \end{aligned}                                                        \tag{12}
+\]
+最后一式的商只作向量空间。反向结论对 $\dd G_s'T_b$ 在对立代数上使用。}
+
+\hd{容易的包含}
+由 (10)，$\rev$ 与 $I$ 双侧相乘均为零，也与每个 $p_i$ 交换。故 $\rev\subseteq D'$。各项不可分解又非单，底落在根基中，故 $\rev^2=0$。$D'$ 的每个元素保持 $TI$ 和被 $I$ 杀掉的部分，并保持各个坐标，因此 $\rev$ 是双边理想。
+
+$b\in B$ 在 $T$ 上的作用属于 $\rev$ 当且仅当 $bJ$ 和 $Jb$ 都包含于 $\soc B$。这等价于 $b\in Z_2$，因为 Frobenius 配对下 $J^2$ 的左右正交补相同，且都是 $J^2$ 的左右零化子。故交的维数为 $\dim_k J/J^2$。
+\ft{下一节证明反向包含。由迹等于根基本身只能先得到一支从根基出发的右模箭，还需要验证它在乘积上的相容性。}
+
+\partp{13}{双中心化的证明}{利用两个超平面的交拼接}
+任取 $d\in D'$。由 $d$ 与投射因子化交换，对 $x,y\in T,\ \phi\in T^*$ 有
+\[
+                   d(\phi(x)y)=\phi(d x)y.
+\]
+由 $\Ann_B T=\soc B$、$\tr_T B=J$，这唯一给出右 $B$-线性箭
+\[
+       \lambda:J\longrightarrow J/\soc B,\qquad
+       \lambda(\phi(x))=\phi(d x)+\soc B,\qquad d(ay)=\lambda(a)y .
+\]
+确实若 $\sum_l\phi_l(x_l)=0$，则 $\sum_l\phi_l(d x_l)$ 杀掉 $T$。右线性用 $\phi b$ 即得。
+
+\hd{先在第 8 节的每个子模上计算}
+固定 $j,v$。若 $a_l\in J,y_l\in H_{jv}$ 且 $\sum_l a_l y_l=0$，沿 $H_{jv}\into T$ 施 $d$ 可得
+\[
+                         \sum_l\lambda(a_l)y_l=0
+\]
+在 $B$ 中成立。这里 $\lambda(a_l)$ 任取提升，差被 $y_l\in J$ 杀掉。故 $a y\mapsto\lambda(a)y$ 在 $JH_{jv}=J^2e_j$ 上给出良定义的线性映射。两个映射在 $J(H_{j1}\cap H_{j2})$ 上相同，由 (8) 即在整个 $J^2e_j$ 上相同。
+
+再由 $H_{j1}+H_{j2}=Je_j$，合并各列得到
+\[
+              \theta:J^2\longrightarrow B,\qquad
+                      \theta(a y)=\lambda(a)y\quad(a,y\in J).
+\]
+这时才可由公式断定 $\theta$ 右 $B$-线性。因 $B_B$ 内射，存在 $b\in B$ 使 $\theta$ 等于左乘 $b$。于是 $\lambda(a)=ba+\soc B$。从而 $d-b$ 杀掉 $JT$，且对 $a\in J$ 有 $a(d-b)x=0$，后一步用 $a d x$ 还需另验，见下页。
+\ft{由 $d(ay)=\lambda(a)y$ 直接得到的是 $(d-b)(JT)=0$。一般 $d$ 并不与左 $B$ 作用交换。}
+
+
+
+\partp{14}{按整族加点}{两角的根基都由交叉箭生成}
+\hd{完成定理 4}
+设 $u=d-b$。由 (10)，$u(TI)=0$。又 $u$ 与右 $\Delta$ 作用交换，故 $u(x)I=u(xI)=0$。再由 (10) 知 $u(x)\in\soc_B T$。它保持各个直和项，故 $u\in\rev$。\qedm
+
+\hd{回到自入射加点代数}
+记 $e,f$ 为旧点与新点之和。取
+\[
+   R=B[T]=
+       \begin{pmatrix} B&T\\ T^*&C\end{pmatrix},\qquad
+       C=k^n\oplus(T^*\otimes_B T).
+\]
+交叉乘法规定为 $x\phi=\phi(x)$，$\phi x=\phi\otimes x$，张量相乘收缩中间两项。$k^n$ 按 $T_i'$ 的标号作用。由前稿《拟遗传归约》第 2--4 节，$R$ 基本自入射，$C$ 也是自入射，且
+\[
+         J_C=T^*\otimes_B T,\qquad C/\soc C=\Delta .                 \tag{13}
+\]
+为说明假设，$\nu_B$ 置换该族，因为稳定等价保持合痕与 Serre 函子 $\Omega\nu$。而 $\dd(T_i'^*\otimes_B T_j')=\Hom_B(T_j',\nu_B T_i')$，张量到实际箭的核的对偶是其稳定 Hom。因此恰好在 $\nu_B$ 对应的位置有一维核，被所有张量箭杀掉。配对与单底的核对见上述前稿。
+
+\hd{箭图}
+$TT^*=J$，$T^*T=J_C$。故 $R$ 的箭图只有新旧两组间的箭。由 $J_C=T^*T$ 及 $TI=JT$，
+\[
+      T J_C=JT,\qquad J_C T^*=T^* J .
+\]
+因而两个方向的箭分别由 $T/JT$ 和 $T^*/T^*J$ 给出。每对新旧点之间双向箭数均可任意大。
+\ft{稳定范畴上保持 Nakayama 函子只用于识别无投射项的模。旧点和新点在 $R$ 中各自受底置换保持。}
+
+\partp{15}{分层的信息}{两个角的根基列与一对乘法}
+对 $u\ge0$ 直接乘块得
+\[
+ \begin{aligned}
+       J_R^{2u}&=\begin{pmatrix}J^u&J^u T\\ T^* J^u&J_C^u\end{pmatrix},
+       &J_R^{2u+1}&=\begin{pmatrix}J^{u+1}&J^u T\\
+                                         T^* J^u&J_C^{u+1}\end{pmatrix}.
+ \end{aligned}                                                        \tag{14}
+\]
+因为 $C$ 自入射且无半单块，$\llg(C)=1+\llg(\Delta)=\llg(B)$。于是 $\llg(R)=2\llg(B)-1$。特别 $TT^*$ 和 $T^*T$ 都是非零根基。乘法在新角给出同构，但旧角的情形不同。令
+\[
+                 \mu:T\otimes_C T^*\tto J,\quad
+                 x\otimes\phi\longmapsto\phi(x),\qquad
+                 \kkk=\ker\mu .
+\]
+
+\hd{取对偶}
+取 $B$ 的 Frobenius 泛函 $t$，在各 $s_b\in e_{\pi b}B e_b$ 上为一，取与各块相容的补空间并令其上为零。则
+\[
+ \begin{aligned}
+       D'&\xrightarrow{\sim}\dd(T\otimes_C T^*),\\
+       d&\longmapsto [x\otimes\phi\mapsto t(\phi(d x))].
+ \end{aligned}
+\]
+确实，$T\simeq\dd(T^*)$ 的对应配对为 $t(\phi(x))$，保持右 $C$ 作用。于是用张量伴随以及 $C\tto\Delta$ 即得。$\dd\mu$ 的像为 $\tb$，因为 $b$ 给出 $t(b\phi(x))$，且 $B/\soc B$ 与 $J$ 配对非退化。因此
+\[
+                            \dd\kkk=D'/\tb .                           \tag{15}
+\]
+\ft{作为右 $C$-模，$T$ 到 $C$ 的同态全部来自 $T^*$，因为 $R$ 的乘法给单射且二者等维。故经 $C$-投射因子化的自同态恰为 $J/\soc B$，稳定自同态环的根基平方为零。}
+
+\partp{16}{旧顶点间的二次扩张}{所有低次关系都能读到}
+令 $l_{ai}=[\topm_B T_i':T_a]$，$r_{bi}=[\soc_B T_i':T_b]$。记 $S_a^R$ 为旧点单模，$L_i$ 为新点单模。令 $c_{ab}=\dim e_a(J/J^2)e_b$。
+
+\boxth{\textbf{定理 5}\quad $R$ 上有
+\[
+ \begin{aligned}
+   \dim\Ext_R^2(S_b^R,S_a^R)&=\sum_i l_{ai}r_{\pi b,i}-c_{ab},\\
+                 \Ext_R^2(L_i,L_j)&=0.
+ \end{aligned}                                                        \tag{16}
+\]
+第一式中的空间与旧顶点间长度二的路径到 $J/J^2$ 之乘法核对偶。}
+
+\hd{先看乘法}
+$T^*/T^*J$ 在 $p_i,e_b$ 位置的维数是 $r_{\pi b,i}$。事实上 $\Hom_B(T_i',Be_b)$ 限制到底上是满射。其核为经 $J$ 中的右乘写出的箭，因为 $T_i'$ 到其内射包的嵌入使全部这些同态可从内射包延拓，杀底时延拓在投射间为根基箭。
+
+由 (15)，$e_a\kkk e_b$ 的对偶对应于 $e_{\pi b}(D'/\tb)e_a$。这是因为 $t$ 在第 $b$ 列只在 $\pi b$ 行可能非零。由 (12) 逐块以及 $J/J^2$ 与 $Z_2/\soc B$ 的非退化配对，
+\[
+                  \dim e_a\kkk e_b=\sum_i l_{ai}r_{\pi b,i}-c_{ab}.
+\]
+而 $\kkk$ 自然满射到
+\[
+       \ker\big((T/JT)\otimes_{C/J_C}(T^*/T^*J)\longrightarrow J/J^2\big),
+\]
+因为 $JT\otimes_C T^*$ 在 $B$ 内的像为 $J^2$，足以修正任意提升。右边各块的维数正是上式，故为同构。
+\ft{这里得到的是极小关系的二次首项。实际代表元还可能带有更高次部分，没有断定 $R$ 是二次代数。}
+
+\partp{17}{从乘法到极小分解}{证明二次扩张公式}
+$J_Re$ 由新点生成。在乘法列
+\[
+        0\longrightarrow\kkk\longrightarrow
+            Rf\otimes_C T^*\longrightarrow J_R e\longrightarrow0     \tag{17}
+\]
+中，新点分量为同构，旧点分量为 $\mu$。故 $\kkk$ 被 $f$ 杀掉，$R/RfR=B/J$，它是半单模。
+
+取 $T^*$ 的左 $C$-投射覆盖，按旧点各列分别取，记为 $P\to T^*$，核为 $K$。在 $R$ 上得到
+\[
+       Rf\otimes_C K\longrightarrow Rf\otimes_C P
+                 \longrightarrow Rf\otimes_C T^*\longrightarrow0 .
+\]
+中项也是 $J_R e$ 的投射覆盖。确实诱导给出 $Rf$ 的直和项，前一箭像在根基中，(17) 的核又不含新点顶。故旧点单模直和的二次合痕满射到 $\kkk$，其核由新点生成。取到任意旧点单模的 Hom 得
+\[
+      \Ext_R^2(S_b^R,S_a^R)=\Hom_R(\kkk e_b,S_a^R).
+\]
+结合第 16 节得 (16) 第一式。
+
+\hd{从新点出发}
+这次 $J_R f=Re\otimes_B T$，恰由 (13) 保留的张量给出。取 $T$ 的极小投射展示并诱导，首两次合痕都由旧点生成。故 $\Ext_R^2(L_i,L_j)=0$。而且由第二次合痕嵌入旧投射模直和，底也只在旧点，所以
+\[
+                \Omega_R^2 L_i=c_e(\Omega_B T_i')                    \tag{18}
+\]
+其中 $c_e$ 为从 $e$ 角作中间扩张。\qedm
+\ft{固定第 1 节的两个代数，继续增大合痕次数，则 (16) 第一行每个位置都趋于无穷。两角均由交叉箭生成根基并不保证二次扩张对称。}
+
+
+
+\partp{18}{投射与内射两族}{再作一次保差变换}
+按第 9 节重记的 $A,B,F,G$，此处 $T_i'=FS_i$。在 $B$ 上先取 $\Omega F$ 作为要归约的等价。令 $Z_i=\Omega_A^{-1}S_i$，$Z=\bigoplus_i Z_i$。在 $\Omega F$ 下它们对应 $T_i'$。由前稿《拟遗传归约》第 5--7 节的双模提升有
+\[
+                A_0=A[Z]\ \longrightarrow\ R=B[T] .
+\]
+两侧新单模逐项匹配，旧单模像为 $c_e(\Omega_B T_i')$。在 $R$ 端再施一次 $\Omega_R^{-1}$，记这对 Morita 型稳定等价为 $F_0,G_0$。由 (18)，其单模像的直和为
+\[
+             V=P\oplus I',\qquad P=Rf/\soc Rf,\qquad I'=J_R f .       \tag{19}
+\]
+两个代数的单模数分别为 $2n$ 和 $n+m$，差保持不变。$P$ 是 $\overline R$ 的投射模，$I'$ 是其内射模，后者因 $f$ 受底置换保持。
+
+\hd{精确的忠实商}
+这里恰有 $\Ann_R V=\soc R$。按四个块检查即可。在 $eRe$ 中用 $\Ann_B T=\soc B$。在 $fRf$ 中，$P$ 的对应分量已为 $C/\soc C$。$eRf$ 的非零元素在 $P$ 中作用于 $f$ 的单位即被检测到。最后 $fRe$ 的非零元素 $\phi$ 在 $I'$ 的 $e$ 分量 $T$ 上作
+\[
+                          x\longmapsto\phi\otimes x .
+\]
+取 $B$-同构 $\eta:T\xrightarrow{\sim}\nu_B T=\dd(T^*)$，选 $x$ 使 $\eta(x)(\phi)\ne0$。此配对对 $B$ 平衡，故张量非零，此块也没有核。
+\ft{在最后一个块只用 $P$ 会漏掉取值在单底的箭。$I'$ 保留了整个 $J_C$，必须同时使用。}
+
+\partp{19}{源端的半单商}{旧稿中二部箭图的全部箭都消失}
+\boxth{\textbf{定理 6}\quad 对 (19) 中的输入，令 $W$ 为全部反向单模像之和。则
+\[
+ \begin{gathered}
+   \Ann_R V=\soc R,\qquad \Ann_{A_0}W=\soc A_0,\\
+   \Ext_{\overline R}^1(V,V)=0,\qquad
+                \Ext_{\overline {A_0}}^1(W,W)=0 .
+ \end{gathered}                                                       \tag{20}
+\]
+前稿《从特征倾斜模研究稳定等价的单模数》所用的源端逆像商，在投射与内射两族的这一步中恰为 $k^{2n}$。}
+
+\hd{证明}
+只需先算 $\Ext^1_{\overline R}(I',P)$。由 $J_R f=Re\otimes_B T$ 和 $\soc R\cdot J_R f=0$，
+\[
+       I'=\overline R e\otimes_{\tb} T,\qquad
+       P=\Hom_{\tb}(e\overline R,T).
+\]
+第二式也可先在 $R$ 上计算。$Rf\to\Hom_B(eR,T)$ 在 $e$ 分量为恒等，在 $f$ 分量是 $C\to\End_B(T)$ 的实际作用，核为 $\soc C$。因 $\soc B$ 杀掉 $T$，这些同态也杀掉 $e\soc R$。
+
+取 $\tb$ 上 $T$ 的投射覆盖，诱导后得到到 $I'$ 的投射满射，核的 $e$ 分量就是原覆盖的核。分别取到 $P$ 及 $T$ 的 Hom，余诱导伴随将两组箭对应起来。比较余核即得
+\[
+        \Ext^1_{\overline R}(I',P)\simeq\Ext^1_{\tb}(T,T)=0 .
+\]
+最后一步由第 9 节。因而整个 $V$ 的一次自扩张消失。
+\ft{关于遗传商的定位，见中断前《QH-Ringel》源码第 21--22 节的 (25)--(27)。这里给出其在新输入下的直接验证。}
+
+\partp{20}{反向的忠实性}{把一次扩张消失换成迹等式}
+设 $K_0'=\tr_W A_0$。按 (9)，恰有
+\[
+       K_0' X=0\quad\Longleftrightarrow\quad
+                  (\soc R)F_0 X=0 .                                  \tag{21}
+\]
+因此 $A_0/K_0'$ 恰为所述逆像商。它保留全部单模。由于 (20) 中已经证明的正向一次扩张消失，商上各单模之间的一次扩张均分裂。确实把扩张送到 $\overline R$ 即分裂，而 $F_0$ 在大代数间给出一次扩张同构。故商半单，$K_0'=J_{A_0}$。由第 8 节的配对得到 $\Ann_{A_0}W=\soc A_0$。
+
+再由 $\Ann_R V=\soc R$ 得 $\tr_V R=J_R$，交换方向使用 (9) 及其后的刚性证明，便得到 $\Ext_{\overline {A_0}}^1(W,W)=0$。\qedm
+
+\hd{与拟遗传标号的关系}
+由此可在 (19) 的基础上再作第 10 节的分层。底层旧标号分成 $m$ 个 $e$ 点和 $n$ 个 $f$ 点，未匹配像分为 (19) 的两族各 $n$ 项。在第零层限制，这些项分别来自全部 $f$ 点投射和全部 $f$ 点内射。它们经中间扩张后仍无一次自扩张，都有余标准滤过。
+
+\hd{计数仍要比较什么}
+新增的匹配标号两侧完全对应。剩下要比较的是 $e$、$f$ 两组的大小。由于 (16)，不能直接以交换两种颜色的方式重作双向张量同构。另一方面 $T_i'$ 的顶、底均非单，在 $\tb$ 上既非不可分解投射也非不可分解内射。因此旧稿以投射或内射项直接扣除旧点的步骤在这里恰好一项也扣不掉。
+\ft{这里的 $k^{2n}$ 是把 (19) 的忠实商沿等价取逆像得到的代数。它不是 $A_0$，也不是 $R/\soc R$。}
+
+
+
+\partp{21}{一个可手算的例子}{一个旧点上出现一百六十五个二次关系}
+令 $A=B=k1\oplus k^3\oplus kz$，中间的标准基为 $x_1,x_2,x_3$，规定
+\[
+           x_i x_j=\delta_{ij} z,\qquad x_i z=z x_i=z^2=0.
+\]
+取 $z$ 的系数作对称 Frobenius 泛函。唯一顶点本身满足 (7)，可省去加点准备，直接取 $T=\Omega^3 S$，$S=B/J$。双向用第 7--9 节得迹等于根基和 $\Ext^1_{\tb}(T,T)=0$。
+
+\hd{重数}
+设 $v_q=\dim\topm\Omega^q S$。各正次合痕根基平方为零，且不可分解非单，故其根基恰为底。因为若底在顶中还有非零像，就分裂出一个单模。由覆盖源的底以及合痕短正合列得
+\[
+       v_0=1,\quad v_1=3,\quad v_{q+1}=3v_q-v_{q-1}\ (q\ge1).
+\]
+所以 $v_2=8,\ v_3=21$。$\dim T=29$。$\End_B(T)$ 的根基正是所有从顶到底的线性映射。一边用稳定砖的投射因子化，另一边用从顶到底的箭平方为零。因此 $\dim\Delta=169$，$\dim C=170$。
+
+\hd{逐点核对}
+$R$ 有旧点 $a$、新点 $i$。它有 $21$ 支 $i\to a$ 箭和 $8$ 支 $a\to i$ 箭。按 (16)，$a$ 到 $a$ 的二次扩张维数为 $21\cdot8-3=165$，$i$ 到 $i$ 的为零。作为另一项检验，两个普通 Cartan 矩阵为
+\[
+     C_{A_0}=\begin{pmatrix}5&4\\4&5\end{pmatrix},\qquad
+     C_R=\begin{pmatrix}5&29\\29&170\end{pmatrix}.
+\]
+二者行列式均为 $9$。本例本来就是自等价，所以只用于检验新条件和误差的大小。
+\ft{第 1--9 节中的双向添点只为处理任意初始输入。此例展示所需局部条件已经成立时，可直接从极小合痕开始。}
+
+
+\end{document}

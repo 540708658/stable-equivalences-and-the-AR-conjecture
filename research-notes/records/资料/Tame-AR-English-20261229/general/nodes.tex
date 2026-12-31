@@ -1,0 +1,164 @@
+\section{Separation of nodes}\label{sec:nodes}
+	Throughout this paper, $k$ is an algebraically closed field and all algebras are finite dimensional $k$-algebras.
+	We write $\mod R$ for the category of finitely generated right $R$-modules.
+	Let $\smod R$ and $\ismod R$ be the quotient categories of $\mod R$ modulo the morphisms factoring through projective modules and through injective modules, respectively.
+	Their morphism spaces are denoted by $\sHom_R$ and $\isHom_R$, respectively.
+	We put $D_k=\Hom_k(-,k)$ and $\nu=D_k\Hom_R(-,R)$.
+	Our convention for composition is $gf=g\circ f$.
+	We write paths in the order in which they are traversed.
+
+	Up to Morita equivalence we may assume that $R$ is basic.
+	A semisimple direct summand contributes neither to $\smod R$ nor to $s(R)$, and we omit all such summands unless otherwise stated.
+	Let $J=\rad R$ and fix a complete set $(e_i)_{i\in Q_0}$ of primitive orthogonal idempotents of $R$.
+	We put
+	\[
+		P_i=e_iR,\qquad S_i=P_i/e_iJ,\qquad I_i=D_k(Re_i).
+	\]
+	In particular, $\nu P_i\cong I_i$.
+	For a module $M$, we denote by $P(M)$ its projective cover and by $I(M)$ its injective envelope, using the same notation for their domains and codomains when there is no ambiguity.
+	We put $\Omega M=\ker(P(M)\to M)$.
+
+\subsection{The Frobenius part}
+	Draw an arrow $i\to j$ if $I_i\cong P_j$.
+	We use this graph only in the reduction to self-injective algebras.
+	Each vertex has at most one predecessor and at most one successor.
+	Thus the connected components are directed paths, possibly of length zero, and directed cycles, possibly loops.
+	Let $a$ be the sum of the idempotents on the cycles.
+	The \emph{Frobenius part} of $R$ is
+	\[
+		\varLambda_R=aRa\cong\End_R(aR).
+	\]
+	Equivalently, $aR$ is the basic sum of the indecomposable projectives $P$ for which $\nu^mP$ is projective for every $m>0$.
+	For a general algebra we make this definition on a basic representative.
+	We allow $a=0$ and put $s(0)=0$.
+
+	For $i$ on a cycle the modules $P_i a=e_iRa$ and $I_i a\cong D_k(aRe_i)$ are the corresponding indecomposable projective and injective $\varLambda_R$-modules.
+	Hence $\varLambda_R$ is self-injective.
+	It has no semisimple summand.
+	Indeed, a simple projective-injective in this corner would have the same top and socle index $i$, whence $I_i\cong P_i$ already in $\mod R$.
+	If $P_i$ were nonsimple, its top and socle would give at least two composition factors of $P_i a$.
+	If $P_i$ were simple, $R$ would have a semisimple summand.
+
+	The following observation will also be used for corners of self-injective algebras.
+	We use the usual definition of tameness by finitely many one-parameter families in each dimension, up to finitely many exceptions.
+	We allow representation-finite algebras when stating a conclusion about tame algebras.
+
+	\begin{lemma}\label{f:inherit}
+		Let $u$ be an idempotent of $R$ and $E=uRu$.
+		If $R$ is tame, then so is $E$.
+		If $R$ is representation-finite, then so is $E$.
+	\end{lemma}
+	\begin{proof}
+		The unit of the adjunction between $L=-\otimes_E uR$ and $M\mapsto Mu$ is an isomorphism.
+		Thus $L$ is fully faithful and preserves indecomposability.
+		This proves the second assertion.
+		For an indecomposable $E$-module $X$ of dimension $d$ we have
+		\[
+			X\cong (LX)u,\qquad \dim_k LX\le d\dim_k uR.
+		\]
+		Take the families for $R$ in these finitely many dimensions.
+		If $M$ is one of the parameter bimodules, $Mu$ is a direct summand of $M$ over the parameter ring $k[t]$, or over a localization of $k[t]$.
+		Hence it is free, and taking this summand commutes with specialization.
+		Keeping the summands of rank $d$ gives the required families.
+	\end{proof}
+
+\subsection{Nodes}
+	A simple module $S_i$ which is neither projective nor injective is called a \emph{node} if the middle term of the almost split sequence starting at $S_i$ is projective.
+	We use the basic properties of almost split sequences and Auslander--Reiten duality as in \cite{ARS}.
+
+	\begin{lemma}\label{g:node}
+		Let $S_i$ be neither projective nor injective.
+		The following conditions are equivalent.
+		\begin{enumerate}
+			\item $S_i$ is a node.
+			\item Every morphism from $S_i$ which is not a section factors through a projective module.
+			\item $Je_iJ=0$.
+		\end{enumerate}
+	\end{lemma}
+	\begin{proof}
+		The first condition implies the second by the left almost split property.
+		Conversely, an irreducible component from $S_i$ to a nonprojective summand of the middle term cannot factor through a projective, since neither of its ends is projective.
+
+		Assume (2) and let $0\ne x\in e_jJe_i$.
+		The image of $x$ in $P_j/xJ$ is nonzero, since $x=xr$ with $r\in J$ implies $x=0$.
+		It defines an embedding $S_i\to P_j/xJ$ with image in the radical.
+		This embedding lifts to $P_j$ by (2).
+		Thus for some $r\in J$ we have $y=x-xr$ with $yJ=0$.
+		Then $x=y(1-r)^{-1}=y$, so $xJ=0$.
+		This proves (3).
+
+		Conversely, a morphism $S_i\to M$ which is not a section has image in $MJ$.
+		Lift the image of the generator to $P(M)Je_i$.
+		By (3) this lift is annihilated by $J$, and so gives a lift of the morphism.
+	\end{proof}
+
+	\begin{proposition}\label{g:separate}
+		There is a basic algebra $R'$ without nodes or semisimple summands and a $k$-linear stable equivalence between $R$ and $R'$ such that
+		\[
+			s(R')=s(R),\qquad \varLambda_{R'}\cong f\varLambda_R f,
+		\]
+		where $f$ is the sum of the vertices on the cycles of $R$ which do not meet any node.
+	\end{proposition}
+	\begin{proof}
+		We may assume that there is a node.
+		Let $e$ be the sum of the idempotents corresponding to the nodes and put
+		\[
+			I=Je,\qquad C=\bigoplus_{i\in Q_0}ke_i\oplus J(1-e),
+			\qquad D_0=\prod_{i:\,ee_i=e_i} k .
+		\]
+		By Lemma~\ref{g:node}, $I$ is an ideal, $IJ=0$ and the right action of $R$ on $I$ factors through $D_0$.
+		Each $Je_i$ at a node is nonzero since $S_i$ is not injective.
+		The subalgebra $C$ maps isomorphically to $R/I$.
+		In the decomposition $R=C\oplus I$ multiplication is given by
+		\[
+			(c,x)(c',x')=(cc',cx'+x\bar c'),
+		\]
+		where $\bar c'$ denotes the image in $D_0$.
+
+		Let
+		\[
+			R'=\begin{pmatrix} C&I\\0&D_0\end{pmatrix}.
+		\]
+		A right $R'$-module is a triple $(X_C,Y_{D_0},u\colon X\otimes_C I\to Y)$.
+		Define
+		\[
+			F_0(M)=(M/MI,MI,\mu_M),\qquad F_0(g)=(\bar g,g|_{MI}),
+		\]
+		where $\mu_M$ is multiplication.
+		The map $\mu_M$ is surjective.
+		An arbitrary triple splits as the sum of a triple with $u$ surjective and one of the form $(0,T,0)$, which is projective.
+		If $u$ is surjective, set
+		\[
+			(x,y)(c,z)=(xc,u(x\otimes z)+y\bar c)
+		\]
+		on $X\oplus Y$.
+		This gives an $R$-module with image isomorphic to the given triple.
+
+		To check fullness, choose a complement to $MJe_i$ in $Me_i$ at every node and take $Me_j$ at every other vertex.
+		Their sum is a $C$-submodule since $(\rad C)e=0$.
+		It is a complement to $MI=MJe$.
+		With such choices in source and target, the diagonal action of a morphism of triples gives the required $R$-linear map.
+		If $F_0(g)=0$ for $g\colon M\to N$, then $g$ factors through a map $M/MI\to NI$.
+		The latter target is a sum of nodes and lies in $NJ$.
+		The inclusion of each simple summand in $N$ factors through a projective by Lemma~\ref{g:node}.
+		Thus $g$ is zero in $\smod R$.
+		The images of the $P_i$ are exactly the old indecomposable projectives of $R'$.
+		There is no nonzero map from $F_0(M)$ to a new projective $(0,T,0)$, by surjectivity of $\mu_M$.
+		Consequently a factorization of $F_0(g)$ through projectives lifts through old projectives, up to a morphism in the kernel of $F_0$.
+		This proves that the induced functor on stable categories is an equivalence.
+
+		The old projectives retain their dimensions, and the new ones are simple.
+		Thus $s(R')=s(R)$.
+		The old nodes become simple injectives and the new simples are projective but not injective, as $Je_i\ne0$ at every node.
+		For any other old vertex $j$, the two components of $(\rad R')e_j(\rad R')$ are $Je_jJ(1-e)$ and $Je_jJe$.
+		The old simple injectives stay injective.
+		Lemma~\ref{g:node} now shows that $R'$ has no nodes.
+		The same observations exclude simple projective-injectives.
+
+		Neither a new vertex nor an old node can lie on a cycle of $R'$.
+		At a remaining old vertex $i$, the injective is $(D_k(Ce_i),0,0)$ with $Ce_i=Re_i$.
+		If it is isomorphic to an old projective at $j$, then $e_jI=0$ and the isomorphism gives $I_i\cong P_j$ over $R$.
+		Conversely, on a cycle avoiding the nodes the socle of each $P_j$ is a simple nonnode, so $e_jI=0$.
+		Every arrow of such a cycle survives.
+		Thus $\varLambda_{R'}\cong fCf=fRf=f\varLambda_R f$.
+	\end{proof}

@@ -1,0 +1,183 @@
+\section{Counting negative cycles}\label{per:negative-section}
+	Assume that the graph has no edges and that the choice in Proposition~\ref{per:odd-maximal} has $n>0$.
+	Thus $d=q=R=2m$.
+	We shall recover $n$ using only the morphism dimensions between members of vertices of length $R$, together with the action of $\nu$.
+	It will be important to retain the two positions at which these dimensions are nonzero.
+
+\subsection{Two nonzero morphism spaces}
+	For an object $Y$ and a vertex $\mathcal Z$ of orbit length $R=2m$, consider the condition
+	\begin{equation}\label{per:two-maps}
+		h(Y,V)=[V\cong Z]+[V\cong\nu^m Z]\quad(V\in\mathcal Z)
+			\qquad\text{for some } Z\in\mathcal Z.
+	\end{equation}
+	For vertices $\mathcal Y,\mathcal Z$ of length $R$ we say that they satisfy \eqref{per:two-maps} if it holds for a member of $\mathcal Y$.
+	It then holds for every member by simultaneous application of the shifts.
+	This relation between vertices of equal length is symmetric.
+	Indeed the column sums of the matrix of dimensions are constant by transitivity and equal two by the sizes of the two vertices.
+	A nonzero entry in the row of $Y$ gives another in the same column in the row of $\nu^m Y$ since $\nu^{2m}Z\cong Z$.
+	The two rows are distinct.
+	Serre duality now gives \eqref{per:two-maps} with the vertices interchanged.
+
+	We first explain how to read the two entries using the form \eqref{per:changed-H}.
+	The next lemma allows any of the choices of $\mathcal U,\mathcal F$ giving that form.
+	We abbreviate $\beta_0(V)$ to $x_V$.
+
+	\begin{lemma}\label{per:two-coordinates}
+		Assume \eqref{per:two-maps} and suppose that \eqref{per:changed-H} applies to $Y$.
+		Choose one mouth from each tube of $\mathcal Z$, taking among the representatives the four objects
+		\[
+			Z,\qquad \Ser^{-1}Z,\qquad \nu^m Z,\qquad \Ser^{-1}\nu^m Z.
+		\]
+		Then $(x_Y,x_V)=1$ at two representatives of the form
+		\begin{equation}\label{per:representatives}
+			\Ser^{-\delta_1}Z,\qquad \Ser^{-\delta_2}\nu^m Z,
+			\qquad \delta_1,\delta_2\in\{0,1\},
+		\end{equation}
+		and $(x_Y,x_V)=0$ at all other representatives.
+		Replacing a mouth by the other mouth of its tube changes just the sign of the corresponding inner product.
+	\end{lemma}
+
+	\begin{proof}
+		The $2R=4m$ tubes of $\mathcal Z$ are permuted transitively by $\Ser$, which acts as $\Sigma$ on the tubes.
+		The power $\nu^m$ moves by $R$ steps.
+		Thus the four displayed mouths belong to distinct tubes, including when $m=1$.
+		As in the proof of \eqref{per:parity}, the values $\phi'(M_Y,M_V)$ at the two mouths of each tube are equal.
+		In \eqref{per:two-maps} at most one mouth of each tube has positive value, hence all these $\phi'$ terms vanish.
+		Consequently
+		\[
+			h(Y,V)=d_{\mathcal F}(Y,V)+d_{\mathcal F}(V,\Ser Y).
+		\]
+		By Lemma~\ref{per:mouth-bound}, $\beta_1(V)=0$.
+		The last line of \eqref{per:changed-H} gives
+		\begin{align*}
+			(x_Y,x_V)
+			&=d_{\mathcal F}(Y,V)+d_{\mathcal F}(V,Y)
+				-d_{\mathcal F}(V,\tau Y)-d_{\mathcal F}(Y,\tau V)\\
+			&=d_{\mathcal F}(Y,V)-d_{\mathcal F}(Y,\tau V)\\
+			&\quad{}+d_{\mathcal F}(\Ser V,\Ser Y)-d_{\mathcal F}(\Ser\tau V,\Ser Y).
+		\end{align*}
+		Here we used simultaneous invariance and $\tau^2 V\cong V$ in the negative term.
+		At $Z$ exactly one of $d_{\mathcal F}(Y,Z)$ and $d_{\mathcal F}(Z,\Ser Y)$ equals one, and the other is zero.
+		The first possibility contributes one at $V=Z$, the second one at $V=\Ser^{-1}Z$.
+		The negative contributions are at the opposite mouths.
+		The same computation with $\nu^m Z$ accounts for the second entry.
+		All other contributions vanish and $\tau$ negates the vectors.
+	\end{proof}
+
+	\begin{lemma}\label{per:negative-bound}
+		In our choice with $d=q=R=2m$, two vertices of length $R$ satisfying \eqref{per:two-maps} use the same positive cycle and different negative cycles.
+	\end{lemma}
+
+	\begin{proof}
+		By Proposition~\ref{per:lengths}, each of the two vectors $x_Y,x_Z$ has one entry on a positive cycle and one on a negative cycle.
+		As the representative of the tube in $\mathcal Z$ varies by $\Ser$, its two positions advance by one step on cycles of length $2m=R$.
+		Thus a cycle used by both vertices gives an overlap at exactly two tubes, at distance $R$ in the cyclic order of the $2R$ tubes.
+		If no cycle is used by both, the inner products are all zero.
+
+		Suppose that both cycles are common.
+		The two pairs of tubes with overlaps either are disjoint or coincide.
+		In the former case there are four nonzero inner products.
+		In the latter case choose representatives $V,\nu^mV$ in the two tubes.
+		The positive contribution has the same sign at the two representatives and the negative contribution changes sign, since these are the two eigenspaces of $\nu^m$.
+		Thus one inner product is $2$ or $-2$ and the other is zero.
+		Both alternatives contradict Lemma~\ref{per:two-coordinates}.
+
+		There is therefore exactly one common cycle.
+		The two representatives in \eqref{per:representatives} must be at distance $R$ on the cycle of tubes, forcing $\delta_1=\delta_2$.
+		They are related by $\nu^m$, and the two inner products are both one.
+		Hence the common cycle is positive.
+	\end{proof}
+
+\subsection{Choosing the units simultaneously}
+	We give an elementary consequence of evaluation at a mouth which will also be used for the outside positions.
+
+	\begin{lemma}\label{per:normalize}
+		Let $L_1,\ldots,L_t$ be units in the same direction with the same mouth values and with restrictions at pairwise distinct rank one positions.
+		By applying a power of a full turn separately to each unit, one can arrange that
+		\begin{equation}\label{per:zero-one}
+			\epsilon(L_i,L_j)\in\{0,1\}\qquad(i\ne j).
+		\end{equation}
+		Suppose also that $\bar L_i=\nu^m L_i$ has the same mouth values as $L_i$, with the partner restriction, $\nu^{2m} L_i\cong L_i$, and
+		$d(L_i,\bar L_i)=d(\bar L_i,L_i)=0$ for each $i$.
+		Then \eqref{per:zero-one} holds with the same values on replacing either or both of $L_i,L_j$ by $\bar L_i,\bar L_j$.
+	\end{lemma}
+
+	\begin{proof}
+		Write $T$ for a full turn around one of the tubes in this direction.
+		For the units $V,W$ under consideration, \eqref{np:turn} reads
+		\[
+			\epsilon(V,TW)=\epsilon(V,W)+1,\qquad
+			\epsilon(TV,W)=\epsilon(V,W)-1.
+		\]
+		The data of the units are unchanged.
+		For different indices and arbitrary powers of the turns we have
+		\[
+			\epsilon(V,W)+\epsilon(W,V)=Q(V,W)=1
+		\]
+		since the contribution of the mouths is one and the restriction coordinates are disjoint.
+		Keep $L_1$ fixed if the list is nonempty and adjust the others so that $\epsilon(L_1,L_i)=1$ for $i>1$.
+		If $\epsilon(L_i,L_j)\geq2$ for $i,j>1$ distinct, then $\epsilon(L_i,T^{-1}L_j)\geq1$.
+		Proposition~\ref{np:units} gives morphisms with nonzero general image
+		\[
+			L_1\longrightarrow L_i\longrightarrow T^{-1}L_j .
+		\]
+		Their composite has nonzero general image, contrary to $\epsilon(L_1,T^{-1}L_j)=0$.
+		The reverse inequality follows by interchanging $i,j$ and using $Q(L_i,L_j)=1$.
+
+		Under the additional assumptions, passing to $\nu^m$ commutes with the full turn on the isomorphism classes involved, by the independence of the tube in Proposition~\ref{np:units}.
+		Thus the stated assumptions on the pairs are preserved by the adjustments.
+		If $\epsilon(L_i,L_j)$ and $\epsilon(\bar L_i,L_j)$ differ, replace $L_j$ temporarily by $W=T^a L_j$ with $a$ chosen to make one integer positive and the other nonpositive.
+		Since the two reverse values are the complements to one, there are then morphisms with nonzero general image $L_i\to W\to\bar L_i$ or $\bar L_i\to W\to L_i$.
+		Composition contradicts the assumed vanishing.
+		This proves equality in the first argument.
+		Simultaneous application of $\nu^m$ gives equality in the second argument as well.
+	\end{proof}
+
+	For a unit $L$ in one of the directions of $\mathcal X$, choose the mouth part of its vector on a positive cycle.
+	Then
+	\begin{equation}\label{per:unit-two}
+		h(L,V)=[V\cong Z]+[V\cong\nu^m Z]\quad (V\in\mathcal X)
+				\quad\text{for some }Z\in\mathcal X .
+	\end{equation}
+	In fact the two mouths with $h(V,L)=1$ are interchanged by $\nu^m$ since it interchanges the tubes while fixing the signed mouth vector.
+	For the reverse dimension use $h(L,V)=h(\Ser^{-1}V,L)$.
+	No assumption on rigidity of $L$ is needed here.
+
+	\begin{proposition}\label{per:negative-count}
+		For the choice with $d=q=R=2m$, the number $n$ is the maximum cardinality of a set of vertices of length $R$ in which any two distinct members satisfy \eqref{per:two-maps}.
+	\end{proposition}
+
+	\begin{proof}
+		The upper bound follows from Lemma~\ref{per:negative-bound}.
+		For the reverse bound take $\mathcal X$ for the negative mouth cycle.
+		For each negative cycle of positions in $\mathcal F$, choose a rank one summand $P_i$ in a fixed direction, the same for all $i$.
+		This is possible since the positions traverse all directions under suspension.
+		Use Lemma~\ref{per:cycle-unit} to take units $L_i$ with restrictions $P_i$ and with the same signed positive mouth coordinate vector.
+		The vertices $\mathcal L_i$ they give have orbit length $2m$ and are distinct since their negative cycles differ.
+		Each satisfies \eqref{per:two-maps} with $\mathcal X$ by \eqref{per:unit-two}.
+		For $n=1$ this already gives the required set.
+
+		The units $L_i,\bar L_i=\nu^m L_i$ satisfy the additional hypotheses in Lemma~\ref{per:normalize} by the proof of Lemma~\ref{per:cycle-unit}.
+		Apply that normalization before forming the vertices.
+		For $i\ne j$ we may suppose that $\epsilon(L_i,L_j)=1$ after interchanging the indices, since the sum in the two orders is one.
+		The only members of $\mathcal L_j$ in the same direction as $L_i$ are
+		\[
+			L_j,\quad \bar L_j,\quad \tau L_j,\quad \tau\bar L_j.
+		\]
+		Indeed the direction returns after $m$ applications of $\nu$, and an odd shift is in the other orbit of directions.
+		For units with $\tau^2 V\cong V$ we have
+		\[
+			\epsilon(U,\tau V)=d(U,\tau V)-d(V,U)=-\epsilon(V,U).
+		\]
+		Thus the four values of $\epsilon(L_i,-)$ in this order are $1,1,0,0$.
+		For all the other members they are zero by disjointness of directions.
+		Proposition~\ref{np:units} gives the same values for $d(L_i,-)$ and zero for $d(-,\tau L_i)$.
+		Since $\Sigma$ permutes the vertex, the latter vanishing implies that of $d(-,\Ser L_i)$ throughout the vertex.
+		The restrictions belong to $\mathcal F$, so all $\Phi$ terms vanish.
+		Equation \eqref{per:three} gives exactly \eqref{per:two-maps} for $\mathcal L_i,\mathcal L_j$.
+		The claimed set therefore has $n$ members.
+	\end{proof}
+
+	If the choices on both sides have negative cycles, the number $R$ gives the common value $m=R/2$.
+	Propositions~\ref{per:positive-count} and \ref{per:negative-count} then give the same values of $p,n$ on the two sides by Proposition~\ref{f:stable}.
+	The resulting equality of $\rho$ still leaves the number $\kappa$ in \eqref{per:signed-count} to be compared.\par

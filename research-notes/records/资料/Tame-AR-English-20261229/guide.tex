@@ -1,0 +1,188 @@
+\section*{Guide to the proof}
+\phantomsection\label{guide:start}
+\addcontentsline{toc}{section}{Guide to the proof}
+\markboth{Guide to the proof}{}
+	The proof of Theorem~\ref{thm:main} ends in Section~\ref{sec:conclusion}.
+	The following table gives the two ends of the arguments in which the statement is separated from the last part of its proof.
+	The page numbers in the last column lead to the proofs.
+
+	\begin{center}
+	\renewcommand{\arraystretch}{1.15}
+	\begin{tabularx}{.98\linewidth}{@{}lXr@{}}
+		\toprule
+		Result & Assertion & Proof\\
+		\midrule
+		\ref{thm:main} & Arbitrary finite dimensional algebras with the indicated Frobenius part & p.~\pageref{proof:thm:main}\\
+		\ref{thm:si} & Self-injective algebras & p.~\pageref{proof:thm:si}\\
+		\ref{g:reduction} & Reduction after separating the nodes & p.~\pageref{proof:g:reduction}\\
+		\ref{f:degree} & A common nonzero socle degree & p.~\pageref{proof:f:degree}\\
+		\ref{t:paired} & Partners in a finite family & p.~\pageref{proof:t:paired}\\
+		\ref{np:comparison} & Comparison in the nonperiodic case & p.~\pageref{proof:np:comparison}\\
+		\ref{np:count} & Attainment of the two extrema & p.~\pageref{proof:np:count}\\
+		\ref{per:periodic-simples} & The periods of ordinary simple modules & p.~\pageref{proof:per:periodic-simples}\\
+		\ref{per:rigid-count} & Two realizations with rigid orbits & p.~\pageref{proof:per:rigid-count}\\
+		\ref{int:matrix-chains} & Decomposition in the case of matrix factors & p.~\pageref{proof:int:matrix-chains}\\
+		\bottomrule
+	\end{tabularx}
+	\end{center}
+
+\subsection*{The reduction and the common conventions}
+	In Part~\ref{part:1} the arrow $i\to j$ means $I_i\cong P_j$.
+	The first vertex of a path is found by the unmatched injectives of the functor category in Lemma~\ref{g:match}.
+	The test of Lemma~\ref{g:start} is needed even if the first simple module is projective.
+	Lemma~\ref{g:next} then recovers the path.
+	Check the two zero conditions at the end of Section~\ref{sec:reduction} on the first \emph{two} projectives of a minimal presentation.
+	The argument for either kind of equivalence uses the same test.
+	The corner after separation is computed in Proposition~\ref{g:separate}.
+
+	From Part~\ref{part:2} on, $\soc P_i=S_{\pi i}$ up to isomorphism and $\nu i=\pi^{-1}i$.
+	For right modules an arrow $i\to j$ represents a factor $S_j$ of $P_i\rad A/P_i(\rad A)^2$.
+	Paths are written in order of traversal, and the composite of morphisms $f$ followed by $g$ is $gf$.
+	The ordinary Cartan matrix $C_A$ has \emph{columns} $d_A(P_i)$.
+	The folded matrix $G$ in \eqref{f:folded} has one source in each \emph{row}.
+	The entry in column $v$ counts all the factors from orbit $v$.
+
+	Proposition~\ref{f:stable} concerns ranks, objects and cones up to isomorphism.
+	For a morphism with a zero summand on the source, that summand contributes its suspension to the cone.
+	Definition~\ref{f:system} and Proposition~\ref{f:cartan} use this description to calculate relative multiplicities.
+	When the socle multiplication changes, the information retained is specified in Proposition~\ref{f:socle}.
+	Theorem~\ref{f:finite} finishes the representation-finite comparison.
+
+\clearpage
+\phantomsection\label{guide:tubes}
+\subsection*{The common argument with tubes}
+	The first test in a representation-infinite block is periodicity under $\tau$.
+	A direction records the slopes $\chi_C(f)$ for \emph{all} morphisms $f$.
+	The identity values give $b_i(X)$.
+	The choice of tubes is made in Section~\ref{sec:ideals}, using Theorem~\ref{t:directions}.
+	For a nonempty choice complete in its directions, follow the argument according to $\mathcal W=\mathcal U^\perp$.
+
+	\smallskip
+	\noindent\emph{If $\mathcal W=0$.}
+	The quotient in Section~\ref{sec:rays} tests ascending rays.
+	It maps to the further quotient defined by the general ranks.
+	The former retains the mouth objects.
+	The equality $I=J$ gives fullness, and the two ordered lists of labels give the rank calculation in Theorem~\ref{t:complete}.
+
+	\smallskip
+	\noindent\emph{If $\mathcal W\ne0$.}
+	The following results keep track of the passage between the three categories.
+	\begin{itemize}
+		\item In the stable category $H$ denotes stable Hom.
+		For objects outside the chosen tubes use $D=H/I$ and $d=\dim_kD$.
+		The two terms $d(X,Y)$ and $d(Y,\Ser X)$ leave precisely $\phi(M_X,M_Y)$ in \eqref{t:resdim}.
+		\item On the restrictions $M_X$ to $\mathcal W$, $\Phi$ consists of maps through finite representables.
+		The perfect pairing in \eqref{t:phipair} uses $\Phi$ in \emph{both} variables.
+		See Remark~\ref{t:tracecaution} and the separate pairing \eqref{t:fixedpair} for a given triangle.
+		\item In $\mathcal B=\mathcal A^+/\Phi$ use the joint kernel calculation in Proposition~\ref{t:joint} before taking completions in Theorem~\ref{t:order}.
+		At each point the rank of an actual map agrees with its general rank.
+		For an idempotent summand keep the ranks at individual points.
+		Proposition~\ref{t:matrix-test} bounds the dimensions of the modules used to derive Proposition~\ref{t:standard}.
+		\item Theorem~\ref{t:lattices} and Proposition~\ref{t:paired} have different hypotheses.
+		The former gives the action on existing pairs, and the latter proves existence of partners in the indicated finite sets.
+		Use Theorem~\ref{t:form} for the form and Proposition~\ref{t:additive} for its comparison.
+	\end{itemize}
+
+\subsection*{The nonperiodic count}
+	For the tubes satisfying \textup{(B)}, Proposition~\ref{np:principal} gives the ranks $r_i$ when $\mathcal W\ne0$.
+	The strict positivity in Lemma~\ref{np:positive-rate} is specific to this argument.
+	If no visible object has total general rank one, use Proposition~\ref{np:no-unit}.
+	Otherwise the changes in Sections~\ref{np:contacts-section} and~\ref{np:corners-section} preserve $2s-\sum_i r_i$.
+	First compute this number from ordinary inclusions in Proposition~\ref{np:actual-weight}, then from a detecting family in Proposition~\ref{np:concrete}.
+	The two bounds in Section~\ref{np:extrema-section} use the kernel in \eqref{np:relative-index} and the ordered quantities $e(L,N)$ in \eqref{np:change-e}.
+	The maximum of $f$ is taken first.
+	The minimum of $b$ counts outside paired positions only among the families admitted in Theorem~\ref{np:count}.
+
+\clearpage
+\phantomsection\label{guide:periodic}
+\subsection*{When every indecomposable is periodic}
+	First decide whether a nonempty compatible family exists.
+	If none exists, use Proposition~\ref{f:corner-tubes} and Theorem~\ref{int:finite-corners}.
+	This argument does not use Theorem~\ref{per:periodic-simples}.
+	If a family has zero orthogonal subcategory, complete its directions and use Theorem~\ref{t:complete}.
+	In all other cases take a nonempty maximal family.
+	The coefficient $k_i$ of Theorem~\ref{t:form} now vanishes by Lemma~\ref{per:directions}.
+	Section~\ref{per:simple-section} proves $\tau^2 S\cong S$ for every ordinary simple module of every realization.
+
+	\smallskip
+	\noindent\emph{The choice of an orbit.}
+	When each realization has a rigid orbit of simple modules, distinguish three sets.
+	The orbit $\mathcal O$ has $q$ members.
+	The vertex $\mathcal X$ has $4q$ members by Lemma~\ref{per:four}.
+	The family $\mathcal U_{\mathcal X}$ is obtained by completing the directions of the $2q$ tubes of this vertex.
+	It has $d=q$ or $2q$ directions.
+	In particular $q$ and $d$ need not be the same for different choices.
+
+	For an edge the entire matrix in \eqref{per:edge-condition} must be a permutation matrix.
+	Corollary~\ref{per:unique} and Proposition~\ref{per:edge-realization} allow the comparison at a common orbit by Lemma~\ref{per:align}.
+	The deletion in Proposition~\ref{per:delete} requires an orbit of ordinary simple modules on each side.
+	The resulting algebras have nonperiodic objects, so the reduction to Part~\ref{part:5} does not use the periodic count.
+
+	\smallskip
+	\noindent\emph{If there is no edge.}
+	Start with the count for one realization in Proposition~\ref{per:corner-count}.
+	For the choices of Section~\ref{per:periods-section}, the sign of a cycle of $2m$ positions is read from $\nu^m$.
+	Equations \eqref{per:count-formula} and \eqref{per:signed-count} give
+	\[
+		4s=3(2d+f)+b,\qquad 2s=m(3p+3n+\kappa).
+	\]
+	Here $p,n$ count the positive and negative cycles on the first $2d+f$ positions, and $\kappa$ counts the outside cycles.
+	At this point both formulas refer to one choice.
+	In applying them to the other realization, the following distinctions matter.
+	\begin{itemize}
+		\item For two choices without free rank one summands use Proposition~\ref{per:free-comparison}.
+		The more general comparison when neither choice has a negative cycle is Proposition~\ref{per:positive-only}.
+		\item When both choices have negative cycles, use Propositions~\ref{per:positive-count}, \ref{per:odd-maximal}, \ref{per:negative-count} and~\ref{per:outside-count}.
+		The two nonzero entries in \eqref{per:two-maps} must occur at $Z$ and $\nu^m Z$.
+		Check the outside cycles using the objects of Lemma~\ref{per:bricks}.
+		\item For the mixed case use Lemma~\ref{per:mixed-short} first.
+		The conclusions about the outside cycles and the equality $n_V=2$ in Lemmas~\ref{per:mixed-outer} and~\ref{per:mixed-negative} require \eqref{per:mixed-U}.
+	\end{itemize}
+
+\clearpage
+\phantomsection\label{guide:cover}
+\subsection*{From internal arrows to the final comparisons}
+	When at least one side has no rigid orbit, apply Part~\ref{part:7}.
+	The restrictions on the multiplication come from the second radical layer and the action of a general radical element.
+	In the matrix case, the projection in \eqref{int:eq-projection} has to preserve \emph{both} kernels.
+	The normalization \eqref{int:eq-chi} is used for this, and the head spaces are treated separately in the \hyperref[proof:int:matrix-chains]{proof of Proposition~\ref*{int:matrix-chains}}.
+	For the other multiplication check the turn relations of Lemma~\ref{int:turns} and the gradings of Section~\ref{int:bands}.
+	The change of simple modules in Proposition~\ref{int:change} may put both sides in the scope of Theorem~\ref{per:rigid-count}.
+
+	In the two remaining comparisons of Theorem~\ref{int:reduction}, the letter $b$ now denotes a maximum path length and $H=b-3$.
+	The orbit lengths and determinants are given in Propositions~\ref{int:case-I} and~\ref{int:case-II}.
+	\begin{center}
+	\renewcommand{\arraystretch}{1.16}
+	\begin{tabular}{@{}clll@{}}
+		\toprule
+		Case & Lengths for $A$ & Lengths for $B$ & $\det G_B$\\
+		\midrule
+		(I) & $q,q$ & $q,q,q$ & $4b$\\
+		(II) & $2h$ & $2h,h$ & $2b$\\
+		\bottomrule
+	\end{tabular}
+	\end{center}
+
+	\noindent\emph{On the $A$ side.}
+	Form the algebra $A_0$ specified at the beginning of Section~\ref{cov:periods}.
+	Lift the two systems of labels over $A_0$ by Proposition~\ref{f:lift} and Lemma~\ref{f:graded-count}.
+	The first system is used to compute degrees in Lemma~\ref{cov:ordinary}.
+	Lemma~\ref{cov:twist} and Proposition~\ref{cov:two-periods} are needed for the second system.
+	On two layers the self-pairing in Proposition~\ref{cov:two} uses a long rigid orbit.
+	On three layers Lemma~\ref{cov:second-layer} supplies the product estimate directly over $A_0$.
+	The reversal in Lemma~\ref{cov:rank-one} controls the two arrows along an edge.
+
+	For $H>1$ use $Z=J^3$ in Section~\ref{cov:cofactors} only after proving $\gcd(H,6)=1$.
+	In \eqref{cov:ring} sum once over the target orbit.
+	The factor $\ell_j/\ell_i$ comes from reversing arrows.
+	In \eqref{cov:derivative} cancel common factors in this ratio before reduction modulo $H$.
+	At a rigid orbit the corresponding principal cofactor is $\det G_B/2$ modulo $H$.
+
+	\smallskip
+	\noindent\emph{On the $B$ side.}
+	Calculate the columns of each actual tilt from \eqref{f:newsimples} and use \eqref{f:foldtilt}.
+	Lemma~\ref{cov:repeat} reapplies the covering calculation to the new simple modules.
+	Proposition~\ref{cov:exclude-II} treats unequal lengths, including $H=1$.
+	For equal lengths use Lemma~\ref{cov:neighbour} to remove an existing loop at a neighbor.
+	The order of exclusion in Section~\ref{cov:graphs} allows for the possibility that another neighbor acquires a loop.
+	Corollary~\ref{cov:reduction-end} returns the comparison to \hyperref[sec:conclusion]{the proofs of the main theorems}.

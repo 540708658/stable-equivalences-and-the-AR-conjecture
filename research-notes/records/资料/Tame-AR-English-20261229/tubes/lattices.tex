@@ -1,0 +1,292 @@
+\section{The matrix lattices at the completion points}\label{sec:lattices}
+	For an indecomposable $P\in\mathcal A$ put $n(P)=\sum_t n_t(P)$, its \emph{total rank}.
+	In this section we shall prove $1\le n(P)\le2$ and determine the spaces of morphisms in $\mathcal B$ between any finite set of such objects.
+	We shall then determine the action of translation on the summands of rank two and on certain pairs of summands of rank one.
+
+\subsection{A dimension inequality for the constant terms}
+	Take $L\mid M=M_G$ as in Section~\ref{sec:realization}, enlarging $G$ if necessary.
+	Choose stable lattices at the points, meaning free $\mathcal O_t$-lattices of full rank preserved by the projected endomorphisms.
+	Put $N_t=n_t(L)$ and
+	\[
+		R_L=\mathcal B(L,L)\subseteq\Gamma=\prod_t\Mat_{N_t}(\mathcal O_t),
+		\qquad J_0=\prod_t u_t\Mat_{N_t}(\mathcal O_t),\qquad
+		S=\Im(R_L\to\Gamma/J_0).
+	\]
+	We omit the zero factors from this notation.
+	By Theorem~\ref{t:order}, $R_L$ contains a sufficiently high power of $J_0$ and is closed.
+	This holds in any of the indicated lattices by commensurability.
+	The kernel of the map to $S$ lies in the radical, since after multiplication by any element of $R_L$ its powers converge to zero and the geometric series gives an inverse.
+
+	We explain how matrices will be compared.
+	In each of the tests below write $u^h=(u_t^h)_t$ and multiply a matrix by $u^h$ with $h$ fixed sufficiently large to put all its entries in the radical of $R_L$.
+	For $v\in\Mat_n(R_L)$ so obtained and invertible over the fraction fields we have a minimal projective presentation over $B=\mathcal B(M,M)$,
+	\begin{equation}\label{t:minpres}
+		0\longrightarrow\mathcal B(L^n,M)
+		\xrightarrow{-\circ v}\mathcal B(L^n,M)
+		\longrightarrow C_v\longrightarrow0 .
+	\end{equation}
+	Injectivity follows over the fraction fields and minimality follows from the radical condition by Yoneda on $\add M$.
+	These orders have projective covers for their finitely generated modules.
+	Indeed lift a decomposition of the top over the semisimple quotient using Lemma~\ref{t:decompose}, then apply Nakayama's lemma.
+	The kernels are finitely generated since the rings are finite over a noetherian central parameter ring.
+	Consequently an isomorphism of cokernels lifts to an isomorphism of minimal presentations, which means that
+	\begin{equation}\label{t:equiv}
+		Dv=v'E\qquad(D,E\in\GL_n(R_L)).
+	\end{equation}
+	If $C_v$ has a nontrivial decomposition, take the sum of the minimal presentations of its summands.
+	Comparison gives a nontrivial pair of idempotents $D,E$ satisfying \eqref{t:equiv} with $v'=v$, without the invertibility requirement on $D,E$.
+	We may cancel the common $u^h$ pointwise in all these equations.
+
+	\begin{lemma}\label{t:constant}
+		For every choice of stable lattices as above,
+		\begin{equation}\label{t:constbound}
+			\sum_t N_t^2\le2\dim_k S .
+		\end{equation}
+		For indecomposable $P$ the total rank is one or two.
+		At rank two the constant terms of $R_P$ in suitable bases consist of a common scalar on the diagonal and all strictly upper triangular entries independently at each point.
+	\end{lemma}
+	\begin{proof}
+		Take $v=u^h U$ with $U\in\prod_t\GL_{nN_t}(k)$ arbitrary.
+		The inverse matrices have a common pole bound even as $n$ varies, so we may choose $D_0$ independent of $n,U$ with $w^{D_0}v^{-1}\in\Mat_n(R_L)$, by inclusion of the deep lattices.
+		The entries modulo $w^{D_0}$ are constructible.
+		By \eqref{t:equiv} the matrices giving one isomorphism class of $C_v$ lie in a double orbit under the units of $\Mat_n(S)$ after taking constants.
+		Its dimension is at most $2n^2\dim_k S$.
+		Corollary~\ref{t:parameters}, in its version allowing decomposable modules, gives
+		\[
+			n^2\sum_t N_t^2\le2n^2\dim_k S+O(n).
+		\]
+		This proves \eqref{t:constbound}.
+
+		For an indecomposable $P$, the constant algebra is local with residue field $k$.
+		In bases adapted to composition series on each of the constant spaces, the radical is strictly upper triangular and the diagonal scalar is the same at all positions.
+		Thus
+		\[
+			\sum_t n_t(P)^2\le 2\dim_k S\le
+			2+\sum_t n_t(P)\big(n_t(P)-1\big).
+		\]
+		This gives $n(P)\le2$ and equality forces the full space claimed.
+		Positivity follows from Lemma~\ref{t:decompose}.
+	\end{proof}
+
+\subsection{Two matrix tests}
+	We next show that no additional constraints on higher coefficients occur in an indecomposable endomorphism ring.
+
+	\begin{lemma}\label{t:twolevels}
+		Suppose a one-parameter family of invertible constant matrices $U_\lambda\in\prod_t\GL_{N_t}(k)$, constructible for $\lambda$ in a nonempty open subset of $k$, has the following properties.
+		\begin{enumerate}
+			\item $D U_\lambda=U_{\lambda'}E$ with units $D,E\in S$ implies $\lambda=\lambda'$.
+			\item $D U_\lambda=U_\lambda E$ with arbitrary $D,E\in S$ implies $D=E=a1$ for some $a\in k$.
+		\end{enumerate}
+		Then $J_0\subseteq R_L$.
+		The single matrices $u^h U_\lambda$ for $h$ fixed sufficiently large give nonzero indecomposable cokernels which are pairwise nonisomorphic.
+	\end{lemma}
+	\begin{proof}
+		The last assertion follows from the constant equations of \eqref{t:equiv} for units and idempotents respectively, since a zero constant term belongs to the radical.
+		The cokernels are nonzero by minimality.
+		Let $V$ be the space of coefficients of degree one of elements of $R_L\cap J_0$, reading the coefficient of $u_t$ at each point.
+		If $V$ is the full space, products give all leading matrices at every positive order.
+		Successive subtraction and closedness then give $J_0\subseteq R_L$.
+		Otherwise fix a constant matrix $T\notin V$ and consider on two copies of $L$
+		\[
+			v_{\lambda,\mu}=u^h
+			\begin{pmatrix}
+				U_\lambda&0\\ uT U_\lambda&u^2 U_\mu
+			\end{pmatrix}.
+		\]
+		The inverses have a uniform pole bound, hence a common $D_0$ as above.
+		After canceling $u^h$ in \eqref{t:equiv}, the lower left constant term gives $D_{21,0}=0$, and the upper right equation gives $E_{12}\in J_0^2$.
+		In the lower right block the mixed term is therefore of order at least three.
+		The upper left constant terms and the lower right terms of degree two give
+		\[
+			D_{11,0}U_\lambda=U_{\lambda'}E_{11,0},\qquad
+			D_{22,0}U_\mu=U_{\mu'}E_{22,0}.
+		\]
+		For a pair of units, both diagonal pairs are units in $S$ by triangularity of the constant matrices.
+		Hence both parameters agree.
+		For an idempotent pair with the same parameters the diagonal pairs are scalar, say $a,b$ respectively.
+		The lower left equation in degree one now gives
+		\[
+			D_{21,1}=(a-b)T .
+		\]
+		The left side belongs to $V$ precisely by the previously proved vanishing of $D_{21,0}$.
+		Thus $a=b$.
+		A triangular idempotent with a common diagonal scalar is either zero or the identity.
+		The same holds for the original pair since the kernel of taking constants lies in the radical.
+		This gives a two-dimensional open set of pairwise nonisomorphic indecomposable cokernels, contrary to Corollary~\ref{t:parameters}.
+	\end{proof}
+
+	\begin{proposition}\label{t:endorders}
+		For $P$ indecomposable of total rank one, $R_P=k[[u]]$ at its single point.
+		For $P$ of total rank two, $R_P$ consists of the matrices with constant terms of Lemma~\ref{t:constant} and arbitrary positive terms.
+	\end{proposition}
+	\begin{proof}
+		If the total rank is two on two different points, take $U_\lambda=(1,\lambda)$ for $\lambda\ne0$ in Lemma~\ref{t:twolevels}.
+		If it is two at one point take
+		\[
+			U_\lambda=\begin{pmatrix}0&1\\ \lambda&0\end{pmatrix}
+			\qquad(\lambda\ne0).
+		\]
+		For $D=a1+xE_{12}$ and $E=b1+yE_{12}$, the equation $D U_\lambda=U_{\lambda'}E$ gives
+		$x\lambda=0$, $\lambda' y=0$, $a=b$ and $a\lambda=b\lambda'$.
+		Both hypotheses of the lemma follow.
+
+		For total rank one put $u=u_t$ at its point.
+		If $R_P$ were a proper subring of $k[[u]]$, every entry would have zero coefficient of $u$.
+		Indeed subtracting the constant of an element with nonzero linear term and inverting the resulting change of parameter by formal substitution would give $u$ by closedness.
+		Use three copies of $P$, and put
+		\[
+			\begin{gathered}
+				X=E_{21}+E_{32},\qquad Y=\lambda E_{12}+\mu E_{23},\\
+				D_*=\operatorname{diag}(1,u^2,u^4),\qquad
+				v_{\lambda,\mu}=u^h(1+uX)D_*(1+uY)^{-1}.
+			\end{gathered}
+		\]
+		As before there is a uniform pole bound, and finite truncations are polynomial in the parameters.
+		Let $Y'$ use the other two parameters.
+		In \eqref{t:equiv} we obtain $D'D_*=D_* E'$ with
+		\[
+			D'=(1+uX)^{-1}D(1+uX),\qquad
+			E'=(1+uY')^{-1}E(1+uY).
+		\]
+		The constant matrices $D_0,E_0$ are upper and lower triangular respectively, with the same diagonal $a_1,a_2,a_3$.
+		Since consecutive exponents of $D_*$ differ by two, the entries immediately below the diagonal of $D'$ and immediately above the diagonal of $E'$ have zero linear terms.
+		The original $D,E$ have no linear terms, so these equations read, from $D_0X-XD_0$ and $E_0Y-Y'E_0$,
+		\[
+			a_2-a_1=a_3-a_2=0,\qquad
+			a_1\lambda=\lambda'a_2,\qquad a_2\mu=\mu'a_3 .
+		\]
+		Units distinguish both parameters and idempotent pairs are trivial by the triangular argument.
+		Again Corollary~\ref{t:parameters} excludes this two-parameter family.
+	\end{proof}
+
+\subsection{Morphisms between distinct summands}
+	For a finite collection of distinct indecomposables $P$, choose stable lattices for their sum split by the projections.
+	Write $S(P,P')$ for the space of simultaneous constant matrices of maps from $P$ to $P'$ in $\mathcal B$.
+	For distinct objects write
+	\[
+		d_{PP'}=\sum_t n_t(P)n_t(P'),\qquad
+		c_{PP'}=\dim_k S(P,P')+\dim_k S(P',P).
+	\]
+	A composite in either order belongs to the radical of the corresponding local endomorphism ring.
+	Thus its constant matrix has trace zero at each point.
+	The trace pairing between the two full rectangular matrix spaces is perfect in all characteristics.
+	It follows that $c_{PP'}\le d_{PP'}$.
+	Applying \eqref{t:constbound} with arbitrary positive multiplicities $m_P$ and the direct sum lattices gives, by Proposition~\ref{t:endorders},
+	\begin{equation}\label{t:weighted}
+		\sum_P (n(P)-2)m_P^2
+		+2\sum_{P<P'}(d_{PP'}-c_{PP'})m_Pm_{P'}\le0 ,
+	\end{equation}
+	where any ordering may be used.
+	If one of the two summands has rank two, keep just this pair and increase the multiplicity of the rank two term.
+	Then $c_{PP'}=d_{PP'}$.
+	This equality holds for every new choice of stable lattices as well.
+
+	\begin{lemma}\label{t:partners}
+		Let $P,P'$ be distinct rank one indecomposables at the same point.
+		In stable lattices the two morphism spaces are ideals $u^a k[[u]]$, $u^b k[[u]]$, where $a+b=1$ or $2$.
+		If $a+b=2$ we call $P$ and $P'$ \emph{partners}.
+		This relation is independent of the lattices, and an indecomposable has at most one partner.
+	\end{lemma}
+	\begin{proof}
+		The assertion on ideals follows from the endomorphism rings, and the sum of exponents is invariant under changing the two bases.
+		It is at least one, since otherwise the two objects would be isomorphic.
+		If $a+b\ge2$, choose lattices for this pair alone so that both exponents are positive.
+		Then $S$ for the pair consists of independent diagonal entries.
+		Use Lemma~\ref{t:twolevels} with
+		\[
+			U_\lambda=\begin{pmatrix}1&1\\1&\lambda\end{pmatrix},
+			\qquad \lambda\notin\{0,1\}.
+		\]
+		The ratio of the products of the two diagonals is preserved by left and right diagonal units, and all four entries are nonzero, so the self-equations give only common scalars.
+		The lemma gives $a=b=1$ in these bases.
+
+		If $P$ had two different partners, choose bases giving exponent one in both directions for each pair with $P$.
+		The arrows between the other two objects are integral in these bases, since composition with an arrow of exponent one to $P$ must have exponent at least one.
+		Take multiplicities $2,1,1$ with $2$ on $P$ in \eqref{t:weighted}.
+		The left side is at least $-6+8>0$, a contradiction.
+	\end{proof}
+
+	\begin{lemma}\label{t:firstorder}
+		For distinct $P,P'$ with at least one of total rank two, the morphism lattice from $P$ to $P'$ contains all matrices with zero constant terms in any stable lattices for the pair.
+	\end{lemma}
+	\begin{proof}
+		At each common point choose a basis adapted to both projections in which the constant algebra is upper triangular.
+		For example take the filtration by the powers of its radical, split the successive quotients by the projections and lift eigenbases in the corresponding projection spaces.
+		The semisimple quotient is a product of copies of $k$.
+		Use target rows and source columns.
+		For each pair of positions in distinct summands at the same point at most one direction is allowed a constant.
+		The equality $c_{PP'}=d_{PP'}$ therefore gives all upper positions between different summands independently.
+
+		At a point where the first position belongs to $P'$, every entry of the first row from $P$ is available independently.
+		Multiplying on the left by a first order matrix in $R_{P'}$ supported at this point gives every desired row in degree one, with zero constants.
+		If the last position belongs to $P$, multiply on the right instead to get each column.
+		The required single point endomorphisms exist by Proposition~\ref{t:endorders}.
+
+		At the remaining common points the first position belongs to $P$ and the last to $P'$.
+		At all these points replace the first basis vector by $u_t^{-1}$ times that vector.
+		The lattice is still stable since all off-diagonal entries of its first column had zero constant term.
+		The first row now has zero off-diagonal constants, so this position can be placed last.
+		All unaltered positions still have the previous upper triangular constraint.
+		Apply $c_{PP'}=d_{PP'}$ again in these lattices.
+		We can prescribe independently every constant in the column from the moved position to $P'$ and set all remaining constants from $P$ to $P'$ to zero.
+		Back in the original bases this gives matrices with zero constants and arbitrary first order coefficients in the original first column.
+		If two points are common, there is just one source position at each.
+		Any unwanted degree one terms at the points treated in the preceding paragraph can be subtracted.
+		If there is a second source position at the same point, it is the only common point.
+		Right multiplication by an endomorphism of $P$ with constant $E_{12}$ in its two positions copies the first column to the second and kills the first, in degree one.
+		We can thus prescribe all degree one terms independently with zero constants.
+		Multiply by the single point endomorphisms $u_t$ times the identity and use successive subtraction and closedness to obtain all positive orders.
+	\end{proof}
+
+\subsection{A simultaneous choice of lattices}
+	\begin{proposition}\label{t:standard}
+		For any finite set of distinct indecomposables of $\mathcal A$ one can choose lattices and order the positions at each point so that the full endomorphism algebra in $\mathcal B$ has all positive orders, with the following constant terms.
+		\begin{enumerate}
+			\item Constants are upper triangular.
+			Each rank two summand has the same diagonal scalar at its two positions, even when the positions are at different points.
+			\item Each pair of partners occupies adjacent positions with the entry between them zero in both directions.
+			All other upper entries are independent, and so are the diagonal scalars of distinct summands.
+		\end{enumerate}
+		Repetitions of summands are obtained by taking the corresponding matrix blocks.
+	\end{proposition}
+	\begin{proof}
+		Start with any stable lattices adapted to the projections and a triangular order as in Lemma~\ref{t:firstorder}.
+		Only a pair of partners with exponents $0,2$ in some order requires adjustment.
+		If its positions are $a<b$, then the arrow from $a$ to $b$ has exponent two, and the reverse exponent is zero.
+		There cannot be a third position $d$ outside the interval $[a,b]$ at this point.
+		If $d<a$ the arrow from $a$ to $d$ has an available constant and the arrow from $d$ to $b$ an available first order entry.
+		If $d>b$ the order of these two contributions is reversed.
+		In either case their composite can have a nonzero term of degree one from $a$ to $b$, by uniqueness of the partner, Lemma~\ref{t:firstorder} and independence of the allowed constants.
+		This is impossible.
+		At this stage a position strictly between $a$ and $b$ could give a composite of order two, so the argument uses only positions outside.
+
+		Thus such a pair occupies the first and last positions.
+		Replace the first basis vector by $u_t^{-1}$ times that vector, preserving stability as before.
+		The two exponents become $1,1$ and there is at most one such adjustment at each point.
+		No other partner pair is affected.
+		Choose triangular bases once more.
+		All positive terms are now available by the preceding lemmas, and the allowed constant positions are independent by the equalities of constant dimensions and the projection idempotents.
+		Between the two forbidden positions of a pair there can be no third position, since the two available constant matrix units would multiply to a forbidden entry.
+		This proves the description.
+	\end{proof}
+
+	We use the word \emph{unpaired} for a rank one indecomposable having no partner anywhere in $\mathcal A$.
+	For each pair $\{P,\bar P\}$ choose an order and put $\ell_P(L)=m_P(L)-m_{\bar P}(L)$.
+	Let $\lambda(L)$ be the vector of all these differences and the multiplicities of the unpaired terms.
+	Only finitely many entries are nonzero for any one $L$.
+	On representables take this vector to be zero.
+
+	\begin{corollary}\label{t:Delta}
+		For $L,L'\in\mathcal A$,
+		\begin{equation}\label{t:Deltaeq}
+			\Delta(L,L')=\sum_t n_t(L)n_t(L')-(\lambda(L),\lambda(L')) .
+		\end{equation}
+	\end{corollary}
+	\begin{proof}
+		For a single rank one summand the self-codimension is zero.
+		For a rank two indecomposable $P$ the two orders together give $\sum_t n_t(P)^2$ by the constant matrix description.
+		Between distinct summands the sum of the two codimensions is $d_{PP'}$ with one extra unit precisely for partners.
+		Additivity gives \eqref{t:Deltaeq}.
+		A partner outside the given finite set has multiplicity zero on both arguments.
+		Adding it therefore leaves the formula unchanged.
+	\end{proof}

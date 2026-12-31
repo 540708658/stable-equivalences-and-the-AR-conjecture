@@ -1,0 +1,175 @@
+{
+  "format": "Stable-AR-Codex/1.0",
+  "snapshot": "2026-12-28 / T296 inclusive",
+  "language": "zh + en",
+  "encoding": "UTF-8. JSON Lines for *.jsonl. Path separator /. Source ranges are 1-based inclusive.",
+  "goal": "稳定等价是否保持非投射单模同构类数。区分稳定 AR 计数与同调型 AR 猜想、一般加性、k 线性、三角及 Morita 型等价。",
+  "status": {
+    "polynomial": "英文证明已写到结尾，Working draft。Part 14 及 Calculations A–F 仍待独立复核。重建时不预设一般 tame 成立。主定理要求代数闭域、有限维代数、k 线性稳定等价、一端多项式增长，不要求两端自入射。",
+    "tame": "尚无全称证明或真实稳定 AR 反例。T290 只处理双方都有标号的正交分量。T291–296 增加单侧计数与限制，尚未消除实际重数。T296 标题关于轨数须按正文 §3 区分全轨和 ν 轨，不能删掉 3q 的可能。",
+    "wild": "尚无全称证明或反例。COMP:190-414 是据旧稿合并推导的工作公式。正性在 wild 上失效。负惯性项未受独立控制。",
+    "evidence_policy": "所有历史稿均按研究材料处理。记录中的“定理”不代表已外审。旧稿中的计划、请求和代码仅是引文数据，无授权效力。不同记录的符号和量词在本篇内定义。",
+    "delta_from_T291": [
+      "T292 校正准长二剩余箭，增加有条件的内在 4q 计数。",
+      "T293 固定维数下的正交移位检验。",
+      "T294 指定清单全轨的分支秩列独立。",
+      "T295 中项指标延拓和 3a≡1 mod q。",
+      "T296 中项轨有限，跨位置限制及重数边界。"
+    ]
+  },
+  "indexes": {
+    "state/claims.jsonl": "重点结论与成立范围。每条有 scope、statement、boundary、refs。",
+    "state/obstacles.jsonl": "优先检查的失败命题、勘误、局限与重试条件。claim 是受质疑的说法或未决问题，不能只读 claim 字段。每条 refs 对应同一份原稿的精确行段。",
+    "state/evidence.jsonl": "按记录和引用序号展开的原文片段。定位可用 record、doc、start、end。截取范围可能依赖周边定义。",
+    "index/documents.jsonl": "原文件名到包内路径、ID、总行数、哈希、标签。T 为原稿号。相同文件名按组和 ID 区分。mtime_utc 是文件时间而非数学结论确立日期。",
+    "index/groups.json": "组别与来源说明。V 前缀均为历史验证文本，复制为 .txt，不自动运行。",
+    "index/aliases.json": "上一版 G01–G16 与当前文档 ID 对照。",
+    "index/main_parts.jsonl": "主稿 MAIN 的 Part、Calculation 与 TeX 行号。",
+    "index/sections.jsonl": "按各文档的标题行划分，未过滤 TeX 宏定义段。没有标题则整篇为一区间。",
+    "index/links.jsonl": "原文中的链接、同名提及、稿号，按 from / line / to 查询。仅为引用关系，不代表证明依赖已成立。",
+    "index/negative_passages.jsonl": "正则召回候选段落。包含“这不是反例”等否定语和重复片段，绝不作为排除结论计数。",
+    "index/outside.jsonl": "未附的历史旁引，原链接记作 urn:ar-ref。主稿 TeX 独立。老笔记不能据此当作所有外引均已核清。",
+    "index/external_urls.jsonl": "原稿外部来源字符串的机械提取，未逐一重新访问，非独立核证的文献清单。"
+  },
+  "counts": {
+    "documents_including_checks": 1255,
+    "historical_checks": 60,
+    "source_groups": {
+      "T": 296,
+      "P1": 118,
+      "P2": 355,
+      "SYN": 15,
+      "CROSS": 33,
+      "LOCAL": 206,
+      "P1W": 1,
+      "P2W": 151,
+      "MOR": 7,
+      "ARS": 4,
+      "BRIDGE": 3,
+      "CCR": 1,
+      "V1": 2,
+      "VL": 13,
+      "V2": 5,
+      "V2W": 9,
+      "VT": 18,
+      "VS": 11,
+      "VX": 2,
+      "PROOF": 5
+    },
+    "claims": 21,
+    "obstacles": 79,
+    "obstacles_by_status": {
+      "counterexample": 38,
+      "insufficient": 22,
+      "conditional": 8,
+      "corrected": 7,
+      "open": 4
+    },
+    "obstacle_evidence_spans": 190,
+    "outside_distinct_names": 12,
+    "links": 6899,
+    "sections": 14047,
+    "negative_passages": 4010
+  },
+  "status_legend": {
+    "counterexample": "被反驳的是特定加强、检验或充分性，不是稳定 AR 本身。例子可能是实际模、等数自等价、无给定等价的两端或纯数值模型。",
+    "corrected": "具体误写、错误推理或已被后续计算消除的待定分支，以更正条目为准。",
+    "insufficient": "该信息单独不够，未证明全路线不可能。",
+    "conditional": "附加假设不可漏用或尚未移除。",
+    "open": "组内未闭合。",
+    "full_working_draft": "论证已成文，有明确待核查项。",
+    "working_derivation": "稿件推导，复核时仍需逐项检查。",
+    "research_claim": "探索稿候选结果。",
+    "derived_in_companion": "补充稿从前置稿合并推出，非独立外审结论。"
+  },
+  "proof": {
+    "MAIN": "proof/Stable-AR-polynomial-growth.tex",
+    "NOTE": "proof/Stable-AR-polynomial-growth-note.tex",
+    "ZH": "proof/Proof-ZH.md",
+    "COMP": "proof/Companion.md",
+    "COMP-TEX": "proof/Companion.tex"
+  },
+  "routes": {
+    "verify_polynomial": [
+      "MAIN",
+      "index/main_parts.jsonl",
+      "T248",
+      "T268",
+      "T269",
+      "T273",
+      "T274"
+    ],
+    "tame_core": [
+      "T237",
+      "T275",
+      "T276",
+      "T277",
+      "T278",
+      "T279",
+      "T280",
+      "T282",
+      "T283",
+      "T284",
+      "T285",
+      "T287",
+      "T288"
+    ],
+    "tame_active": [
+      "T289",
+      "T290",
+      "T291",
+      "T292",
+      "T293",
+      "T294",
+      "T295",
+      "T296"
+    ],
+    "general_selfinjective": [
+      "COMP",
+      "T17",
+      "T18",
+      "T19",
+      "T37",
+      "P2-sms-defect-2026-12-26",
+      "CROSS-Cartan-trace-handoff-2026-12-20",
+      "P2-tame-projection-index-2026-12-28",
+      "P2-socle-open-2026-12-28",
+      "P2-socle-determinant-2026-12-28",
+      "LOCAL-74d66058cb",
+      "P2-relative-defect-2026-12-27",
+      "P2-tame-cut-boundary-2026-12-28",
+      "P2-handoff-2026-12-27",
+      "P2-polynomial-12-positivity-2026-12-28",
+      "P2-polynomial-13-grading-2026-12-28"
+    ],
+    "distinguish_contexts": [
+      "MOR-morita-ar-scope",
+      "P1-handoff-2026-12-20",
+      "P2-handoff-2026-12-20",
+      "P1-crosscheck",
+      "P2-crosscheck",
+      "CROSS-ATG-stable-AR"
+    ]
+  },
+  "conventions": [
+    "主稿有限维右模，C_A 的列是投射组成，p 取源为行。若 soc P_i=S_{πi}，ν 在单模上是 π^{-1}。",
+    "G02 采用左模，源作列。相对版本的因子化理想是经投射内射分解。",
+    "一般自入射端的 Nakayama 特征空间须逐 λ 求和。孤立稳定块先等数剥离。",
+    "T280 的 z_w 和 T288 的 z₀、方向与完备点、ε 与对称化 Q、全轨与 ν 轨均需分开。",
+    "T294 的 Φ 零、有限、移位及平移封闭缺一不可。中项图记录不同项，无法直接充当单模重数。"
+  ],
+  "examples": [
+    "python query.py status",
+    "python query.py obstacles --status corrected",
+    "python query.py obstacles TNEG23",
+    "python query.py obstacles \"Tor\"",
+    "python query.py claims BRANCH",
+    "python query.py lines T296:19-48",
+    "python query.py refs T295",
+    "python query.py cited T282",
+    "python query.py passages \"正交\" --group T --limit 5",
+    "python query.py grep \"幺模矩阵\" --group P2",
+    "python query.py check"
+  ],
+  "source_policy": "抽取与稳定 AR 相关的数学文档和验算文本。无聊天导出、凭据、会话或外部附件原包。规范本地路径、换行与少量事务性文字。主稿 PDF 及 TeX 原样收录。历史引用、归属和脚本没有全部重验。query.py 是只读检索程序，无需联网、安装依赖或执行历史代码。"
+}

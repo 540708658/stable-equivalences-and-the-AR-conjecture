@@ -1,0 +1,276 @@
+\section{Positivity for a system of labels}\label{sec:positive}
+	The labels on a covering need not be known to be the images of simple modules under a stable equivalence.
+	We shall need positivity for the matrix of Proposition~\ref{f:cartan} in this more general situation.
+	The proof uses only a dimension bound on families of modules.
+
+\subsection{Counting parameters}
+	In the variety of module structures on $k^n$ let $\mathcal V_{n,d}$ be the stratum on which the $\GL_n(k)$-orbits have dimension $d$.
+	The condition we need is
+	\begin{equation}\label{f:dimensionbound}
+		\dim\mathcal V_{n,d}\le d+n\quad\text{for every }n,d .
+	\end{equation}
+	Here and below we use the dimension of the closure for a constructible set.
+	We recall the dimension argument used with this convention.
+	If the objects of dimension $n$ under consideration are obtained up to isomorphism from a constructible family of dimension at most $b$, their union in $\mathcal V_{n,d}$ has dimension at most $b+d$.
+	Indeed, in the map from the family times $\GL_n(k)$ every nonempty fiber contains a coset of a stabilizer of dimension $n^2-d$.
+	All the conditions used below, such as the existence of an isomorphism or a splitting, are constructible by projection of matrix equations and open rank conditions.
+
+	\begin{lemma}\label{f:parameters}
+		A tame algebra satisfies \eqref{f:dimensionbound}.
+		The same holds after any finite succession of coverings given by gradings by finite groups.
+	\end{lemma}
+	\begin{proof}
+		For a tame algebra, the indecomposable locus in $\mathcal V_{n,d}$ has dimension at most $d+1$.
+		This bound implies \eqref{f:dimensionbound} by taking direct sums.
+		For a fixed list of summand dimensions and orbit dimensions $d_i$, form the relation between tuples of summands and modules isomorphic to their sum, of orbit dimension $d$.
+		Over a tuple the fiber has dimension at most $d$.
+		Over a module the fiber, if nonempty, contains a product of orbits of total dimension $\sum_i d_i$.
+		Subtracting gives at most $d$ plus the number of summands, as desired.
+
+		Suppose the indecomposable bound holds on the base of a finite group grading.
+		The covering category is the category of graded modules with degree preserving maps.
+		Let $U$ forget the grading and let $R$ put a copy of an ordinary module at every group element, with homogeneous elements acting between copies according to their degrees.
+		For a graded module $Y$, $RUY$ is the direct sum of all its left translates, by separating the original homogeneous components in each copy.
+		If $Y$ is indecomposable, it is therefore a summand of $RV$ for some indecomposable summand $V$ of $UY$, of dimension at most $\dim_k Y$.
+		Stratify the pairs $(V,Y)$ by the dimensions and the two orbit dimensions $d_0,d$.
+		For fixed $V$ only finitely many isomorphism classes of $Y$ occur, and over every $Y$ the nonempty fiber contains an entire orbit of $V$.
+		Thus the dimension of the locus of $Y$ is at most $(d_0+1)+d-d_0=d+1$.
+		This proves the assertion by induction.
+	\end{proof}
+
+	We use the same argument with dimension vectors fixed, replacing the full linear group by the product of the vertex groups.
+	The difference in orbit dimensions is the constant dimension of the space of decompositions into the vertex spaces, and the above bounds on the numbers of parameters are unchanged.
+
+\subsection{Relative exactness}
+	Retain the notation of Section~\ref{sec:cartans} and call a triangle $L\to Y\to N\to\Sigma L$ \emph{relatively exact} when its first map is a relative monomorphism, or equivalently its second map is a relative epimorphism.
+	Put
+	\[
+		p(U,V)=p_A(U,V)-\Phi(U)^tM^{-t}\Phi(V).
+	\]
+	At present this is just an integer.
+	By \eqref{f:pdual} and \eqref{f:transpose} it satisfies $p(U,V)=p(V,\nu U)$ and vanishes if one argument is a projective or a label.
+	It depends only on the stable isomorphism classes.
+	For the triangle in Proposition~\ref{f:cartan}, write $\kappa_U=\dim_k\ker H(U,f)$.
+	The kernel calculation there and \eqref{f:phidefect} give
+	\begin{equation}\label{f:pdefect}
+		p(U,L)+p(U,N)-p(U,Y)=d(U)^t\kappa-\kappa_U .
+	\end{equation}
+	In particular $p(U,Y)\ge0$, by induction along the composition series relative to the labels.
+	Putting the middle term equal to zero gives
+	\begin{align}
+		p(U,\Sigma Z)&=d(U)^t s(Z)-p(U,Z)-h(U,Z),\label{f:pplus}\\
+		p(U,\Omega Z)&=d(U)^tP^{-1}t(Z)-p(U,Z)-h(Z,\nu U).\label{f:pminus}
+	\end{align}
+
+	\begin{lemma}\label{f:relativebounds}
+		There are constants depending only on $A$ and $\mathcal X$ with the following properties.
+		\begin{enumerate}
+			\item On reduced modules the four numbers $\dim_k Y$, $\ell(Y)$, $\sum_i t_i(Y)$ and $\sum_i s_i(Y)$ bound each other up to a constant factor.
+			\item Each $Y$ has a sequence of relatively exact triangles
+			\[
+				Y_{j+1}\longrightarrow Y_j\longrightarrow \mathcal X^{w_j}
+				\longrightarrow\Sigma Y_{j+1},\qquad
+				Y_0=Y,\quad Y_b=0,
+			\]
+			where $\mathcal X^w=\bigoplus_i X_i^{w_i}$ and $b$ is bounded independently of $Y$.
+			\item Every stable morphism factors as a relative epimorphism followed by a relative monomorphism.
+		\end{enumerate}
+	\end{lemma}
+	\begin{proof}
+		In a composition series relative to the labels, the middle term of an ordinary exact sequence may have extra projectives.
+		Thus $\dim_k Y\le\ell(Y)\max_i\dim_k X_i$.
+		Conversely, use an ordinary composition series and the inequality following \eqref{f:socdefect}.
+		For an ordinary simple $S$ we have
+		\[
+			h(Y,S)\le\sum_i d_i(S)t_i(Y).
+		\]
+		The left side is the corresponding top multiplicity.
+		Use a projective cover to bound $\dim_k Y$ and argue dually with the socle.
+		The other bounds follow from $s_i,t_i\le d_i$.
+
+		Let $\mathcal I$ be the ideal of maps killed by all $H(-,X_i)$.
+		Say that $\mathcal I^r$ kills $L$ if all composites of $r$ maps in the ideal followed by a map to $L$ are zero.
+		If $\mathcal I^r$ kills $L$ and $\mathcal I^s$ kills $N$, then $\mathcal I^{r+s}$ kills the middle term of any triangle $L\to Y\to N\to\Sigma L$.
+		Indeed, after precomposing a map into $Y$ with $s$ maps in the ideal it factors through $L$.
+		First use relative composition series of the ordinary simples and then the ordinary radical series of an arbitrary module.
+		This gives
+		\[
+			\mathcal I^{b}=0,\qquad b=\operatorname{LL}(A)\max_{S\ {\rm simple}}\ell(S),
+		\]
+		where $\operatorname{LL}$ denotes Loewy length.
+		Take bases of all $H(Y_j,X_i)$ to form a relative epimorphism $Y_j\to\mathcal X^{t(Y_j)}$.
+		The preceding map in its triangle belongs to $\mathcal I$ and is a relative monomorphism.
+		After $b$ steps the composite is both zero and a relative monomorphism, so $Y_b=0$ by (1).
+
+		Finally, if a map is not a relative monomorphism, choose a nonzero map from some $X_i$ which it kills.
+		The original map factors through the second map of the resulting triangle.
+		This is a relative epimorphism and decreases the length of the source by one.
+		Iterating gives (3).
+	\end{proof}
+
+\subsection{The extremal argument}
+	\begin{proposition}\label{f:relative}
+		Suppose $A$ satisfies \eqref{f:dimensionbound}.
+		For a system of labels the matrix $C$ of Proposition~\ref{f:cartan} satisfies
+		\[
+			x^t Cx\ge0\qquad (x\in\mathbb R^m,\ Px=x).
+		\]
+	\end{proposition}
+	\begin{proof}
+		It suffices by rational approximation to consider $x=u-v$, where $u,v$ are nonnegative integral columns with disjoint supports and $Pu=u$, $Pv=v$.
+		For $a$ a positive integer, consider the reduced modules $Z$ with
+		\begin{equation}\label{f:feasible}
+			t(Z)\le au,\qquad s(Z)\le av.
+		\end{equation}
+		We call such a pair $(Z,a)$ admissible.
+		By Lemma~\ref{f:relativebounds}, $\dim_k Z$ and $\ell(Z)$ are $O(a)$.
+		Set
+		\[
+			\rho=\sup\frac{\ell(Z)}a,\qquad
+			\beta=\lim_{\eta\downarrow0}\inf\left\{
+			\frac{\dim_k\End_A Z}{a^2}\ \middle|\ \frac{\ell(Z)}a>\rho-\eta\right\},
+		\]
+		where both extrema are over admissible pairs.
+		Take a sequence on which the two ratios tend to $\rho$ and $\beta$, respectively.
+		We may arrange $a\to\infty$ by taking repeated direct sums and multiplying $a$ by the same multiplicity.
+		Put
+		\[
+			K=\Omega Z,\quad L=\Sigma Z,\quad D=d(Z),\quad
+			u'=au-t(Z),\quad v'=av-s(Z).
+		\]
+		No invariance of $Z,u'$ or $v'$ under $\nu$ or $P$ is assumed.
+		We shall repeatedly use the fact that
+		\[
+			t(Y)+P\kappa\le bu,\quad s(Y)+\kappa\le bv
+			\quad\Longrightarrow\quad \kappa=0
+		\]
+		for a nonnegative column $\kappa$, by the disjoint supports.
+
+		\smallskip
+		\noindent\emph{Self-extensions.}
+		We first prove that $h(K,Z)=o(a^2)$.
+		For any extension $0\to Z\to E\to Z\to0$, the reduced middle term $E_0$ satisfies the last two inequalities with $b=2a$ by \eqref{f:topdefect} and \eqref{f:socdefect}.
+		Thus $\ell(E_0)=2\ell(Z)$ by \eqref{f:ddefect}.
+		In particular, uniformly in these extensions,
+		\[
+			\dim_k\End_A E\ge\dim_k\End_A E_0\ge (4\beta-o(1))a^2.
+		\]
+		Put $n=\dim_k Z$ and $e=\dim_k\End_A Z$.
+		The space of upper triangular module structures on $Z\oplus Z$ with the given diagonal actions has dimension
+		$\dim_k\Ext^1_A(Z,Z)+n^2-e$.
+		Indeed the change of a vector space section gives the coboundaries with kernel $\End_A Z$.
+		For fixed $E$ the choice of an embedding of $Z$ has at most $2e$ parameters by applying $\Hom_A(Z,-)$ to the sequence.
+		An isomorphism of the quotient with $Z$ uses $e$ parameters and a vector space section uses $n^2$.
+		The automorphism group of $E$ acts freely on this complete set of choices without changing the resulting upper triangular structure.
+		On the stratum of orbit dimension $d$ we may equally allow all $E$, use the bound $2n+d$ and subtract the dimension $4n^2$ of the freely acting full change of basis group.
+		Since $4n^2-d=\dim_k\End_A E$, this gives
+		\[
+			h(K,Z)=\dim_k\Ext^1_A(Z,Z)
+			\le 2n+4e-\min_E\dim_k\End_A E=o(a^2).
+		\]
+
+		\smallskip
+		\noindent\emph{The mixed term.}
+		We claim that $p(K,L)=o(a^2)$.
+		Take the bounded sequence of Lemma~\ref{f:relativebounds}(2) for $L$.
+		Formula \eqref{f:pdefect} expresses $p(K,L)$ as the sum, over its layers $U\to U'\to\mathcal X^w$, of
+		\[
+			\dim_k\ker\big(H(K,U)\longrightarrow H(K,U')\big).
+		\]
+		If the claim fails, on a subsequence one of these kernels has dimension at least $\epsilon a^2$ for some fixed $\epsilon>0$.
+		The union of the maps through reduced modules $W$ of length less than $ca$ has dimension at most $C_0ca^2$ for $0<c\le1$, with $C_0$ independent of $a,c$.
+		Indeed $\dim_k W\le C_1ca$ and $\dim_k K,\dim_k U=O(a)$.
+		For each stratum of $W$ take the two ordinary maps, using at most $(\dim_k K+\dim_k U)\dim_k W$ parameters, and project their composite to $H(K,U)$.
+		The fiber over a composite projects onto at least one full orbit of $W$.
+		Subtract its dimension in \eqref{f:dimensionbound} and take the finite union.
+		Choose $c$ sufficiently small.
+		Lemma~\ref{f:relativebounds}(3) applied to a kernel element outside this union gives a relative epimorphism $\alpha\colon K\to W$ followed by a relative monomorphism to $U$, with $\ell(W)\ge ca$.
+		Composing the latter with $U\to L$ gives a relative monomorphism $\gamma\colon W\to L$ with $\gamma\alpha=0$.
+
+		Complete $\gamma$ to a triangle
+		\[
+			Z\longrightarrow F\xrightarrow{q}W\xrightarrow{\gamma}\Sigma Z .
+		\]
+		Since $H(\alpha,X_i)$ is injective, $H(\gamma,X_i)=0$ for every $i$.
+		The triangle is relatively exact by duality as in \eqref{f:topdefect}.
+		Moreover $H(X_i,\gamma)$ is injective, so $s(F)=s(Z)$ and $t(F)\le t(Z)+t(W)$.
+		Lift $\alpha$ to $\delta\colon K\to F$.
+		As $q\delta=\alpha$, the rank of $H(\delta,X_i)$ is at least $t_i(W)$.
+		Apply \eqref{f:topdefect} and \eqref{f:socdefect} to the triangle
+		$F\to Y\to Z\to\Sigma F$ with preceding map $\delta$.
+		We obtain
+		\[
+			t(Y)+P\kappa\le2t(Z),\qquad s(Y)+\kappa\le2s(Z).
+		\]
+		Thus $\kappa=0$ and $(Y,2a)$ is admissible with $\ell(Y)=2\ell(Z)+\ell(W)$.
+		This contradicts the definition of $\rho$ and proves the claim.
+
+		\smallskip
+		\noindent\emph{The remaining coordinates.}
+		We prove
+		\begin{equation}\label{f:errors}
+			{u'}^td(L)=o(a^2),\qquad {v'}^td(K)=o(a^2),\qquad
+			{u'}^t C^t v'=o(a^2).
+		\end{equation}
+		If $d_i(L)>0$, choose a relative monomorphism $W\to L$ with $d_i(W)>0$ and $\ell(W)$ minimal.
+		Every nonzero map $W\to X_j$ is a relative epimorphism.
+		Its relative kernel has composition vector $d(W)-e_j$, so $j=i$ and $d_i(W)=1$ by minimality.
+		Taking all the top maps together shows $t(W)=e_i$, since $0<t_i(W)\le d_i(W)$.
+		For $l\le d_i(L)$ we can therefore construct a relative monomorphism $W_l\to L$ with $\ell(W_l)\ge l$ and $t(W_l)\le le_i$.
+		Indeed repeat the construction in the relative quotient of $L$ by $W$.
+		The composite of the two relative epimorphisms is a relative epimorphism.
+		The octahedral axiom gives a triangle between their successive kernels and the kernel of the composite.
+		The composition vectors add by subtraction in \eqref{f:ddefect}, and the top of the combined kernel is bounded by the sum by \eqref{f:topdefect}.
+		This proves the assertion by induction.
+
+		If $u'_i$ and $d_i(L)$ were both at least a positive multiple of $a$ along a subsequence, take $l$ of this order not exceeding either of them.
+		In the triangle $Z\to F\to W_l\to L$, injectivity on all $H(X_j,-)$ of the last map gives
+		\[
+			t(F)+P\kappa\le t(Z)+le_i\le au,\qquad
+			s(F)+\kappa\le s(Z)\le av.
+		\]
+		Thus $\ell(F)=\ell(Z)+\ell(W_l)$, contrary to the definition of $\rho$.
+		Dually, starting with a shortest relative quotient of $K$ containing $j$ and repeating inside the successive kernels gives a relative epimorphism $K\to W_l$ with $s(W_l)\le le_j$ and $\ell(W_l)\ge l$ for $l\le d_j(K)$.
+		For the triangle $W_l\to F\to Z\to\Sigma W_l$ with that preceding map we have
+		$t(F)+P\kappa\le t(Z)$ and $s(F)+\kappa\le s(Z)+le_j$.
+		This excludes simultaneous linear lower bounds on $v'_j$ and $d_j(K)$.
+
+		Finally suppose $(C^t)_{ij}>0$ and $u'_i,v'_j$ are both at least a positive multiple of $a$.
+		Then $i\ne\nu j$ since the supports are disjoint and invariant.
+		We have
+		\[
+			s(\Omega X_{\nu j})=e_j,\qquad
+			d_i(\Omega X_{\nu j})=(C^t)_{ij}>0 .
+		\]
+		A shortest relative subobject containing $i$ has top $e_i$ by the preceding argument and socle $e_j$ by injectivity and detection.
+		Adjoining $\min(u'_i,v'_j)$ copies of it to $Z$ again contradicts maximality in the limit.
+		All coordinates in \eqref{f:errors} are $O(a)$ before taking products, so the three estimates follow.
+
+		\smallskip
+		\noindent\emph{The quadratic form.}
+		Use formal symbols $P_{\mathcal X}(w)$ for nonnegative columns $w$ and extend $p$ biadditively by
+		\begin{align*}
+			p(P_{\mathcal X}(w),Y)&=w^t d(Y),&
+			p(Y,P_{\mathcal X}(w))&=d(Y)^tP^{-1}w,\\
+			p(P_{\mathcal X}(w),P_{\mathcal X}(z))&=w^t Cz .
+		\end{align*}
+		All these numbers are nonnegative.
+		Put $K'=K\oplus P_{\mathcal X}(u')$ and $L'=L\oplus P_{\mathcal X}(Pv')$.
+		The three additional terms of $p(K',L')$ are exactly \eqref{f:errors}, hence $p(K',L')=o(a^2)$.
+		With $t=t(Z)$ and $s=s(Z)$, formulas \eqref{f:pplus} and \eqref{f:pminus} give
+		\begin{align*}
+			p(K,K)&=t^tCt-D^t(1+P^{-1})t+p(Z,Z),\\
+			p(L,L)&=s^tCs-D^t(1+P)s+p(Z,Z),\\
+			p(K,L)&=t^tC^ts-D^ts-D^tt+p(Z,Z)+h(Z,Z)-h(K,Z).
+		\end{align*}
+		For example $p(K,Z)=p(Z,\Omega\nu Z)=D^tt-p(Z,Z)-h(Z,Z)$ and $h(Z,\nu K)=h(Z,Z)$.
+		Similarly $p(L,Z)=D^tPs-p(Z,Z)-h(Z,\nu Z)$ and $h(L,Z)=h(Z,\nu Z)$.
+		Using $C^t=CP$ and \eqref{f:shiftd}, the same three formulas for the primed arguments have $t,s$ replaced by $au,av$.
+		Since $u,v$ are fixed, we obtain
+		\[
+			a^2(u-v)^t C(u-v)
+			=p(K',K')+p(L',L')-2p(K',L')+2h(Z,Z)-2h(K,Z).
+		\]
+		Divide by $a^2$ and let $a$ tend to infinity.
+		Both negative terms tend to zero after division, proving the assertion.
+	\end{proof}

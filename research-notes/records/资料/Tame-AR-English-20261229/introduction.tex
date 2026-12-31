@@ -1,0 +1,131 @@
+\section{Introduction}\label{sec:introduction}
+	Let $k$ be an algebraically closed field and let $A$ be a finite dimensional $k$-algebra.
+	We denote by $s(A)$ the number of isomorphism classes of nonprojective simple right $A$-modules.
+	The stable category $\smod A$ is the quotient of the category of finitely generated right $A$-modules by the ideal of morphisms factoring through projective modules.
+	The Auslander--Reiten conjecture on stable equivalences asserts that $s(A)=s(B)$ if $\smod A$ and $\smod B$ are equivalent.
+	We consider this question when one of the algebras is tame.
+
+	Unless specified otherwise, a stable equivalence means an equivalence of additive categories.
+	The equivalence need not be $k$-linear.
+	Even for self-injective algebras we make no assumption on its compatibility with the triangulated structures.
+	In the statements concerning representation type, the representation-finite case is included.
+
+	\begin{theorem}\label{thm:main}
+		Let $A$ and $B$ be finite dimensional algebras over an algebraically closed field $k$.
+		Suppose $A$ is tame.
+		\begin{enumerate}
+			\item If $\smod A$ and $\smod B$ are equivalent as additive categories, then $s(A)=s(B)$.
+			\item In particular, if $\smod A$ and $\smod B$ are equivalent as $k$-linear categories, then $s(A)=s(B)$.
+		\end{enumerate}
+		In both assertions it suffices that the Frobenius part $\varLambda_A$ of $A$ be tame, representation-finite or zero.
+	\end{theorem}
+
+	The Frobenius part is the endomorphism algebra of a basic sum of those indecomposable projectives all of whose positive Nakayama iterates are projective.
+	It is a self-injective algebra.
+	We recall its description as a corner in Section~\ref{sec:nodes}.
+	No representation type assumption on $B$ occurs in Theorem~\ref{thm:main}.
+
+	The main part of the proof is the following result.
+	\begin{theorem}\label{thm:si}
+		Let $A$ and $B$ be finite dimensional self-injective algebras over an algebraically closed field $k$.
+		If $A$ is tame and $\smod A\simeq\smod B$ as additive categories, then $s(A)=s(B)$.
+	\end{theorem}
+
+	We give the reduction to Theorem~\ref{thm:si} first.
+	In particular, the proof of the reduction does not use the result for the self-injective case.
+	The proofs of both theorems are concluded in Section~\ref{sec:conclusion}.
+	The \hyperref[guide:start]{guide to the proof} on page~\pageref{guide:start} gives the locations of the separate proofs and the hypotheses used in each comparison.
+
+\subsection{Outline of the proof}
+	We explain the main choices in the argument.
+	A stable equivalence need not send a simple module to a simple module.
+	We need to compare two sets of objects in one category and at the same time to use projective covers on the side on which the objects are simple.
+	After dealing with isolated objects, an additive equivalence preserves the isomorphism class of the cone of a morphism and the isomorphism classes of the values of the suspension, the Auslander--Reiten translation and the Nakayama functor.
+	It also preserves certain ranks of maps between stable morphism spaces.
+	Proposition~\ref{f:stable} gives the precise assertions.
+	We use them to transport the data of a simple module, and use exact or triangulated functors constructed separately when the morphisms of a sequence are needed.
+
+	\smallskip
+	\noindent\emph{The reduction.}
+	After separating the nodes we draw an arrow $i\to j$ when the indecomposable injective at $i$ is isomorphic to the indecomposable projective at $j$.
+	The paths account for the same number of nonprojective simple modules on either side.
+	To prove this, we compare the projective and injective presentations of finitely presented functors on the stable category.
+	The cycles give the Frobenius part.
+	Two vanishing conditions for each vertex on a path describe its stable category inside the original one.
+	Theorem~\ref{g:reduction} proves the equality of the two differences of numbers of simple modules and keeps track of $k$-linearity.
+
+	\smallskip
+	\noindent\emph{Systems of objects and gradings.}
+	On a self-injective algebra we use a system of labels as in Definition~\ref{f:system}.
+	Ordinary simple modules and their images under an additive stable equivalence give the two systems of interest.
+	A unimodular matrix of dimensions of spaces of maps through projectives gives the Cartan matrix relative to such a system and the composition vectors of all objects.
+	This makes it possible to change the multiplication by socle terms and to lift the labels to certain coverings.
+	Theorem~\ref{f:degree} proves the count when the socles have a common nonzero degree in a specified group grading.
+	It will be used for representation-finite corners and again in the study of algebras with an internal arrow in every Nakayama orbit.
+
+	\smallskip
+	\noindent\emph{Tubes and restrictions.}
+	For a connected representation-infinite self-injective algebra, periodicity will always mean periodicity under the Auslander--Reiten translation $\tau$.
+	For a stable tube $C$ let $N_n(C)$ be the sum of its indecomposables of quasi-length $n$, taken once each.
+	The rank of $\sHom_A(N_n(C),f)$ for any stable morphism $f$ is eventually affine in $n$.
+	Write $\chi_C(f)$ for the slope.
+	Grouping tubes with the same function $\chi_C$ gives the directions used in the proof.
+	We study families $\mathcal U$ of tubes closed under suspension and its inverse for which $\chi_C(1_X)=0$ whenever $C$ and $X$ belong to the family.
+	Under these conditions there are finitely many directions.
+	We use $\mathcal U$ also for the additive closure of these tubes.
+
+	If $\mathcal W=\mathcal U^\perp$ is zero, Theorem~\ref{t:complete} gives the count by a Grothendieck group calculation.
+	Otherwise the restriction
+	\[
+		M_X=\sHom_A(-,X)|_{\mathcal W}
+	\]
+	retains part of the information lost by the functions $\chi_C$.
+	We describe natural transformations between the $M_X$ modulo those factoring through finite sums of representables of $\mathcal W$.
+	The endomorphism rings in this quotient are orders in products of matrix algebras over fields of Laurent series.
+	Their lattices and the contribution of each nonhomogeneous tube give the symmetric form in Theorem~\ref{t:form}.
+	We check in Proposition~\ref{t:additive} which parts of this description can be compared by an additive equivalence.
+
+	\smallskip
+	\noindent\emph{Nonperiodic objects.}
+	In the presence of nonperiodic objects we take all tubes $C$ for which $\chi_C(1_X)=0$ at every periodic $X$.
+	Theorem~\ref{t:directions} shows that these tubes detect every nonperiodic indecomposable.
+	When $\mathcal W\ne0$, each direction $i$ has at most one nonhomogeneous tube.
+	Write $r_i$ for its rank, with $r_i=1$ if all tubes in that direction are homogeneous.
+	In one case the answer is $2s(A)=\sum_i r_i$.
+	In the other we obtain
+	\[
+		2s(A)=\sum_i r_i+(3f+b)/2 .
+	\]
+	The integers $f,b$ are two successive extrema over finite families of summands of restrictions, specified in Theorem~\ref{np:count}.
+	We prove that they are attained by constructing such a family after tilting and deleting certain ordinary simple modules.
+	A change of the family and a comparison of the resulting integral forms give the opposite inequalities.
+
+	\smallskip
+	\noindent\emph{When all objects are periodic.}
+	If there is no nonempty compatible family of tubes, every proper corner given by a union of Nakayama orbits is representation-finite, by Proposition~\ref{f:corner-tubes}.
+	We deal with this case in Theorem~\ref{int:finite-corners}.
+	If a compatible family has zero orthogonal subcategory, the preceding Grothendieck group argument applies.
+	Otherwise take a nonempty maximal family.
+	Theorem~\ref{per:periodic-simples} shows that every ordinary simple module is at the mouth of a tube of rank two.
+	In particular $\tau^2 S\cong S$ for every ordinary simple module of every realization.
+
+	Call an orbit of ordinary simple modules under $\nu$ rigid if there is no first extension between any two members, including self-extensions.
+	Deleting a rigid orbit gives access to the nonperiodic count.
+	The choice of orbit depends on the realization.
+	Theorem~\ref{per:rigid-count} compares the answers when each of the two algebras admits a rigid orbit.
+	For this purpose we use a graph on certain orbits of objects and compare the signed permutations of the coordinates of the symmetric form.
+
+	\smallskip
+	\noindent\emph{Internal arrows and the last two comparisons.}
+	When there is no rigid orbit on one side, we determine the possible multiplications on that side using bounds on the radical layers and the two-sided action of a general radical element.
+	The same calculations apply when all proper Nakayama-stable corners are representation-finite.
+	After the grading argument and certain tilts, Theorem~\ref{int:reduction} leaves two possible unequal counts.
+	They have respectively two orbits against three of equal length and one orbit against two of different lengths.
+	For each we put a cyclic grading on a socle modification of just one algebra.
+	We calculate the fourth syzygies of the lifted labels and use two and three layers to show that the number $H$ of layers in the full covering is relatively prime to six.
+	The relative composition vectors then give a group ring identity.
+	Taking the first moment of the degrees gives the cofactor congruences of Proposition~\ref{cov:K}.
+	We apply these to actual algebras obtained by tilting, and exclude the two comparisons in Propositions~\ref{cov:exclude-II} and~\ref{cov:exclude-I}.
+
+	The symbols in the last comparison, in particular $b$ for a maximum path length, are local to that comparison.
+	The proof uses neither a realization of the given stable equivalence by bimodules nor a lift of that equivalence to a covering.

@@ -1,0 +1,114 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=23pt,headsep=8pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,fancyhdr,booktabs,tabularx,hyperref}
+\definecolor{ink}{HTML}{1C3150}
+\definecolor{accent}{HTML}{00695D}
+\definecolor{note}{HTML}{4A5F73}
+\definecolor{rulecolor}{HTML}{A5B9C0}
+\hypersetup{hidelinks,pdftitle={ARS (7c) 的文献归属与双向反例}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{note}ARS \enspace/\enspace OPEN PROBLEM (7c)}
+\fancyhead[R]{\small\sffamily\color{note}长度三的交换局部单列环}
+\fancyfoot[L]{\small\color{note}文献核对与补证\quad $\cdot$\quad 2026 年 12 月 26 日\quad $\cdot$\quad 书目编号同十一题综述}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\quad/\quad 2}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\color{accent}\bfseries #1\quad\color{ink}\fontsize{18.5}{23}\selectfont #2\par}\vspace{2pt}{\color{note}#3\par}\smallskip}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\color{accent}\bfseries\sffamily #1}\par\nopagebreak}
+\newcommand{\bottom}[1]{\par\vfill{\small\color{note}\hrule height .4pt \vspace{5pt}#1\par}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\tp}{\operatorname{top}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\LL}{\operatorname{LL}}
+\newcommand{\md}{\operatorname{mod}}
+\newcommand{\smd}{\underline{\operatorname{mod}}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\rc}[1]{\mbox{\normalfont\sffamily\small\color{ink}[#1]}}
+\newcommand{\worktitle}[1]{\textit{#1}}
+\newcommand{\entry}[4]{%
+\par\noindent\begin{minipage}{\linewidth}
+\hangindent=9.4mm\hangafter=1\raggedright
+\makebox[9.4mm][l]{\sffamily\color{accent}\bfseries[#1]}%
+\textbf{\color{ink}#2.} \emph{#3.} #4%
+\end{minipage}\par}
+\newcommand{\bdot}{\enspace{\color{accent}$\cdot$}\enspace}
+\newcommand{\refbegin}{\fontsize{10.45}{13.35}\selectfont\setlength{\parskip}{3.5pt}\setlength{\parindent}{0pt}\raggedbottom}
+\begin{document}
+\fontsize{11.3}{15.9}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+
+\newcommand{\fp}{\mathbb F_p}
+\newcommand{\shom}{\underline{\Hom}}
+\newcommand{\tr}{\operatorname{tr}}
+\heading{01}{第 (7c) 题此前已有怎样的反例}{一般 Artin 代数下，否定答案可以从 2024 年已发表的一个例子直接推出。尚未确认哪篇文献最早把这个推论明确列作 ARS 第 (7c) 题的答案。}
+\sect{原题的量词}
+ARS~\rc{1} 第 412 页固定两个稳定等价的 Artin 代数。第 (7a) 题要求实现指定的稳定等价 $G$，第 (7c) 题允许另选等价。否定 (7c) 需要给出一个方向，使该方向没有任何保投射的加性函子诱导稳定等价。按书中第 II 章第 1 节的约定，模函子可加。
+
+\sect{已发表的稳定等价}
+取素数 $p$，令 $D=\mathbb Z/p^3\mathbb Z$，$K=\fp$，$R=K[t]/(t^3)$。它们都是同一交换 Artin 环 $D$ 上的代数，$D$ 通过剩余域 $K$ 作用在 $R$ 上。Gao、Külshammer、Kvamme 和 Psaroudakis~\rc{22} 在第 8.2 节命题 8.11 前明确写出这对环。命题 8.11 给出保持单模的稳定等价
+\[
+                 \smd D\simeq\smd R .
+\]
+也可直接看出这一点。对 $(C,z)=(D,p)$ 或 $(R,t)$，非投射不可分模只有 $C/(z)$、$C/(z^2)$。它们的稳定自同态环均为 $K$。两对象之间每个方向的稳定态射空间均为一维，由底嵌入与顶投影生成，两个复合在稳定范畴中均为零。故对应同长度对象和上述生成态射得到 $D$-线性等价。
+
+\sect{从这对环推出 (7c) 的否定}
+设 $F:\md R\to\md D$ 是任意加性函子。对所有有限生成 $R$-模 $X$，有
+\[
+                  p\,1_{F(X)}=F(p\,1_X)=0 .
+\]
+于是 $F(X)$ 必为 $D/(p)$ 的直和。$D/(p^2)$ 是另一个非投射不可分模，在稳定范畴中也不同构于 $D/(p)$，因两个方向的非同构态射复合均为零。故若 $F$ 保投射，则 $\underline F$ 不可能本质满。这个方向已足以否定原题。反方向见第 2 页。
+
+\sect{参考文献与归属}
+{\fontsize{10.2}{13.15}\selectfont
+\entry{1}{M. Auslander, I. Reiten and S. O. Smalø}{Representation Theory of Artin Algebras}{Cambridge University Press, 1995. Ch.~II, \S1 and Open problems, p.~412.}
+\vfill
+\entry{22}{N. Gao, J. Külshammer, S. Kvamme and C. Psaroudakis}{A functorial approach to monomorphism categories II: Indecomposables}{Proc. Lond. Math. Soc. (3) 129 (2024), no.~4, e12640. \S8.2, Prop.~8.11, pp.~46--47 of 61. arXiv:2303.07753v3, p.~35.}
+}
+\bottom{\textbf{引用建议。} 文献 [22] 的命题给出稳定等价。这里对两个方向的不可提升性分别给出论证，未核实首创性。该文注 8.12 讨论的是长度至少四时稳定范畴已经可能不等价。}
+\newpage
+\heading{02}{反方向也不存在加性提升}{沿用 $D=\mathbb Z/p^3\mathbb Z$，$R=\mathbb F_p[t]/(t^3)$，$K=\mathbb F_p$。以下是单独的补证，不用三角范畴或特征二的预投射代数。}
+
+\sect{假设存在从 $D$ 到 $R$ 的提升}
+设 $F:\md D\to\md R$ 保投射、加性，且 $\underline F$ 是等价。取
+\[
+ i:D/(p)\longrightarrow D/(p^2),\quad \bar1\longmapsto\bar p,\qquad
+ q:D/(p^2)\longrightarrow D/(p),\quad \bar1\longmapsto\bar1.
+\]
+在模范畴中，$qi=0$，$iq=p\,1_{D/(p^2)}$。因目标模被 $p$ 杀掉，故 $F(q)F(i)=F(i)F(q)=0$ 在普通模范畴中就成立。另一方面，$\underline{F(i)}$、$\underline{F(q)}$ 均非零。
+
+记 $S=R/(t)$、$T=R/(t^2)$。两个像模去掉投射直和项后必分别是 $S,T$，次序未知。将带 $S$ 的像模记作 $X$，带 $T$ 的记作 $Y$。把 $F(i),F(q)$ 按方向记作
+\[
+ f:X=S\oplus R^m\longrightarrow Y=T\oplus R^n,\qquad
+ g:Y\longrightarrow X,\qquad fg=gf=0 .
+\]
+这个记法同时处理互换两个不可分对象的等价。$m,n$ 可为零。
+
+\sect{投射直和项不能同时消去两个复合}
+按上述直和分解写
+\[
+ f=\begin{pmatrix}u&b\\c&d\end{pmatrix},\qquad
+ g=\begin{pmatrix}v&e\\h&\ell\end{pmatrix}.
+\]
+这里 $u:S\to T$ 和 $v:T\to S$ 的稳定类都非零，所以 $u(\bar1)=\alpha\bar t$，$v(\bar1)=\beta\bar1$，其中 $\alpha,\beta\in K^\times$。故 $uv:T\to T$ 是乘以 $\alpha\beta\bar t$ 的非零映射。从 $fg=gf=0$ 的对角分块得到
+\[
+ uv+bh=0,\qquad ce+d\ell=0,\qquad hb+\ell d=0 .
+\]
+由于 $c:S\to R^n$ 的像在 $t^2R^n$ 中，且 $R$ 交换，普通矩阵迹满足
+\[
+ \tr_{R^m}(hb)=-\tr_{R^m}(\ell d)
+             =-\tr_{R^n}(d\ell)=\tr_{R^n}(ce)\in t^2R.
+\]
+记 $\varepsilon_j$ 为 $R^m$ 的第 $j$ 个标准基向量，$b(\varepsilon_j)=\overline{b_j}\in T$，$h(\bar1)=(h_j)_j\in tR^m$。则
+\[
+ (bh)(\bar1)=\overline{\sum_{j=1}^m b_j h_j}
+            =\overline{\tr_{R^m}(hb)}=0\quad\text{于 }T .
+\]
+故 $bh=0$，这与 $uv+bh=0$ 且 $uv\ne0$ 矛盾。因而两个方向都没有可诱导稳定等价的加性提升。
+
+\bottom{\textbf{与代数闭域情形的关系。} 这个论证利用两个环的特征不同。$D$ 不是域上的代数，因而本例没有处理同一代数闭域上的有限维代数。}
+\end{document}

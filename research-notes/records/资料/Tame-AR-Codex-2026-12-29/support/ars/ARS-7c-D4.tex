@@ -1,0 +1,561 @@
+% !TeX program = pdflatex
+\documentclass[11pt]{amsart}
+\date{version of \today}
+\bibliographystyle{unsrt}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[normalem]{ulem}
+\usepackage{xcolor,enumitem,tikz,tikz-cd}
+\tikzset{every picture/.style={line width=0.75pt}}
+\newcommand{\comment}[1]{{\color[rgb]{0.15,0.8,0.15}#1}}
+\newcommand{\nql}[1]{\textcolor{cyan}{#1}}
+
+\newcommand{\bhx}[1]{{\color{purple}#1}}
+\newcommand{\pyc}[1]{\textcolor{red}{#1}}
+\newcommand{\yml}[1]{\textcolor{blue}{#1}}
+
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}[Thm]{Lemma}
+\newtheorem{Def}[Thm]{Definition}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Ex1}[Thm]{Example}
+\newtheorem{Rem1}[Thm]{Remark}
+\newtheorem{Conj}[Thm]{Conjecture}
+\newtheorem{Prob}[Thm]{Problem}
+\newenvironment{Rem}{\begin{Rem1}\rm}{\end{Rem1}}
+\newenvironment{Ex}{\begin{Ex1}\rm}{\end{Ex1}}
+\newenvironment{theorem}{\begin{Thm}}{\end{Thm}}
+\newenvironment{lemma}{\begin{Lem}}{\end{Lem}}
+\newenvironment{definition}{\begin{Def}}{\end{Def}}
+\newenvironment{corollary}{\begin{Cor}}{\end{Cor}}
+\newenvironment{proposition}{\begin{Prop}}{\end{Prop}}
+\newenvironment{example}{\begin{Ex}}{\end{Ex}}
+\newenvironment{remark}{\begin{Rem}}{\end{Rem}}
+
+\newcommand{\sHom}{\underline{\mathrm{Hom}}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\soc}{\mathop{\mathrm{soc}}}
+\newcommand{\stmod}{\underline{\mathrm{mod}}}
+\newcommand{\modules}[1]{#1\text{-}\mathrm{mod}}
+\newcommand{\sm}[1]{#1\text{-}\stmod}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\cokerop}{coker}
+\DeclareMathOperator{\Id}{Id}
+\newcommand{\Nak}{\mathcal N}
+\newcommand{\T}{\mathcal T}
+\newcommand{\fp}{\operatorname{mod}\T}
+\newcommand{\sfp}{\underline{\operatorname{mod}}\,\T}
+\setlength{\textwidth}{16.3cm} \setlength{\textheight}{23.5cm}
+\setlength{\topmargin}{0.2cm} \setlength{\oddsidemargin}{-3mm}
+\setlength{\evensidemargin}{-3mm} \setlength{\abovedisplayskip}{3mm}
+\setlength{\belowdisplayskip}{3mm}
+\setlength{\abovedisplayshortskip}{0mm}
+\setlength{\belowdisplayshortskip}{2mm} \normalbaselines
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\sEnd}{\underline{\operatorname{End}}}
+\newcommand{\projmaps}{\mathcal P}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\kk}{\Bbbk}
+\ifdefined\pdfinfo
+\pdfinfo{/Title (Stable equivalence without an additive lift in type D4)
+ /Subject (Open Problem 7c of Auslander, Reiten and Smalo)}
+\fi
+\title[Stable equivalence without an additive lift]{Stable equivalence without an additive lift in type $D_4$}
+% \author{}
+% \address{}
+% \email{}
+
+\begin{document}
+\begin{abstract}
+Over an algebraically closed field of characteristic two, the preprojective
+algebra $A$ of type $D_4$ and its proper socle deformation $B$ are
+stably equivalent. No additive functor from $B$-modules to $A$-modules
+which sends projectives to projectives induces a stable equivalence.
+This gives a negative answer to Problem~(7c) of Auslander, Reiten and
+Smal{\o}.
+\end{abstract}
+\maketitle
+
+\section{The question and the example}\label{sec:problem}
+
+Let $R$ be a commutative artin ring. For an artin $R$-algebra $\Lambda$,
+write $\modules{\Lambda}$ for the category of finitely generated left
+$\Lambda$-modules and $\sm{\Lambda}$ for its stable category modulo
+projectives. Denote the class of a map $f$ by $\underline f$.
+We recall the question of Auslander, Reiten and Smal{\o}
+\cite[Open problems, (7c), p.~412]{ARS}, with their convention on
+$R$-functors \cite[II.1, p.~28]{ARS}.
+
+\begin{Prob}\label{prob:ars}
+Suppose that $\Lambda$ and $\Gamma$ are stably equivalent artin $R$-algebras.
+Is there an $R$-linear functor $F:\modules{\Lambda}\to\modules{\Gamma}$
+which sends projectives to projectives and for which
+$\underline F:\sm{\Lambda}\to\sm{\Gamma}$ is an equivalence?
+\end{Prob}
+
+Part~(a) fixes the stable equivalence to be lifted. Part~(c) allows us to choose it.
+
+Let $\kk$ be an algebraically closed field of characteristic two.
+Number the central vertex of $D_4$ by $0$ and its leaves by $1,2,3$.
+Write $a_i:i\to0$ and $b_i:0\to i$ for the arrows of the doubled quiver.
+We compose paths from right to left. Put $t_i=a_i b_i$ and $w=t_2t_1$.
+Consider the two algebras given by the following relations for $1\le i\le 3$,
+as in \cite[\S1 and Lemma~6.3]{d4Bial}.
+\[
+\begin{array}{lll}
+ A=\Pi(D_4)   & b_i a_i=0, & t_1+t_2+t_3=0,\\
+ B=\Pi^*(D_4) & b_i a_i=0, & t_1+t_2+t_3=w,\quad w a_i=b_i w=0.
+\end{array}
+\]
+
+\begin{theorem}\label{thm:main}
+There is a $\kk$-linear equivalence $\sm B\to\sm A$ sending each simple
+module to the simple module at the same vertex. No additive functor
+$F:\modules B\to\modules A$ which sends projectives to projectives
+induces an equivalence $\sm B\to\sm A$.
+\end{theorem}
+
+The stable equivalence is constructed in Appendix~\ref{sec:equivalence}.
+For the second assertion we impose no exactness or $\kk$-linearity
+condition on $F$, nor any condition on the images of the simple modules.
+
+\subsection{The socle at the central vertex}
+Both algebras are weakly symmetric, and $A$ is symmetric
+\cite[Theorem~6.1 and Lemma~6.2]{d4Bial}. Write $e_i$ for the idempotent
+at $i$. For $H=A,B$ we have
+\[
+       \soc(He_0)=\kk w,\qquad \soc(He_i)=\kk b_it_ja_i
+                  \quad (1\le i,j\le3,\ i\ne j).
+\]
+Indeed $t_i^2=0$, so expanding $t_3^2=0$ gives $t_1t_2=t_2t_1$.
+Thus $t_it_j=w$ whenever $i\ne j$, and $w a_i=b_iw=0$ also in $A$.
+Multiplying the central relation by $b_i$ on the left and $a_i$ on
+the right identifies the two paths $b_it_ja_i$ for $j\ne i$. All
+paths of length five vanish.
+
+To check nonvanishing, take the linear form on the path algebra
+which is one on all $t_it_j$ and $b_it_ja_i$ with $i\ne j$, and zero
+on all other paths, except that for $B$ it takes value one also on
+$t_3$. It kills each relation. Multiplying the central relation by
+paths of positive total length gives either zero or two terms on which
+the form takes value one. As the socles are simple, this proves
+the formulas. In particular the vertices and arrows identify
+$C=A/\soc A=B/\soc B$ and $\dim_\kk A=\dim_\kk B$.
+
+Put $P=Be_0$ and write $\rho_x$ for right multiplication by $x$.
+The defining relation of $B$ gives
+\begin{equation}\label{eq:cycle}
+ \rho_w=\sum_{i=1}^3\rho_{b_i}\rho_{a_i},\qquad
+ P\xrightarrow{\rho_{a_i}}Be_i\xrightarrow{\rho_{b_i}}P,\qquad
+ \rho_{a_i}\rho_{b_i}=0 .
+\end{equation}
+\section{The obstruction to lifting}\label{sec:obstruction}
+
+Put $S=P/\rad P$ and $L=\rad P$. Write $p:P\to S$ for the projective
+cover and $j:L\to P$ for the inclusion. Let $a:S\to L$ send the class
+of $e_0$ to $w$. Then
+\begin{equation}\label{eq:socle}
+                     j a p=\rho_w,\qquad \underline a\ne0 .
+\end{equation}
+Indeed, if $a$ factored through a projective, some indecomposable
+projective would map to $L$ nontrivially on its simple socle. Composing
+with $j$ would give a monomorphism into $P$ since the socle is essential.
+It would split by self-injectivity, which is impossible inside $\rad P$.
+
+Suppose that an additive functor $F:\modules B\to\modules A$ sends
+projectives to projectives and induces an equivalence $G=\underline F$. Put $Y=FS$.
+Choose a projective cover $q:Q\to Y$ with kernel $j':W\to Q$. Lifting
+$Fp$ along $q$ gives a commutative diagram
+\begin{equation}\label{eq:comparison}
+\begin{tikzcd}[column sep=2.4em,row sep=1.7em]
+ FL \ar[r,"Fj"] \ar[d,"v"'] & FP \ar[r,"Fp"] \ar[d,"b"] &
+ Y \ar[d,equal] \\
+ W \ar[r,"j'"'] & Q \ar[r,"q"'] & Y .
+\end{tikzcd}
+\end{equation}
+Here $v$ exists since $Fp\,Fj=0$. We do not assume that the top row
+is exact.
+
+\begin{lemma}\label{lem:comparison}
+The map $\underline v:G L\to W$ is a split monomorphism in $\sm A$.
+\end{lemma}
+
+\begin{proof}
+Take a simple quotient $h:L\to U$. Let $V=P/\ker h$ and let
+$\ell:P\to V$ be the quotient map. There is a commutative diagram
+with exact rows
+\[
+\begin{tikzcd}[column sep=2em,row sep=1.6em]
+ 0 \ar[r] & L \ar[r,"j"] \ar[d,"h"'] &
+ P \ar[r,"p"] \ar[d,"\ell"] & S \ar[r] \ar[d,equal] & 0 \\
+ 0 \ar[r] & U \ar[r,"i"'] & V \ar[r,"r"'] & S \ar[r] & 0 .
+\end{tikzcd}
+\]
+Both $\underline h$ and $\underline i$ are nonzero. If $h$ factored
+through a projective, it would lift to the projective cover of $U$.
+Such a lift would be surjective, giving a projective summand of $L$.
+If $i$ factored through a projective, it would lift along $\ell$.
+But $\ell$ kills $\soc P$, since $P$ has length greater than two
+and $V$ has length two.
+
+In $\sm B$ each of the first two maps in
+\[
+                L\xrightarrow{\underline h}U
+                 \xrightarrow{\underline i}V
+                 \xrightarrow{\underline r}S
+\]
+is a weak kernel of the next. Indeed, if $if$ factors through a
+projective, write $if=\ell g$. Then $pg=0$, so $g=jg'$ and $f=hg'$.
+If $rf$ factors through a projective, write $rf=pg$ and factor
+$f-\ell g$ through $i$. The equivalence $G$ preserves these weak
+kernels.
+
+Let $K$ be the kernel of $(Fr,q):FV\oplus Q\to Y$. Write $k:K\to FV$
+for the first projection and put
+\[
+              c=(Fi,0):FU\to K,\qquad d=(0,j'):W\to K .
+\]
+Since $(Fr)(F\ell)=Fp=qb$, the pair $(F\ell,-b)$ defines a map
+$FP\to K$. Thus $c\,Fh-dv=(F\ell,-b)Fj$ factors through $FP$.
+
+In $\sm A$ we omit the underlines, so $c(Gh)=dv$. As $(Fr)k$ factors
+through $Q$, there is a map $z:K\to GU$ with $(Gi)z=k$. Hence
+$(Gi)zc=Gi$. Since $Gi\ne0$ and $\sEnd_A(GU)$ is a division ring,
+$zc=1$. Also $(Gi)zd=kd=0$, so $zd=(Gh)s$ for some $s:W\to GL$.
+Consequently
+\[
+                   Gh=zc(Gh)=zdv=(Gh)sv .
+\]
+Now $Gh\ne0$ and $\sEnd_A(GL)\simeq\sEnd_B(L)\simeq\sEnd_B(S)$
+is a division ring, since $L=\Omega_B S$ and $\Omega_B$ is an
+autoequivalence. Thus $sv=1$.
+\end{proof}
+
+\subsection{The trace on projectives}
+By \eqref{eq:cycle} every cyclic trace on the projective $B$-modules
+vanishes on $\rho_w$. This is the calculation used in
+\cite[proof of Lemma~6.3]{d4Bial} to show that $B$ is not symmetric.
+We shall obtain a trace which is nonzero on $\rho_w$ by applying $F$
+and taking the trace over $A$.
+
+Fix a symmetrizing form $\lambda:A\to\kk$. For a finitely generated
+free module take the sum of the values of $\lambda$ on the diagonal
+entries of an endomorphism. For a direct summand $R$ of a free module, extend an
+endomorphism by zero on a complement and take its trace there.
+This defines $\tr_R:\End_A(R)\to\kk$. The identity
+$\lambda(xy)=\lambda(yx)$ gives $\tr_R(gf)=\tr_{R'}(fg)$ for
+$f:R\to R'$ and $g:R'\to R$ between projectives. In particular the
+trace is independent of the free module and the splitting chosen.
+For every module $Z$ the pairing
+\[
+    \Hom_A(R,Z)\times\Hom_A(Z,R)\longrightarrow\kk,\qquad
+                 (f,g)\longmapsto\tr_R(gf)
+\]
+is perfect. For $R=A$ this is the isomorphism $\Hom_A(Z,A)\simeq DZ$
+given by $\lambda$, where $D=\Hom_\kk(-,\kk)$. The assertion follows
+by taking finite direct sums and direct summands.
+
+\begin{lemma}\label{lem:trace}
+For $x:Y\to W$ in the notation of \eqref{eq:comparison}, one has
+$\tr_Q(j'xq)\ne0$ whenever $\underline x\ne0$.
+\end{lemma}
+
+\begin{proof}
+The equivalence $G$ gives an isomorphism of rings
+$\sEnd_B(S)\simeq\sEnd_A(Y)$. Thus $\sEnd_A(Y)$ is a division
+ring. Being finite dimensional over the algebraically closed field
+$\kk$, it consists of scalars. This argument does not require the
+isomorphism to be $\kk$-linear.
+
+Suppose that $\tr_Q(j'xq)=0$. Then $\tr_Q(j'xu q)=0$ for every
+$u\in\End_A(Y)$. Indeed, for $u=fg$ factoring through a projective
+$R$ we have
+\[
+                   \tr_Q(j'xfgq)=\tr_R(gqj'xf)=0 .
+\]
+Take an epimorphism $e:R\to W$ with $R$ projective. The maps $u q$
+are precisely the kernel of
+\[
+ \Hom_A(Q,Y)\longrightarrow\Hom_A(R,Y),\qquad f\longmapsto f j'e .
+\]
+Under the perfect pairings above the transpose is
+$z\mapsto j'e z$ from $\Hom_A(Y,R)$ to $\Hom_A(Y,Q)$.
+Since $j'x$ annihilates the kernel, $j'x=j'e z$ for some $z:Y\to R$.
+Thus $x=e z$ and $\underline x=0$.
+\end{proof}
+
+\begin{proof}[Proof of the second assertion of Theorem~\ref{thm:main}]
+By \eqref{eq:socle} and Lemma~\ref{lem:comparison}, the composite
+$x=v\,Fa:Y\to W$ is nonzero in $\sm A$. Lemma~\ref{lem:trace},
+\eqref{eq:comparison} and cyclicity give
+\[
+  0\ne\tr_Q(j'v\,Fa\,q)
+     =\tr_Q(b\,Fj\,Fa\,q)
+     =\tr_{FP}(Fj\,Fa\,q b)
+     =\tr_{FP}\bigl(F(\rho_w)\bigr).
+\]
+By \eqref{eq:cycle}, additivity and cyclicity give
+\[
+ \tr_{FP}\bigl(F(\rho_w)\bigr)
+  =\sum_{i=1}^3\tr_{FP}\bigl(F(\rho_{b_i})F(\rho_{a_i})\bigr)
+  =\sum_{i=1}^3\tr_{F(Be_i)}\bigl(F(\rho_{a_i}\rho_{b_i})\bigr)=0 .
+\]
+This contradiction proves the assertion.
+\end{proof}
+
+\clearpage
+\appendix
+\section{The stable equivalence}\label{sec:equivalence}
+
+For $R=A,B$, the $R$-modules without projective summands are precisely the $C$-modules. Indeed, if $(\soc R)X\ne0$, some map
+$Re_i\to X$ is nonzero on $\soc(Re_i)$. It is then a split monomorphism.
+The converse follows from $(\soc R)Re_i\ne0$. We compare the two ideals
+of maps between $C$-modules which factor through projectives. We first
+identify the associated graded of the stable category over $B$ and
+then split the resulting extension.
+
+\subsection{The graded cover}
+Give $a_i$ degree zero and $b_i$ degree one. This grades $A$ and $C$.
+On graded modules put $(TX)_m=X_{m+1}$. Let $\mathrm{gr}\,A$ denote
+the category of finite dimensional graded left $A$-modules with
+degree-zero maps. Its stable category is equivalent to
+\[
+                         \Dcal=D^b(\modules{\Delta}),
+\]
+where $\Delta$ is a tubular algebra of type $(3,3,3)$. Under this
+equivalence graded cosyzygy corresponds to $[1]$ and
+\begin{equation}\label{eq:shift}
+                              T\simeq\tau^{-1}[1],
+\end{equation}
+where $\tau$ is the Auslander--Reiten translation in $\Dcal$.
+Forgetting the grading induces a bijection from the $T$-orbits of
+nonprojective indecomposable graded modules to the isomorphism classes
+of nonprojective indecomposable $A$-modules.
+
+We recall the conventions in these covering results. Take the
+orientation $0\to i$ in \cite[\S2.3]{d4GLS}. A graded module $X$
+corresponds to the representation $M(n,i)=e_iX_{-n}$ of the mesh
+category of the repetition quiver. The arrow $b_i$ goes from $(n+1,0)$
+to $(n,i)$, and $a_i$ goes from $(n,i)$ to $(n,0)$. Thus $TX$
+corresponds to $M(1)$ there. Formula~(7.2) of \cite{d4GLS} identifies
+$M(-1)$ with $\tau\Omega M$, giving \eqref{eq:shift}.
+The mesh category is the repetitive category of $\Delta$ by
+\cite[Proposition~7.4]{d4GLS} and \cite[p.~182]{d4GS}. The derived
+equivalence and the assertion on orbits follow from \cite{Happel}
+and \cite[\S7.5(c)]{d4GLS}.
+
+Let $\U$ be the full subcategory on a set of representatives of the
+indecomposables in the hereditary heart of the tubular description of
+$\Dcal$ \cite[\S2]{d4GS}. Every indecomposable is of the form $E[n]$
+for a unique $E\in\U$ and $n\in\mathbb Z$ up to isomorphism. The
+objects in $\U$ lie in standard tubes of slopes in
+$\mathbb Q\cup\{\infty\}$. The translation $\tau$ preserves each tube.
+A nonzero map $E\to E'$ in $\U$ requires that the slope of $E$ be at
+most that of $E'$. At equal slope the two objects must lie in the same
+tube.
+
+By \eqref{eq:shift} each orbit meets $\U$ once. For $E\in\U$ choose
+a graded representative $X_E$ without projective summands. We also
+write $X_E$ for its underlying $C$-module. These give all nonprojective
+indecomposables for either algebra, without repetition. Decomposing maps
+into homogeneous components gives
+\[
+ \sHom_A(X_E,X_{E'})
+    \simeq \bigoplus_{d\in\mathbb Z}
+        \Hom_{\Dcal}(E,\tau^{-d}E'[d]).
+\]
+In fact, the component of degree $d$ of a map through a projective
+is a sum of composites of maps of degrees $a$ and $d-a$ through a free
+module. These factor through shifts of graded free modules. Only degrees zero and one
+occur since the heart is hereditary. Degree zero gives $\Hom_{\U}(E,E')$.
+For degree one the Serre functor $\tau[1]$ gives a natural isomorphism
+\begin{equation}\label{eq:W}
+ W(E,E')=\Hom_{\Dcal}(E,\tau^{-1}E'[1])
+       \simeq D\Hom_{\U}(E',\tau^2E).
+\end{equation}
+Thus on these objects the stable category over $A$ is the split
+extension $\U\ltimes W$, with composition
+$(g,v)(f,u)=(gf,gu+vf)$.
+
+\subsection{Maps through projectives}
+Filter $B$ by letting $F^pB$ be spanned by paths containing at least
+$p$ arrows among the $b_i$. The initial forms of the relations give a
+surjection $A\to\gr B$. It is an isomorphism by equality of dimensions.
+On $C$ this filtration is the one given by the grading. For a graded
+module $X$ put $F^pX=\bigoplus_{j\ge p}X_j$. All filtrations below
+are finite and decreasing. We give spaces of maps the filtration
+\[
+ F^d\Hom(X,Y)=\{f\in\Hom(X,Y)\mid f(F^pX)\subseteq F^{p+d}Y
+             \text{ for all }p\}.
+\]
+
+\begin{lemma}\label{lem:syz}
+For each chosen representative $Y=X_E$, the modules $\Omega_B Y$ and
+$\Omega_A Y$ are isomorphic as $C$-modules.
+\end{lemma}
+
+\begin{proof}
+Choose homogeneous elements of $Y$, each supported at one vertex,
+lifting a basis of its top. Map the generators of the corresponding
+$Be_i$ to these elements, shifting the filtrations so that each
+generator has the degree of its image. This gives a projective cover
+$p_B:P_B\to Y$ whose associated graded is the graded projective cover
+$p_A:P_A\to Y$. Lifting successively in each filtration degree gives
+$p_B(F^pP_B)=F^pY$ for all $p$. Thus $L=\ker p_B$ has
+$\gr L=M=\ker p_A$. Since $L\subseteq\rad P_B$, the socle of $B$
+annihilates $L$. Hence $L$ is a filtered $A$-module via $C$.
+
+In the graded stable category $M=\Omega_A^{\mathrm{gr}}Y$ corresponds to $E[-1]$. For $\ell>0$ we have
+\[
+ \operatorname{Ext}^1_{\mathrm{gr}\,A}(M,T^\ell M)
+       \simeq\Hom_{\Dcal}(E,\tau^{-\ell}E[\ell+1])=0
+\]
+by \eqref{eq:shift} and heredity. Split the filtration of $L$ at each
+vertex as vector spaces. On the resulting copy of $M$ the action of
+$a\in A_q$ has degree-$q$ part given by the action on $M$. Let $\ell>0$
+be the least excess degree of a nonzero correction and denote the
+degree-$(q+\ell)$ part by $\eta_a$. Associativity gives
+$\eta_{ab}(m)=a\eta_b(m)+\eta_a(bm)$. Hence
+\[
+                       a(m,n)=(am,an+\eta_a(m))
+\]
+defines a graded extension of $M$ by $T^\ell M$. A graded splitting
+has the form $m\mapsto(m,h(m))$, so $\eta_a(m)=h(am)-ah(m)$.
+Conjugating the action by $1+h$, with inverse on the left, removes
+the correction of excess $\ell$. Since $M$ has finite support and $A$
+is nonnegatively graded, this process terminates. We obtain the
+required isomorphism over $C$.
+\end{proof}
+
+For $X,Y$ among the chosen representatives let $\projmaps_R(X,Y)$
+be the subspace of $\Hom_C(X,Y)$ consisting of maps factoring through
+projective $R$-modules. Give it the induced filtration.
+
+\begin{lemma}\label{lem:gr}
+Under $\gr\Hom_C(X,Y)=\Hom_C(X,Y)$ one has
+$\gr\projmaps_B(X,Y)=\projmaps_A(X,Y)$.
+\end{lemma}
+
+\begin{proof}
+Use the covers above. Taking leading terms gives an injection
+\[
+          \gr\Hom_B(X,P_B)\longrightarrow \Hom_A(X,P_A).
+\]
+It is an isomorphism. Indeed, for $R=A,B$ weak symmetry gives
+$Re_i\simeq D(e_iR)$ and hence $\Hom_R(X,Re_i)\simeq D(e_iX)$.
+The multiplicities of the projectives at each vertex agree in the two
+covers. Now for $R=A,B$ we have exact sequences
+\[
+ 0\longrightarrow\Hom_C(X,\Omega_RY)
+  \longrightarrow\Hom_R(X,P_R)
+  \xrightarrow{\,p_R\circ-\,}\projmaps_R(X,Y)\longrightarrow0 .
+\]
+Surjectivity follows by lifting the map from a projective to $Y$
+along $p_R$. By Lemma~\ref{lem:syz},
+$\dim_\kk\projmaps_A(X,Y)=\dim_\kk\projmaps_B(X,Y)$. The image of the
+associated graded map of $p_B\circ-$ into $\gr\Hom_C(X,Y)$ is
+$\projmaps_A(X,Y)$. It is contained in the associated graded of the
+image, namely $\gr\projmaps_B(X,Y)$. Equality follows.
+\end{proof}
+
+\subsection{A section of the quotient functor}
+Let $\mathcal E$ be the full subcategory of $\sm B$ on the $X_E$,
+with the quotient filtrations on its morphism spaces. Composition adds
+filtration degrees. Lemma~\ref{lem:gr} identifies $\gr\mathcal E$ with
+$\U\ltimes W$ as a graded category. Thus $F^0\mathcal E=\mathcal E$
+and $F^2\mathcal E=0$. The ideal $F^1\mathcal E$ has square zero,
+$\mathcal E/F^1\mathcal E=\U$ and the induced $\U$-bimodule
+$F^1\mathcal E$ is $W$.
+
+\begin{proof}[Proof of the first assertion of Theorem~\ref{thm:main}]
+We construct a $\kk$-linear section of $\mathcal E\to\U$.
+The additive closure of a standard tube of rank $r$ is equivalent to
+the category of finite dimensional nilpotent $\mathbb Z/r\mathbb Z$-graded $\kk[t]$-modules with
+$\deg(t)=1$ and degree-zero maps. Its indecomposables are
+$U_{i,\ell}=\kk[t]/(t^\ell)$ with generator in degree $i\in\mathbb Z/r\mathbb Z$
+and length $\ell\geq1$. On the full subcategory of indecomposables use the
+generators
+\[
+\begin{aligned}
+ v_{i,\ell}&:U_{i,\ell}\longrightarrow U_{i,\ell-1},&
+      1&\longmapsto1 &&(\ell\geq2),\\
+ u_{i,\ell}&:U_{i,\ell}\longrightarrow U_{i-1,\ell+1},&
+      1&\longmapsto t &&(\ell\geq1).
+\end{aligned}
+\]
+Their relations are
+\begin{equation}\label{eq:mesh}
+ v_{i-1,\ell+1}\circ u_{i,\ell}=u_{i,\ell-1}\circ v_{i,\ell}\qquad(\ell\geq1),
+\end{equation}
+where the right hand side is zero at $\ell=1$. Indeed, these relations
+move every projection before every inclusion in the order of traversal.
+Between $U_{i,\ell}$ and $U_{j,m}$ the surviving ordered paths send the
+generator to $t^d$, once for each
+$\max(0,m-\ell)\leq d<m$ with $d\equiv i-j\pmod r$. These monomial maps
+form a basis, since the image of the generator must have degree $i$ and
+must be annihilated by $t^\ell$.
+
+Lift all $v_{i,\ell}$ arbitrarily to the stable category over $B$.
+Proceed by induction on $\ell$ to lift the $u_{i,\ell}$. For a first choice of
+lift the difference of the two sides of \eqref{eq:mesh} is an element
+of $W(U_{i,\ell},U_{i-1,\ell})$. Composition on the left with a lift of
+$v=v_{i-1,\ell+1}$ gives a surjection
+\[
+ W(U_{i,\ell},U_{i-1,\ell+1})\longrightarrow W(U_{i,\ell},U_{i-1,\ell}).
+\]
+Indeed, \eqref{eq:W} identifies this map with the dual of
+precomposition by $v$ on maps to $\tau^2 U_{i,\ell}$. Precomposition is
+injective because $v$ is a quotient map of modules in the tube.
+Subtract a preimage of the difference from the proposed lift of
+$u_{i,\ell}$. This enforces the relation at $(i,\ell)$ and preserves the
+relations already imposed at smaller lengths. Starting at $\ell=1$, the
+presentation gives a $\kk$-linear functorial section on the whole tube.
+
+For objects $E,E'$ of strictly increasing slope,
+$\Hom_{\U}(E',\tau^2E)=0$, so $W(E,E')=0$ and each map
+$E\to E'$ lifts uniquely. At equal slope, different tubes are orthogonal
+for both $\Hom_{\U}$ and $W$. Use the tube sections at equal slope,
+the unique lifts at increasing slope, and the zero map at decreasing slope
+to obtain a linear section $s$ on each morphism space of $\U$.
+For two composable nonzero maps the slopes are nondecreasing. If the outer
+slopes are equal, all three objects lie in one tube, where the section
+preserves composition. If the outer slopes are different, uniqueness
+identifies the composite of the lifts with the lift of the composite,
+including when that composite is zero. Identities are preserved by the
+tube sections. Thus $s$ is a functor.
+
+The functor $\U\ltimes W\to\mathcal E$ given by
+$(f,u)\mapsto s(f)+u$ is an isomorphism on the chosen representatives.
+Taking its inverse and extending to finite direct sums gives the
+required equivalence $\sm B\to\sm A$. It fixes the isomorphism class
+of every $C$-module, in particular of each simple module.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{ARS}
+\textsc{M.~Auslander, I.~Reiten and S.~O.~Smal{\o}},
+\emph{Representation Theory of Artin Algebras}. Cambridge Studies in
+Advanced Mathematics, vol.~36, Cambridge University Press, 1995.
+
+\bibitem{d4Bial}
+\textsc{J.~Bia{\l}kowski}, Socle deformed preprojective algebras of generalized Dynkin type,
+\emph{Colloq. Math.} \textbf{156} (2019), 165--197.
+
+\bibitem{d4GLS}
+\textsc{C.~Geiss, B.~Leclerc and J.~Schr\"oer}, Auslander algebras and initial seeds for cluster algebras,
+\emph{J. Lond. Math. Soc.} \textbf{75} (2007), 718--740.
+
+\bibitem{d4GS}
+\textsc{C.~Geiss and J.~Schr\"oer}, Varieties of modules over tubular algebras,
+\emph{Colloq. Math.} \textbf{95} (2003), 163--183.
+
+\bibitem{Happel}
+\textsc{D.~Happel}, \emph{Triangulated Categories in the Representation Theory of Finite Dimensional Algebras}. London Mathematical Society Lecture Note Series, vol.~119, Cambridge University Press, 1988.
+\end{thebibliography}
+\end{document}

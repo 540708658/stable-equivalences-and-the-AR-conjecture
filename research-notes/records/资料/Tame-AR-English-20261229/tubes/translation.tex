@@ -1,0 +1,182 @@
+\section{Translation on the restriction functors}\label{sec:translation}
+	Translation acts on $\mathcal A$ by changing the source variable, and preserves the ideal $\Phi$.
+	We shall prove that it fixes each point and acts trivially on the corresponding fraction field.
+	This will be deduced from duality on finite quotients, without assuming that a list of actual visible objects is closed under translation.
+
+\subsection{A pairing from a fixed triangle}
+	Let $g\colon U\to V$ be generically invertible between visible objects with fiber $K\oplus W$, $K\in\mathcal U$, $W\in\mathcal W$.
+	Denote the components of the two adjoining maps by
+	\[
+		\Omega V\xrightarrow{j} W\xrightarrow{i}U .
+	\]
+	For $L\in\mathcal A^+$ there is a perfect pairing
+	\begin{equation}\label{t:fixedpair}
+		\begin{aligned}
+			Q_g^+(L)\times Q^-_{\tau g}(L)&\longrightarrow k,\\
+			(\beta,\gamma)&\longmapsto
+			\tr_W\big(M_{\Ser j}\gamma\beta M_i\big).
+		\end{aligned}
+	\end{equation}
+	In this formula $\beta\colon M_U\to L$ and $\gamma\colon L\to M_{\tau V}$ are natural transformation representatives.
+	The map $P_W\to P_{\Ser W}$ in the trace is read as an actual map by Yoneda.
+	For $K=0$ this is \eqref{t:qdual}, since the two entries evaluated at the middle term in \eqref{t:three} and its dual are $\beta M_i$ and $M_{\Ser j}\gamma$.
+	For general $K$ first take the cone $U'$ of $K\to U$ as in Corollary~\ref{t:mixedfiber}.
+	The map $U\to U'$ induces an isomorphism of restrictions and the triangle for $U'\to V$ has fiber $W$.
+	The octahedral comparison uses the projection of the original fiber onto $W$ and gives exactly the displayed components in the pairing.
+	Thus the formula allows arbitrary representatives of the two cokernels.
+	The trace uses the fixed maps $i,j$ of this triangle, as opposed to choosing a factorization of an element of $\Phi$.
+
+	For a commutative square from $g$ to $g'$ with vertical maps $a\colon U\to U'$ and $r\colon V\to V'$, complete it to a morphism of triangles.
+	The induced component $b\colon W\to W'$ satisfies $ai=i'b$ and $bj=j'\Omega r$ by the orthogonality between $\mathcal U$ and $\mathcal W$.
+	Using the trace identity in Section~\ref{sec:stable} gives
+	\begin{equation}\label{t:squarepair}
+		\langle\beta M_a,\gamma\rangle_g
+			=\langle\beta,M_{\tau r}\gamma\rangle_{g'} .
+	\end{equation}
+	In the middle variable $L$, naturality for all natural transformations follows immediately by composition.
+
+\subsection{Finite quotients and the fraction center}
+	\begin{theorem}\label{t:lattices}
+		The matrix description of Proposition~\ref{t:standard} and the index formula \eqref{t:Deltaeq} hold on every finite list in $\mathcal A$.
+		Translation fixes each completion point, its fraction field elementwise and the ranks at that point.
+		For a finite list in $\add M_X$ the parameter $w$ of Theorem~\ref{t:order} gives perfect pairings for all $n\ge1$,
+		\begin{equation}\label{t:finitepair}
+			\mathcal B(L,N)/w^n\ \times\
+			\mathcal B(N,\tau L)/w^n\longrightarrow k
+			\qquad(L,N\in\add M_X),
+		\end{equation}
+		natural in both variables.
+		The notation $/w^n$ means quotient by the multiples of $w^n$.
+		In particular on a finite additive subcategory stable under $\tau$ and its inverse, up to isomorphism, $\tau$ induces a Serre functor modulo each $w^n$.
+
+		For $P\in\add G$ in $\mathcal A$ and any $Y\in\mathcal A$, postcomposition gives an isomorphism
+		\begin{equation}\label{t:fullness}
+			\mathcal B(Y,\tau P)\xrightarrow{\ \sim\ }
+			\Hom_{\mathcal B(G,G)}
+				\big(\mathcal B(G,Y),\mathcal B(G,\tau P)\big)
+		\end{equation}
+		of spaces of morphisms, using right modules on the right.
+		Every indecomposable of total rank two is fixed up to isomorphism by $\tau$, and $\tau$ interchanges the two members of every pair of partners.
+	\end{theorem}
+	\begin{proof}
+		We have proved the assertions on the lattices without using translation.
+		Fix a visible $X$, put $M=M_X$ and $R=\mathcal B(M,M)$, and take $c,w$ from Theorem~\ref{t:order}.
+		For each $n\ge1$ let $g\colon X\to T^s X$ be an actual representative of $c^n$ upon normalization, with $s$ depending on $n$.
+		Then $g$ is generically invertible.
+		By \eqref{t:fixedpair} with $L=M$ and the isomorphisms on restrictions induced by $q_X^s$ and $\tau q_X^s$, we have a perfect pairing
+		\begin{equation}\label{t:precenter}
+			R/Rw^n\ \times\
+			\mathcal B(M,\tau M)/(\tau w)^n\mathcal B(M,\tau M)
+			\longrightarrow k.
+		\end{equation}
+		For the moment the two parameters in this formula are written separately.
+
+		We claim that for $a\in R$ the pairing satisfies
+		\begin{equation}\label{t:naturalpair}
+			\langle\beta a,\gamma\rangle=\langle\beta,(\tau a)\gamma\rangle,\qquad
+			\langle a\beta,\gamma\rangle=\langle\beta,\gamma a\rangle .
+		\end{equation}
+		The second equality follows by composition.
+		First take $a$ in the dense algebra $A_*$, represented by $h\colon X\to T^m X$.
+		We can increase $m$ arbitrarily by postcomposition with evaluations.
+		Consider the square
+		\[
+			\begin{tikzcd}[column sep=large]
+				X\arrow[r,"g"]\arrow[d,"h"']&T^s X\arrow[d,"T^s h"]\\
+				T^m X\arrow[r,"T^m g"']&T^{m+s}X .
+			\end{tikzcd}
+		\]
+		Here $T$ on a map means any choice in the morphism of evaluation triangles.
+		On the restrictions the choice is fixed by the evaluation isomorphisms.
+		The two composites restrict to the same natural transformation since $c^n$ is central already in $\End M$.
+		By \eqref{t:resker} their difference therefore lies in $J(X,T^{m+s}X)$, which has dimension $d(T^{m+s}X,\Ser X)=0$ for large $m$ by Lemma~\ref{t:iterate}.
+		This proves commutativity in $\mathcal T$.
+		Centrality only after dividing by $\Phi$ would put the difference in $I$ and would not give this conclusion.
+
+		Use the same lower horizontal map first with the two vertical evaluation arrows $q_X^m$ and $q_{T^sX}^m$.
+		For this square \eqref{t:squarepair} shows that the bottom and top pairings agree under the specified isomorphisms.
+		Use the square for $h$ next.
+		Equation \eqref{t:squarepair} gives the first equality of \eqref{t:naturalpair}.
+		Both quotients in \eqref{t:precenter} are continuous finite dimensional quotients.
+		For the second one this also follows by putting $X,\tau X$ on one list, since $\tau w$ is a regular central radical element of the $\tau M$ corner.
+		Such an element has strictly positive finite valuation on every point of that corner, by the deep matrix lattices and the nilpotence of the radical of the constant algebra.
+		Multiplication by fixed arrows is continuous and translation acts by change of variable, hence continuously.
+		Density proves \eqref{t:naturalpair} for all $a$.
+
+		If $a$ is central in $R$, perfectness implies that
+		$(\tau a)\gamma-\gamma a$ belongs to all the $(\tau w)^n$ multiples in \eqref{t:precenter}.
+		Their intersection is zero by the valuation property just proved.
+		Thus
+		\begin{equation}\label{t:centerid}
+			(\tau a)\gamma=\gamma a\qquad(\gamma\in\mathcal B(M,\tau M)).
+		\end{equation}
+		In the common list the two summands have positive ranks at precisely the same points, of the same sizes, since $b_i(\tau X)=b_i(X)$.
+		After allowing fractions the rectangular space at each such point is full.
+		Equation \eqref{t:centerid} forces the scalar of $\tau a$ to be exactly that of $a$ at each point.
+		Inverting regular central elements proves the assertion about the full fraction center.
+		The rank of an idempotent is determined by the dimension of its corner over this field, so ranks on summands are preserved.
+		We have also proved that whenever $M_Y,M_{\tau Y}$ occur on a larger list, a central element of the larger list restricts to elements related by $\tau$ on these two corners.
+		Indeed restrict first to $M_Y$ and use \eqref{t:centerid} in the common fraction spaces.
+		The same conclusion holds on idempotent summands.
+
+		We can now take $a=w$ in \eqref{t:centerid} and write the second subspace in \eqref{t:precenter} as the right multiples of $w^n$.
+		On finite direct sums use the sum of pairings between opposite rectangular entries.
+		By \eqref{t:naturalpair} idempotents in both variables give mutually adjoint projections.
+		Cutting down by them proves \eqref{t:finitepair} and its naturality.
+		If the list of indecomposables under consideration is stable under translation, these pairings give Serre duality modulo $w^n$ there even when $X$ itself is not fixed by translation.
+
+		\smallskip
+		\noindent\emph{The postcomposition map.}
+		Put $P,G,Y$ on a common list and write $\mathcal B_n$ for the corresponding morphism spaces modulo $w^n$, including the translates of the required targets with the parameter just specified.
+		Write $R_n=\mathcal B_n(G,G)$.
+		By \eqref{t:finitepair} the space
+		\[
+			\Hom_{R_n}\big(\mathcal B_n(G,Y),\mathcal B_n(G,\tau P)\big)
+		\]
+		is the $k$-dual of
+		$\mathcal B_n(G,Y)\otimes_{R_n}\mathcal B_n(P,G)$.
+		Composition gives an isomorphism of this tensor product with $\mathcal B_n(P,Y)$, first for $P=G$ and then for sums and summands.
+		Duality again gives $\mathcal B_n(Y,\tau P)$, and naturality shows that the isomorphism is postcomposition.
+		An actual module homomorphism on the right of \eqref{t:fullness} gives homomorphisms at every finite level.
+		The unique elements giving them by postcomposition are compatible, since reduction of postcomposition is postcomposition.
+		Completeness and separatedness give existence and uniqueness of the element in \eqref{t:fullness}.
+		This proof does not require base change of an entire Hom space.
+
+		In particular, if $P$ has rank one and $\tau P\cong P$, use $G=P$.
+		For any $Y$ of positive rank at the point of $P$, the module $\mathcal B(P,Y)$ is nonzero finite free over $\mathcal B(P,P)=\mathcal O_t$.
+		A split epimorphism from it to one copy of $\mathcal O_t$ is realized by \eqref{t:fullness}, and its section is realized by Yoneda.
+		So $P$ is a summand of $Y$.
+		No other indecomposable can occur at this point.
+
+		\smallskip
+		\noindent\emph{The action on isomorphism classes.}
+		Let $L$ be either a rank two indecomposable or the sum of a pair of partners.
+		In both cases we have an explicit one-parameter family $U_\lambda$ satisfying Lemma~\ref{t:twolevels}, from the proof of Proposition~\ref{t:endorders} or Lemma~\ref{t:partners}.
+		Choose a visible $G_0$ with $L,\tau^{-1}L\in\add M_{G_0}$ and put $G_1=\tau G_0$, $V=G_0\oplus G_1$.
+		Take the central lift $c$ and its image $w$ for $M_V$.
+		By \eqref{t:centerid} the two restrictions $\tau c_{G_0}$ and $c_{G_1}$ differ by a map in $\Phi$.
+		Both annihilate $\Phi$ on both sides, so their squares agree.
+		Replacing $c,w$ by their squares, still represented by actual maps using evaluation squares, gives
+		\begin{equation}\label{t:sameshift}
+			\tau c_{G_0}=c_{G_1}\quad\text{in }\End M_{G_1}.
+		\end{equation}
+
+		For fixed large $h$, the maps $v_\lambda=u^h U_\lambda$ yield pairwise nonisomorphic nonzero indecomposable modules
+		\[
+			C_\lambda=\mathcal B(L,M_V)/\mathcal B(L,M_V)v_\lambda .
+		\]
+		Use Proposition~\ref{t:matrix-test} for $V$, with a uniform inverse bound, to obtain
+		$C_\lambda\cong c^N H(W_\lambda,V)$ for indecomposable $W_\lambda\in\mathcal W$ of bounded dimension.
+		Distinct cokernels require nonisomorphic $W_\lambda$.
+		By Lemma~\ref{f:tame} there is such a $W$ fixed up to isomorphism by $\tau$.
+
+		Restrict this single cokernel to $\add M_{G_0}$ and to $\add M_{G_1}$ by taking the corresponding corners of the module.
+		Both lists contain $L$ up to summands of sums.
+		On each the projective cover is $\mathcal B(L,-)$ by \eqref{t:minpres}, since $v_\lambda$ is in the radical of $\mathcal B(L,L)$.
+		On the other hand the two restricted modules, written as $c_{G_j}^N H(W,G_j)$, correspond under translation by \eqref{t:sameshift} and $\tau W\cong W$.
+		The correspondence respects all natural transformations by evaluation at $W$, and on taking this image $\Phi$ acts by zero.
+		Transport of the first projective cover therefore gives $\mathcal B(\tau L,-)$ as a projective cover on the second list.
+		Uniqueness of the projective cover and Yoneda give $\tau L\cong L$ in $\mathcal B$, hence in $\mathcal A$ by Lemma~\ref{t:decompose}.
+		In the paired case the members cannot be fixed individually by the exclusion at a fixed rank one object proved above.
+		Thus they are interchanged.
+	\end{proof}

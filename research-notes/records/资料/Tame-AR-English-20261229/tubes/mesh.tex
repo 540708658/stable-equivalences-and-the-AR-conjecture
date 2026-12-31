@@ -1,0 +1,249 @@
+\section{Periodic components and the positions at the mouth}\label{sec:mesh}
+	An object is called periodic if it is periodic under $\tau$ up to isomorphism.
+	We impose no common period.
+	The next calculations use all periodic components, including those in which stable maps in the infinite radical affect the leading term of a Hom dimension.
+
+\subsection{The shape and the meshes}
+	\begin{lemma}\label{t:shape}
+		A stable Auslander--Reiten component containing a periodic indecomposable is a stable tube.
+	\end{lemma}
+	\begin{proof}
+		A power of $\tau$ fixing one vertex permutes the finite set of its neighbors.
+		Thus every vertex in the component is periodic.
+		There is no finite stable component.
+		Indeed a morphism from outside a finite component to one of its vertices factors repeatedly through right almost split maps inside it.
+		A sufficiently long product of radical maps inside this finite set is zero.
+		The dual argument applies to maps out of the component.
+		This contradicts the block description in Section~\ref{sec:stable}.
+
+		Form the graph of $\tau$-orbits.
+		Let $c_{ij}$ be the total multiplicity from orbit $j$ in the middle of an almost split triangle ending at a fixed representative $X_i$ of orbit $i$.
+		If $q_i$ is the length of orbit $i$, the translation of arrows gives $q_ic_{ij}=q_jc_{ji}$.
+		Choose any first orbit and let $N$ be the sum of its members.
+		Put $a_i=h(N,X_i)$.
+		Then $2a_i\ge\sum_j c_{ij}a_j$ with strict inequality at the first orbit, by the identity map.
+		Connectivity gives $a_i>0$ everywhere.
+
+		Take an infinite simple path from the first orbit, possible by local finiteness.
+		Along this path the successive differences are nonincreasing, hence nonnegative by positivity.
+		The value at the first vertex is greater than half the next value, by strictness.
+		The same strict inequality holds at each successive step by concavity.
+		At an interior vertex an extra neighbor, counted with multiplicity, would contribute at least half the value there by its own inequality.
+		This is impossible since the preceding value is already greater than half and the next is at least the current value.
+		At the first vertex strictness excludes a loop, a double contribution along the first edge, or two further neighbors.
+		Since any vertex may be chosen first, the graph has no loops and has degree at most two.
+		On a doubly infinite line the values would be nondecreasing in both directions away from the first vertex, again contradicting strictness there.
+		Thus the graph is a ray.
+		Starting at its endpoint shows that all multiplicities in both directions are one.
+		The relation between $c_{ij}$ and $c_{ji}$ gives a common orbit length.
+		Numbering along the arrows gives the asserted tube.
+	\end{proof}
+
+	Let $C$ have rank $r$.
+	Write its vertices as $U_{i,n}$ for $i\in\Z/r\Z$ and $n\ge1$, with $\tau U_{i,n}=U_{i-1,n}$.
+	An ascending arrow increases $i,n$ by one and a descending arrow preserves $i$ and decreases $n$ by one.
+	We call $n$ the quasi-length and use the interval $[i-n+1,i]$ for this vertex, retaining repetitions.
+	The initial and final mouth positions are denoted by $a(Y),d(Y)$ for an indecomposable $Y$ in the tube.
+	Put $N_n(C)=\bigoplus_i U_{i,n}$ and $N_0(C)=0$.
+	When an index is clear we suppress it.
+
+	\begin{lemma}\label{t:ordinary-mesh}
+		One may add projectives to the reduced representatives, writing the resulting modules as $\widetilde U_{i,n}$, with $\widetilde U_{i,1}=U_{i,1}$ and $\widetilde U_{i,0}=0$, and choose ordinary exact sequences
+		\begin{equation}\label{t:mesh-sequence}
+			0\to\widetilde U_{i,n}\xrightarrow{(b_n,a_n)^t}
+			\widetilde U_{i,n-1}\oplus\widetilde U_{i+1,n+1}
+			\xrightarrow{(a_{n-1},-b_{n+1})}\widetilde U_{i+1,n}\to0
+		\end{equation}
+		with the same morphism on every common arrow.
+		Each sequence is an almost split sequence plus split sequences.
+		The $a$'s are monomorphisms and the $b$'s are epimorphisms.
+	\end{lemma}
+	\begin{proof}
+		Proceed upwards from the mouth.
+		In the stable category an already chosen descending component $b_n$ can be completed to a minimal left almost split map, since it spans the corresponding irreducible space.
+		Indeed, express it through a minimal left almost split map.
+		Its coefficient on the indicated component is invertible, so it may replace that component.
+		Every map from a lower vertex to a vertex of strictly larger quasi-length factors through the chosen ascending arrow at the lower vertex, as far as the preceding meshes have been constructed.
+		At the mouth this is the almost split property.
+		At a higher vertex decompose first through the two outgoing maps.
+		The term starting with a descent factors at the next lower vertex through an ascent by induction, and the mesh relation moves that ascent before the descent.
+		Thus in the next mesh the irreducible map from the lower middle vertex to the last vertex is $a_{n-1}$ followed by an automorphism.
+		The last factor is invertible by irreducibility.
+		Change the last vertex by this automorphism.
+
+		Add the split sequences required by the projectives already attached to the two end terms of the ordinary almost split sequence.
+		Denote its maps now by $\alpha,\beta$ and its lower middle vertex by $Y=\widetilde U_{i,n-1}$.
+		Stable automorphisms lift on the reduced terms.
+		Take ordinary representatives $\rho,\iota$ of the stable projection to $Y$ and inclusion from $Y$.
+		By extending the projective error along $\alpha$ and lifting the other one along $\beta$, arrange
+		$\rho\alpha=b_n$ and $\beta\iota=a_{n-1}$.
+		The map $1-\rho\iota$ factors through a projective.
+		Extend it along the known monomorphism $a_{n-1}$ to a map $q$ through a projective.
+		Replacing $\rho$ by $\rho+q\beta$ gives $\rho\iota=1$ without changing $\rho\alpha$.
+		The new higher term is $\ker\rho$.
+		At the mouth there is no lower term and these choices are unnecessary.
+		From $b_{n+1}a_n=a_{n-1}b_n$, injectivity of $a_{n-1}$ and of $\alpha$ gives injectivity of $a_n$.
+		Surjectivity of $b_n$ puts the image of $a_{n-1}$ in the image of $b_{n+1}$, so the surjectivity of $\beta$ gives that of $b_{n+1}$.
+	\end{proof}
+
+\subsection{The rank of a map along a tube}
+	Let $X\xrightarrow{f}Y\to C_f\to\Sigma X$ be a triangle.
+	Use the split Grothendieck group and put
+	$\partial f=[X]+[\Omega Y]-[\Omega C_f]$.
+	For a virtual object $Z$ let $[Z:C_j]$ be the sum of the signed multiplicities of its summands in $C$ of quasi-length $j$.
+	Denote by $\delta_V$ the last map of the almost split triangle ending at $V$, with middle term $E_V$.
+	Then $r_{\delta_V}(Z)=[Z:V]_\oplus$.
+
+	\begin{lemma}\label{t:rank}
+		For every stable map $f$ there is a nonnegative integer $\chi_C(f)$ such that
+		\begin{equation}\label{t:slope}
+			r_f(N_n(C))=n\chi_C(f)+\sum_{j\ge1}\min(n,j)[\partial f:C_j].
+		\end{equation}
+		For fixed $i$ the numbers $r_f(U_{i,n+r})-r_f(U_{i,n})$ are eventually equal to $\chi_C(f)$.
+	\end{lemma}
+	\begin{proof}
+		Represent the rotated triangle by an ordinary short exact sequence with ends $\Omega Y,X$ and middle term $\Omega C_f$ plus a projective.
+		For fixed source $T$, the sum of the ordinary Hom dimensions to the ends minus the dimension to the middle term is $r_f(T)$, by the connecting map.
+		For fixed target $T$ the corresponding difference is the rank of precomposition with $\Omega f$, hence $r_f(\tau^{-1}T)$ by Serre duality.
+		Apply these two computations to the double alternating sum of ordinary Hom dimensions between the three terms for $f$ and the three terms for another map $g$.
+		The projectives disappear from the rank functions, and we get
+		\[
+			r_g(\partial f)=r_f(\tau^{-1}\partial g).
+		\]
+		Using the almost split triangle as the first sequence gives
+		\begin{equation}\label{t:meshdef}
+			r_f(\tau V)+r_f(V)-r_f(E_V)
+			=[X:\tau V]_\oplus+[Y:\Ser V]_\oplus-[C_f:\Ser V]_\oplus.
+		\end{equation}
+		Summing over a full orbit at height $n$ gives second difference $[\partial f:C_n]$ with the sign $2r_n-r_{n-1}-r_{n+1}$.
+		Solving with $r_0=0$ gives \eqref{t:slope}.
+		The eventual difference is integral and nonnegative since the values are nonnegative.
+		Above all the defects in \eqref{t:meshdef}, differences of consecutive heights for a fixed final index pass cyclically from one index to the next.
+		The sum of a full period is the asserted slope.
+	\end{proof}
+
+	Write $b_C(X)=\chi_C(1_X)$.
+	In particular
+	\begin{equation}\label{t:homlayers}
+		h(N_n(C),X)=nb_C(X)
+			+\sum_{j\ge1}\min(n,j)\big([X:C_j]+[X:(\Sigma C)_j]\big).
+	\end{equation}
+	We count both terms when they coincide.
+	We say that a tube satisfies \textup{(B)} if, for every fixed periodic $X$, the left hand side is bounded in $n$, equivalently $b_C(X)=0$ for every such $X$.
+	The collection of these tubes is closed under shifts.
+	Two tubes in this collection in different $\Sigma$-orbits are orthogonal in both directions by \eqref{t:homlayers} and Serre duality.
+
+\subsection{Finite paths and the Serre pairing}
+	Write $\mathfrak a=\bigcap_{n\ge1}\rad_{\mathcal T_A}^n$ for the infinite radical and let
+	\[
+		\mathcal L(U,X)=H(U,X)/\mathfrak a(U,X),\qquad
+		E(U,X)=h(U,X)-\dim_k\mathcal L(U,X)-\dim_k\mathcal L(X,\Ser U).
+	\]
+
+	\begin{lemma}\label{t:paths}
+		On a tube the paths which first descend and then ascend, including the paths of length zero, form a basis modulo the infinite radical, with one path for each possible lowest quasi-length and endpoints.
+		There are no such morphisms between different components.
+		If at least one of $U,X$ is periodic, then $E(U,X)\ge0$.
+		It is the rank of the Serre pairing restricted to the two infinite radicals.
+		It is additive on each mesh in each periodic variable.
+	\end{lemma}
+	\begin{proof}
+		In a fixed Hom space the radical powers eventually stabilize.
+		Successively reducing modulo the next radical power gives spanning by paths of irreducible maps in $\mathcal L$.
+		The relations from Lemma~\ref{t:ordinary-mesh} put these paths in the indicated order, with a path descending below the mouth equal to zero.
+		For a target $X$ in $C$ of quasi-length $m$, each possible lowest height $1,\ldots,\min(n,m)$ gives a single possible source index at height $n$ and a single path.
+		Hence $u_n=\dim_k\mathcal L(N_n(C),X)\le\min(n,m)$.
+
+		For a mesh $\tau V\to E_V\to V$, the sequence
+		\[
+			\mathcal L(V,X)\longrightarrow\mathcal L(E_V,X)
+			\longrightarrow\mathcal L(\tau V,X)
+		\]
+		is exact in the middle.
+		Indeed if the composite with the first mesh map belongs to the infinite radical, write it by left almost split factorization with coefficients in arbitrarily high radical powers.
+		This is possible by factoring the first radical map in each product through the left almost split map.
+		The coefficients can be taken in the infinite radical since there are finitely many fixed component spaces.
+		Subtract them and use exactness before passing to the quotient.
+		The cokernel has dimension $[\tau V:X]_\oplus$ for indecomposable $X$.
+		Consequently $2u_n-u_{n-1}-u_{n+1}\ge[n=m]$, with $u_0=0$.
+		The first differences are nonincreasing and cannot become negative.
+		The first $m$ are at least one, so $u_n=\min(n,m)$ for all $n$.
+		This proves independence of all the paths described above.
+		The dual argument works in the other variable.
+		In particular, composition with an ascending path after a finite path, or a descending path before it, preserves the independence of these basis elements.
+		Moreover every map in the infinite radical out of a tube vertex extends along any fixed ascending path with extension still in the infinite radical.
+		Use the left almost split factorization with coefficients in the infinite radical as above and move each initial descent past the following ascent by induction on the quasi-length.
+		Dually, a map in the infinite radical into the tube lifts along any descending path.
+
+		By rotating the pairing, assume $U$ is in a tube.
+		If $f\colon U\to X$ has nonzero image in $\mathcal L$, then $fd\ne0$ for any descending path $d\colon U'\to U$.
+		Choose the length of $d$ so large that the corresponding radical power from $X$ to $\Ser U$ equals $\mathfrak a(X,\Ser U)$.
+		There is a $g\colon X\to\Ser U'$ with
+		\[
+			0\ne\tr_{U'}(gfd)=\tr_U((\Ser d)gf).
+		\]
+		Since $(\Ser d)g\in\mathfrak a(X,\Ser U)$, the annihilator of this last radical is contained in $\mathfrak a(U,X)$.
+		Subtracting its dimension $\dim_k\mathcal L(X,\Ser U)$ from $\dim_k\mathfrak a(U,X)$ gives the assertion about $E$.
+
+		In \eqref{t:meshdef} applied to $1_X$, the two defects are $[X:\tau V]_\oplus$ and $[X:\Ser V]_\oplus$.
+		The finite path dimensions account for precisely these two terms.
+		Indeed the left map in the displayed sequence of path spaces is injective by precomposition with the descending component, and dually one uses postcomposition with the ascending component in the Serre-translated mesh.
+		Subtracting gives additivity of $E$.
+		Use $E(U,X)=E(X,\Ser U)$ for the other variable.
+	\end{proof}
+
+	An additive function on a tube is the sum of its mouth values over the interval of each vertex, by induction on quasi-length in the mesh relation.
+	In particular,
+	\begin{equation}\label{t:mouthsum}
+		E(Y,X)=\sum_{U\in[a(Y),d(Y)]}E(U,X),\qquad
+		\sum_{U\text{ at the mouth of }C}E(U,X)=b_C(X).
+	\end{equation}
+	The second equality follows by summing at each height and using the bounded finite path terms.
+	For a nonperiodic indecomposable $X$ these finite path terms vanish.
+	For another tube $D$ we get
+	\begin{equation}\label{t:twotubes}
+		h(N_l(C),N_m(D))
+			=lm\,b_C(N_1(D))+r_C\big([C=D]+[\Sigma C=D]\big)\min(l,m).
+	\end{equation}
+	Indeed $b_C$ is additive on the meshes of $D$.
+	If $b_C(V)=0$ for a periodic $V$ and $U\in C$, then every composite
+	$U\to V\to Z$ of two maps in the infinite radical vanishes.
+	Pair it with an arbitrary map $Z\to\Ser U$ and apply Lemma~\ref{t:paths}.
+
+\subsection{Counting the occupied positions}
+	\begin{proposition}\label{t:mesh}
+		For a system $\mathcal X$ let $z_C$ be the number of its members on $C$ and put
+		\[
+			J_C=\{U\text{ at the mouth of }C\mid E(U,X_i)>0\text{ for some }i\},
+			\qquad g_C=|J_C|.
+		\]
+		Then
+		\begin{equation}\label{t:mouthcount}
+			z_C+z_{\Ser C}+g_C=r_C,\qquad g_C\ge1 .
+		\end{equation}
+		The complementary positions to $J_C$ are the $a(Y)$ for labels $Y$ on $C$ and the $d(\Ser^{-1}Z)$ for labels $Z$ on $\Ser C$.
+		They are all distinct.
+		Each of the two whole intervals attached to a periodic label avoids $J$ in its tube.
+		In particular no label occurs on a homogeneous tube, and a label in a tube of rank $r$ has quasi-length strictly less than $r$.
+	\end{proposition}
+	\begin{proof}
+		Positions of the first kind are distinct since two labels on one ascending ray have a nonzero finite path between them.
+		The same applies to the second kind by descent.
+		If $a(Y)=d(\Ser^{-1}Z)$, the composition descending to the mouth and ascending to $Y$ gives a nonzero member of $\mathcal L(\Ser^{-1}Z,Y)$.
+		Duality implies $Y=Z$.
+		But then $\mathcal L(Y,Z)$ also contains the identity and Lemma~\ref{t:paths} gives $h(\Ser^{-1}Z,Y)\ge2$, a contradiction.
+
+		For every periodic label $Y$ and every label $X$,
+		$E(Y,X)=E(\Ser^{-1}Y,X)=0$.
+		Indeed the only possible nonzero dimension is the diagonal one and the finite identity accounts for it.
+		Equation \eqref{t:mouthsum} and nonnegativity exclude all the positions of the two intervals from $J$.
+		Conversely for any $U$ outside $J_C$, $H(U,X_i)\ne0$ for some label by Lemma~\ref{f:relativebounds}.
+		One of the two finite path terms must contribute, giving one of the indicated positions.
+		There is exactly one contribution, of dimension one.
+
+		If $g_C=0$ then $b_C$ vanishes on all labels, and hence on all objects by subadditivity in triangles and Definition~\ref{f:system}.
+		Formula \eqref{t:homlayers} with the ordinary simples as targets bounds the dimension of the top of $N_n(C)$ independently of $n$.
+		A projective cover bounds its dimension as well.
+		This contradicts $\dim_k\mathcal L(N_n(C),N_n(C))=nr_C$.
+		The interval assertion now implies the bound on quasi-length.
+	\end{proof}

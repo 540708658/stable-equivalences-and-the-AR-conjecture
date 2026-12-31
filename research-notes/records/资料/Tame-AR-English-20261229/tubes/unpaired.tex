@@ -1,0 +1,354 @@
+\section{Rank one summands in a finite family}\label{sec:unpaired}
+	We return to the two choices following Definition~\ref{t:visible}, and still assume $\mathcal W\ne0$.
+	In fact the following two additional properties suffice for this section.
+	Every object of $\mathcal W$ is periodic.
+	If a tube $C$ in $\mathcal W$ has $b_C$ zero on $C$ and $\Sigma C$, there is a $Z_0\in\mathcal W$ with $b_C(Z_0)>0$.
+	No uniform bound on the periods is assumed.
+
+	\begin{proposition}\label{t:paired}
+		Let $\mathcal L_0$ be a finite $\nu$-stable set of indecomposables of $\mathcal A$ such that $\Phi(P,Q)=0$ for every $P,Q\in\mathcal L_0$.
+		Every rank one member of $\mathcal L_0$ has a unique partner in $\mathcal A$.
+		Consequently $\tau^2$ fixes the isomorphism class of each member of $\mathcal L_0$.
+		In particular these assertions hold for the indecomposable summands of the restrictions of the visible members of a system of labels.
+	\end{proposition}
+
+	The partner may lie outside $\mathcal L_0$.
+	We first realize the simple functor attached to an unpaired object.
+	We then use the periodicity in $\mathcal W$ to show that a certain space of maps through representables must be nonzero.
+	A family of perturbations of the realizing map will give the contradiction.
+
+\subsection{A simple functor on the entire category}
+	Throughout this section write $D_0=\tau^{-1}$.
+	Let $P$ be an unpaired indecomposable of rank one at a point $t$.
+	The object $D_0P$ is unpaired at the same point by Theorem~\ref{t:lattices}.
+	Indeed the sum of exponents for two rank one members at a point is the colength of the ideal of composites in the corresponding endomorphism ring.
+	This also shows that $\Sigma$ and $\nu$ preserve the property of being unpaired, allowing permutation of the points.
+
+	\begin{lemma}\label{t:simplecok}
+		There is a triangle
+		\begin{equation}\label{t:realtri}
+			U\xrightarrow{i}X\xrightarrow{g}Y\longrightarrow\Sigma U,
+			\qquad U\in\mathcal W,\quad X,Y\text{ visible},
+		\end{equation}
+		for which $Q_g^+$ is the simple covariant functor at $P$ on $\mathcal B$.
+		In other words $\dim_k Q_g^+(L)=m_P(L)$ and the radical acts by zero.
+		After choosing decompositions of the restrictions in $\mathcal A$, we have
+		\begin{equation}\label{t:onechange}
+			M_g=1_{D'}\oplus u\colon D'\oplus P\longrightarrow D'\oplus D_0P
+		\end{equation}
+		with $u$ radical.
+	\end{lemma}
+	\begin{proof}
+		Take $M=M_X$ containing $P,D_0P$ as summands and as many further test summands as desired, finitely many at a time.
+		Put $E=\End M$.
+		Choose a maximal left ideal $I'$ of $E$ giving the simple left module of the projection for $P$.
+		It contains $\Phi(M,M)$.
+		The ring $E$ is left noetherian since its quotient by this finite dimensional ideal is finite over a noetherian central parameter ring.
+		Let $K$ be the common kernel in $M$ of a finite list of left generators of $I'$.
+		The annihilator of $K$ in $E$ is exactly $I'$.
+		In fact a map killing $K$ factors through the image of the column of generators and extends from that image to the whole finite sum of copies of $M$ by injectivity.
+		Since $E/I'$ is finite dimensional, finitely many elements of $K$ suffice to obtain the same annihilator, by successively lowering its dimension modulo $I'$.
+		Let $N\subseteq K$ be the subfunctor they generate.
+		By injectivity $\Nat(N,M)\cong E/I'$.
+		A map through a finite representable on $N$ extends to such a map on $M$, so is zero there on $N$.
+		Thus $\mathcal B(N,M)\cong E/I'$.
+
+		Use \eqref{t:fiber} to realize $N$ and discard the $\mathcal W$ summands of the target.
+		By the octahedral axiom the new fiber is still in $\mathcal W$ since it is an extension of objects there.
+		In $\mathcal B$ the target projection is invertible, so the resulting $Q_g^+(M)$ is the specified simple module by Lemma~\ref{t:cokernels}.
+		Cancel invertible blocks of $M_g$ in $\mathcal B$.
+		For the remaining radical map the cokernel of precomposition surjects onto the semisimple top of the space of maps from the remaining source to $M$.
+		Indeed any composite with this radical map belongs to the categorical radical, and the remaining source is a summand of $M$.
+		The source is therefore exactly one copy of $P$, since the cokernel is nonzero simple.
+		On putting the target on an enlarged list, the remaining map is invertible over the fraction fields by the rank comparison for $g$.
+		The remaining target is thus an indecomposable $Q$ of rank one at the same point.
+		All these elementary operations can be made in $\mathcal A$ since the isomorphisms lift modulo $\Phi$.
+		Write $v\colon P\to Q$ for the remaining block in $\mathcal B$.
+
+		For any indecomposable test $L$, the two cokernels are those of precomposition and postcomposition by $v$.
+		The indices in the corresponding rectangular lattices give
+		\begin{equation}\label{t:diffcok}
+			\dim_k Q_g^+(L)-\dim_k Q_g^-(L)
+				=\Delta(Q,L)-\Delta(P,L).
+		\end{equation}
+		Indeed the first dimension is $\delta_{\mathcal W}(Q,L)-\delta_{\mathcal W}(P,L)+\operatorname{ord}_t(v)n_t(L)$ and the second is
+		$\delta_{\mathcal W}(L,P)-\delta_{\mathcal W}(L,Q)+\operatorname{ord}_t(v)n_t(L)$.
+		Use $L=D_0P$, present in the original list.
+		By \eqref{t:qdual} the left side is $[P\cong D_0P]-1$, and $\Delta(P,D_0P)=1-[P\cong D_0P]$ by \eqref{t:Deltaeq}.
+		Thus $\Delta(Q,D_0P)=0$ and $Q\cong D_0P$.
+
+		Now the dimension one of $Q_g^+(P)$ fixes the valuation of $v$ by the first index formula.
+		Any other such map differs by a unit on the target, whose endomorphism ring in $\mathcal B$ is the entire valuation ring.
+		Repeat the construction on an enlarged list of tests.
+		The remaining block has the same endpoints and valuation, so the original map already gives the same simple cokernel there.
+		Since both endpoints of any radical morphism can be included among the tests, the assertion holds on the whole category.
+	\end{proof}
+
+	\begin{lemma}\label{t:repeat}
+		Fix the map $u$ of \eqref{t:onechange}.
+		For any visible $V$ and any specified decomposition $M_V=D''\oplus P$ there is a triangle as in \eqref{t:realtri} starting with a map into $V$ and having restriction $1_{D''}\oplus u$ in these source coordinates and suitable target coordinates.
+	\end{lemma}
+	\begin{proof}
+		The subfunctor $\ker u$ of $P$ is finitely generated by \eqref{t:realtri} and \eqref{t:onechange}.
+		Insert it into the specified copy of $P$ in $M_V$.
+		Realize this subfunctor by \eqref{t:fiber} and again project away the $\mathcal W$ summands of the target.
+		The cokernel functor is unchanged under that projection in $\mathcal B$, so it is still the simple functor $\mathcal B(\ker u,-)$.
+		We need not assume that the actual kernel is unchanged by the projection.
+
+		The projection onto $D''$ kills the inserted kernel.
+		By \eqref{t:qdual} it factors through the new restriction in $\mathcal B$.
+		Lift the factor back to $\mathcal A$.
+		Its composite on the specified $D''$ is a unit since it is the identity modulo $\Phi$.
+		Correct by this unit and split the resulting section on $D''$ in the target.
+		The map then has an identity on $D''$, a component $P\to D''$ in $\Phi$, and a remaining map from $P$.
+		By the preceding proof its remaining target is $D_0P$ and a unit of the target makes this component equal to $u$ modulo $\Phi$.
+		Extend the two errors by zero on the other blocks.
+		Proposition~\ref{t:restrictions} lifts them to an actual map through $\mathcal W$ which we subtract.
+		The corrected arrow and all its shifts are still isomorphisms upon evaluation from $\mathcal U$, so its fiber belongs to $\mathcal W$.
+		This gives the assertion with the specified source decomposition, also when $D''$ contains further copies of $P$.
+	\end{proof}
+
+\subsection{A calculation on one tube}
+	For the next lemma the tube $C$ need not be in $\mathcal U$.
+	Only two vanishing conditions are imposed on $b_C$.
+	Let $\mathcal V_C$ be the objects without summands in $C$ or $\Sigma C$.
+	For $X,Y\in\mathcal V_C$ put $D_C(X,Y)=H(X,Y)/\ker\chi_C$ on the indicated morphism space, $d_C=\dim_k D_C$ and $\epsilon_C(X,Y)=d_C(X,Y)-d_C(Y,\tau X)$.
+	The quotient is by the subspace of maps of zero rank in direction $C$.
+	By \eqref{t:slope} these are exactly the maps vanishing under evaluation from every object of $C$.
+	Equivalently one may take the Serre quotient of $\mathcal F$ by the kernel of the single additive function $\chi_C$ as in \eqref{t:qdef}.
+
+	\begin{lemma}\label{t:single}
+		Suppose $C$ is in $\mathcal W$ and $b_C$ vanishes on $C$ and $\Sigma C$.
+		For each $X\in\mathcal V_C$ there is $P'\in\mathcal W\cap\mathcal V_C$ with a map $P'\to X$ of rank $b_C(X)$ in direction $C$.
+		In particular $d_C(X,V)\le h(P',V)$ for all $V\in\mathcal V_C$.
+	\end{lemma}
+	\begin{proof}
+		Write $v_U(Y)=h(U,Y)$ at a mouth $U$ of $C$.
+		For $Y\in\mathcal V_C$ evaluate the full bases over all mouths of $C$ and take the cone $T_CY$ as in \eqref{t:eval}, using $L_Y=\bigoplus_U U^{v_U(Y)}$.
+		Between mouths of $C$ the only contributions are identities and almost vanishing maps, by \eqref{t:mouthsum}.
+		For $H(U,\Sigma V)$ with $V$ another mouth use $H(U,\Sigma V)\cong D_k H(V,\tau U)$.
+		Thus $H(U,p_Y)$ is onto.
+		The kernel of $H(U,\Sigma p_Y)$ consists of the almost vanishing maps to the $\Sigma V$ with $V=\tau U$, since the identity components, when present, induce the full independent basis.
+		As $b_C(L_Y)=b_C(\Sigma L_Y)=0$ we obtain
+		\[
+			b_C(T_CY)=b_C(Y),\qquad v_U(T_CY)=v_{\tau U}(Y).
+		\]
+		The sum of the mouth values equals $b_C(T_CY)$, so \eqref{t:homlayers} excludes summands in both $C$ and $\Sigma C$.
+
+		Let $t_C(Y,Z)$ be the dimension of the simultaneous image on all these mouth spaces.
+		The proof of \eqref{t:eval1} still gives
+		$d_C(T_CY,Z)=d_C(Y,Z)-t_C(Y,Z)$.
+		For postcomposition the target $\Sigma L_Y$ gives the sum
+		$\sum_V v_V(Y)v_{\tau^{-1}V}(Z)$ by Serre duality.
+		The next map has rank $t_C(Y,\tau Z)$ and any map of zero rank in direction $C$ is killed upon composition to $\Sigma L_Y$ by the same duality.
+		Thus
+		\[
+			d_C(Z,T_CY)=d_C(Z,Y)+\sum_V v_V(Y)v_{\tau^{-1}V}(Z)-t_C(Y,\tau Z).
+		\]
+		Apply this to $\tau Y$ and subtract to obtain
+		\begin{equation}\label{t:singleeval}
+			\epsilon_C(T_CY,Z)=\epsilon_C(Y,Z)-\sum_U v_U(Y)v_U(Z).
+		\end{equation}
+
+		For fixed $Y,Z$ we have $d_C(T_C^nY,Z)=0$ for large $n$.
+		Indeed the composite of $n$ evaluation arrows kills all maps into $Y$ from objects of $C$ of quasi-length at most $n$.
+		Each such object of length $l$ occurs in a triangle with an initial mouth and a quotient of length $l-1$.
+		To see this in the ordinary meshes of Lemma~\ref{t:ordinary-mesh}, take a descending epimorphism.
+		Its kernel is carried isomorphically to the kernel of the next descending epimorphism along an ascent by exactness of the mesh, starting at the mouth.
+		Passing to the stable category gives the asserted triangle.
+		After one evaluation any map from this object factors through that quotient, proving the claim by induction.
+		Precomposition on $D_C$ is injective since the evaluation arrows are invertible in the single Serre quotient.
+		In the finite dimensional space $H(Y,Z)$ the common kernel of the first $n$ layers stabilizes at $\ker\chi_C$.
+		This proves the vanishing.
+
+		Now take a witness $Z_0\in\mathcal W$ with $b_C(Z_0)>0$, omitting summands in $C,\Sigma C$.
+		For $Z$ take enough copies of its full translation orbit so that $v_U(Z)\ge v_U(X)$ at every mouth.
+		Use $d_C(T_C^n Z,\tau X)=d_C(T_C^n Z,\tau T_C X)=0$ for large $n$.
+		Equation \eqref{t:singleeval} and the precomposition formula give
+		\[
+			t_C(X,T_C^n Z)=\sum_U v_U(X)v_U(T_C^n Z).
+		\]
+		Hence every mouth matrix can be prescribed, in particular injections at all mouths.
+		The rank correction in \eqref{t:slope} is nonpositive for these endpoints.
+		The resulting arrow from $X$ to $T_C^n Z\in\mathcal W$ therefore has rank $b_C(X)$ in direction $C$.
+
+		For the required opposite direction, apply this argument to $\Sigma C$ in the opposite category.
+		Its suspension there is $C$, and the rank on the full layer is unchanged because
+		$\Sigma N_l(C)\cong\Ser N_l(C)$ and Serre duality interchanges the two ranks.
+		Thus the same hypotheses and witness apply.
+		The resulting $P'\to X$ is epic in the single quotient.
+		Precomposition embeds $D_C(X,V)$ in $D_C(P',V)$, giving the bound.
+	\end{proof}
+
+\subsection{A nonzero map through a representable}
+	\begin{lemma}\label{t:nonzeroerror}
+		If $P$ is an unpaired rank one indecomposable with $\Phi(P,P)=0$, then for some $j\in\Z$
+		\[
+			\Phi(P,D_0^jP)\ne0\qquad\text{or}\qquad \Phi(P,\Omega D_0^jP)\ne0 .
+		\]
+	\end{lemma}
+	\begin{proof}
+		In the triangle of Lemma~\ref{t:simplecok}, formula \eqref{t:pointvalue} gives
+		\begin{equation}\label{t:err}
+			\begin{aligned}
+				\dim_k L(U)={}&m_P(L)\\
+				&+\dim_k\coker\big[\Phi(D_0P,L)\to\Phi(P,L)\big]\\
+				&+\dim_k\ker\big[\Phi(\Omega D_0P,L)\to\Phi(\Omega P,L)\big].
+			\end{aligned}
+		\end{equation}
+		At $L=P$ both errors vanish since $\Ser\Omega D_0\cong\id$ and \eqref{t:phipair} applies.
+		The first map $M_i$ of the restricted triangle has image in the indicated copy of $P$.
+		It is nonzero since $Q_g^+(P)$ has dimension one.
+		As $\dim_k P(U)=1$, only one indecomposable summand of $U$ can have a nonzero component there.
+		A zero component on another summand would vanish already in $\mathcal T$ by Yoneda, and its suspension would split into $Y$.
+		This contradicts visibility of $Y$, so $U$ is indecomposable.
+
+		Suppose both spaces in the statement are zero for every $j$.
+		Put $P_i=D_0^iP$ and use any of the realizations of the simple functor at $P_i$ as above, with fiber $U_i$.
+		On all $P_j,\Omega P_j$ the two errors for $P_i$ vanish.
+		For the second error at $P_j$ use $\Phi(\Omega D_0P_i,P_j)\cong D_k\Phi(P_j,P_i)$, and at $\Omega P_j$ cancel the common $\Omega$.
+		When the two errors vanish, \eqref{t:three} gives a natural isomorphism of the point value with the corresponding simple functor, so all radical maps between these tests act by zero.
+		It follows that
+		\begin{equation}\label{t:fiberhom}
+			\dim_k P_j(U_i)=[P_i\cong P_j],\qquad
+			h(U_i,U_j)=[P_i\cong P_j]+[P_i\cong\Ser^{-1}P_j].
+		\end{equation}
+		In fact evaluating the $j$-th triangle at $U_i$ gives the kernel of the radical block $P_j\to P_{j+1}$ and the cokernel of its preceding shift, since the identity blocks cancel.
+		The latter value is that of $\Omega P_{j+1}=\Ser^{-1}P_j$.
+
+		We have $U_i\cong U_j$ if and only if $P_i\cong P_j$.
+		For the nontrivial implication, choose the same coordinates on these two copies of $P_i$ and lift the nonzero map from $P_{U_i}$ into that summand through the first map of the $j$-th triangle.
+		It is killed by the following radical block, as just proved.
+		By Yoneda the lift is a map $U_i\to U_j$.
+		In the other direction the same construction gives a composite inducing a nonzero scalar on a one-dimensional point value.
+		It is therefore a unit of the finite dimensional local endomorphism ring.
+		The converse follows from the first formula.
+		The same argument for the $\Ser^{-1}$ shift of the $j$-th realization gives
+		$U_i\cong\Ser^{-1}U_j$ if and only if $P_i\cong\Ser^{-1}P_j$.
+		Indeed, if $U_i\cong\Ser^{-1}U_j$, then $(\Ser^{-1}P_j)(U_i)\ne0$.
+		The object $\Ser^{-1}P_j\cong\Omega P_{j+1}$ is among the tests above, so $P_i\cong\Ser^{-1}P_j$.
+		Conversely, this last isomorphism implies that $\Ser^{-1}$ carries the entire $D_0$-orbit of $P$ to itself, and the two lifts can be taken as before.
+
+		Apply this to the translates of a fixed triangle.
+		The least translation periods of $U=U_0$ and $P$ coincide and are finite since $U\in\mathcal W$.
+		If $U$ has quasi-length $a$ in the tube $C$, sum \eqref{t:fiberhom} over the translates $U_i$ in one period with $j=0$.
+		By \eqref{t:homlayers} we get
+		\[
+			a b_C(U)+a\big(1+[\Sigma C=C]\big)=1+[\Sigma C=C].
+		\]
+		Hence $a=1$ and $b_C(U)=0$.
+		Translation and additivity on meshes give vanishing on all of $C$.
+		Also $h(N_1(C),\Sigma U)=h(U,\tau N_1(C))=1+[\Sigma C=C]$ by Serre duality and the sum over the orbit.
+		Equation \eqref{t:homlayers} at height one gives $b_C(\Sigma U)=0$, thus vanishing on all of $\Sigma C$.
+
+		Start at $V_0=X$ in \eqref{t:realtri} and use Lemma~\ref{t:repeat} on the specified summand successively.
+		The independence of the fibers just proved gives triangles
+		\[
+			D_0^n U\longrightarrow V_n\xrightarrow{g_n}V_{n+1}
+				\longrightarrow\Sigma D_0^n U,\qquad
+			M_{V_n}\cong D'\oplus D_0^n P.
+		\]
+		All $V_n$ are visible.
+		The map $g_n$ is invertible in the single quotient for $C$.
+		Exactly as in Corollary~\ref{t:mixedfiber} the two adjacent ranks at $H(D_0^nU,X)$ give
+		\[
+			\epsilon_C(V_n,X)-\epsilon_C(V_{n+1},X)=h(D_0^nU,X).
+		\]
+		Indeed zero rank in this direction is zero upon evaluation from $C$ and hence upon composition to $\Ser C$.
+		Thus the precomposition difference counts the rank of $H(V_n,X)\to H(D_0^nU,X)$ and the translated postcomposition difference counts the rank of the next map by duality.
+		The right side is periodic, nonnegative and positive for $n=0$.
+		This forces $\epsilon_C(V_n,X)$ to tend to $-\infty$.
+		But by Lemma~\ref{t:single}
+		\[
+			d_C(X,\tau V_n)\le h(P',\tau V_n)=\dim_k M_{V_n}(\tau^{-1}P')
+		\]
+		is bounded, since only finitely many isomorphism classes of $M_{V_n}$ occur.
+		This is a contradiction.
+	\end{proof}
+
+\subsection{Perturbing the realizing map}
+	\Needspace{4\baselineskip}\phantomsection\label{proof:t:paired}
+	\begin{proof}[Proof of Proposition~\ref{t:paired}]
+		Suppose $P\in\mathcal L_0$ is an unpaired rank one indecomposable.
+		Restrict $\mathcal L_0$ to its finite $\nu$-orbit.
+		By Lemma~\ref{t:nonzeroerror} there are $p,q$ in this orbit and $m\in\Z$ with $\Phi(p,D_0^m q)\ne0$.
+		For the second alternative of that lemma use
+		\[
+			D_k\Phi(P,\Omega D_0^jP)\cong
+			\Phi(\Omega D_0^jP,\Ser P)\cong\Phi(P,\nu D_0^{-j}P).
+		\]
+
+		We can arrange $m>0$ without assuming that $P$ is periodic.
+		Choose a nonzero composite $p\xrightarrow{v}P_T\xrightarrow{w'}D_0^m q$ and a map $b\colon P_R\to p$ detecting it, with $R,T\in\mathcal W$.
+		Choose a common period $d$ for $R,T$ and fix isomorphisms to implement $D_0^{-d}$ on $H(R,T)$ as an invertible linear map $\theta$.
+		In a finite dimensional space every tail of the orbit of $vb$ under $\theta$ spans the original forward orbit space, since $\theta$ is injective there.
+		Thus $w'\theta^a(vb)\ne0$ for arbitrarily large positive $a$.
+		The two shifted maps in $\theta^a(vb)$ factor through $D_0^{-ad}p$.
+		Applying $D_0^{ad}$ to the composite gives a nonzero factorization from $p$ through a representable to $D_0^{m+ad}q$.
+
+		Let $l$ be the least positive exponent attained for two members of the orbit, and choose a power $\rho$ of $\nu$ with $q=\rho p$ for one such pair.
+		Let $\mathcal L$ be the $\rho$-orbit of $p$ and $L$ the sum of its members, each taken once.
+		Translating the chosen map by powers of $\rho$ gives maps with
+		\begin{equation}\label{t:gap}
+			\begin{gathered}
+				0\ne f_p\in\Phi(p,D_0^l\rho p)\quad(p\in\mathcal L),\\
+				\Phi(L,D_0^j L)=0\quad(0\le j<l),\qquad
+				\Phi(D_0^lL,D_0^lL)=0 .
+			\end{gathered}
+		\end{equation}
+		If $D_0^j p\cong q'$ with $q'\in\mathcal L$ for $1\le j\le l$, then $D_0^l\rho p\cong D_0^{l-j}\rho q'$, contradicting \eqref{t:gap}.
+
+		For each $p\in\mathcal L$ make $l$ successive replacements by Lemma~\ref{t:repeat}.
+		Use the construction of Lemma~\ref{t:simplecok} also for its successive $D_0$ translates.
+		Take the direct sum of the composite maps.
+		The result is an actual morphism $X\to Y$ of visible objects with fiber in $\mathcal W$ and with restriction an identity on a complement together with the diagonal of
+		$u_p\colon p\to D_0^l p$.
+		The dimension of its precomposition cokernel in $\mathcal B$ at each member of $\mathcal L$ is one.
+		Indeed the dimensions for successive maps add by precomposition injectivity, and among all the replaced summands the initial $p$ occurs just once by the preceding exclusion.
+
+		Use \eqref{t:resideal} to add actual maps through $\mathcal W$ inducing $\lambda_p f_p$ on the specified blocks, with $\lambda_p\in k^\times$.
+		The perturbed map $g_\lambda\colon X\to Y$ has fiber $R_\lambda\in\mathcal W$, since on all shifts the evaluations from $\mathcal U$ remain isomorphisms.
+		Its class in $\mathcal B$ is unchanged.
+		Equation \eqref{t:pointvalue} yields
+		\[
+			\dim_k p(R_\lambda)=1\qquad(p\in\mathcal L).
+		\]
+		In fact the identity block contributes no error, the first error vanishes by $\Phi(L,L)=0$ and the second by
+		$D_k\Phi(\Omega D_0^l L,p)\cong\Phi(p,D_0^{l-1}L)=0$.
+
+		Let $a_p\colon P_{R_\lambda}\to p$ be the components of the restriction of the fiber map.
+		The complementary component is zero by the identity block.
+		We have $f_p a_p\ne0$.
+		Otherwise extend $f_p$ by zero from the other summands of $M_X$ and factor it through $\Im M_{g_\lambda}$ by exactness, then extend the factor to $M_Y$ using injectivity of $D_0^l\rho p$.
+		This last factor has zero image in $\mathcal B$ by precomposition injectivity, so it belongs to $\Phi$.
+		It vanishes on $D_0^l L$ by \eqref{t:gap}, contradicting $f_p\ne0$.
+		Therefore the equations of the perturbed map give
+		\begin{equation}\label{t:product}
+			u_{\rho p}a_{\rho p}=-\lambda_p f_p a_p\ne0
+			\qquad(p\in\mathcal L).
+		\end{equation}
+
+		Each $a_p$ is supported on a single indecomposable summand of $R_\lambda$ by the one-dimensional point value.
+		Equation \eqref{t:product} forces these summands to be the same along the whole orbit.
+		Any further summand has zero map into $X$ by Yoneda, and its suspension would split into $Y$.
+		So $R_\lambda$ is indecomposable.
+		An isomorphism between two such fibers changes each $a_p$ by a nonzero scalar.
+		Comparing \eqref{t:product} around the orbit cancels these scalars, so $\prod_p\lambda_p$ is invariant, also for an orbit of length one.
+		Varying one entry gives infinitely many isomorphism classes of indecomposable fibers of bounded dimension since the source and target are fixed.
+
+		None of these fibers can be fixed by $\tau$.
+		Otherwise the successive maps $D_0^{jl} f_{\rho^jp}$ for $j\ge0$ induce isomorphisms between one-dimensional values at this fiber by \eqref{t:product}.
+		The composites of arbitrary length would be nonzero.
+		Choose finite representable factorizations of the finitely many $f_p$.
+		All their translates use only finitely many isomorphism classes of indecomposable representables, by periodicity in $\mathcal W$.
+		The maps between consecutive representables in the factorizations are radical, since each factors through a member of $\mathcal A$ with no nonzero representable summand.
+		The endomorphism ring of the sum of these finitely many representables is finite dimensional and has nilpotent radical.
+		This contradicts the nonvanishing of the composites.
+		The infinitely many nonfixed fibers now contradict Lemma~\ref{f:tame}.
+
+		Thus every rank one member has a partner, unique by Lemma~\ref{t:partners}, and the assertion about $\tau^2$ follows from Theorem~\ref{t:lattices}.
+		For the last statement let $S$ be the sum of the visible labels of the system.
+		By orthogonality and positive general rank of each identity, $H(S,S)=D(S,S)$ under the quotient map.
+		So $\Phi(M_S,M_S)=0$ by \eqref{t:resideal}.
+		The summands form a finite $\nu$-stable set, as required.
+	\end{proof}

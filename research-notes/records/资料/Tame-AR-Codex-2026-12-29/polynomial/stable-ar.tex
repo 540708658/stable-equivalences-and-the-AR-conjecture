@@ -1,0 +1,1640 @@
+% !TeX program = xelatex
+% 单文件。用 XeLaTeX 编译两次以生成目录和书签。
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[paper=a4paper,top=23mm,bottom=23mm,left=24mm,right=24mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,booktabs,graphicx,xcolor,fancyhdr,needspace,enumitem}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{accent}{HTML}{146965}
+\definecolor{muted}{HTML}{506371}
+\definecolor{border}{HTML}{BCCFCF}
+\hypersetup{unicode=true,colorlinks,linkcolor=ink,urlcolor=accent,bookmarksnumbered=true,
+ pdftitle={多项式增长型代数的稳定 Auslander–Reiten 猜想},pdfsubject={自入射情形的证明稿与一般代数的约化}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}稳定 Auslander–Reiten 猜想}
+\fancyhead[R]{\small\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\color{muted}研究稿\quad 2026 年 12 月 28 日}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\ctexset{section={format=\Large\bfseries\color{ink}\raggedright,beforeskip=2.5ex,afterskip=1.2ex},subsection={format=\large\bfseries\color{accent}\raggedright,beforeskip=2.1ex,afterskip=0.8ex}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\contentsname}{目录}
+\setlist[itemize]{leftmargin=1.8em,label={\color{accent}\small$\bullet$},itemsep=1pt,topsep=3pt,parsep=1pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.5pt plus 0.8pt minus 0.5pt}
+\setlength{\emergencystretch}{3em}
+\linespread{1.12}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=8000
+\clubpenalty=8000
+\newcommand{\key}[1]{{\bfseries\color{ink}#1}}
+\newcommand{\papersection}[1]{\Needspace{10\baselineskip}\section{#1}}
+\newcommand{\papersub}[1]{\Needspace{5\baselineskip}\subsection{#1}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{accent}\bfseries 表示论\quad / \quad 研究稿}\hfill{\color{muted}2026 年 12 月 28 日}\par
+\noindent{\color{accent}\rule{\linewidth}{1.1pt}}\par\vspace{6pt}
+{\centering\fontsize{17.2pt}{24pt}\selectfont\bfseries\color{ink}多项式增长型代数的稳定 Auslander–Reiten 猜想\par}
+\vspace{5pt}
+{\centering\large\color{muted}自入射代数的计数与一般代数的约化\par}
+\vspace{3mm}
+\pdfbookmark[1]{摘要与主要结论}{abstract}
+\markboth{主要结论}{}
+
+
+\par\noindent \key{摘要。} 设 $k$ 为代数闭域。本文研究加性稳定等价是否保持非投射单模的同构类数。对有限维自入射代数，我们给出一条由单模数差推出表示增长下界的论证。给定一对稳定等价的 tame 自入射代数，若非投射单模数不同，则在一对对应块上，维数至多 $Cn$ 的不可分解模至少需要 $2^n/n^3$ 个单参数族才能覆盖到有限例外。这将排除多项式增长的反例。对 $k$-线性稳定等价，利用节点分离与 Frobenius 部分的约化，可将多项式增长结论传到一般有限维代数。\par
+\par\smallskip\noindent{\small\color{muted}\key{审读说明。} 本文是一份待核证明。第 1 至 13 章已按独立推导整理。第 14 章及附录 A 至 F 收入一轨与两轨的乘法分析和计数，这一部分尚未完成独立复核。第 15、16 章给出的全局结论依赖该部分。本稿不调用指数增长情形下更强的计数断言。\par}
+\vspace{4pt}\subsection*{问题与结论}
+固定代数闭域 $k$。本文所说的代数均为有限维含幺 $k$-代数，模均为有限生成右模。令 $\mathrm{mod}\,A$ 为右 $A$-模范畴，$[\mathrm{proj}\,A]$ 为经有限生成投射模分解的态射理想。记\par
+\[
+\mathcal T_A=\mathrm{mod}\,A/[\mathrm{proj}\,A],\qquad
+s(A)=\#\{[S]\mid S\text{ 为非投射单右 }A\text{-模}\}.
+\]
+稳定 Auslander–Reiten 猜想问，若存在加性等价 $F:\mathcal T_A\to\mathcal T_B$，是否必有 $s(A)=s(B)$。半单直积因子对两者都没有贡献。\par
+对 tame 代数 $A$，令 $\mu_A(d)$ 为覆盖维数 $d$ 的不可分解右模到有限个同构类例外所需的最少单参数族数。一个这样的族由左 $k[t]$-自由、秩为 $d$ 的 $k[t]$-$A$ 双模 $M$ 给出，参数 $\lambda\in k$ 的纤维为 $k[t]/(t-\lambda)\otimes_{k[t]}M$。记\par
+\[
+                 m_A(N)=\sum_{1\le d\le N}\mu_A(d).
+\]
+多项式增长意指存在常数 $c>0$ 与整数 $a\ge0$ 使 $\mu_A(d)\le c d^a$。表示有限的代数也包括在内。累计次指数增长意指 $\log(1+m_A(N))/N\longrightarrow0$。\par
+\par\noindent \key{定理 A（自入射情形）。} 设 $A,B$ 自入射，$F:\mathcal T_A\to\mathcal T_B$ 为加性等价，$A$ 为 tame。若 $s(A)\ne s(B)$，则存在一对相应的连通块 $A_1,B_1$，正整数 $C,n_0$，使每个整数 $n\ge n_0$ 均满足\par
+\[
+              \min\{m_{A_1}(Cn),m_{B_1}(Cn)\}\ge 2^n/n^3.
+\]
+因此，只要 $A$ 的累计增长次指数，就有 $s(A)=s(B)$。特别地，一端具有多项式增长即已足够。此处并未假定 $F$ 保持 $k$-线性或三角结构。\par
+\clearpage\par\noindent \key{推论 B（一般代数）。} 设 $A,B$ 为有限维 $k$-代数，存在 $k$-线性稳定等价 $\mathcal T_A\simeq\mathcal T_B$。若 $A$ 的 Frobenius 部分具有多项式增长，则 $s(A)=s(B)$。特别地，若 $A$ 本身具有多项式增长，结论成立。两端均无须自入射。Frobenius 部分及零情形的约定见第 16 章。\par
+\medskip\markboth{主要结论与证明结构}{}\pdfbookmark[1]{证明的组织}{map}\section*{证明的组织}
+对称代数多项式增长情形的既有工作见文献 [11]。这里自入射性首先保证稳定范畴具有三角结构。加性等价允许我们识别单个态射的锥的同构类。所有涉及正合性、模簇和参数变化的论证都在同一端进行。对两套单模的像分别计数时，不需要将参数曲线沿 $F$ 搬到对端。\par
+对稳定管 $C$，以 $N_l(C)$ 表示准长 $l$ 的所有对象各取一份的直和。第 1 章证明，稳定 Hom 维数的线性部分\par
+\[
+             b_C(X)=\lim_{l\to\infty}\dim_k\mathcal T_A(N_l(C),X)/l
+\]
+由有限表示函子的重数公式给出。称一族管相容，如果其加性闭包 $\mathcal U$ 对悬移及逆悬移封闭，且 $b_C(V)=0$ 对每条入选的 $C$ 和每个 $V\in\mathcal U$ 成立。令 $\mathcal W$ 为所有与 $\mathcal U$ 右正交的对象组成的满子范畴。\par
+\par\noindent \key{有相容管时。} 第 2、3 章从非周期对象构造检测它的管，或在全周期时取极大相容族。若 $\mathcal W=0$，第 4 章从同一遗传阿贝尔范畴 $\mathcal R$ 得到 $2s(A_1)=\operatorname{rk}K_0(\mathcal R)=2s(B_1)$。若 $\mathcal W\ne0$，第 5 至 9 章从正交限制产生指数多个参数族，再将抽象余核实现为维数线性有界的实际模。\par
+\par\noindent \key{无相容管时。} 第 10 章证明每个非零真 Nakayama 稳定角均为表示有限。第 11 至 13 章处理一条真轨道内部无箭的情形。若每条轨道都有内箭，第 14 章用分离图限制轨道数，再按乘法比较。附录给出这一比较所需的代数计算。\par
+\par\noindent \key{从块到代数。} 第 15 章汇合上述情形。第 16 章在一般代数上分离节点，并证明多项式增长传给幂等角。由此将自入射结论用于两端的 Frobenius 部分。全过程无须表示无限多项式增长型自入射代数的总分类。\par
+\par\medskip
+\noindent{\color{accent}\rule{\linewidth}{0.5pt}}\par
+\noindent\key{记号与阅读约定}\par
+\noindent 每章的公式从 (1) 起单独编号。附录内的单个节号指该附录自身。管的周期均指平移 $\tau$ 的周期。非投射单模数记为 $s$，累计族数记为 $m$。从第 12 章起，矩阵按源作行，顶到底置换 $\pi$ 与 Nakayama 函子在单模上的置换互逆。\par
+\clearpage\markboth{目录}{}\pdfbookmark[1]{目录}{toc}\begingroup\small\setlength{\parskip}{0pt}\renewcommand{\baselinestretch}{1.01}\selectfont\tableofcontents\endgroup\clearpage
+\papersection{加性等价、管网格与整层秩}
+底域 $k$ 代数闭，代数有限维、自入射，取有限生成右模。先基本化，去半单块。以下默认等价已给定，局部记号 $F$ 也用于特定函子或商，含义由所在章节指定。写 $\mathcal T=\underline{\mathrm{mod}}\,A$，$H(X,Y)=\mathcal T(X,Y)$，$h=\dim_k H$，$\Omega$ 为合痕，$\Sigma=\Omega^{-1}$，$\nu$ 为 Nakayama 函子，$\tau=\Omega^2\nu$，$\mathbb S=\Sigma\tau=\Omega\nu$。$P_i=e_i A$，若其底为 $S_{\pi i}$，则 $\nu S_i=S_{\pi^{-1}i}$。下用自入射代数稳定范畴的标准三角结构、AR 三角、Serre 对偶、Krull–Schmidt 分解。约化代表指无投射直和项的普通代表。\par
+\papersub{可跨端传递的资料}
+两个对象的全部同构、直和、根基和复合资料由加性等价识别。若 $X$ 不可分解，$h(X,Y)$ 是 $H(X,Y)$ 作为右稳定源端环模的长度，因剩余除环是 $k$。同理对 $H(X,f)$ 的像。故所需秩也保持。约化模到普通单模、从普通单模到约化模的所有普通箭均不过投射，非零的过投射分解会分别给投射直和项或内射直和项。\par
+连通非半单自入射块中，若一个不可分解投射长二，则整块为根基平方零有向圈。确实 $\pi$ 的相应轨道上投射都长二，内射也都长二，所有出入箭都在该轨内，故由连通性即得。这样的块只有稳定孤立单模。反过来孤立稳定对象必为普通单模，由其单底子模给箭即知。投射盖去底是约化不可分解且向它满，故投射盖长二。孤立对象逐件计数。不能把它们的 $\nu$ 循环型跨端搬运，有向二圈和两份双数代数即为反例。\par
+其余块以非零稳定 Hom 的无向连通分量识别。相邻单模间的非分裂长二扩张是约化模，连接这两件，每件又与某单模相连。每个不可分解 $X$ 的 $\mathbb S X$ 由 $H(X,-)$ 的简单底支撑识别。$\tau X$ 由极小右几乎分裂箭 $E\to X$ 和其极小弱核识别，$E\ne0$。更完整地，对支撑在 $X$ 的逆变单函子，极小投射分解首四项分别由\par
+\[
+                         X,\ E,\ \tau X,\ \Omega X
+\]
+表示。长正合列给正合，几乎分裂箭及非同构连接箭均在根基中，给极小性。因此 $\Omega,\Sigma,\tau,\mathbb S,\nu$ 的\key{对象值}都被识别。\par
+给稳定箭 $f:X\to Y$，从源拆去被它消去的极大直和项 $X_0$。剩余箭的三角第二箭是极小弱余核。若其锥有非零直和投影消去该第二箭，投影经到悬移源的连接箭分解，产生悬移源中被 $\Sigma f$ 杀掉的直和项，矛盾。弱余核极小性在 Krull–Schmidt 范畴恰由不存在这种投影判定。故原锥是极小弱余核的靶再加 $\Sigma X_0$，可由加性资料恢复到同构。于是三角的三个对象及稳定三角群也能使用，后者为普通组成群模投射列，即 $\mathbb Z^s/C_A\mathbb Z^s$，这里 Cartan 矩阵按投射作列。没有认定等价识别指定的连接箭。\par
+表示有限对应块已等数。可用 \href{https://arxiv.org/pdf/1305.2576\#page=11}{Chan–Koenig–Liu，定理 3.6、推论 4.6} 的构形计数。两端稳定平移箭图相同，构形由该图的网格范畴规定，同图给相同基数。这不要求原加性等价是某种标准提升。\par
+以下在一个连通表示无限块内部论证。后续两套系统 $\mathcal Z$ 分别为本端和对端的普通单模在本端的代表。每套均为有限个两两正交的稳定砖、受 $\nu$ 置换，两向稳定 Hom 均检出非零对象。若一族 $Y$ 的 $h(\mathcal Z,Y)$ 或 $h(Y,\mathcal Z)$ 有界，则 $h(Y,Y)$ 及每个固定 $G$ 的 $h(Y,G),h(G,Y)$ 有界。只需移至给出普通单模的实际端，以底长或顶长约束内射包或投射盖。这是后面排圈用到的生成信息。\par
+\papersub{周期分支和相容的网格}
+“周期”除另指明外指逐对象 $\tau$ 周期。含周期点的整个稳定 AR 分支各轨有限，由有限邻接向外传播。分支不可能只有有限点，否则其有限加性生成元的根基幂零，反复用极小几乎分裂箭分解就排除与任何外点的非零 Hom，违反上节连通性及表示无限。\par
+将各平移轨折为一点，任取一轨之和 $N$，对轨道代表 $Z$ 写 $u(Z)=h(N,Z)$。AR 三角给\par
+\[
+             2u(Z)-\sum_{V\to Z}u(V)
+                 =[Z\mid N]+[\Omega Z\mid N]
+\]
+（重数计箭）。值正，因零值会向全图传播。在所选起点缺额严格正。从任一点选其轨为 $N$，沿无限简单射线走，值的差分非增而非负。除前进的邻点一份外，每个邻点至少取起点值一半。因此起点无自邻，向无限侧不重，至多再有一份邻点。反向也相邻，由 AR 性质。换起点即得全图为单边无限链，双侧无限会违反起点的严格不等式。两轨间两端分别数箭，轨长相同，记作 $r$。这即稳定管。\par
+用 $U_{i,l}$ 编号，$i\bmod r$，$l\ge1$ 称准长，编号取下降终点的管口，$\tau$ 使编号减一。记 $N_l=\bigoplus_i U_{i,l}$，$N_0=0$。可以同时选稳定网格\par
+\[
+ U_{i,l}\xrightarrow{(b_l,a_l)^t}
+ U_{i,l-1}\oplus U_{i+1,l+1}
+ \xrightarrow{(a_{l-1},-b_{l+1})}U_{i+1,l}                     \tag{1}
+\]
+的箭，允许对各同构位置用同一个代表。理由如下。首层起依次向上，已定的下降箭在不可约商给基，可选为极小左几乎分裂箭的分量。凡低层到高层的箭均经低层的指定上升箭分解。对低层高度归纳，先经左几乎分裂箭，下降分量再经前一上升箭，用已有的方格换路即可。因此新网格的第二箭在低点的分量是原上升箭后接末点自同构，因其不可约而末点不可分解。归一化末点即可。\par
+普通层面令 $\widetilde U_{i,1}$ 为约化代表，递归只给高点添投射，使 (1) 为几乎分裂短列加分裂短列，$a$ 单、$b$ 满。给首末已定的代表补分裂列，记原首末箭为 $\alpha,\beta$，低点为 $Y$。中项到 $Y$ 及反向的稳定投影和包含可提升成 $\rho,\iota$，满足 $\rho\alpha=b_l,\ \beta\iota=a_{l-1}$，因为误差过投射，可分别沿单射延拓和沿满射提升。$1-\rho\iota$ 过投射，故可沿 $a_{l-1}$ 延拓为过投射的 $q$，换 $\rho$ 为 $\rho+q\beta$ 便得 $\rho\iota=1$。取补项，已有的 $a_{l-1}$ 单及 $b_l$ 满使新箭 $a_l$ 单、$b_{l+1}$ 满。首层低点为零直接开始。这也说明普通维数与普通 Hom 的递推必须保留投射补项。\par
+\papersub{有限路径及无限根基}
+令 $\mathfrak a=\bigcap_{d\ge1}\operatorname{rad}^d\mathcal T$，$F=H/\mathfrak a$。跨分支均在 $\mathfrak a$ 中。同管的 $F$ 有先降后升的基，每一允许的最低准长给一条。这里不要求管为标准。逐项证明如下。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}根基各层模下一层由不可约路径张成，用 (1) 把升后降换成降后升，到口处为零。固定靶准长 $m$，从 $N_l$ 来的空间至多 $\min(l,m)$ 维。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}任一无限根基箭从准长 $l$ 出发，都能沿上升箭延拓为仍在无限根基中的箭。确实任意正次根基幂用极小左几乎分裂箭拆去一步，剩下在低一次幂。固定位置空间有限维，降链终止。对无限根基于是也有分解，再对高度归纳用方格换路。对偶地，进入准长 $l$ 的无限根基箭都能经高一层下降，其前箭仍在无限根基。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}将 (1) 映到上述固定靶 $Y$，模无限根基后中项仍正合。因为首复合若落在无限根基，可按上条从高点消去，再用原正合性。末端缺额为 $[Y=\tau U_{i+1,l}]$。故 $u_l=\dim F(N_l,Y)$ 满足 $2u_l-u_{l-1}-u_{l+1}\ge[l=m]$。差分非增且非负，故 $u_l\ge\min(l,m)$。这给出基及其首项独立性。对偶结论相同。\par
+记 $\mathbb S$ 为上述 Serre 函子。只要一端在稳定管内，\par
+\[
+ E(U,Y):=h(U,Y)-\dim F(U,Y)-\dim F(Y,\mathbb S U)\ \ge0 .         \tag{2}
+\]
+确实可先令 $U$ 在管内。箭 $f:U\to Y$ 若有非零有限首项，从任意高层前接纯下降 $d:U'\to U$ 仍非零。取 $g:Y\to\mathbb S U'$ 使 $gfd$ 迹非零。则 $(\mathbb S d)g$ 在足够高处属于 $\mathfrak a(Y,\mathbb S U)$ 且与 $f$ 配对非零。因此右边无限根基的正交补在左边无限根基内。(2) 正是配对限制在两边无限根基后的秩。对任一变量的管网格，$h$ 的两个缺额恰由两个 $F$ 分别扣尽。对 $F$ 可用上条正合性及后接上升、前接下降在基上单。于是 $E$ 在每个周期变量上是相应口区间各值之和，绕过整圈计重。\par
+\papersub{双缺额计算}
+对任一稳定箭 $f:X\to Y$ 写 $r_f(Z)=\operatorname{rk}H(Z,f)$，$R=\Omega\operatorname{Cone}f$，$\beta_f=[X]+[\Omega Y]-[R]$ 用分裂群。则\par
+\[
+                           r_g(\beta_f)=r_f(\tau^{-1}\beta_g).      \tag{3}
+\]
+把两支箭都作三角末箭，分别用普通短正合列代表，首末项记正、中项记负。将两列普通 Hom 的九个维数作双重带符号和。先对靶短列求和得连接秩 $r_g$，先对源求和得前接 $\Omega f$ 的秩，由 Serre 对偶为 $r_f(\tau^{-1}-)$。投射补项对秩为零，证明 (3)。让 $f$ 为 AR 末箭，它的秩就是末点的直和重数。整轨求和并解二阶递推，得\par
+\[
+ r_g(N_l)=l\chi_C(g)+\sum_{j\ge1}\min(l,j)[\beta_g:C_j],
+ \qquad \chi_C(g)=\lim_l r_g(N_l)/l\in\mathbb Z_{\ge0}.          \tag{4}
+\]
+$C_j$ 指该管准长 $j$ 的项，括号为带号总重数。逐点的同一递推还给 $r_g(U_{i,rl})=l\chi_C(g)+O_g(1)$，因越过有限支撑后一阶差逐层轮换，走 $r$ 步的和等于整层差分。对恒等箭记 $b_C(Y)=\chi_C(1_Y)$，特别\par
+\[
+ h(N_l,Y)=l b_C(Y)+
+       \sum_{j\ge1}\min(l,j)\big([Y:C_j]+[\Omega Y:C_j]\big),
+ \qquad b_C(Y)=\sum_{U\text{ 为 }C\text{ 的口}} E(U,Y).            \tag{5}
+\]
+最后式用 (2) 和有限路径基。凡 $X,\Omega Y$ 无 $C$ 项，(4) 的修正全非正。于是 $\chi_C(f)=0$ 等价于从该管每一件对象求值都为零。恒等箭的修正却非负，二者不能混用。\par
+后面仅在给定代数一端使用参数空间和三角构造。\par
+\papersection{有限根基清单、一般秩及非周期检测列}
+接第 1 章。全章在 tame 的一个基本表示无限自入射块 $A$ 内。使用下列文献输入。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}逐维只有有限多个不可分解例外不被 $\tau$ 固定，见 \href{https://arxiv.org/pdf/2611.41684\#page=2}{Crawley-Boevey 定理 D，陈等引述及其定理 1.1}。本章只用 tame 推逐维有限例外。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}$J=\operatorname{rad} A$，$\mathcal D=\operatorname{ind}\operatorname{Fac}J$ 有限，$\operatorname{Fac}$ 允许有限份求和再取商。见 \href{https://arxiv.org/pdf/2611.41684\#page=24}{Chen–Chen–Wen–Xia，命题 5.2、注 5.3}。原文假设逐维有限例外，右模结论在注 5.3 的证明中明确由反代数得到。该文另称的 Auslander–Reiten 猜想不作为此处的计数论据。\par
+\papersub{各坐标均为固定秩}
+对约化 $M$，$x(M)=(t_M,u_M)$ 记普通顶的重数列和根基 $R_M=MJ$ 的直和重数列。后者只用\par
+$\mathcal D_0=\mathcal D\setminus\{P_iJ\}$。事实上 $R_M$ 是投射盖根基的商，$\mathcal D$ 不含投射。若 $P_iJ$ 嵌入 $R_M$，将到 $P_i$ 的包含延拓至 $M$，像仍落在 $P_iJ$，给出包含在 $R_M$ 内的非零直和项，矛盾。\par
+令 $S=\bigoplus S_i$。对 $Z\in\mathcal D$，$T_Z(M)\subset H(Z,M)$ 取被所有到 $S$ 的箭消去者。它恰为普通 $\operatorname{Hom}(Z,R_M)$ 的稳定像，又是由 $H(\mathbb S^{-1}S,Z)$ 的固定基前接所得的共同核，后一说法用 Serre 对偶。对 $Y\in\mathcal D_0$ 取函子\par
+\[
+             T_Y\Big/\sum_{Z\in\mathcal D} T_Z\operatorname{rad}(Y,Z).
+\]
+取普通范畴根基的基再取稳定像即可。其维数为 $[R_M:Y]_\oplus$。普通箭 $Y\to R_M$ 若接入 $M$ 后过投射 $P$，则它已通过 $PJ$，故在普通根基内，不损失顶重数。上式为有限表示协变函子，因为稳定三角范畴有弱核、弱余核。将表示箭补成三角，可写成一支可表间箭的像。用 Serre 对偶即得每个坐标 $[R_M:Y]_\oplus=r_{f_Y}(M)$，其中 $f_Y$ 固定。顶坐标为 $h(M,S_i)$。\par
+\papersub{同一状态的不可约参数空间}
+给非负整列 $x=(t,u)$，按重数取 $P=P(t),W=PJ,R=R(u)$。称 $x$ 可行，若 $F_x=\operatorname{Hom}_A(W,R)$ 中满射开集非空。满射 $f$ 给 $M=P/\ker f$。$M$ 约化，因投射直和项会在根基内给一件被排除的 $P_iJ$。$\operatorname{Aut}P\times\operatorname{Aut}R$ 的轨道与所得模的同构类相同，由投射盖提升。满射空间上各给定有限组普通或稳定测试值均可构造，使用固定秩片上的矩阵消元。下文“一般”对每一有限组分别取稠密开集。\par
+对 $M,N$ 的两个满射设 $c(M,N)$ 为\par
+\[
+ \operatorname{Hom}(P_M,P_N)\oplus\operatorname{Hom}(R_M,R_N)
+ \longrightarrow\operatorname{Hom}(W_M,R_N),\quad
+ (a,b)\longmapsto b f_M-f_N a|_{W_M}
+\]
+的余核维数。它不大于 $\dim\operatorname{Ext}^1(M,N)$，因为任一右端箭限制到 $\Omega M$ 后接入 $N$，若能延到 $P_M$，再提升到 $P_N$，扣掉所得项便经 $f_M$ 分解。左侧的核满到普通 $\operatorname{Hom}(M,N)$，核中余项为 $\operatorname{Hom}(P_M,\Omega N)$。故\par
+\[
+ \begin{split}
+ h_0(M,N)&:=\dim\operatorname{Hom}_A(M,N)=B(x(M),x(N))+c(M,N),\\
+ B&=t_M^t[N]+h_0(R_M,R_N)-h_0(W_M,R_N).
+ \end{split}                                                       \tag{1}
+\]
+$[N]$ 为普通组成列。$c(M,M)$ 正是轨道余维，稳定子为上述线性核的开集，特征任意。\par
+一般直和分拆的状态多重集唯一，因只有有限种状态分拆、可构造性和 Krull–Schmidt。占优的直和映射可取各项一般不可分解，且不同项的 $c$ 双向均为零。详证如下。取由换基群及各状态空间组成的参数空间，限制到各项不可分解的可构造部分。若直和换基的像稠密，则对每一项的取值都能允许整个状态空间，后者参数增广后仍占优。更直接地，在固定一般分拆上取不可分解部分的稠密不可约成分，其在各全空间的余维记作 $b_j$。换基后的总像维数至多\par
+\[
+       \dim F_x-c(M,M)+\sum_j(c(M_j,M_j)-b_j).
+\]
+这里减去各项各自的换基轨道维数，因为这部分变化保留整体同构类。换基群连通，保留所选不可约成分的闭包。$c$ 双可加且非负，故占优迫使 $b_j=0$ 且异项的 $c$ 全零。反之若交叉 $c$ 全零，直和换基的微分满，故占优。\par
+一般不可分解状态的轨道余维至多一，因 tame 每维有限条一参数族和有限例外，按同构关联及纤维维数计。若为一，两个独立一般点间的 $c$ 必为零。否则对角一般点与独立一般点的 $c$ 都等于一。上式的线性核局部自由，恒等换基可延拓成可逆解，使独立一般点同轨道，矛盾。余维零时同一结论显然。因此 $nx$ 的一般分拆正是 $n$ 批独立的一般 $x$ 的直和。\par
+\papersub{一般值随状态的分段线性}
+对固定 $Y$，稳定 $h(M,Y)$ 在可行 $x$ 上的一般值 $H_Y(x)$ 是有限多个整线性式的最大值。每支固定箭 $f$ 的 $r_f(M)$ 的一般值 $R_f(x)$ 是连续正齐次有限分段整线性函数。这里指存在定义在整个非负锥上的上述延拓。\par
+证明。给定有限模板 $L_{ji}\subseteq\operatorname{Hom}_k(B_i,C_j)$，源、靶重数 $a_i,b_j$，矩阵每个条目在相应线性空间内独立变化。重数同时放大 $n$ 倍后，最小核维数除以 $n$ 的极限为\par
+\[
+ \max_{V_i\subset B_i}\left(\sum_i a_i\dim V_i-
+                         \sum_j b_j\dim\sum_i L_{ji}V_i\right).     \tag{2}
+\]
+下界由限制到指定子空间给出。对上界取矩阵与一个核向量的关联簇，按核向量各组坐标张成的 $V_i$ 分层。选子空间的参数有固定界，选向量至多 $n\sum a_i\dim V_i$ 个参数，矩阵独立方程数正是 $n\sum b_j\dim\sum_i L_{ji}V_i$。按有限种维数模式取最大值，再减参数空间维数，除以 $n$ 即得上界。余核同理。\par
+$W\to R\to M\to\Sigma W$ 是稳定三角。$h(M,Y)$ 是 $H(f_M,Y)$ 的核维数及 $H(\Sigma f_M,Y)$ 的余核维数之和。两者各自是模板，取一般值时同时取最小，上一节的直和结论使放大后的和精确放大，故 (2) 已给原值。普通 $h_0(M,Y)$ 也有这种表示。将 $M$ 视作 $P\oplus R$ 模掉 $W$ 的图，消去从 $P$ 来的限制，得到 $h_0(\operatorname{top}M,Y)$ 加 $\operatorname{Hom}(R,Y)\to\operatorname{Ext}^1(\operatorname{top}M,Y)$ 的核维数。最后对 $f:U\to V$，取 $K=\ker(U\oplus P_V\to V)$，相减给\par
+\[
+                  r_f(M)=h_0(M,U)-h_0(M,K)+h_0(M,\Omega V).         \tag{3}
+\]
+这给出所称延拓。只对 $H_Y$ 使用凸性。\par
+\papersub{平移一步的界}
+固定稳定三角 $U\xrightarrow f V\xrightarrow g Z\to\Sigma U$。令 $a(X)=h(X,X)$。若 $a(X)=1$，$|r_f(X)-r_f(\tau^{-1}X)|$ 有只依赖三角的上界。下面用二次放大证明此界。\par
+置 $L=\Omega V$，取 $E=\operatorname{im}H(X,f)\subset H(X,V)=\operatorname{Ext}^1(X,L)$。每个 $\beta\in E$ 取普通短列代表 $L\xrightarrow i M\xrightarrow q X$，允许 $M$ 含投射直和项。固定中项同构类，考察稳定 $(i,\beta)$。固定 $i$ 时 $\beta$ 至多在一个稳定 $\operatorname{Aut}X$ 轨道中，由比较三角得到。固定 $\beta$ 时 $i$ 的可能值包含 $\operatorname{Aut}_{\mathcal T}M$ 对 $i$ 的轨道，维数为 $\dim O$，$O=H(M,M)i$，因单位群开且每一稳定单位可提升成普通单位。\par
+来估计 $O$ 在 $H(L,M)$ 中的余维。$q_*$ 的核维数至多 $a(V)$。从 $H(L,X)$ 前接 $\Omega f$，其秩为 $r_f(\tau^{-1}X)$，由 Serre 对偶。若 $qy$ 落在此核内，则 $qy=z\,\Omega g$。又 $g\beta=0$ 使 $\Omega g=b i$。凡 $\beta z=0$ 时 $z$ 经 $q$ 分解，故 $qy\in q_* O$。这条件的余维至多 $h(\Omega Z,V)$。于是\par
+\[
+            h(L,M)-\dim O\le a(V)+r_f(\tau^{-1}X)+h(\Omega Z,V).
+\]
+固定中项可实现的 $\beta$ 之维数至多为右端加 $a(X)$。中项同构类所需参数维数至多 $\dim L+\dim X$，由 tame 分拆成不可分解项。以上均为可构造集的纤维维数，普通列可用同态方程、满秩条件和沿 $L\to I(L)$ 的延拓来记录连接类，稳定坐标按固定秩片消元即可。故 $\dim E$ 也被上述和控制。把 $X$ 及整条三角都取 $m$ 份，除以 $m^2$ 取极限得\par
+\[
+        r_f(X)-r_f(\tau^{-1}X)\le a(X)+a(V)+h(\Omega Z,V).
+\]
+在相反范畴对 $f^{op}$ 和 $\mathbb S\tau^{-1}X$ 使用同式，因 $r_{f^{op}}^{op}(\mathbb S Y)=r_f(Y)$，给反向上界。无需优化常数。\par
+\papersub{出现等差三项及所有固定秩的尾部斜率}
+普通单模整族同时作 $\tau,\Omega$ 的任意固定次移位后仍为正交稳定砖且双向检测。每一件 $L$ 在其约化模簇上有开轨道。这里把约化性放在被单底理想消去的闭子簇内。二者等价，因为未被单底理想消去会给出射入该模的不可分解投射，从而分裂。对固定维数向量，从各标号来的稳定 Hom 维数均上半连续，因为普通 Hom 上半连续，经投射复合秩下半连续，所用投射是内射。$L$ 的邻域内从其他标号来的值均零。限制到约化簇后由检出性知从 $L$ 来的稳定 Hom 恰一维，于是普通 Hom 维数也在缩小邻域后恒定。恒等延拓成可逆解，故在约化簇有开轨道。这里只需拉回到 $F_{x(L)}$，得每一固定测试在 $L$ 都取一般值。\par
+对于固定的 $S_i$ 或 $\Omega S_i$，记作 $Y_0$。于是 $v_j=x(\tau^j Y_0)$ 满足 $v_{j+1}=T(v_j)$，$T$ 为固定有限分段整线性函数，逐坐标用 §2.1 的测试箭改取 $\tau^{-1} f$ 及 §2.3 即得。§2.4 保证步向量有界。\par
+这样的双向整轨上存在 $v_{a-b}+v_{a+b}=2v_a$，$b>0$。取决定分段的有限多个整线性型和每一片上 $T-I$ 的全部行。沿一列趋向正无穷的基点令各型或恒定或趋向某个带号无穷，发散型数目最大。再取对角子列使每个固定相对位置的步向量最终恒定。发散型在各固定相对位置保持发散及同号。余型在所有相对位置所得的最终值总体有界，否则选取一列相对位置，再各取足够远的基点，可多出发散型。对余型的最终值向量，所用分段确定，其 $T-I$ 行只能来自余型，因为步向量有界。这是有限状态上的确定递推，正尾步向量周期。取相邻两个完整周期搬回原轨道即得所述等差。\par
+由凸性及各移位均取一般值，对每个 $Y$ 有\par
+\[
+   2h(\tau^a Y_0,Y)\le h(\tau^{a-b}Y_0,Y)+h(\tau^{a+b}Y_0,Y).
+\]
+移动 $Y$ 使中心可取任意值。沿各同余类，整数凸序列的一阶差有界，故两尾最终仿射。对有限多个 $S_i,\Omega S_i$ 取步长公倍数 $p$，并使其为 $\nu$ 在单模上的置换阶的倍数。$\Omega^{2p}S_i=\tau^p S_i$，故 $h(\Omega^j S_i,Y)$ 沿模 $2p$ 各类也在两尾最终仿射。对任一固定 $f$，令 $a_j=r_f(\Omega^j S_i)$，长正合列给 $a_j+a_{j+1}$ 为三个相邻 Hom 维数的带号和。因此 $a_{j+2p}-a_j$ 沿各类最终仿射，又由 §2.4 平移 $p$ 步有界，故最终常数。特别\par
+\[
+                x(\tau^{-np}S_i)=x_0+nv,\qquad n\gg0,\quad v\ge0 . \tag{4}
+\]
+重定起点可令 $x_0$ 可行。\par
+\papersub{发现可行的检测列}
+给定非周期不可分解 $X$，$\tau^{np}X$ 普通维数趋于无穷，否则逐维有限例外使轨道重复。故 $h(S,\tau^{np}X)$ 趋于无穷。选一个 $S_i$ 使相应的仿射尾斜率正。由 (4) 及齐次连续性，\par
+\[
+      H_X(v)>0,\qquad H_P(v)=0\quad(P\text{ 周期}),\qquad
+      R_{\delta_V}(v)=0\quad(V\text{ 任一固定不可分解}).             \tag{5}
+\]
+末式用 AR 末箭只读直和重数。\par
+某个正倍数 $nv$ 可行。去掉 (4) 对应满射中的固定源靶块，余核维数有固定上界。余下的矩阵空间是 $F_v\otimes M_n(k)$。只取与特征互素的任意大 $n$，其最大秩为 $n$ 的倍数。这里给出独立的证明。取本原 $n$ 次单位根 $\zeta$，令 $D=k(u)((t;\sigma))$ 为斜 Laurent 级数除环，$tu=\zeta ut$。非零级数按首项求逆。其中心为 $K=k(u^n)((t^n))$，$u^a t^b,\ 0\le a,b<n$ 构成中心基。扩到代数闭包后 $u$ 可表成对角元互异的对角阵，$t$ 是带标量的循环置换阵，取方向和系数满足关系及给定 $n$ 次幂即可。二者生成所有矩阵单位，维数相同故分裂。取 $F_v$ 的一组基张量任意 $D$ 系数。对系数在中心基下的坐标，达到分裂后最大秩是非空开条件，可取 $K$ 值。所得矩阵可先在除环上行列消元，故分裂后秩为 $n$ 的倍数。一开始在 $k$ 上的最大秩扩域不变。因余核最小值也为 $n$ 的倍数且有界，充分大即为零。\par
+在 $F_{nv}$ 的一般分拆中，不能有开轨道项，由 (5) 检测每个固定项可知。至少有一件一般余维一的不可分解状态，其到 $X$ 的一般稳定 Hom 正，而到每个固定周期 $P$ 的一般稳定 Hom 为零。下一章将这样的状态变成一条实际管。这里的零值是逐个测试的一般值，不能对所有 $P$ 先取共同开集。\par
+\papersection{稳定管的变形与同方向的齐次管}
+接第 1 章与第 2 章。对表示无限 tame 自入射块的任意一条稳定管都先做形式变形。只有最后的有限方向结论需要管族内部条件。\par
+\papersub{相容网格及普通 Hom 的跳跃}
+取秩 $r$ 的管 $C$。在第 1 章 (1) 的普通网格中，令 $V_l=\widetilde U_{0,rl}$。维数递推给 $\dim V_l=l\dim N_1$。同一高度先降再升的箭使编号加一，连做 $r$ 次记 $t$。由换路，$t^j$ 等于先降 $rj$ 再升 $rj$，秩为 $(l-j)\dim N_1$，$0\le j\le l$。于是 $V_l$ 对 $k[t]/t^l$ 自由，连续降 $r$ 次与 $t$ 对易，核是 $t^{l-1}V_l$，给至 $V_{l-1}$ 的截断。因此有 $k[[t]]$ 上有限自由、带 $A$ 作用的族 $L$，这些就是全部截断。\par
+记 $h_0$ 为普通 Hom 维数。固定 $Y$，令 $c_{i,j}=h_0(\widetilde U_{i,j},Y)$，几乎分裂缺额给\par
+\[
+ c_{i+1,j+1}-c_{i+1,j}=c_{i,j}-c_{i,j-1}-[Y:U_{i,j}]_\oplus.
+\]
+对靶的递推扣末点。取 $Y=V_m$，每走 $r$ 步合计，得\par
+$h_0(V_l,V_m)=l h_0(N_1,V_m)-(l-m)_+$。反向\par
+$h_0(N_1,V_m)=m h_0(N_1,N_1)-(rm-1)$。故\par
+\[
+   h_0(V_l,V_m)=a lm+\min(l,m),\qquad a=h_0(N_1,N_1)-r.           \tag{1}
+\]
+不同管的两组对应为 $lm\,h_0(N_1,N'_1)$。这里投射补项一直参与普通递推。\par
+取独立参数 $u,v$，写 $L(u)\to L(v)$ 的普通模同态方程。其在 $k[[u,v]]/(u^l,v^m)$ 上的核维数就是 (1)，因为源参数的线性对偶可由取最高次系数识别。固定 $l$ 先除以 $m$ 并令 $m\to\infty$，由一元初等因子得将 $v$ 取为分式参数后核维数 $al$。再对 $k((v))[[u]]$ 令 $l\to\infty$，得两参数分式域上核维数 $a$。在原点为 $a+1$。因此消去单位块后剩余矩阵一般秩一。\par
+它在对角 $u=v$ 必为零。否则在对角一般点达到一般秩，恒等能由常秩消元提升为可逆解。严格地，把族的有限多个作用系数生成的有限型整代数记作 $B_0\subset k[[t]]$。$B_0\otimes_k B_0$ 嵌在 $k[[u,v]]$ 中，因为任意有限线性无关的幂级数可由有限个系数投影分开。可逆解的存在是可构造条件。独立一般点同构会使一片稠密开集上的对象都同构于一件固定模，固定一般的第一个点即可。\par
+排除这种情形只用稳定秩。对每支固定 $f$，有\par
+\[
+ r_f(V_l)=l\,r_f(L_{k((t))})+O_f(1)=l\chi_C(f)+O_f(1).           \tag{2}
+\]
+第一式由第 2 章 (3) 的普通 Hom 表示和一元初等因子，第二式由第 1 章的逐点秩递推。每支 AR 末箭的一般秩为零，排除了每个固定非投射不可分解项。若一般对象全为投射，则到各普通单模的稳定秩都零，$V_l$ 的约化代表顶长及普通维数有界，违反其稳定端环的有限路径维数至少 $l$。这里的每一个固定测试均可在 $B_0$ 的闭点上作。故一般对象不固定。\par
+于是剩余方程矩阵被 $u-v$ 整除。取 (1) 中 $l=1$、$m\ge2$，除后至少一元为单位，否则核维数会超过 $am+1$。既然一般秩一，化成一个 $u-v$ 块及零块。故在同一一般参数的普通 Hom 比在两个独立一般参数恰多一维。\par
+将几何一般纤维分解，有限个换基及系数可扩散到一个支配原参数空间的有限型整参数空间，在稠密开集上保持不可分解性。对每对直和分量，普通 Hom 在同一一般参数相比独立一般参数只能增大或不变，由上半连续性。每件变化分量的自身比较严格增加，否则同样用常秩延拓恒等。因总差只一且没有固定非投射项，恰有一个变化的不可分解非投射项，重数一，其余均为投射。删除固定投射保留差一和 (2)。用 tame 的一参数覆盖，在同构关联中选一个支配这个参数空间的不可约部分，它也支配相应的一参数直线，否则只给固定类。得到一个有理一参数族 $G$，其所有稳定箭的一般秩逐件等于 $\chi_C$，且\par
+\[
+                         h_0(G,G)-h_0(G,G')=1                      \tag{3}
+\]
+（$G'$ 为独立一般点）。不要求参数化在轨道集上单射。\par
+\papersub{跳跃一迫使准长一}
+任一变化不可分解族满足 (3) 时，一般点在齐次管口。先用逐维有限例外。还可避开有投射中项的管，这类管只有有限条，因为每个不可分解投射只在以其去底为末项的一张几乎分裂列中出现。在固定管中准长有界的不可分解项数有限，准长也受固定普通维数限制。后一限制亦可用第 1 章的有限路径端环下界。于是一般点避开以上各管。\par
+在无投射补项的齐次管中，第 $d$ 层维数等于口维数的 $d$ 倍。固定维数内可在占优的同构关联上同时参数化口及前 $d$ 层，并固定 $d$。所需是有限个可构造条件。逐层用维数有界的极小投射表示计算平移，要求首末项互为平移，扩张非零且根基消去，给出几乎分裂判据。这里用 AR 对偶将扩张识别为对稳定局部端环的线性泛函，被根基消去的非零泛函即在唯一的简单底直线上。不可分解性、同构、根基及非分裂均可通过固定维数的矩阵方程检验。例如局部端环根基是全部非单位。口的位置由第一张几乎分裂列的稳定中项不可分解判定。不同参数的口若一般相同，第 $d$ 层也相同，故口仍变化。设 $U,U'$ 是对应的独立一般口。对 $\Delta=h_0(U,U)-h_0(U,U')$，有 $\Delta\ge1$。代入 (1) 及异管公式得\par
+\[
+                             1=d^2(\Delta-1)+d .
+\]
+故 $d=1$。这一步把普通 Hom 的跳跃与稳定 Hom 的斜率分开计算。\par
+\papersub{一般余维一状态的横截线}
+给第 2 章中任一一般不可分解、轨道余维一的状态 $y$。由两独立一般点的 $c=0$ 及第 2 章 (1)，它满足 (3)。故一片开集的点均为齐次口，可要求管中无投射补项。取其中一点 $G$，过它作横截于轨道的直线。变基饱和占优，因为轨道可分，换基乘直线在该点微分满。横截给自由形式族，其截断记作 $M_l$。由满射的基变换，$M_l$ 作为普通模的状态为 $ly$，无投射项。\par
+同态方程再有一个一般秩一的剩余块，在对角为零。除以 $u-v$ 后必有单位项。若无，则在 $u=0,v^2=0$ 上恒等可延为常值模与一阶变形的同构。将该同构提升到投射盖，减去投射盖模参数时落在核内的误差，可取提升的约化为恒等。具体地，沿满射 $P\to G$ 的自由一阶变形提升，模参数时的误差 $P\to\Omega G$ 可沿自由变形核再提升，因源为相对投射。于是根基上也有一阶同构，横截方向落在第 2 章定义 $c$ 的切空间像内，矛盾。\par
+由此 $M_l$ 的普通 Hom 亦满足 (1)，$a=h_0(G,G)-1$。连续截断给\par
+\[
+             0\to M_l\to M_{l-1}\oplus M_{l+1}\to M_l\to0          \tag{4}
+\]
+（用自然降阶与乘参，末箭取相反号）。在两侧以 $M_l$ 求普通 Hom，由 (1) 得连接秩均为一。从 $M_1=G$ 起归纳，若 $M_l$ 已是第 $l$ 层，则不可分解且平移固定。秩一说明扩张类非零且其生成的端环模为单模，故 (4) 为几乎分裂列。于是 $M_{l+1}$ 确为下一层。所以该开集中的每个 $G$ 所在管对\key{全部}固定箭的斜率恰为状态的一般值。这里用沿一条横截线的 (2) 及其换基饱和占优，逐箭成立，未对无穷多个开集取交。\par
+特别，第 2 章 (5) 在任意非周期不可分解 $X$ 上给无穷多条实际齐次管 $C$，满足 $b_C(X)>0$，而每个固定周期对象 $P$ 均有 $b_C(P)=0$。后一个条件称为 (B)，由第 1 章 (5) 等价于 $h(N_l(C),P)$ 对 $l$ 有界。若全体对象均周期，则不存在 (B) 管，因为到普通单模的稳定秩不能全有界。\par
+\papersub{选管、有限方向及补全}
+令 $\mathcal U$ 是非空、移位封闭的一批管及其加性闭包，要求 $b_C(V)=0$ 对所选每管 $C$ 和每个 $V\in\mathcal U$ 成立。这个内部条件允许其他周期对象有正斜率。由第 1 章 (2)(5)，内部恰有\par
+\[
+          h(U,V)=\dim F(U,V)+\dim F(V,\mathbb S U).                \tag{5}
+\]
+先用 §3.1 对各管取一般族 $G_C$。对所选 $C,D$，$G_D$ 与 $C$ 的全部口及任意预定有限多个移位在一般位置双向稳定正交。用 (2) 及 Serre 对偶即得。于是 $b_C(G_D)=b_C(\Sigma G_D)=0$，用第 1 章 (5) 的非负修正。再用 (2)，两个独立一般点 $G_C,G_D$ 的双向稳定 Hom 和一次扩张均零。即使 $C=D$ 也取独立参数。确切地，先对开集上的每个第二参数取第一参数的一般值，可构造性和维数给乘积上的一般值。\par
+由第 2 章的有限根基清单，一般 $G_C$ 有固定状态 $y$。对独立一般点，$c(G_C,G'_C)=0$ 由一次扩张消失，又 $c(G_C,G_C)=1$ 由 (3) 及第 2 章 (1)。相应轨道的并在 $F_y$ 稠密，因为有无穷多余维一的不同轨道，真闭子集的每个同维分支至多容一个稠密轨道。轨道并可构造，故占优。因此 §3.3 适用，且 $\chi_C$ 是该状态的一般秩函数。\par
+不同的这些状态列整独立。若有整关系，移项得两种不相交的非负整分拆。交叉 $c$ 均为零，第 2 章的直和微分说明二者给同一状态的一般分拆，违反唯一性。故只有有限种状态。状态可由秩读出，同一状态只给一个秩函数，故不同 $\chi_i$ 不成比例。称这些函数为方向。每个方向有无限多个实际齐次口，任一有限批箭可在其中同一口上取到一般值，并避开任意预先给定的有限批管。\par
+把同一函数的所有管都加入。移位对函数由测试箭作反向移位给出，故仍移位封闭。若 $C'$ 与 $C$ 同函数，则它在旧管和各移位上为零。由第 1 章 (2)(5) 中 $E(U,V)=E(V,\mathbb S U)$ 的非负性得逆向消失，再对另一新管用同函数替换，即得全部新管的内部条件。以下总作这种补全。\par
+两个使用场景如下。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][l]{\textcolor{accent}{1.}}若有非周期对象，取全部 (B) 管。其正交部分恰由非 (B) 周期管组成，因 §3.3 的检出及 (5)。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][l]{\textcolor{accent}{2.}}若全部对象周期，且有一管 $C$ 满足 $b_C(\Sigma^j N_1(C))=0$ 对每个整数 $j$ 成立，则由口区间加性可将其全部移位选入。按包含关系取极大的一批，因链的并仍满足条件。它自动补全。对正交部分中的每管 $D$，必有 $b_D(\Sigma^j N_1(D))>0$ 对某个 $j$ 成立，否则可再加入它的全部移位。\par
+两种情形中，$\mathcal W=\mathcal U^\perp={}^\perp\mathcal U$ 为移位封闭的厚子范畴，其内对象各自平移周期，含管内一件即含整管，由平移和 AR 三角递推。若 $D\subset\mathcal W$ 且 $b_D$ 在 $D,\Sigma D$ 上为零，则存在 $Z_0\in\mathcal W$ 无这两管的项且 $b_D(Z_0)>0$。第一种用非 (B) 的周期见证，第二种用极大性。后面只需这一特定见证，不能以任意一般族替代。\par
+\clearpage
+\papersection{两个商、插值及完全检出时的计数}
+取第 3 章 §3.4的选管 $\mathcal U$，已补全。记 $\mathcal V$ 为无选管直和项的对象，$\mathcal W=\mathcal U^\perp$，$b(X)=(b_i(X))$。称 $X$ 可见，指既无 $\mathcal U$ 也无 $\mathcal W$ 直和项。零对象允许。章节内的构造都在已知端稳定范畴进行。本章记 $F=H/\mathfrak a$ 表示有限路径商。\par
+\papersub{理想和两种维数}
+在 $\mathcal V$ 内令 $I$ 为全部 $\chi_i$ 零秩的箭。它们恰为所有 $H(U,-)$ 消去的箭，$U\in\mathcal U$，由第 1 章 (4) 的非正修正。扩到全范畴，令 $D=H/I$，行是源\par
+\[
+  \begin{array}{c|cc}
+    &\mathcal V&\mathcal U\\\hline
+   \mathcal V&H/I&H\\
+   \mathcal U&0&F
+  \end{array}
+  \qquad
+  J(X,Y)=I(Y,\mathbb S X)^\perp,\quad
+  d=\dim D,\quad \epsilon(X,Y)=d(X,Y)-d(Y,\tau X).
+\]
+这确为理想商。$\mathcal V$ 内的 $I$ 箭后接到选管为零，由 Serre 对偶及求值判据。选管内的无限根基箭前接来自 $\mathcal V$ 的箭为零，因用 Serre 测试时在选管内得到两个无限根基元的配对，按内部条件为零。异分支箭在无限根基内，经选管分解的 $\mathcal V$ 内箭各方向秩零，其余复合可直接查表。\par
+$J\subset I$，$IJ=JI=0$，两理想在悬移、Serre、平移下封闭。事实上，若一端在 $\mathcal U$，由内部条件得 $J=I$。两端在 $\mathcal V$ 时，$J=[\mathcal U]$，方括号表示经有限和分解的理想。这是将求值共同核取 Serre 正交补得到的，各 Hom 有限维。消去式再由理想性与配对自然性即得。记\par
+\[
+        e(X,Y)=h(X,Y)-d(X,Y)-d(Y,\mathbb S X)=\dim(I/J)(X,Y).
+\]
+若 $q:X\to X'$ 在 $\mathcal V$ 内且锥在 $\mathcal U$，则 $e(X,Y)=e(X',Y)$，另一变量同样成立。因为 $I(X',Y)\to I(X,Y)$ 满，由三角提升，提升仍在一般方向零秩。核经选管，且 $J(X',Y)\to J(X,Y)$ 满，由对偶方向的 $D$ 单射可知。此处 $q$ 在一般方向可逆，指各处一般值都为同构。\key{不意味着 $q$ 在 $D$ 内可逆}。在 $D$ 中能用的是相应前接或后接单射。\par
+\papersub{同时评价及消层}
+取一批有限个不同的选管齐次口，记为 $\Gamma$。对 $X\in\mathcal V$ 作全基评价三角\par
+\[
+   L_X=\bigoplus_{G\in\Gamma} G^{h(G,X)}
+          \xrightarrow{\alpha_X}X\xrightarrow{q_X}T X
+                         \xrightarrow{\delta_X}\Sigma L_X.         \tag{1}
+\]
+$TX\in\mathcal V$，$b(TX)=b(X)$，$T$ 对同构类可逆、可加且与 $\tau$ 交换。解释如下。对任一选管口 $W$，它到口 $G$ 的箭仅有恒等和几乎消失两类，后者接入 $X$ 为零。故 $H(W,\alpha_X)$ 的像为 $[W\in\Gamma]H(W,X)$，$H(W,\Sigma\alpha_X)$ 的核恰是几乎消失部分，维数 $[W\in\Gamma]h(W,X)$。于是口值都保持，全部一般值也保持，因为 $L_X$ 和其移位的一般值零。口值和与一般值的差非负，正好扣出 $TX$ 的选管项，故没有。对 $G\in\Gamma$，$H(G,\delta_X)$ 同构到相应几乎消失块，故 $\delta_X$ 到 $\Sigma G=\mathbb S G$ 的分量由对偶给出全基。在相反范畴从全余评价出发同理，给逆变换。故保持不可分解性。$T$ 在 $\mathcal W$ 上为恒等。在实际箭上可用逼近性及三角公理补方块 $(Tf)q_X=q_Y f$，不要求 $Tf$ 在原范畴中唯一。\par
+设 $t_\Gamma(X,Y)$ 是从 $H(X,Y)$ 同时在所有 $G\in\Gamma$ 求值所得联合矩阵像的维数。由 (1) 得\par
+\[
+ \begin{split}
+ d(TX,Y)&=d(X,Y)-t_\Gamma(X,Y),\\
+ \epsilon(TX,Y)&=\epsilon(X,Y)-\sum_{G\in\Gamma}h(G,X)h(G,Y),\\
+ \epsilon(X,TY)&=\epsilon(X,Y)+\sum_{G\in\Gamma}h(G,X)h(G,Y).
+ \end{split}                                                       \tag{2}
+\]
+第一式前接 $q_X$，像恰为联合测试核。后接 $\tau q_X$ 的余维是 $H(Y,\tau TX)\to H(Y,\mathbb S L_X)$ 的秩，因 $I$ 在这里被杀。下一箭的秩由 Serre 对偶是 $t_\Gamma(X,Y)$，故两份余维相加给第二式。第三式用 $\epsilon(Y,\tau X)=-\epsilon(X,Y)$。\par
+每方向固定一个齐次口组成 $\Gamma$，$q_Y^n:Y\to T^nY$ 为连续评价的复合。它杀掉从各固定管前 $n$ 层来的箭。为此可用第 3 章 (4) 的实际截断，把第 $l$ 层表示成一件口和第 $l-1$ 层的扩张。首步在该口上的复合为零，故余箭经第 $l-1$ 层分解，归纳即可。由第 1 章 (4)，$H(Y,X)$ 在这些层上的交核降至 $I$，因有限维，当 $n$ 充分大时已经相等。前接 $q_Y^n$ 在 $D$ 中单，故\par
+\[
+       d(T^nY,X)=0,\qquad
+       d(X,T^nY)=n\sum_i b_i(X)b_i(Y)+\epsilon(X,Y)\quad(n\gg0).    \tag{3}
+\]
+另外给有限批测试齐次口 $\Gamma'$，同一方向可用多口。令 $X'$ 为以 $\Gamma'$ 评价所得对象。由 (3) 使 $d(T^nY,\tau X)=d(T^nY,\tau X')=0$ 后，(2) 给\par
+\[
+          t_{\Gamma'}(X,T^nY)=\sum_{G\in\Gamma'}h(G,X)h(G,Y).
+\]
+故所有矩阵可同时指定。若要在测试口上识别 $T^nY$ 与 $Y$ 的值，选 $\Gamma$ 避开 $\Gamma'$ 及其相邻移位即可。实际口处的单箭秩不大于一般秩，由第 1 章 (4)，故达到单、满或同构可分别推到一般值。这个论证适用于任何有限批测试，无须为所有测试同时选一个开集。\par
+\papersub{一般秩的半单商}
+记 $\mathcal F=\operatorname{mod}\mathcal T$ 为有限表示反变函子范畴，$h_X=H(-,X)$。它是阿贝尔范畴，可表投射且内射，每件对象是某 $h_f$ 的像，由三角补表示箭。$\chi_i$ 在这些函子上定义为整层维数的极限斜率，正合可加。令\par
+\[
+             \mathcal Q=\mathcal F/\bigcap_i\ker\chi_i .
+\]
+$\sum_i\chi_i$ 给正的整数长度界。\par
+每个可表的子对象在商中可由原可表子对象提升，取 Serre 商中子商代表的像再取原像即可。因此它是某个 $h_f$ 像的商中像。可删掉 $f:X\to Y$ 两端的选管项。逐方向选实际口同时达到 $f$ 的一般秩，作 §4.2 的插值，得 $q:X\to T^n X$，$g:Y\to T^n X$，使 $g$ 在各测试口上给 $f$ 在像上的一支截面再接 $q$，延拓到整个空间。$q$ 在 $\mathcal Q$ 可逆，记 $u=q^{-1}g$。矩阵\par
+\[
+                   \begin{pmatrix}q&gf\\ f&0\end{pmatrix}
+\]
+在测试口秩为 $b_i(X)+\chi_i(f)$，一般秩不小于此。在 $\mathcal Q$ 内初等消元，其一般秩为 $b_i(X)+\chi_i(fuf)$，故 $\chi_i(fuf)=\chi_i(f)$。于是 $fu$ 在 $\operatorname{im} f$ 上诱导自同构，由有限长度即知。用逆给出收缩。所有可表的子对象均分裂，故 $\mathcal Q$ 半单。\par
+每个 $\chi_i$ 只在一种单对象上非零。若两个单对象都在它上面取正值，各取表示箭，在同一实际口达到正秩，从第一支的靶插值到第二支源的足够高次评价，使三支复合在该口非零。第二支用 (1) 的方块移到新位置，$q$ 在该口可逆。复合一般非零，在商中给两单对象间非零箭，故同构。每方向都非零，因第 1 章 (5) 对普通单模和不可能全有界。不同方向不成比例，故对应单对象也不同。移位保持共同核，置换这些单对象。\par
+\papersub{完全检出时两个理想相等}
+现在设 $\mathcal W=0$。若 $X,Y\in\mathcal V$ 且 $b(X)=b(Y)$，由插值得 $X\to T^nY$ 在所有一般方向上可逆，移位也如此。长正合列使其锥一般值为零，故在 $\mathcal U$ 内。由 §4.1，$e$ 在每个变量仅依赖 $b$。令 $S$ 为所有可见普通单模之和，$b_i(S)>0$，用组成列的次可加性。各可见单模恒等一般非零，故 $d(S,S)=h(S,S)$，$e(S,S)=0$。对 $X\in\mathcal V$ 取 $m$ 使 $b(X)\le m b(S)$，插值取 $X\to T^n S^m$ 在每方向一般单。其移位也一般单，故锥的 $\mathcal V$ 部分 $L$ 满足 $b(X\oplus L)=mb(S)$。非负可加性给 $e(X,X)=0$，再代入任意两件的和得\par
+\[
+                               I=J,\qquad I^2=0.                   \tag{4}
+\]
+\papersub{遗传商}
+对选管每个口 $U$ 的上升射线 $U_l$ 取反变正合函子\par
+\[
+  \Phi_U(M)=\varinjlim_l\operatorname{Hom}_{\mathcal F}(M,h_{U_l}),
+  \quad
+  \mathcal R=\mathcal F/\bigcap_U\ker\Phi_U,\qquad PX=\overline{h_X}.
+\]
+正合性用可表内射及滤过余极限。$P$ 是上同调函子，箭核为 $I$。逐项说明如下。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}到选管对象的 $D$ 箭后接纯上升为单，源在选管由路径基，源在 $\mathcal V$ 时由 Serre 对偶及第 1 章无限根基沿上升的延拓。进入所选管的 $I$ 箭后接足够多次上升即零。只需处理两端都在选管的无限根基箭。与反向箭配对时，长上升后再接反向箭已在固定两端的无限根基内，由内部条件即零。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}$D$ 的非零箭可后接到选管而仍非零。靶在选管取恒等，两端在 $\mathcal V$ 时取检测口及 Serre 对偶。由可表内射，$\operatorname{Hom}(\operatorname{im}h_f,h_{U_l})$ 正是后接到 $U_l$ 的复合空间。这就证明箭核结论，也证明 $\chi_i$ 可降到 $\mathcal R$。\par
+若 $Pa:PL\to PX$ 满，取三角 $K\xrightarrow j L\xrightarrow a X\xrightarrow\delta\Sigma K$。则 $\delta\in I$，移位仍在 $I$，故 $Pj$ 是核。若 $g:L\to Y$ 满足 $gj\in I$，则可减去一支 $I(L,Y)$ 箭使 $gj=0$。因 $I=J$，所需满性对偶为 $D(Y,\mathbb S K)\to D(Y,\mathbb S L)$ 单，由 $\mathbb S\delta\in I$ 及长正合列。一般的 $PX\to PY$ 用商前 $h_X$ 子对象到 $h_Y$ 商对象的箭表示，取可表满到所用子对象，再由投射性提升到 $h_Y$，得上述 $a,g$，其中 $Pa$ 满。于是 $g$ 调整后经 $a$ 分解，证明 $P$ 满。故 $\mathcal T/I$ 满忠实嵌入 $\mathcal R$。\par
+像对满射核、单射余核封闭，由三角长正合列及箭核对移位封闭。对扩张 $0\to PY\to M\to PX\to0$，取 $PL$ 满到 $M$，其复合 $Pa$ 的核为 $PK$。原扩张是 $0\to PK\to PL\to PX\to0$ 沿 $PK\to PY$ 的推出。用满性提升该箭，后接悬移到 $\delta$ 上，仍在 $I$ 内，三角比较给所求推出，故像扩张封闭。像也对直和项封闭，因为有限直和的端环有限维，原不可分解项保有局部端环。\par
+令 $\mathcal L$ 为 $\mathcal R$ 中全部 $\chi_i$ 的共同零子范畴。每件对象为某 $Pf$ 的像。若在 $\mathcal L$ 内，则到靶的 $\mathcal V$ 分量为零，故嵌入某件 $PU'$，$U'\in\mathcal U$。对准长 $l$ 的 $U'$，$\sum_U\dim\Phi_U(PU')=l$，由到高层的有限路径基和无限根基消失。故口都给单对象。管内网格的连接箭在 $I$ 内，给出短列，由口开始逐层得 $PU'$ 所有组成因子都是这些口。扩张封闭使 $\mathcal L$ 全在像内。\par
+一般对象也可嵌入某个 $PX$。先取与 $X$ 的选管部分的交，由扩张封闭只需考察 $M\subseteq PX$ 且 $X\in\mathcal V$。$PX$ 无非零 $\mathcal L$ 子对象，因 $D(\mathcal U,X)=0$。在半单的 $\mathcal R/\mathcal L=\mathcal Q$ 中取 $M$ 的补，提升为 $PX$ 的子对象 $N$。则 $M\cap N=0$ 且 $PX/(M\oplus N)\in\mathcal L$。由满射核和直和项封闭得 $M$ 在像内。这证明本质满。\par
+推出构造给\par
+\[
+                  \operatorname{Ext}^1_{\mathcal R}(PX,PY)
+                          \simeq I(X,\Sigma Y)\simeq D(Y,\tau X)^* . \tag{5}
+\]
+连接箭到短列的映射对拉回、推出自然，由三角比较及直和给可加性。若短列分裂，提升截面 $s$，则 $as-1\in I$，由 (4) 得 $\delta=\delta as=0$，故该映射也单。式 (5) 对第二变量的满射保持满，所以 Yoneda 二次扩张为零，$\mathcal R$ 遗传。\par
+\papersub{两层例外序列}
+令 $\mathcal Z$ 为第 1 章两套实际系统之一。$D$ 在标号间为单位阵。$H(Z,\Omega Z')$ 由对偶和 $\nu$ 稳定性至多一维，非零时由几乎消失箭张成，故在 $D$ 为零。选管外由一般求值，选管内由第 1 章的配对，特别几乎消失箭与无限根基配对为零。$D(Z',\mathbb S Z)$ 同理。因此第二层 $P\Sigma\mathcal Z$ 到第一层 $P\mathcal Z$ 的 Hom 和一次扩张均为零。\par
+同层按一次扩张画箭。每条选管至少有一口 $U$ 对某个标号 $Z$ 有 $E(U,Z)>0$，否则整层到标号的 Hom 有界，第 1 章 §1.1 给整层端环有界，违反有限路径维数增长。每个同管标号的口区间都避开该位置，因为 $E(Y,Z)=0$，由稳定正交和第 1 章 (2) 得到。将空口编号为零，区间从底到顶写为 $[a(Y),d(Y)]\subseteq[1,r-1]$，$\tau$ 向左移一步。若 $F(Q,\tau Y)\ne0$，先降后升路径要求\par
+\[
+                   a(Q)\le a(Y)-1\le d(Q)\le d(Y)-1 .
+\]
+故管内无圈，不同管间亦无箭。由 (5) 可见项不能指向选管项。\par
+若可见项有圈，逆向反复取 $A_1,A_2,\ldots$ 及 $0\ne\eta_j\in I(A_{j+1},\Sigma A_j)$。从 $L_1=A_1,v_1=1$ 开始，逐次取三角\par
+\[
+ L_{j-1}\to L_j\xrightarrow{v_j}A_j
+   \xrightarrow{\delta_{j-1}}\Sigma L_{j-1},\qquad
+ \delta_{j-1}\in I,\quad (\Sigma v_{j-1})\delta_{j-1}=\eta_{j-1}.
+\]
+由 (5) 及 $Pv_{j-1}$ 满，可以提升。$L_j\in\mathcal V$，因连接箭及移位在选管口上求值为零，整口和与 $b$ 都相加，第 1 章 (5) 排除选管项。逐步有 $h(\mathcal Z,L_j)=1$。事实上新件标号的一维恒等被送到非零，前一边界 $\Omega\delta_{j-1}$ 作用于几乎消失箭为零，因为它在平方零理想内而不裂单。但某个固定方向的 $b_i(L_j)$ 无界，与第 1 章的固定口测试界矛盾。\par
+依无圈次序，两层给 $D^b(\mathcal R)$ 的例外序列。若 $PY$ 位于共同右正交，则 $D(Z,Y)=D(Y,\mathbb S Z)=0$，后一项由第二层一次扩张给出。$I=J$ 蕴含 $h(Z,Y)=0$，故 $Y=0$。遗传性使有界复形为其上同调的导出移位之和。对任意对象自后向前用例外项各导出次数全基评价取锥，得到共同右正交中的零对象。因而两层类生成，Euler 矩阵单位上三角又给独立性，故\par
+\[
+            \boxed{\qquad 2|\mathcal Z|=\operatorname{rk}K_0(\mathcal R).\qquad}
+\]
+两端共用同一个 $\mathcal R$。这里稳定悬移和导出移位是两种操作。结论涵盖全周期的完全检出情形，不需要所有管均满足 (B)，也不假设另一端的加性等价保三角。\par
+\papersection{正交限制的忠实性与配对}
+接第 4 章，保留 §§4.1–4.3。现设 $\mathcal W\ne0$。本章所有 $D,I,J,\epsilon$ 的端点都在 $\mathcal V$，允许含 $\mathcal W$ 项。$\mathcal W$ 中对象的周期性到第 7 章才需要。\par
+\papersub{先分解零秩箭}
+有 $I=J+[\mathcal W]$。给 $g\in I(X,Y)$，令 $c=e(X,Y)$。各方向预选 $c+1$ 个不同测试口，由第 4 章 §4.2 取足够多次另选口的评价 $Y\to Y'$，使 $H(Y,Y')$ 到全部测试矩阵的联合像满。$e(X,Y')=c$。故使 $ag\in J(X,Y')$ 的 $a:Y\to Y'$ 构成余维至多 $c$ 的子空间。在每一方向至少一块投影满，否则仅此方向余维已超过 $c$。逐方向取相应行列式非零开集之交，得这样的 $a$ 在全部方向一般可逆。$J(X,Y)\to J(X,Y')$ 后接 $a$ 满，由对偶方向 $D$ 单射。因此可从 $g$ 减去 $J$ 中的一支，使之被 $a$ 消去。余箭经 $a$ 的纤维分解，纤维的一般秩全零，故在 $\mathcal U\oplus\mathcal W$，得式。\par
+\papersub{一般满秩和正交限制不能分属两个块}
+记 $M_X=H(-,X)|_{\mathcal W}$，$P_R=M_R$ 对 $R\in\mathcal W$。这些函子内射，点值有限维。事实上 $H(\mathbb S^{-1}X,-)|_{\mathcal W}$ 是协变可表的滤过余极限。取所有 $\mathbb S^{-1}X\to R$，有限图可由直和和三角弱核共同细化，平行箭也用差的弱核等化。对给定点的箭本身在图中，且同值经共同细化相等，故确为所述余极限。其逐点对偶 $M_X$ 内射，由张量与对偶伴随或对滤过余极限取对偶即知。另有\par
+\[
+     \operatorname{Nat}(P_R,M_X)=H(R,X),\qquad
+     \operatorname{Nat}(M_X,P_R)=M_X(\mathbb S^{-1}R)^*=H(X,R).     \tag{1}
+\]
+先看一般可逆且 $M_f=0$ 的 $f:X\to Y$。其纤维的 $\mathcal W$ 部分 $R\xrightarrow i X$ 在限制上满。取三角 $L\to R\to X\to\Sigma L$，因测试源在移位下封闭，得 $0\to M_L\to P_R\to M_X\to0$，由内射性分裂。故 $1_{M_X}=M_{ig}$，由 (1) 取 $g:X\to R$。限制到任一可见不可分解项得根基自箭诱导恒等，其限制必为零。\par
+反设一般秩在某一方向非零的箭 $f$ 被 $M$ 消去。令 $o$ 为该方向在悬移下的轨。若 $b(Z)$ 仅支撑于 $o$，$Z$ 可见，取 $f$ 各移位的充分多份之和 $h:L\to L'$，使 $\chi_i(h)\ge b_i(Z)$ 对各方向成立。选在 $h$ 上取到一般秩的测试口。用第 4 章插值两次得\par
+\[
+                   Z\to T^n L\xrightarrow{T^n h} T^n L'
+                                             \to T^m Z
+\]
+在这些口上可逆，先嵌入中间核的补，再指定左逆。$T$ 用另一批口，在限制上 $M_{q_X}$ 可逆，由方块知 $M_{T^n h}=0$。所以上段给出 $M_Z=0$。\par
+有非零可见对象只支撑 $o$。在第 4 章半单商 $\mathcal Q$ 中取一件命中 $o$ 的可表 $\bar V$，用实际箭 $a:L\to V$ 表示其轨外等型部分的包含像。可删选管项。在所有轨外方向选对 $a$ 满秩的口，插值得 $v=(T^n a)u:V\to T^n V$ 在轨外一般可逆，轨内为零。其锥删除 $\mathcal U$ 及 $\mathcal W$ 后便是所求，由商中长正合列即知。\par
+若不可分解 $X$ 同时命中轨内和轨外，分别取 $X$ 及上段见证的若干连续移位的和，使轨内各单因子在各自对象出现次数相同，再各取整数份使两者轨内重数一致，得 $X_*,Z_*$。$X_*$ 每个不可分解项都横跨两侧，$M_{Z_*}=0$。取一般在轨内可逆的 $Z_*\to T^n X_*$，锥分解为 $U\oplus L$，$U\in\mathcal U,L\in\mathcal V$。$b(L)$ 只在轨外。故 $D(L,\Sigma Z_*)=D(\Sigma Z_*,\mathbb S L)=0$，由 §5.1 及 $H(\mathcal W,\Sigma Z_*)=0$ 得 $H(L,\Sigma Z_*)=0$。于是 $L$ 裂入 $T^n X_*$，违反 §4.2 保持不可分解性及坐标。这里 $L\ne0$ 由轨外正值。\par
+因而每个可见不可分解项至多命中两侧之一。把轨内可见项及轨内选管放在一侧，其余放到另一侧。可见项之间同样由 §5.1 及双向正交排除跨侧 Hom。涉及选管用第 1 章 (5) 及移位封闭。两侧均非空，第二侧包含 $\mathcal W$。这违反连通性，证明 $\ker M\subseteq I$。\par
+由于 $\ker M=[\mathcal W]^\perp$ 是 Serre 正交补，§5.1 及 $J=I^\perp$ 给\par
+\[
+         \boxed{\quad \ker M=J=[\mathcal U],\qquad I=[\mathcal W].\quad} \tag{2}
+\]
+确切地说，$I\cap[\mathcal W]^\perp=J$ 由 $J^\perp=I$ 和 §5.1 得出，对偶即得余式。没有将两种分解当作直和。\par
+\papersub{限制商及有限生成子函子}
+用 $\mathcal A$ 表示可见 $M_X$ 的加性幂等完备闭包，箭为全部自然变换。记 $\Phi$ 为经有限份 $P_R$ 分解的理想，$\mathcal P=\mathcal A/\Phi$，其箭写 $B$。对任意限制模间也用 $B$ 表示同样的商。由 (1)(2)，$D(X,Y)$ 忠实嵌入 $B(M_X,M_Y)$，并有\par
+\[
+     \Phi(M_X,M_Y)=I(X,Y)/J(X,Y),\qquad
+                   \Phi(K,L)^*\simeq\Phi(L,\mathbb S K).            \tag{3}
+\]
+后一式也适用于抽象直和项。因 $I/J$ 上的 Serre 迹非退化，对任一经 $P_R$ 分解的箭把两因子写为 $K(\mathbb S^{-1}R)^*$ 与 $L(R)$ 的元，和任一反向箭配对正是在 $R$ 处求值再取该泛函。于是前后接任意自然变换可换位，切出幂等角仍非退化。$\Phi$ 在每张有限可见表上有限维幂零，因其实际提升经 $\mathcal W$ 而在该表的稳定端环根基内。\par
+给有限生成子函子 $N\subseteq M_X$，取 $R\in\mathcal W$ 和 $i:R\to X$ 使其为 $M_i$ 的像。取三角\par
+\[
+           \Omega Y\xrightarrow j R\xrightarrow i X
+                                   \xrightarrow g Y\to\Sigma R .
+\]
+$Y$ 没有选管项，否则它到 $\Sigma R$ 的分量零，会裂入 $X$。$g$ 在各一般方向可逆。前接 $\bar g$ 在 $B(M_Y,L)\to B(M_X,L)$ 中为单。若 $u M_g$ 经有限可表分解，先对 $L=M_Z$ 取实际经 $\mathcal W$ 的提升 $v:X\to Z$，则 $vi=0$，故 $v=cg$，且 $c\in I$，由一般可逆性即知。减去 $M_c$ 后 $u$ 杀掉 $M_g$，经 $M_Y$ 在 $P_{\Sigma R}$ 中的像分解，再用 $L$ 内射延拓。故 $u$ 在商中为零。后接的单性用逐点对偶及相反范畴。\par
+定义 $Q_g^+(L),Q_g^-(L)$ 分别为前接和后接的余核。由限制到 $N$ 及内射延拓，\par
+\[
+  \begin{gathered}
+ Q_g^+(L)= B(N,L),\qquad \dim Q_g^+(M_Z)=\epsilon(X-Y,Z),\\
+ \dim\operatorname{im}(D(X,Z)\to B(N,M_Z))=d(X,Z)-d(Y,Z).
+ \end{gathered}          \tag{4}
+\]
+首式中经可表分解的首箭可以先延到 $M_X$，减掉后经 $\operatorname{im}M_g$ 再延到 $M_Y$。末式因为杀掉 $N$ 的实际箭调掉可表误差以后杀掉 $i$，故经 $g$ 分解。中式的额外维数为\par
+\[
+    \dim\ker\{J(\Omega Y,Z)\to J(\Omega X,Z)\}
+                           =d(Z,\tau Y)-d(Z,\tau X).
+\]
+事实上 $R\to Z$ 的箭 $u$ 降至 $N$ 的条件正是 $uj\in J$，$uj=0$ 时来自实际 $X\to Z$。任何经可表分解者均属于后者。长正合列给上述核，维数由 Serre 对偶给出。\par
+\papersub{平移方向}
+更精确地，\par
+\[
+      Q_g^+(L)^*\simeq Q_{\tau g}^-(L),\qquad
+                      Q_g^-(L)\simeq Q_g^+(\tau L)^*.              \tag{5}
+\]
+对 $L=M_Z$，用 $H(R,Z)\times H(Z,\mathbb S R)$ 的 Serre 配对。第一空间中的子商为\par
+\[
+           \{u:uj\in J\}/I(X,Z)i ,
+\]
+另一空间为\par
+\[
+           \{v:(\mathbb S i)v\in J\}/(\mathbb S j)I(Z,\tau Y).
+\]
+前者是 (4) 中的 $B(N,M_Z)$，后者为相反方向的同一计算，可直接用 $M_{\mathbb S j}$ 的像和对偶延拓。两分子正是对侧分母的正交补。配对按 (1) 对自然变换换位，故切直和项也成立。再令 $L$ 换成 $\tau L$ 得第二式。特别，为读 $Q_g^-(M_Y)$ 应测试 $Q_g^+(\tau M_Y)$。若前接余核是 $P$ 的单函子，后接余核在 $\tau^{-1}P$ 处取一。两种方向无矛盾。\par
+\papersub{有限条件的同时实现}
+在每方向固定一个齐次口，$T$ 如第 4 章。用 $M_{q_Y^n}$ 的逆识别，$A_n(X,Y)=D(X,T^nY)$ 成为 $B(M_X,M_Y)$ 的递增子空间。方块 (1) 使相乘时过滤次数相加。对每个有限生成 $N\subseteq M_X$，充分高层满到 $B(N,M_Y)$。确实对 (4) 的 $g$，取 $d(T^nY,\tau X)=d(T^nY,\tau Y')=0$，其中 $Y'$ 是此处 $g$ 的靶。实际箭所得维数为\par
+\[
+ d(X,T^nY)-d(Y',T^nY)
+       =\epsilon(X-Y',T^nY)=\epsilon(X-Y',Y),
+\]
+因为 $b(X)=b(Y')$。由 (4) 恰好全满。\par
+在点值有限维空间取离散拓扑。自然变换由乘积中的闭线性方程给出，线性紧。所需紧性就是线性方程的有限子系统可解则全体可解，可在行向量的张成空间定义给定泛函再延拓。$\Phi$ 有限维闭，商分离且线性紧。上面限制到 $N$ 的核构成逐点商拓扑的零邻域基，因可表因子能延拓。有限批条件都可在同一有限生成子函子上处理，故\par
+\[
+       B(M_X,M_Y)\simeq\varprojlim_N B(N,M_Y),\qquad
+                \bigcup_n A_n(X,Y)\text{ 稠密}.                   \tag{6}
+\]
+在端环上这些核是开左理想。模 $\Phi$ 之前也有稠密性，因为 $\Phi$ 全部在实际第零层。这一章未假定限制项有有限平移轨，亦未在无限清单上选择统一分母。\par
+\papersection{逐次评价代数和一张有限清单的完备化}
+接第 5 章。固定任意非零有限个可见对象之和 $X$，写 $b_i=b_i(X)$，只列 $b_i>0$ 的方向。对每个方向选第 3 章 §3.3 的实际齐次口 $G_i$，各口两两避开相邻移位，允许某口自身受移位固定。$T$ 为同时评价。记\par
+\[
+      E=\operatorname{End}M_X,\quad R=E/\Phi,\qquad
+      A_n=D(X,T^n X),\quad A_*=\bigcup_{n\ge0}A_n\subseteq R.
+\]
+包含用 $M_{q_X^n}$ 的逆。$E,R$ 均带逐点拓扑或其商拓扑。只在这张有限表作计算，不要求平移保持该表。\par
+\papersub{次数与首项}
+用过 $G_i$ 的横截直线 $G_i(u)$，$u=0$ 给 $G_i$。对任一固定 $Y\in\mathcal V$，稳定空间 $H(G_i(u),Y)$ 在零附近为秩 $b_i(Y)$ 的自由模。在 $Y$ 的完全投射分解的相邻三项上取普通同态，所得各项局部自由，因为投射也是内射。中间上同调在零点和一般点维数相同，两支微分的秩都局部恒定，故能消元。模 $u^l$ 后忘掉参数，正是该管第 $l$ 层到 $Y$ 的稳定空间，用第 3 章 (4) 及源参数的最高次系数对偶识别。\par
+每一步 $q_Y$ 在这个矩阵中是 $u$ 乘可逆矩阵。在口处求值为零，模 $u^2$ 的秩是 $b_i(Y)$，由第 1 章 (4) 中恰有 $b_i(Y)$ 份纤维口即得。于是对 $a\in A_n$ 取代表 $g:X\to T^n X$，得到矩阵\par
+\[
+              \pi_i(a)=H(G_i(u),q_X^n)^{-1}H(G_i(u),g)
+                                      \in M_{b_i}(k(u)).
+\]
+联合映射是代数嵌入，因横截占优及评价方块。每一支的分式秩就是实际一般秩。并有\par
+\[
+          A_n=\{a\in A_*:\text{各支在零点的极阶均至多 }n\}.        \tag{1}
+\]
+一向已经说明。若 $a$ 在第 $m>n$ 层给出，代表 $g$ 在全部基准口求值为零，故 $g=h q_X$。于是 $g$ 后接最后一次评价的余箭为零，由每个 $G_i$ 上 $q_X$ 求值为零以及 $\Sigma G_i=\mathbb S G_i$ 的对偶检验。故 $g$ 可沿最后的评价箭提升，降一层。归纳给 (1)。\par
+只在第 $i$ 支非零的理想记 $A_*^{(i)}$。有\par
+\[
+                    \dim(A_n\cap A_*^{(i)})\ge nb_i^2-O_X(1).      \tag{2}
+\]
+先只反复用 $G_i$ 评价，记 $T_i$，由第 4 章 (2) 得 $d(X,T_i^nX)\ge nb_i^2+\epsilon(X,X)$。在一般半单商用子对象提升取 $v:L\to X$，在 $i$ 零秩，在其他方向满秩，$L\in\mathcal V$。这是不同方向不成比例的用处。任一 $f:X\to T_i^n X$ 的 $fv$ 在第 $i$ 口处为零，可沿评价余箭的对偶检验逐次提升至 $L\to X$，每次仍在 $i$ 一般为零。于是 $f$ 在其他方向的联合像维数至多 $d(L,X)$。剩下的支撑在 $i$ 上的空间再后接其他口的评价即嵌入 $A_n$。各口评价次序可交换，因为不同基准口间及相邻移位间均无 Hom，八面体把逐次评价识别为对直和口的评价，保留复合箭。这证明 (2)。\par
+(1) 使第 $n$ 层模前一层在单支的首项单入 $M_{b_i}(k)$。由 (2) 累计亏损有界，故充分高每一级都能指定任意首项，同时在其余各支恒为零。\par
+\papersub{中心的任意充分高次数}
+固定一支写 $b=b_i$。用如下多项式，$b=1$ 时取 $y$，\par
+\[
+ \sum_{\pi,\rho\in\mathfrak S_{\{0,\ldots,b-1\}}}
+ \operatorname{sgn}(\pi)\operatorname{sgn}(\rho)\,
+ x^{\pi(0)}y\,x^{\pi(1)+\rho(0)}y\cdots
+                 x^{\pi(b-1)+\rho(b-2)}y\, x^{\rho(b-1)}.
+\]
+在 $x$ 对角时，每条 $b$ 步路径的系数为前 $b$ 和后 $b$ 个位置的两个 Vandermonde 行列式之积。非零仅当是一圈遍历所有点，起终点相同。循环移位不改乘积，故为标量。由稠密性对任意矩阵仍中心。取互异对角和循环置换阵给非零标量。把 $y$ 换成 $y+s v$，取 $s$ 一次项仍中心。令 $v$ 只取该圈一支的矩阵单位，所得值非零，因为每个起点恰有一次使用该边。这个取一次项的步骤避免了在特征整除 $b$ 时除以 $b$。\par
+在 $A_*^{(i)}$ 内令 $x,y$ 取固定充分高极阶，$v$ 取任意充分高极阶并指定上述首项。得到任意充分高极阶的单支标量。在每支取同一充分大正次数 $L$ 的这种元素 $z_i$，取 $L$ 与特征互素，令 $z=\sum_i z_i$。由首项计算，充分高的相隔 $L$ 级的分次空间由乘 $z$ 同构。逐级扣除首项得 $A_*$ 在 $k[z]$ 上有限生成，无挠故自由。由 (1) 及第 4 章 (3) 取模 $z$，秩为 $L\sum b_i^2$。同理各单支理想秩 $L b_i^2$，每支的标量子模秩 $L$。中心元均在各支为标量，因为分量扩到 $k(u)$ 后由首项张成全矩阵环。\par
+\papersub{分式环和整格}
+反演 $k[z]$ 的非零元，$z_i/z$ 分出各支。第 $i$ 支的中心 $K_i\subset k(u)$ 是有限维整域因而为域，$[K_i:k(z)]=L$。用 \href{https://math.berkeley.edu/~gbergman/grad.hndts/Luroth.pdf}{Lüroth 定理} 写成 $k(x_i)$，作分式线性变换令 $x_i$ 在 $u=0$ 有极点。极阶必为一，因为该子域中已有全部充分高极阶。$z$ 在 $x_i=\infty$ 极阶为 $L$，有理函数次数也为 $L$，故是 $x_i$ 的 $L$ 次多项式。\par
+第 $i$ 支的分式代数为 $K_i$ 上 $b_i^2$ 维，扩到 $k(u)$ 后为全矩阵，故为中心单代数。给出分裂的直接理由。取非零元最小矩阵秩 $a$，右乘代数中一个元可使所得矩阵在该元的像子空间上可逆。确实扩域后可任意指定，非空开条件可取无限域 $K_i$ 的坐标值。用最小多项式把非零可逆部分投出得到秩 $a$ 的幂等元。其角维数 $a^2$，一般元的行列式是 $a^2$ 个变量的 $a$ 次齐次式，系数在 $K_i$。这是因为一般元扩域后为一般矩阵，最小多项式等于特征多项式，线性相关关系可下降。若 $a>1$，清分母后给所有变量代入次数至多 $d$ 的待定多项式，比较系数只有 $ad+O(1)$ 个齐次方程，却有 $a^2(d+1)$ 个未知数。代数闭域上充分大 $d$ 时有非零解，得到非零更小秩，矛盾。故 $a=1$，在相应极小左理想上作用就给分裂。\par
+取 $K_i^{b_i}$ 内标准 $k[x_i]$ 格，以 $A_*$ 的投影作用取和。因 $A_*$ 在 $k[z]$ 上有限，它仍为满秩有限自由格。按实际直和幂等元切开再选基得\par
+\[
+                    A_*\ \subseteq\ \prod_i M_{b_i}(k[x_i])        \tag{3}
+\]
+且余维有限，因为两者为同秩有限自由 $k[z]$ 模。各实际直和项的投影秩为 $b_i$ 的相应分量。此处未对抽象幂等项主张逐方向只有一个局部秩。\par
+\papersub{使稠密包含成为完备整序}
+若 $g:L\to Y$ 两端可见，在每个方向一般可逆，将纤维分解成 $K\oplus W$，$K\in\mathcal U,W\in\mathcal W$。先取 $K\to L$ 的锥 $L'$，再得 $W\to L'\to Y$，这是八面体。$L'$ 无选管项，否则裂入 $Y$。在 $M$ 上第一步可逆，第 5 章 (4) 给前接 $M_g$ 在 $B$ 中单，且\par
+\[
+     \dim B(M_L,M_Z)/B(M_Y,M_Z)M_g
+                  =\epsilon(L-Y,Z)-h(K,Z),\qquad Z\in\mathcal V .   \tag{4}
+\]
+确实 $L\to L'$ 在一般方向可逆，前接的余维为 $H(L,Z)\to H(K,Z)$ 的秩。后接平移箭的余维为 $H(Z,\tau L')\to H(Z,\mathbb S K)$ 的秩。这里 $I$ 对相关求值为零，由 Serre 对偶这两秩相加正是 $h(K,Z)$。无需 $K$ 为口。\par
+任意非零 $p(z)$ 在各支一般可逆，故在 $R$ 中右乘单，并由稠密性仍中心。对一般 $\lambda\in k$，$z_i(x_i)=\lambda$ 在各支各有 $L$ 个不同根，因 $L$ 与特征互素。它们能由 $L$ 个不同的实际齐次口分别实现。为此将 $x_i$ 写成有限个单支中心元的比，同时要求选口避开这些代表、$z$ 和 $q$ 的有限多个例外点。横截线参数到 $x_i$ 的非常数有理映射在此开集的像余有限。同构的口在 $q$ 识别下有相同的中心标量值，故不同根不能重复计口。不同支则方向不同。\par
+在第 $L$ 层取 $z-\lambda$ 的代表 $g:X\to T^L X$。它在上述所有测试口的求值为零，故经这些口的同时评价 $q':X\to X'$ 分解为 $g=hq'$。$h$ 一般可逆，且 $\epsilon(X',X)=\epsilon(T^LX,X)$ 由第 4 章 (2) 得出。对 $h$ 用 (4)，余维非负又至多零。因此 $z-\lambda$ 在 $R$ 中为单位。\par
+令 $E_0$ 为 $z-\lambda$ 非单位的有限参数集。$R\ne0$，在任一非零有限维左商模上 $z$ 的特征值均在 $E_0$，故它非空。置 $w_0=\prod_{\lambda\in E_0}(z-\lambda)$。每个开左理想包含某个 $w_0^jR$，反之 $w_0^jR$ 由 (4) 有限余维且为线性紧空间的连续像，故闭且开。由完备性得满射\par
+\[
+           \widehat A_*=\varprojlim_j A_*/w_0^j A_*
+                                    \longrightarrow R .
+\]
+满性由线性紧和稠密。将 (3) 按 $w_0$ 完备，左端是有限个幂级数矩阵格之积中的有限余维子代数，可在 $k[z]$ 上对两个有限自由模的包含取初等因子。反演 $w_0$ 后为若干分式域上的全矩阵环之积，任何双边理想是若干支之积。$R$ 上 $w_0$ 正则，故核已饱和，$R$ 恰是 $\widehat A_*$ 投影到未删支后的像。于是\par
+\[
+          \boxed{\quad R\subseteq\prod_{t} M_{n_t}(k[[u_t]]),
+                \qquad \text{余维有限，且含全部充分深的格}.\quad}     \tag{5}
+\]
+后一性质由 (3) 的挠商被某个非零中心多项式消去得出。每个 $i$ 至少保留一支，否则 $z_i$ 在 $R$ 消失，违反第 5 章的单性。每个 $t$ 对应某个 $i$，$n_t=b_i(X)$。在一张有限表中任何实际箭的矩阵若在全部这些分式支可逆，则在每个一般方向可逆。\par
+$R$ 有限自由于 $k[[w_0]]$，先取模 $w_0$ 再作完备提升即可分解幂等元，简单商的除环均为 $k$。$E$ 到 $R$ 的核有限维幂零，故同样半完备，且左右 Noether。这给有限表上的 Krull–Schmidt 分解和同构提升。以上仅用一张表，并未令平移在其中心上作用。\par
+\papersection{遗传序与逐维齐次性的矛盾}
+使用第 5 章的 $M,\mathcal A,\Phi,\mathcal P,B,Q^\pm$ 和第 6 章的有限清单。令 $D_0=\tau^{-1}$，勿与一般像商 $D$ 混同。假定 $\mathcal W\ne0$，且满足第 3 章末的两条性质。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}$\mathcal W$ 中每件对象平移周期。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}若 $C\subset\mathcal W$ 且 $b_C$ 在 $C,\Sigma C$ 上为零，则有 $Z_0\in\mathcal W$ 无此两管的项，$b_C(Z_0)>0$。\par
+\papersub{三种局部情形}
+在任一张有限清单内，取不同的不可分解限制项各一份，按第 6 章 (5) 的各分式支记秩。至少有一张表出现下列之一。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][l]{\textcolor{accent}{1.}}一项总秩至少二。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][l]{\textcolor{accent}{2.}}一项总秩一，端环为其所在支 $O=k[[t]]$ 的真子环。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][l]{\textcolor{accent}{3.}}同支两个不同的总秩一项端环都是 $O$，双向箭格为 $t^a O,t^b O$，且 $a+b\ge2$。\par
+作反证。若以上均不发生，每张表的基本化都是若干有向圈的完备路径范畴的直积。不同分式支间没有箭。每个不可分解项总秩一，在同一支上双向指数和为一，否则和零将使两者同构。任取一件并换格使它到其他项的指数为零，复合迫使所有指数只有零、一，零指数关系为全序。因此可取模 $t$ 上三角的整矩阵序。沿顺序相邻箭为 $1$，最后绕回第一件给 $t$。单点圈也如此。任意有限批抽象项都可嵌入某张实际有限表，取满子范畴仍满足这个描述。\par
+\papersub{由任意大有限表到全局的单函子}
+固定不可分解限制项 $P$，取可见 $X$ 使 $M=M_X$ 含 $P,D_0P$，还允许放入任意有限批测试。$E=\operatorname{End} M$。取对应 $P$ 的极大左理想 $D'\subset E$，包含 $\Phi$。取其有限左生成元在 $M$ 上的共同核 $K$。消去 $K$ 的自箭恰为 $D'$，因为这样的箭经生成元列的像分解，$M$ 内射，故可延拓。由 $E/D'$ 有限维，可在 $K$ 中取有限生成子函子 $N$ 使其消去理想仍为 $D'$。于是 $\operatorname{Nat}(N,M)=E/D'$，且经有限可表分解者为零，因为可表内射可延，$\Phi$ 消去 $N$。\par
+由第 5 章 (4)，取 $R'\in\mathcal W$，以 $P_{R'}\to M$ 实现 $N$，用对应稳定箭取锥，投掉靶的一切 $\mathcal W$ 项得\par
+\[
+             \Omega Y\xrightarrow j R\xrightarrow i X
+                           \xrightarrow g Y\to\Sigma R .           \tag{1}
+\]
+$Y$ 可见，$R\in\mathcal W$，由厚性和八面体。投掉的部分不改变 $B$ 上的余核，故 $Q_g^+(M)$ 是指定单左模。未假定投掉后实际核仍为 $N$。\par
+在 $\mathcal P$ 中消去 $\bar g$ 的可逆块。剩余根基箭的源是 $P$ 仅一份，因为源属于 $\operatorname{add}M$，前接余核满到其到 $M$ 的半单顶，又为指定单模，且剩余源非零。把剩余靶 $Q$ 也列入表，前接单且余核有限维，反演中心参数后即同构，故 $Q$ 是同一支一个不可分解项。剩余箭是一条正长路径乘单位。\par
+在任意含端点的有限表上，$Q_g^+(L)$ 在不可分解 $L$ 的维数是该路径上出现 $L$ 的次数，计起点不计终点。$Q_g^-(L)$ 改为计终点不计起点。确实分别保留从起点到 $L$ 及从 $L$ 到终点的较短路径。差为 $[L=P]-[L=Q]$。取 $L=D_0P$，第一项为 $[D_0P=P]$，第二项由第 5 章 (5) 为一。故 $Q=D_0P$。\par
+再加入任意一件 $L$ 重做上述实现。在包含两次实现的同一张较大表中，两支箭端点同为 $P,D_0P$，在 $P$ 的前接余核维数都是一，故均为最短正长路径乘单位。端点相同时均恰绕一圈。于是两支箭在原满子范畴中也只差单位，对任意 $L$ 的前接余核同维。所以第一次实现本身已经满足\par
+\[
+                      \dim Q_g^+(L)=m_P(L)                          \tag{2}
+\]
+对全体 $L$ 成立，$m$ 为分裂重数。这是全局单函子，根基在它上面作用为零。这里对任意新 $L$ 只比较两支箭，没有假设无穷多开条件的交非空。特别在任一有限扩大中 $P\to D_0P$ 之间都不能插入第三项。\par
+\papersub{保留经可表的误差}
+取普通可见单模之和 $S$。$b_i(S)>0$ 对所有方向成立，按普通组成列次可加。$M_S\ne0$ 由第 5 章 (2)。又\par
+\[
+             \Phi(M_S,M_S)=0,\qquad \nu M_S\simeq M_S,              \tag{3}
+\]
+因稳定单模正交且恒等一般非零。以下 $P$ 取 $M_S$ 的一个不可分解项，它的 $\nu$ 轨有限，未假定其平移轨有限。将 (1) 的限制在 $\mathcal A$ 中消元，得到\par
+\[
+                 M_g=1_{D'}\oplus u,\qquad u:P\to D_0P .
+\]
+这里 $D'$ 仅是某个补项，可逆块沿幂零理想提升。将限制长正合列向内射 $L$ 作自然变换，由前接在 $B$ 上单及 (2) 得\par
+\[
+ \begin{split}
+ \dim L(R)=m_P(L)&+\dim\operatorname{coker}
+                    \{\Phi(D_0P,L)\to\Phi(P,L)\}\\
+                 &+\dim\ker\{\Phi(\Omega D_0P,L)\to\Phi(\Omega P,L)\}.
+ \end{split}                                                       \tag{4}
+\]
+实际移位作用于限制，是对测试变量作反向移位。对 $L=P$，两个误差均零，第一项用 (3)，第二项用 $\Phi(\Omega D_0P,P)^*=\Phi(P,P)$。$P(R)$ 恰一维，$M_i$ 落在指定 $P$ 中且非零。若 $R$ 可分解，它的其余项在 $i$ 上为零，悬移将裂入可见 $Y$，故 $R$ 不可分解。\par
+同一步可以在任一可见源的指定 $P$ 上重做。将 $N=\ker u\subset P$ 移入该份，按 (1) 取锥并投掉 $\mathcal W$ 项，仍给同一全局单函子 $B(N,-)$。对其余补项的投影消去 $N$，在 $B$ 中沿新箭分解，故新箭在补项上裂单。取靶坐标使此块为恒等且指定源到该块为零，先在商中做，再提升。商前若仍有来自 $\Phi$ 的误差，可用第 5 章 (1)(2) 提升成实际经 $\mathcal W$ 分解的箭并扣掉，不改变选管求值，纤维仍在 $\mathcal W$。所以指定的单步移动可以连续进行，补项在限制中保留。\par
+\papersub{整轨的误差不能全零}
+必有 $j\in\mathbb Z$ 满足\par
+\[
+        \Phi(P,D_0^jP)\ne0\quad\text{或}\quad
+                              \Phi(P,\Omega D_0^jP)\ne0.             \tag{5}
+\]
+反设全部为零，写 $P_i=D_0^iP$，给各自取任意一次实现，纤维记 $R_i$。在 (4) 中测试 $P_j,D_0P_j,\Omega P_j,\Omega D_0P_j$，误差全零。对 $\Omega P_j$ 右核用同时撤掉 $\Omega$。这些点值正是单函子值，两支剩余根基箭在其上作用为零。将第二个实现的长正合列在 $R_i$ 求值，得\par
+\[
+       \dim P_j(R_i)=[P_i=P_j],\qquad
+       h(R_i,R_j)=[P_i=P_j]+[P_i=\mathbb S^{-1}P_j].              \tag{6}
+\]
+第二项来自 $\Omega D_0P_j$。$P_i=P_j$ 时取 $P_j(R_i)$ 的非零值，补零成到第二次实现源的箭。它被第二次实现的 $g$ 消去，故提升为 $R_i\to R_j$，并在所取一维点值非零。反向同理，复合非幂零，故可逆。反过来若 $R_i\simeq R_j$，第一式给 $P_i=P_j$。同样，$P_i=\mathbb S^{-1}P_j$ 当且仅当 $R_i\simeq\mathbb S^{-1}R_j$，用第二次实现的 $\mathbb S^{-1}$ 移位及 $\Omega D_0P_j$ 的点值。尤其取第一次实现的平移可知 $P$ 的平移周期有限，等于 $R$ 的周期。这是反设之后的推论。\par
+设 $R$ 在管 $C$ 的准长 $a$。对 (6) 在第一变量沿一个整轨求和，按第 1 章 (5) 得\par
+\[
+               a b_C(R)+a(1+[\Sigma C=C])=1+[\Sigma C=C].
+\]
+故 $a=1$，$b_C$ 在 $C$ 的口上为零，在 $\Sigma C$ 的口上也为零，由 Serre 对偶。取本章开头的 $Z_0$。\par
+只在无 $C,\Sigma C$ 项的对象上取单管商 $D_C=H/\ker\chi_C$，维数写 $d_C$，$\epsilon_C(X,Y)=d_C(X,Y)-d_C(Y,\tau X)$。同时以 $C$ 的全体口评价。第 4 章 §4.2 的计算只需该管口间有恒等与几乎消失两类贡献。设 $v_U(Y)=h(U,Y)$，得到\par
+\[
+   v_U(T_C Y)=v_{\tau U}(Y),\qquad
+   \epsilon_C(T_C Y,X)-\epsilon_C(Y,X)=-\sum_U v_U(Y)v_U(X).
+\]
+确实 $H(U,\Sigma V)$ 用 Serre 对偶化为 $H(V,\tau U)^*$，口值旋转后整口和仍等于 $b_C$，排除 $C,\Sigma C$ 项。$q$ 一般可逆因为 $b_C$ 在这两管为零。消层归纳对任意秩管同样适用，用第 1 章 (1) 的网格沿上升取商即可。具体地，每个高项是口和低一层的扩张，网格给出上升的余核与前一上升的余核同构，直到第一层。于是 $d_C(T_C^n Y,X)=0$ 对充分大 $n$ 成立，仍可同时指定从固定源到 $T_C^nY$ 的全部口矩阵。\par
+对相反范畴用 $\Sigma C$，对应的整层秩相同，因为 $\Sigma N_l(C)\simeq\mathbb S N_l(C)$。取 $Z_0$ 的平移整轨充分多份，令每一口处都有足够大维数，再在相反范畴作上述插值，得 $P'\to X$ 在 $\chi_C$ 一般满，$P'\in\mathcal W$。这里 $\mathcal W$ 厚，且只在这两管上需要内部计算。现从 $V_0=X$ 起在指定块连续移动，$M_{V_n}\simeq D'\oplus D_0^nP$，纤维为 $D_0^n R$。按第 6 章 (4) 中前后接余维的同一计算，\par
+\[
+       \epsilon_C(V_n,X)-\epsilon_C(V_{n+1},X)=h(D_0^nR,X).
+\]
+每隔一个周期右端严格正，因原三角首箭非零，故 $\epsilon_C(V_n,X)\to-\infty$。但\par
+\[
+       d_C(X,\tau V_n)\le h(P',\tau V_n)
+                                 =\dim M_{V_n}(\tau^{-1}P')
+\]
+有界。此处用的满秩箭箭头指向 $X$，只会构造 $X\to P'$ 不够。这一矛盾证明 (5)。\par
+\papersub{最短正位移和一参数扰动}
+记 $\mathcal L_0$ 为 $P$ 的有限 $\nu$ 轨。由 (5) 及第 5 章 (3) 有 $\Phi(U,D_0^m V)\ne0$ 对某 $U,V\in\mathcal L_0,m\in\mathbb Z$ 成立。第二种情形的对偶是 $\Phi(P,\nu D_0^{-j}P)$。可令 $m>0$，即使平移轨未知。取非零分解 $U\xrightarrow v P_T\xrightarrow w D_0^m V$，选 $b:P_R\to U$ 使 $wvb\ne0$。取 $d>0$ 同时固定 $R,T$ 的平移类。$D_0^{-d}$ 按这些同构识别后在 $H(R,T)$ 上给可逆线性作用 $\theta$。任何尾段的 $\theta^a(vb)$ 都张成含 $vb$ 的空间，故有任意大的 $a$ 使 $w\theta^a(vb)\ne0$。施 $D_0^{ad}$ 还原 $vb$，得到从 $U$ 到 $D_0^{m+ad}V$ 的非零可表分解。\par
+取最小正位移 $l$，临时以 $\pi=\nu^a$ 记 Nakayama 函子的一次幂（此处不指顶到底置换），使它实现一对 $U,\pi U$，记 $\mathcal L$ 为 $U$ 的 $\pi$ 轨，$L=\bigoplus_{p\in\mathcal L}p$。则\par
+\[
+  0\ne f_p\in\Phi(p,D_0^l\pi p),\qquad
+      \Phi(L,D_0^jL)=0\quad(0\le j<l),\qquad
+      \Phi(D_0^lL,D_0^lL)=0.                                      \tag{7}
+\]
+若 $D_0^j p=q\in\mathcal L$，$1\le j\le l$，则 $f_p$ 的靶也是 $D_0^{l-j}\pi q$，矛盾。所以从各 $p$ 到 $D_0^{l-1}p$ 的路径位置互不重叠。\par
+对各起点移动 $l$ 步后取直和，得到实际箭的限制为恒等补项加 $u=\operatorname{diag}(u_p):L\to D_0^lL$，模 $\Phi$ 为各自 $l$ 步的复合。在实际箭上加上 $f_p$ 的实际经 $\mathcal W$ 提升的 $\lambda_p$ 倍，$\lambda_p\in k^\times$。纤维 $R_\lambda$ 仍在 $\mathcal W$，因为选管求值及其移位仍可逆。记纤维首箭在指定块的分量为 $a_p$。对整支箭用 (4) 的计算得\par
+\[
+                   \dim p(R_\lambda)=1,\quad f_p a_p\ne0.
+\]
+第一式用路径上 $p$ 只出现一次，左误差用 $\Phi(L,L)=0$，右误差用 $\Phi(\Omega D_0^l L,p)^*=\Phi(p,D_0^{l-1}L)=0$。若第二式不成立，$f_p$ 补零后经整个箭分解，用内射延拓。后因子在 $B$ 中为零，由前接单性。它在 $D_0^l L$ 上又由 (7) 为零，矛盾。\par
+因此 $u_{\pi p}a_{\pi p}=-\lambda_p f_pa_p\ne0$。每件 $a_p$ 只支持在一个不可分解项，这些等式把支撑全连在同一项上，额外项的悬移将裂入可见靶。故 $R_\lambda$ 不可分解。同构时各一维点值只差非零标量，沿一圈相乘使 $\prod_p\lambda_p$ 相同。于是有无穷多不同构纤维，普通维数有统一界，因为实际箭源靶固定。\par
+若其中某件平移固定，则所有 $D_0^{jl} f_{\pi^j p}$ 在它上的点值均为一维同构，从而任意长的连续复合非零。但每支 $f_p$ 经有限可表分解，所有这些中项及平移只用有限种不可分解可表，因为测试源在 $\mathcal W$ 内。相邻两个分解之间经一个混合限制项的箭必属这些可表之间的范畴根基，否则中间的混合限制项有非零可表直和项，违反 $\Phi$ 幂零。有限种可表的端环有限维，根基幂零，矛盾。\par
+因此上述无穷多个纤维没有一件平移固定，违反逐维齐次性。这证明 §7.1 的三种情形至少在某张有限表出现。不曾假定可见对象的平移轨有限。最后一步的统一幂零界属于可表中项的有限表，不能直接施于可能有无穷多项的可见轨。\par
+\papersection{三种局部情形中的指数多个参数族}
+本章只用第 6 章的有限表 $R=B(M,M)$，$M=M_X$。在某张表上出现第 7 章 §7.1的三种情况之一。取中心元 $w$，在每个分式支上赋值严格正且有限。可用第 6 章的 $w_0$ 或其正幂。下面在左 $R$ 模中工作。\par
+\papersub{有限余核的判别}
+对固定 $G\in\operatorname{add}M$ 和根基箭 $v:G^n\to G^n$，若在每支分式可逆，则\par
+\[
+           C_v=B(G^n,M)/B(G^n,M)v                                  \tag{1}
+\]
+为有限维非零左模，上式给出的两项投射表示是极小投射分解。前接单由分式可逆，余维有限由整格。$B(-,M)$ 识别 $\operatorname{add}M$ 的反范畴与有限生成投射左模。因半完备性，若两余核同构，极小分解比较给两端单位使\par
+\[
+                          L v=v' K,                               \tag{2}
+\]
+并有反向单位对。若余核分裂，取两个直和项的极小分解再直和，由极小分解唯一性搬回非平凡幂等对。这样只需给出 (2) 的必要条件，不需要任意常数解都能提升。\par
+取长度 $n$、字母为 $1,2$ 的本原循环词 $a=(a_j)$，下标模 $n$，每个循环等价类固定一件代表。非本原词的最小周期至多 $\lfloor n/2\rfloor$，故代表数至少\par
+\[
+                        (2^n-2^{\lfloor n/2\rfloor+1})/n .          \tag{3}
+\]
+取带权循环移位 $T e_j=c_j e_{j+1}$，$c_0=\lambda\in k^\times$，其余为一。另一词及参数加撇号。\par
+三种构造都从 (2) 读出两个常数矩阵 $A,B_0$ 满足\par
+\[
+ \begin{array}{ll}
+ A_{ij}=0 &(a'_i>a_j),\\
+ (B_0)_{ij}=0 &(a'_i<a_j),\\
+ A_{ij}=(B_0)_{ij}&(a'_i=a_j),\\
+                      B_0T=T'A .&
+ \end{array}                                                       \tag{4}
+\]
+在等字母位置若 $A_{ij}\ne0$，由 $(B_0)_{i+1,j+1}=(c'_i/c_j)A_{ij}$ 知，向前读出的目标循环序列按字典序不小于源序列。在首次不同处非零的 $B_0$ 只允许目标字母较大。\par
+可逆对迫使两字母的重数相等，由上下两个三角形分别取秩。等字母方块可逆，各取一个行列式非零项，给序列逐个不减的匹配。由反向匹配，两批序列多重集相同，故同一循环词。各起点序列由本原性互异，同字母块按序列排列后均为三角，主对角非零。沿主对角走一圈得 $\lambda=\lambda'$。对同一组的幂等对，主对角沿圈相等。各矩阵先按字母再在同字母内按上述序列排序即为分块三角且内部三角，故主对角全零则为零，全一则取补知为单位。两矩阵同时零或同时一。\par
+\papersub{总秩至少二}
+取 $G=P$ 为该不可分解项。各支整格先按幂等分解取基，再按常数项的组成旗取基。局部端环的常数矩阵上三角，在全部支的所有对角处取同一个剩余标量。放大 $n$ 倍，按各支的每个位置排列，则 $L,K$ 的常数对角块分别全为同一 $A,B_0$。\par
+在任意两个位置，允许同支，分别放\par
+\[
+      \operatorname{diag}(t^{h+a_j}),\qquad t^{h+3}T^{-1}.
+\]
+每个位置用自己支的参数 $t$。其余位置放 $t^{h+3}1_n$，所有非对角块零。$h$ 为固定充分大整数。第一块中逐项比较两种幂的较小者给 (4) 前三行，第二块给 $A T^{-1}=T'^{-1} B_0$。单位对及幂等对在剩余矩阵环上仍分别为单位和幂等，幂等元余类为零或一即整体平凡。\par
+\papersub{总秩一的真子环}
+此时 $\operatorname{End}P$ 的每一元一次项为零。否则减常数后形式反演，再由包含深格的闭性，得到 $t$ 以至整个 $k[[t]]$。取 $G=P^2$，令\par
+\[
+ \begin{gathered}
+ D_a=\operatorname{diag}(t^{h+2a_j}),\quad H_0=t^{h+6}1_n,\quad
+ Z=\begin{pmatrix}0&0\\1_n&0\end{pmatrix},\quad
+ Y=\begin{pmatrix}0&T\\0&0\end{pmatrix},\\
+ v=(1+tZ)\operatorname{diag}(D_a,H_0)(1+tY)^{-1}.
+ \end{gathered}
+\]
+写 $L_*=(1+tZ)^{-1} L(1+tZ)$，$K_*=(1+tY')^{-1}K(1+tY)$。则 $L_*\operatorname{diag}(D_a,H_0)=\operatorname{diag}(D_{a'},H_0)K_*$。低阶对角块的常数项分别记 $A,B_0$，高阶对角块的常数项同为 $C$。低阶比较给 (4) 前三行。高低至少差二，$L_*$ 的左下块、$K_*$ 的右上块的常数及一次项全零。$L,K$ 的一次项本来为零，展开刚才两块的一次项得到 $C-A=0,\ B_0T-T'C=0$。于是 (4) 全成立。$L,K$ 的常数矩阵分别分块上、下三角，故单位和幂等判别均如 §8.1。\par
+\papersub{同支两个秩一项的指数和至少二}
+取 $G=P\oplus Q$，两格相对重选使两个指数均至少一，这只改变固定的深格界。$L,K$ 的常数矩阵分块对角。用 §8.3 的 $D_a,H_0$，置\par
+\[
+ U^{-1}=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad
+ V^{-1}=\begin{pmatrix}T&1\\1&0\end{pmatrix},\qquad
+                  v=U\operatorname{diag}(D_a,H_0)V^{-1}.
+\]
+若常数矩阵原为 $\operatorname{diag}(A,C)$ 及 $\operatorname{diag}(C',B_0)$，则\par
+\[
+     (U^{-1} L U)(0)=\begin{pmatrix}A&0\\A-C&C\end{pmatrix},\quad
+     ((V')^{-1}K V)(0)=\begin{pmatrix}B_0&T'C'-B_0T\\0&C'\end{pmatrix}.
+\]
+比较高低块得 $C=C'$，左下、右上都必须为零，故 $A=C,\ B_0T=T'A$，低块又给前三行，结论同前。\par
+\papersub{统一分母}
+三种情况均只采用 $h+1$ 至 $h+6$ 之间的幂，及幂级数整格上的可逆矩阵。$h$ 足够大时含深格保证所有箭属于根基，因整格的正次深层与整个端环相乘仍落在深层，几何级数可逆。逆矩阵每个条目的负赋值绝对值至多 $h+6$。有限次数的固定换格只改固定界。故存在\key{同一正整数 $D$} 使 $w^D v^{-1}$ 全是整箭，$D$ 与 $n,a,\lambda$ 无关。$w^D$ 消去 (1)。在此有限中心商上矩阵由 $\lambda,\lambda^{-1}$ 的多项式给出，取余核可按秩可构造分层。\par
+因此每个词给无穷多个不同构不可分解余核，不同词也彼此分离。此处没有把无穷多个同构类当作无穷多条参数族。如何转回原代数并在一参数族间计数，见下一章。\par
+\papersection{实际模的构造与参数族数的下界}
+本章承第 5–8 章。记 $A$ 为当前基本自入射块，$X$ 为第 7 章给出的某张有限表，$M=M_X$，$E=\operatorname{End}M$，$R=E/\Phi$。写 $H$ 为稳定 Hom。所有箭在 $A$ 端作三角运算，不跨端搬运带参数的箭。\par
+\papersub{先固定中心提升与消去误差所需的幂次}
+取第 6 章的 $w_0$，取实际箭经 $q$ 识别的提升 $v_0\in E$。这是根基元，因为 $w_0\in\operatorname{rad}R$ 且 $\Phi$ 幂零。有限维理想 $\Phi$ 上左右乘 $v_0$ 均幂零，取 $b$ 使 $v_0^b\Phi=\Phi v_0^b=0$。当 $a\ge2b$ 时，\par
+\[
+       [v_0^a,x]=\sum_{j=0}^{a-1}v_0^j[v_0,x]v_0^{a-1-j}=0.
+\]
+还可取 $a$ 足够大，使\par
+\[
+ c=v_0^a\in Z(E),\quad w=w_0^a\in Z(R),\quad c\Phi=0,\qquad
+                   \Phi(M_{\Omega X},M_X)(\Omega c)=0.             \tag{1}
+\]
+最后一式只用有限维右模上的根基作用和移位给出的端环同构。$M_{\Omega X}$ 不必同构于 $M_X$。取评价方块复合而得的 $c$ 的实际代表 $g_0:X\to T^s X$，它在所有一般方向可逆。取其纤维的 $\mathcal W$ 部分 $W_0$。因点值有限维，固定 $N\ge1$ 使 $c^NH(W_0,X)=0$。\par
+\papersub{只需一次固定精度的方阵实现}
+第 8 章的 $G$ 为 $M^a$ 的直和项，这里 $a$ 重新表示固定份数。给 $v:G^n\to G^n$ 在补项上加恒等，得 $v_*\in M_l(R)$，$l=an$。对固定 $D\ge1$ 有 $w^D v_*^{-1}\in M_l(R)$。取任意提升 $\alpha\in M_l(E)$，再提升 $w^D v_*^{-1}$ 为 $\beta$，由 (1) 有\par
+\[
+          c\beta\alpha=c^{D+1}1_l,\qquad
+          c^{D+1}M_l(E)\subseteq(\operatorname{rad} M_l(E))\alpha.
+\]
+$c^{D+1}E$ 是开子空间。它是连续像因而线性紧闭，模 $\Phi$ 后余维有限，$\Phi$ 也有限维。第 5 章实际层的并稠密，故固定 $m$ 使第 $m$ 层满到 $E/c^{D+1}E$。逐条目选代表，即得\par
+\[
+         h:X^l\longrightarrow (T^m X)^l,\qquad
+         (M_{q_X^m}^{-1})^{\oplus l} M_h=\alpha'=(1+r)\alpha,
+              \qquad r\in\operatorname{rad} M_l(E).                \tag{2}
+\]
+故实际限制与给定箭有同一核，且在商中行模余核相同。这里的 $m$ 与词、参数、矩阵阶数均无关。第 6 章 (5) 后的逐方向保留性保证 $h$ 在每方向一般可逆。\par
+\papersub{消去可表误差时必须提升整个末项}
+在 $h$ 后接 $N$ 次相应评价变换后的 $g_0^{\oplus l}$，得 $g:X^l\to Y=(T^{m+Ns}X)^l$，经 $q$ 识别后限制为 $u=c^N\alpha'$。纤维在 $\mathcal U\oplus\mathcal W$ 内，写 $W$ 为其 $\mathcal W$ 部分。纤维三角限制到 $\mathcal W$，再向内射 $M$ 作自然变换，由 Yoneda 有左 $E$ 模正合列\par
+\[
+ 0\longrightarrow E^{1\times l}/E^{1\times l}u
+  \longrightarrow H(W,X)\longrightarrow \Phi(M_{\Omega Y},M_X)
+  \longrightarrow0.                                               \tag{3}
+\]
+确实右端是前接 $M_{\Omega g}$ 的核。模 $\Phi$ 后前接单，见第 6 章 (4)，反向由最后一步及 (1) 得出。\par
+单知第三项被 $c^N$ 消去，不能推出中项的 $c^N$ 像等于首项的像。只取 $g$ 的最后一步 $g_1$，靶仍为 $Y$，其正交纤维为 $W_0^l$。这是因为评价方块的竖箭在全部正交测试及移位上可逆，长正合列和 Yoneda 识别两纤维的正交部分。由 $g$ 到 $g_1$ 的方块在靶为恒等，补成三角间态射后，由 $g_1$ 的 (3) 向 $g$ 的 (3) 给出的末项映射为恒等。因此 $H(W_0^l,X)$ 的像满到末项，且这个像本身被 $c^N$ 杀掉。故\par
+\[
+ \begin{split}
+        c^N H(W,X)
+         &=c^N E^{1\times l}/ E^{1\times l}c^N\alpha'\\
+         &\simeq R^{1\times l}/ R^{1\times l}v_*
+          \simeq C_v .                                             \end{split} \tag{4}
+\]
+用到了 $\ker(c^N:E\to E)=\Phi$，这由 (1) 和 $w$ 正则给出。首个等号沿 (3) 的单射识别。左乘单位不改变行模余核。\par
+$C_v$ 不可分解且非零，故 $W$ 中恰有一份不可分解项 $Y_v$ 给 (4) 的非零值，其余项都给零。取无投射项的普通代表，$Y_v$ 为普通不可分解。用 $g$ 加靶投射盖的普通核来算纤维，有\par
+\[
+          \dim_k Y_v\le an\left(\dim_k X+
+                   \dim_k P_A(T^{m+Ns}X)\right)=C n .              \tag{5}
+\]
+无需实现抽象项 $G$ 本身，也无需令 $Y_v$ 随参数有理变化。\par
+\papersub{为何每个循环词都要单独占用参数族}
+每个词的 $\lambda\in k^\times$ 给无穷多个不同构的 $Y_v$。只用无穷性还得不到族数下界。取任一维数不超过 $Cn$ 的有理一参数族 $Z_\mu$，在其参数直线上作如下部分测试。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][l]{\textcolor{accent}{1.}}用 $H(Z_\mu,X)$ 及有限个固定靶计算 $c^N$ 的像。普通 Hom、经投射的子空间及商都由有限线性方程和矩阵秩给出，按秩分片选基。为解释自然变换只取实际箭提升和相应 $q$，要求 $H(Z_\mu,q)$ 可逆。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][l]{\textcolor{accent}{2.}}取 $R/w^D R$ 的固定基，在某固定层选择实际提升，模 $c^{D+1}E$ 取到指定提升即可。在上述像上要求保子空间、单位及全部基元乘法表。对于 (4) 的 $Y_v$，这些要求都成立，因为 $c^N$ 杀 $\Phi$，$w^D$ 杀 $C_v$。测试可额外接受某些对象，但每个接受点只给出一个确定的有限维左模到同构。换基不产生不同答案。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][l]{\textcolor{accent}{3.}}$C_v$ 本身可在有限商中取余核，矩阵关于 $\lambda,\lambda^{-1}$ 为多项式。要求所测模与该词某个 $C_v$ 同构，消去 $\lambda$ 与可逆换基矩阵，是 $\mu$ 轴上的可构造条件。\par
+各词给出的可构造集两两不交，故在一条参数直线上至多一个为无限集。此论证也适用于可数代数闭域。各维数的最少族与有限漏项合并为有限表。每个词有无穷多个不同构实际模，必有一个族对这个词给无限集。由第 8 章 (3) 得\par
+\[
+          \boxed{\displaystyle\sum_{d\le Cn}\mu_A(d)
+                     \ \ge\ (2^n-2^{\lfloor n/2\rfloor+1})/n .}    \tag{6}
+\]
+\papersub{跨端只用端长}
+\href{https://doi.org/10.1112/S0024609300007293}{Krause–Zwara，Stable Equivalence and Generic Modules} \href{https://citeseerx.ist.psu.edu/document?doi=0cd67b063b974c510c41b49be89efd9d2973800d\&repid=rep1\&type=pdf\#page=3}{第 617 页推论 2 与第 618 页} 对模内射的加性稳定等价，以一般模的端长计数。自入射时商相同。按其推论，若 $g_A(d)$ 为端长 $d$ 的一般模数，$\gamma_A(N)=\sum_{d\le N}g_A(d)$，则\par
+\[
+        \gamma_A(N)\le\gamma_B(cN),\qquad
+        \gamma_B(N)\le\gamma_A(cN)
+\]
+对某固定正整数 $c$ 成立。原文只要求范畴等价，估计用端环上的长度。代数闭域情形同文第 618 页引 Crawley-Boevey，tame 性随之传递，$\mu_A(d)=\sum_{j\mid d}g_A(j)$，故\par
+\[
+         \gamma_A(N)\le\sum_{d\le N}\mu_A(d)\le N\gamma_A(N).         \tag{7}
+\]
+基本化也使用这两向估计。沿基本化、对应块等价及反向基本化，先在 $\gamma$ 上复合尺度，只在 (6) 进入 $\gamma$ 时除一次 $Cn$。两侧相应原块因此都满足\par
+\[
+                  \sum_{d\le C'n}\mu(d)\ge 2^n/n^3
+                   \qquad(n\text{ 充分大}).                         \tag{8}
+\]
+常数可依赖块和等价。无需把一条参数曲线搬过不保标量的等价。\par
+\papersub{方阵实现所用的假设}
+共同输入只有第 5 章的限制稠密性、可表理想与第 6 章的有限表整格。单独实现一个抽象直和项时，还需要同支同秩的实际源，再从核选极小覆盖。这里方阵加固定补项恒等，(4) 直接在实际纤维中提取所需模。即使没有任何总秩一的实际可见对象，(2)–(6) 仍成立。第 7 章在无障碍反设下用抽象秩一项，不将其预设为实际单位方向。\par
+\clearpage
+\papersection{表示无限的真角必供给相容起始管}
+只在一个基本连通、表示无限、tame 自入射代数 $A$ 内工作。右模，$H$ 指稳定 Hom。取 $\pi$ 为投射顶到底的置换，$\nu$ 在投射及单模上的置换为 $\pi^{-1}$。若有非空真 $\pi$ 稳定顶点集 $e$ 使 $D=eAe$ 表示无限，则 $A$ 存在齐次管 $C$ 满足\par
+\[
+                    b_C(\Sigma_A^jN_1(C))=0
+                                  \qquad(j\in\mathbb Z).           \tag{1}
+\]
+下证这一命题，不假定 $A$ 全周期。所用一般方向与周期检测均在第 3 章建立。\par
+\papersub{比较箭与合痕}
+取 Frobenius 泛函 $\ell$，只在 $e_iAe_{\pi i}$ 上可能非零，在每个投射单底非零。若 $\ell(ab)=\ell(b\sigma(a))$，则 $\sigma(e_i)=e_{\pi i}$。$\ell$ 在角中仍非退化，因为每个非零右子模可乘到其单底，端点仍在角内。因此 $D$ 自入射且 $\operatorname{soc}D=e(\operatorname{soc}A)e$。外点 $j$ 的 $W_j=e_jAe$ 被该单底理想消去，无投射项。$W=\bigoplus_{j\notin e}W_j$ 在角的每块均非零。确实每支箭可乘到单底，再从该底点沿单底路径直到回到出发点，故原箭图强连通。进入每个角块的第一支箭可取自角外。\par
+取左右伴随\par
+\[
+ F(Y)=Y\otimes_D eA,\qquad I(Y)=\operatorname{Hom}_D(Ae,Y),\qquad
+ \eta_Y(y\otimes b)(w)=ybw,\quad K(Y)=\operatorname{im}\eta_Y .
+\]
+$F,I$ 都与限制复合为恒等，普通全忠实，分别由角内生成、由角内余生成，保持不可分解性。$F,I$ 在投射上由 $\eta$ 识别，由角内投射的顶、底可知非投射不可分解项也不会变成投射。故 $D$ 为 tame 或表示有限。详细地，$\dim FY\le(\dim eA)\dim Y$，把这些维数内的有限批一参数族限制到 $e$ 就覆盖所需 $Y$。自由多项式族的幂等像为有限射影因而自由，也可按秩分层。\par
+对约化 $Y$ 的盖 $Q\to Y$，$FQ$ 到 $FY$ 和到 $KY$ 均为投射盖。后者为商，且限制到角仍给原盖。前者的核由右正合与 $FQ=IQ$ 给 $K(\Omega_D Y)$，后者的核由左正合给 $I(\Omega_D Y)$。故\par
+\[
+ \Omega_A F Y\simeq K\Omega_D Y,\quad
+ \Omega_A^2 F Y\simeq I\Omega_D^2 Y,\qquad
+                      \tau_A FY\simeq I\tau_D Y .                 \tag{2}
+\]
+这里诱导及余诱导都与 $\nu$ 交换，因扭转借 $\sigma$ 限到角。$F$ 在稳定 Hom 上也全忠实。到 $FY$ 的过投射箭必经 $FQ$，限制该盖只经过角内投射。没有把任意投射的限制当成投射。\par
+逐外点有\par
+\[
+                    ((\ker\eta_Y)e_j)^*
+                       \simeq H_D(Y,W_{\pi^{-1}j}).               \tag{3}
+\]
+令 $Q'=eAe_j$，$(Q')^*=(Ae_j)^*e=W_{\pi^{-1}j}$。在 $(Y\otimes_D Q')^*=\operatorname{Hom}_D(Y,(Q')^*)$ 中，$\eta$ 的对偶像由 $(y,b)\mapsto\mu(ybw)$ 张成，其中 $\mu\in Y^*,w\in W_j$。这给全部经 $D^*$ 的分解的线性张成。第一段 $Y\to D^*$ 就由 $\mu$ 指定。第二段对偶于左模箭 $Q'\to D$，它必为右乘 $w$。事实上沿伴随得到 $Ae\otimes_D Q'\to Ae$，它消去乘法至 $Ae_j$ 的核，因核在 $e$ 处为零而 $Ae$ 的左单底在角内。再由内射性延至 $Ae_j$，即为所需右乘。得 (3)。\par
+\papersub{角内找出可诱导的管}
+固定维数界，除去有限多个不可分解 $Y$，$Y,FY$ 同时平移固定，由逐维齐次性、维数界及保不同构性。于是 $FY\simeq IY$。$IY$ 无非零被 $e$ 消去的子模，而 $\ker\eta_Y$ 被 $e$ 消去，所以此时 $\eta_Y$ 为同构。对角中任一表示无限块的任一管 $T$ 用第 3 章 §§3.1–3.2 的变参数实现。一般纤维除投射外是一件变化的不可分解模，固定维数中可避开有限例外。用 (3) 得\par
+\[
+                               b_T(W)=0 .                          \tag{4}
+\]
+这里仅取固定测试 $W$。第 3 章 §3.3 的非周期检测反推 $W$ 的所有项均平移周期。$\nu_D$ 还置换有限族 $W_j$，故这些项均为 $\Omega_D$ 周期。\par
+若 $W$ 的一件不可分解项属于 $C_0$，则 $C_0$ 对全部周期对象满足 (B)。理由是 $b_T$ 在第二变量的网格上可加，在平移轨上恒定。(4) 于是给 $b_T(N_1(C_0))=0$。从第 1 章整层公式两次取斜率，Serre 对偶给\par
+\[
+ b_T(N_1(C_0))=b_{C_0}(N_1(\Sigma T)).
+\]
+故 $b_{C_0}$ 在所有周期对象上为零。该表示无限块必有非周期对象，否则整层到普通单模的稳定 Hom 有界，约化整层的普通顶长、维数有界，但 $h(N_l(C_0),N_l(C_0))$ 至少随 $l$ 线性增长。矛盾。\par
+由第 3 章 §3.3 现有无穷多条齐次 (B) 管。取其中一条 $T$ 避开 $W$ 各项的管及全部移位，所避仅有限条。由整层公式及 Serre，\par
+\[
+               H_D(\Omega_D^j V,W)=H_D(W,\Omega_D^j V)=0
+                        \qquad(V\in T,\ j\in\mathbb Z).              \tag{5}
+\]
+\papersub{确认送回的是整条管}
+由 (2)(3)(5)，$F=K$ 在这些对象上成立，从而 $\Omega_A^j FV\simeq F\Omega_D^j V$ 对所有正、负 $j$ 成立，亦有 $\tau_A FV\simeq F\tau_D V$。对普通几乎分裂列 $0\to\tau_D V\to E\to V\to0$，施 $F$ 后仍正合，因为\par
+\[
+     (\operatorname{Tor}_1^D(V,eA))^*
+          \simeq\operatorname{Ext}^1_D(V,(eA)^*)=0 .
+\]
+$(eA)^*$ 是 $D$ 投射与 $W$ 之和。此列仍非分裂，由限制到角可见。末对象的根基自箭都由原端相应自箭诱导，故经第二箭分解。它的扩张类在 AR 对偶下对应稳定局部端环上消去根基的非零泛函，故为几乎分裂列。中项中的普通投射仍为投射。这样在稳定箭图中两侧邻点都保留，无多出的邻点。得出 $C=F(T)$ 确为齐次管。最后稳定全忠实及合痕公式将 (1) 化为 $T$ 的 (B)。\par
+由此，没有相容起始管的两端各自的真 $\pi$ 稳定角全部表示有限。此步不传递角内外的增长量，不用限制函子在稳定商上整体良定义。\par
+\papersection{无内箭轨道与共同单底次数}
+设 $A$ 为基本连通非半单自入射代数，所有非空真 $\pi$ 稳定角表示有限。若有一条真 $\pi$ 轨道 $O$，其内部没有一次箭（含环），则存在整数分次自入射代数 $A_0$，其顶点、投射顶到底置换、去底商与 $A$ 相同，全部投射单底有同一正次数。这里只重建这些数据。计数使用第 13 章的转移论证。\par
+\papersub{有限型分类的确切输入}
+写 $f=\sum_{i\in O}e_i,\ e=1-f,\ D=eAe$。第 10 章已证 $D$ 自入射且单底理想为原单底在角上的限制。它无半单块。只在下列一步使用\key{表示有限}分类。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}标准块的普通不可分解模范畴是含投射点的 AR 网格范畴。用网格路径长度给投射满子范畴分次，即得该块的代数分次。单底箭组成根基的消去子，故每个起点的单底齐次，记其次为 $d_i>0$。取只在单底所在端点、相应次数上取值的 Frobenius 泛函 $\ell$。对非零齐次 $x\in e_iDe_j$，取齐次 $y$ 使 $\ell(xy)\ne0$。$\deg y=d_i-\deg x$。在 $\ell(y\sigma(x))$ 中，$\sigma(x)$ 各项的次数至少为 $\deg x$，因扭转作为普通模范畴的自等价保持各次范畴根基，网格中正是路径长度过滤。故 $d_j\ge d_i$。由强连通，整块 $d_i$ 相同。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}\href{https://arxiv.org/pdf/2107.09393\#page=2}{Li–Liu，定义及定理 1.2(3)} 把非标准块限于特征二的 $(D_{3m},1/3,1)$，$m\ge2$。按频率定义平移指数为 $(6m-3)/3=2m-1$。取 \href{https://arxiv.org/pdf/2305.17418\#page=49}{Bongartz，§11.2，定理 19(1) 及证明中的 Cartan 计算}，正是 $\sigma=\tau^{2m-1}$ 的商。此处 $\sigma$ 仅是分类原文的记号。所需乘法来自同节关系 R1–R5。块是弱对称的，唯一自环 $\gamma$ 在点 $p$，局部角为 $k[\gamma]/(\gamma^4)$，其余点局部角维数二。特殊圈收缩后除环外另有经过其他点的回路 $u$。取路径自左至右乘，唯一需变的关系为\par
+\[
+                         u=\gamma^2+\eta\gamma^3,\quad \eta=0,1 .   \tag{1}
+\]
+$\gamma^3$ 在单底中。$\eta=1$ 时关系含 $\gamma^4=0$，$\eta=0$ 时由 $u^2=0$ 同样得到。两种均为表示有限自入射。$\eta=0$ 时给环次数一，$u$ 上各箭次数和二，其他圈各取总次数三。圈的箭不重用，非特殊点的单底路或为其他圈，或为绕特殊圈插入一次 $\gamma$，故关系齐次且单底共同次数三。\par
+暂把要变的所有 $\eta=1$ 换成零，得 $D^0$。与 $D$ 共用去底商 $\bar D$ 和顶到底置换，各块次数乘适当正整数后有统一单底次数。\par
+\papersub{大代数的乘法要保留到何处}
+置 $W_i=e_iAe,\ W=fAe$，用 $\mathcal P_D$ 表示过投射箭。由无内箭，$f(\operatorname{rad}A) f=fAeAf$，各外点投射根基由角内分量生成。$W_i$ 非零，无投射项。对 $D\oplus W$ 作左乘有\par
+\[
+   A/\bigoplus_{i\in O}\operatorname{soc}e_iA
+       \ \simeq\
+    \begin{pmatrix}
+       D & \operatorname{Hom}_D(W,D)\\
+       W & k^O+\mathcal P_D(W,W)
+    \end{pmatrix}.                                                 \tag{2}
+\]
+右上块的单性因核会消去对应外点投射的整个根基，而从角内出发的单底不在外点。它为满，因为 $\dim eAe_i=\dim W_{\pi^{-1}i}=\dim W_i$ 由 Frobenius 及置换，等于 $\dim\operatorname{Hom}_D(W_i,D)$。右下块的核恰为所列单底，根基像为所有 $x y$ 的线性张成，$x\in W,\ y:W\to D$，即过投射理想。对角标量与该理想不交。再模去左上单底即为 $A/\operatorname{soc}A$。\par
+$W$ 被 $\operatorname{soc}D$ 消去。用 $D^0$ 替代 $D$ 时，要保证 (2) 模左上单底后乘法相同，足以有左 $\bar D$、右 $\operatorname{End}_{\bar D}W$ 的双模同构\par
+\[
+ \Psi:\operatorname{Hom}_D(W,D)\to\operatorname{Hom}_{D^0}(W,D^0),
+               \qquad \overline{\Psi(y)(x)}=\overline{y(x)} .       \tag{3}
+\]
+因为右下块的 $x y$ 只需 $y$ 的值在 $\bar D$ 的像，故过投射子空间及全部复合同样保住。\par
+\papersub{特殊环的两种可能}
+若对每个要改动的块都有\par
+\[
+                           e_pAfAe_p\subseteq(\gamma^2),            \tag{4}
+\]
+则 (3) 成立。令 $U$ 为该块根基中 $\gamma$ 一次系数为零的理想。在路径空间中只取正长、且删掉单独两条路径 $\gamma,\gamma^2$ 的张成空间。它在两个代数中给 $U,U^0$，两像由相同路径识别。核相同的理由是 (1) 的裸关系是唯一有 $\gamma^2$ 系数的生成关系，出现在所取空间内的线性组合中这个系数必须为零。其余带前后缀的 (1) 两边只差根基乘 $\gamma^3$ 的零项，$\gamma^4$ 在两边也均为零。其他关系相同。左右乘任一箭不能从所取路径得到单独的 $\gamma$ 或 $\gamma^2$。故这是 $\bar D$ 双模同构，固定 $u$ 和 $\gamma^3$，与去底像相容。未改块只用根基恒等。\par
+每个 $y:W\to D$ 像在根基内，否则 $W$ 含投射项。由 (2)(4)，在每个特殊块内像还在 $U$。后接上述双模同构得 (3) 的单射，维数同为 $\dim W$，故满。\par
+若有一个特殊点 $p$ 不满足 (4)，则从 $p$ 经外点回 $p$ 的乘积有非零 $\gamma$ 一次系数。因 $\pi p=p$，施置换知 $p$ 与 $O$ 各点有非零相接角空间。取旧特殊块内另一点 $a$。它为 $\pi$ 固定点且在 $A$ 也无环，因端点保留的一次箭进入角后仍是一次箭。改删 $a$，新角仍表示有限。新角中 $p$ 与整个 $O$ 同块。由于经 $O$ 的乘积和 $(\gamma^2)$ 都在新角根基平方内，$p$ 的整个局部根基已在根基平方内，故它无环。它又有局部维数四，故所在块不可能为需改的特殊块。其余每一块都与 $a$ 在原箭图上直接相邻，且不含 $O$。这些块的内部非零角空间在旧角内仍非零，故所有点均属旧特殊块，异于 $p$，局部维数均二。它们亦不需修改。对新角直接用 (2)，取 (3) 为恒等。这是唯一需要再用另一真角有限性的步骤。\par
+\papersub{补外点单底}
+写 $D_*$ 为刚得到的 $D^0$ 或改删后的角，相应地重取 $O,W$。取其共同单底次数 $d$ 和齐次 Frobenius 泛函 $\ell$，$\ell(bc)=\ell(c\sigma b)$，$\sigma$ 保次且 $\sigma(e_i)=e_{\pi i}$。对 (3) 的左模同构取对偶，由 $(eAe_i)^*\simeq e_{\pi^{-1}i}Ae$ 得\par
+\[
+                    \nu_{D_*} W_i\simeq W_{\pi^{-1} i}.
+\]
+这里 $\nu$ 为右作用按 $\sigma$ 扭转。因 $D_*$ 表示有限，乘法群的分次缩放在固定维数的有限种同构类上作用平凡，故 $W_i$ 各不可分解项可赋整数度。具体方法是取阶充分大且与特征互素的根，按扭转同构的广义特征空间定点，齐次作用给点间的度差。任何简单闭路长度至多模维数，令根的阶超过所有可能总差绝对值，就能从模阶度差提升到整数，详见第 13 章。各项最低度置零。普通同构的两个分次不可分解提升相差整体换度，因为同构及逆分解为齐次分量，恒等的零次分量中必有一项为单位，由局部性可见。故可逐项选保次半线性同构\par
+\[
+                \gamma_i:W_i\to W_{\pi i},
+                       \qquad\gamma_i(xb)=\gamma_i(x)\sigma(b).
+\]
+将 (2) 取 $D_*$ 的版本，右上块和过投射箭按齐次 Hom 取分次。在每个外点新增次数 $d$ 的 $\omega_i:i\to\pi i$，规定它被两侧根基杀掉。只对以下两类根基乘积补上 $\omega_i$ 的系数\par
+\[
+ \begin{array}{rl}
+      x\in W_i,\ y:W_{\pi i}\to D_* &\longmapsto \ell(y(\gamma_i x)),\\
+      u:W_j\to W_i,\ v:W_{\pi i}\to W_j
+             &\longmapsto\sum_a\ell(y_a(v(\gamma_i x_a))).
+ \end{array}                                                       \tag{5}
+\]
+第二行 $u,v$ 均过投射，写 $u=\sum_a x_a y_a$。若 $v=\sum_b z_b t_b$，同一系数等于 $\sum_b\ell(t_b(\gamma_i(u z_b)))$，逐项正是\par
+\[
+  \ell(y_a(z_b)t_b(\gamma_i x_a))
+    =\ell(t_b(\gamma_i x_a)\sigma(y_a(z_b))).
+\]
+故与分解无关。三重根基乘积中，起终点 $i,\pi i$ 的两个中间位置若均在角内，结合性就是 Frobenius 换位。若一内一外即为 (5) 的两种展开，若均在角外，分解第一项 $u$ 后两边均为 $\sum_a\ell(y_a(vw\gamma_i x_a))$，$v,w$ 为后两项。故结合。只有总次数为 $d$ 时可出现新增系数。\par
+在 $D_*$ 上取 $\ell$，在 $\omega_i$ 上取一，其他块取零。顶点与外点单底、$W$ 与相应 Hom 两向完美配对。非零 $u$ 先取 $z$ 使 $uz\ne0$，再取 $t$ 使 $\ell(t(\gamma_i(uz)))\ne0$，便由第二种展开与 $zt$ 配对非零。故泛函非退化，新增代数 $A_0$ 自入射，顶到底置换如初，且去底商由 (2)(3) 与原来相同。$A_0$ 的 tame 性也由共同去底商得到，因约化模恰为被单底理想消去的模。\par
+这就完成了角的重建。上述论证无须假定 $A,A_0$ 之间存在稳定等价。\par
+\papersection{相对 Cartan 矩阵在 Nakayama 固定空间的正性}
+本章证明第 13 章所需的半正定性。关键是覆盖上未给出另一端代数。约定 $H$ 为稳定 Hom，$h$ 为维数，$p_A$ 为普通 Hom 中过投射箭的维数，$Y,Z$ 默认取约化代表。设 $A$ 基本自入射、无半单块。只要求同构类参数维数的线性界，以下两处用到它。\par
+准确地，固定总维数 $d$ 的模若由有限个参数维数至多 $c d$ 的可构造族覆盖到同构，则所需界成立。也可用稍弱的版本，按换基轨道维数 $b$ 分层后，表示簇相应部分维数至多 $b+c d$。后者用于估算时，从含换基参数的关联中扣除轨道维数。tame 时直接将不可分解模的有限批一参数族及有限例外取直和即可，取 $c=1$。\par
+取非零约化模 $X_1,\ldots,X_m$ 满足下列三项条件。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}$h(X_i,X_j)=\delta_{ij}$，\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}每个非零稳定对象都能由有限步 $X_i\to Y\to Y'\to\Sigma X_i$ 抽至零，各步首箭非零，\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}$\nu$ 置换这一族。\par
+本端单模族满足抽层条件。对任意非零约化代表，取一个单底子模的嵌入，取相应商模并去掉投射直和项，普通长度严格下降。对端单模原像也满足抽层条件，因为第 1 章允许搬运首箭及锥对象。对端标号的稳定正交和 $\nu$ 置换同样由第 1 章得到。\par
+以下以 $P_X=P$ 记 $\nu X_j=X_{\rho j}$ 的置换矩阵，即 $Pe_j=e_{\rho j}$。以 $P_A$ 记 $\nu$ 在投射上的置换矩阵。两者都按 $\nu$ 的方向，投射顶到底为 $P_A^{-1}$。\par
+\papersub{缺额及幺模性}
+取 $Z_*=(P_a,X_i)$，前段为全部不可分解投射，令\par
+\[
+ M_{ij}=p_A((Z_*)_i,(Z_*)_j),\quad
+ \Phi(Y)_i=p_A((Z_*)_i,Y),\qquad \Pi=\operatorname{diag}(P_A,P).
+\]
+对任意 $Y,Z$ 有 $p_A(Y,Z)=p_A(Z,\nu Y)$。取盖和内射包的复合 $P(Y)\to I(Y)$，向 $Z$ 取 Hom 的秩就是左式。用投射的 Nakayama 对偶，得从 $Z$ 映到 $\nu P(Y)\to\nu I(Y)$ 的秩。过投射箭沿盖提升，正是右式。于是 $M^t=M\Pi=\Pi M$。\par
+对普通短列 $0\to L\xrightarrow f E\to N\to0$，过投射箭沿末箭提升，故\par
+\[
+       p_A(Y,E)-p_A(Y,L)-p_A(Y,N)=\dim\ker H(Y,f)=k_Y .           \tag{1}
+\]
+确实过投射到 $E$ 后映到零的箭恰是经 $L$ 且在稳定范畴被 $f$ 消去的普通箭。抽层三角取加投射的中项实现时，$k_{X_j}=0$ 由正交性。因此所有 $\Phi(Y)$ 列在 $M$ 的整列格中。普通单模给前段标准列，因为过投射的约化模到单模的箭为零。以 $0\to X_i\to I(X_i)\to\Sigma X_i\to0$ 应用 (1) 给后段标准列。故 $M$ 幺模。\par
+令 $-C^t$ 为 $M^{-1}$ 的右下块，$C^t=PC=CP$。记\par
+\[
+ \begin{split}
+ d(Y)&=(M^{-1}\Phi(Y))_{\text{后段}},\qquad \ell(Y)=\sum_i d_i(Y),\\
+ p(Y,Z)&=p_A(Y,Z)-\Phi(Y)^t M^{-t}\Phi(Z),\\
+ t_i(Y)&=h(Y,X_i),\qquad s_i(Y)=h(X_i,Y).
+ \end{split}
+\]
+$p(Y,Z)=p(Z,\nu Y)$，任一位置为投射或标号时为零。对稳定三角\par
+$\Omega N\xrightarrow\alpha L\xrightarrow f E\to N\xrightarrow\delta\Sigma L$，置 $k=(k_{X_i})_i$。按 (1) 用 $E$ 加投射补项计算，并用稳定 Hom 的长正合列得\par
+\[
+ \begin{aligned}
+ d(L)+d(N)-d(E)&=C^t k,\\
+ p(Y,L)+p(Y,N)-p(Y,E)&=d(Y)^t k-k_Y,\\
+ t(E)+Pk&=t(L)+t(N)-(\operatorname{rk}H(\alpha,X_i))_i,\\
+ s(E)+k&=s(L)+s(N)-(\operatorname{rk}H(X_i,\delta))_i.            \end{aligned} \tag{2}
+\]
+第三式中 $\operatorname{rk}H(\delta,X_i)=k_{X_{\rho^{-1}i}}$，由 $H(X_j,\alpha)$ 的 Serre 对偶再移位。故 $k=0$ 等价于 $f$ 对全部 $H(X_i,-)$ 单，也等价于第二箭对全部 $H(-,X_i)$ 单。以下称这两类箭为相对单、相对满，称相应三角相对正合。它们各自对复合封闭。\par
+沿抽层，$d$ 正是非负重数且与选择无关，$\ell=0$ 恰为稳定零。$p$ 沿第二变量抽层累加非负核维数，故 $p\ge0$。对中项为零的三角用 (2) 得\par
+\[
+ \begin{array}{ll}
+ d(\Sigma Z)=C^ts(Z)-d(Z),&
+ p(Y,\Sigma Z)=d(Y)^ts(Z)-p(Y,Z)-h(Y,Z),\\
+ d(\Omega Z)=Ct(Z)-d(Z),&
+ p(Y,\Omega Z)=d(Y)^tP^{-1}t(Z)-p(Y,Z)-h(Z,\nu Y).                \end{array} \tag{3}
+\]
+特别 $Ce_i=e_i+d(\Omega X_i)$，故 $C\ge0$ 逐项成立。普通单模作标号时就是普通投射组成矩阵。对于实际等价来的标号，第 1 章恢复锥对象，向实际普通单模一端搬运即得抽层，对应每次商掉普通单模子对象，$C$ 恰为该端普通 Cartan 矩阵。下证正性不要求这样的实现。\par
+\papersub{统一层数}
+两向检测由抽层和长正合列得出。任一约化模的 $\ell$ 和普通维数互相线性控制。沿抽层普通维数至多为各标号维数之和，反向沿普通组成列用 (2) 及 $C\ge0$。又\par
+$h(Y,S_a)\le\sum_i d_i(S_a)t_i(Y)$，故普通顶长、维数均由 $\sum_i t_i(Y)$ 的常数倍控制。底有对偶界。\par
+取 $Y\to X^{t(Y)}$ 为基评价，$X^v=\bigoplus_i X_i^{v_i}$，这是相对满箭。其三角前箭相对单，且在全部 $H(-,X_i)$ 上为零。这样的零作用箭形成幂零理想。若前接 $a,b$ 支理想箭分别消去所有到 $L,N$ 的稳定箭，则对三角 $L\to E\to N$，到 $E$ 的箭前接 $b$ 支就经 $L$ 分解，再前接 $a$ 支为零。先用各普通单模的抽层，再用普通根基列，得统一指数 $\operatorname{LL}(A)\max_a\ell(S_a)$。所以连续取上述前箭在这么多层内终止，因复合相对单而为零即源为零。\par
+任意稳定箭可写为相对满后接相对单。若非相对单，取其所杀的一个非零 $X_i\to Y$。该箭相对单，沿相对商分解，长度少一。归纳即得。此分解不声称唯一。\par
+\papersub{两个极值与稳定扩张误差}
+取非负整数列 $u,v$，支撑不交且 $Pu=u,Pv=v$。取 $a\ge1$ 和约化模 $Z$，限制\par
+\[
+                          t(Z)\le au,\quad s(Z)\le av .
+\]
+所有可行 $\ell(Z),\dim Z$ 为 $O(a)$。置\par
+\[
+ r=\sup\ell(Z)/a,\qquad
+ b=\lim_{\epsilon\downarrow0}\inf_{\ell(Z)/a>r-\epsilon}
+                          \dim\operatorname{End}_A Z/a^2 .
+\]
+取两比值趋 $r,b$ 的可行序列，同时 $a\to\infty$，直和同比放大不改两比值。以下渐近量只沿此序列。\par
+任一普通自扩张中项 $E$ 的约化部对 $2a$ 可行。由 (2) 得 $Pk\le2au,\ k\le2av$，故 $k=0$，$\ell(E)=2\ell(Z)$。于是 $\dim\operatorname{End}_A E\ge(4b-o(1))a^2$ 一致成立，包括有投射直和项的中项。写 $D=\dim Z,e=\dim\operatorname{End}_A Z$，则\par
+\[
+        h(\Omega Z,Z)=\dim\operatorname{Ext}^1_A(Z,Z)
+                \le 2c D+4e-\min_E\dim\operatorname{End}_A E
+                 \le o(a^2).                           \tag{4}
+\]
+具体地，固定上下两份 $Z$，上三角作用的余循环空间维数为 $\dim\operatorname{Ext}^1+D^2-e$。固定中项时，嵌入参数至多 $\dim\operatorname{Hom}(Z,E)\le2e$，商标定再用 $e$，向量空间截面再用 $D^2$。到余循环的每个非空纤维含中项自同构群的自由轨道，故扣去其维数。再计中项同构类至多 $2cD$ 个参数，即得不等式。若只用轨道分层版，允许 $E$ 在整个表示簇变动，扣除的自由群为整个 $\operatorname{GL}_{2D}$，因换基使 $E$ 本身也变。轨道维数是 $(2D)^2-\dim\operatorname{End}_A E$，得到相同结果。\par
+\papersub{过投射余项}
+以下写 $K=\Omega Z,L=\Sigma Z$，均有普通维数 $O(a)$。沿 §12.2 对 $L$ 的逐层顶核三角 $U\to U'\to X^w$，由 (2)\par
+\[
+        p(K,L)=\sum_{\text{各层}}
+                   \dim\ker\{H(K,U)\to H(K,U')\}=o(a^2).           \tag{5}
+\]
+为证最后的估计，反设有子列，某一层的核维数至少 $\epsilon a^2$。其中存在一支箭，不能经 $\ell(W)<\delta a$ 的模分解，$\delta>0$ 为固定小常数。确实这些模的约化维数 $d\le c_1\delta a$，两支普通箭及中间模至多用 $(\dim K+\dim U+c)d$ 个参数，取复合再到稳定商即可。仅有轨道分层界时，固定中间模同构类的复合像维数至多 $(\dim K+\dim U)d$，因为换基不改像。按中间模轨道维数分层，对给定复合，允许的中间模集合包含整个相应轨道，故关联投影再扣去轨道维数即得同一界。对每个 $a$ 只取有限并，$\delta$ 充分小则不能覆盖核。\par
+给该箭取相对像，再将 $U$ 接入 $L$，得相对满 $\alpha:K\to W$、相对单 $\beta:W\to L$，$\ell(W)\ge\delta a$ 且 $\beta\alpha=0$。于是 $H(\beta,X_i)=0$，因前接 $\alpha$ 单。取三角\par
+\[
+                    Z\to F\xrightarrow{q} W
+                                      \xrightarrow{\beta}\Sigma Z .
+\]
+它相对正合，$\ell(F)=\ell(Z)+\ell(W)$，且 $s(F)=s(Z)$、$t(F)\le t(Z)+t(W)$，由 $\beta$ 相对单及 (2)。提升 $\alpha$ 为 $\gamma:K\to F$，$q\gamma=\alpha$。对三角 $K\xrightarrow{\gamma} F\to E\to Z$，由 $\operatorname{rk} H(\gamma,X_i)\ge t_i(W)$ 得\par
+\[
+                       t(E)+Pk\le 2t(Z),\quad s(E)+k\le2s(Z).
+\]
+所以 $k=0$，$E$ 对 $2a$ 可行而长度 $2\ell(Z)+\ell(W)$，违反上确界。这证明 (5)。\par
+\papersub{未用尽的顶底预算}
+记 $u'=au-t(Z), v'=av-s(Z)$。证明\par
+\[
+                 (u')^td(L),\quad (v')^td(K),\quad
+                     (u')^t C^t v'\quad\text{均为 }o(a^2).          \tag{6}
+\]
+若 $d_i(L)>0$，在相对单入 $L$ 且含 $i$ 的对象中选最短的 $W$。任一非零 $W\to X_j$ 均相对满，其三角核相对单入 $W$，重数只少 $e_j$。故必有 $j=i,\ d_i(W)=1$。再用相对顶的基评价得 $t(W)=e_i$。在相对商中重复。连续相对满箭的三角核由八面体成为两核的扩张，长度由相减可加，顶由 (2) 次可加。因此对每个 $l\le d_i(L)$ 有 $W_l$ 相对单入 $L$，长度至少 $l$，且 $t(W_l)\le le_i$。\par
+若 $u'_i,d_i(L)$ 同时至少为 $\epsilon a$，取 $l=\lfloor\epsilon a\rfloor$，把 $W_l\to L$ 补成上一节第一条三角。由 (2) 得 $t(F)+Pk\le t(Z)+le_i$，$s(F)+k\le s(Z)$。故 $k=0$，原预算下长度增加至少 $l$，矛盾。对 $K$ 取最短相对商，再对其核递推，同样给 $l\le d_j(K)$ 时的相对满 $K\to W_l$，长度至少 $l$，$s(W_l)\le le_j$。补三角 $K\to W_l\to F\to Z$，得 $t(F)+Pk\le t(Z)$，$s(F)+k\le s(Z)+le_j$。故 $v'_j$ 与 $d_j(K)$ 也不能同时有线性规模。\par
+若 $(C^t)_{ij}>0$，且 $u'_i,v'_j$ 均有线性规模，则 $i\ne\rho j$，因为 $u,v$ 固定且支撑不交。由 (3) 得 $d_i(\Omega X_{\rho j})=(C^t)_{ij}>0$，$s(\Omega X_{\rho j})=e_j$。取其中最短含 $i$ 的相对子对象，必有顶 $e_i$、底 $e_j$。直和添加线性多份又违反上确界。各坐标为 $O(a)$，有限坐标取子列即得 (6)。\par
+\papersub{结算}
+仅为记录双线性项引入形式符号 $Q(w)$，约定\par
+\[
+ p(Q(w),Y)=w^t d(Y),\quad p(Y,Q(w))=d(Y)^tP^{-1}w,\quad
+                       p(Q(w),Q(z))=w^t C z .
+\]
+由 (3) 记 $x=d(Z),t=t(Z),s=s(Z)$，逐项计算\par
+\[
+ \begin{aligned}
+ p(K,K)&=t^tCt-x^t(1+P^{-1})t+p(Z,Z),\\
+ p(L,L)&=s^tCs-x^t(1+P)s+p(Z,Z),\\
+ p(K,L)&=t^t C^t s-x^t(s+t)+p(Z,Z)+h(Z,Z)-h(K,Z).
+ \end{aligned}
+\]
+例如 $p(K,Z)=p(Z,\Omega\nu Z)=x^tt-p(Z,Z)-h(Z,Z)$，而 $p(L,Z)=x^t Ps-p(Z,Z)-h(Z,\nu Z)$。后一式的末项被 $h(L,Z)$ 消去，未设 $\nu Z=Z$。\par
+置 $K'=K\oplus Q(u'),L'=L\oplus Q(Pv')$。上面三式左边换成带撇号项等于右边将 $t,s$ 换成 $au,av$，用 $C^t=CP=PC$ 验证。混合项所添的三项恰为 (6)，因此 $p(K',L')=o(a^2)$。于是\par
+\[
+ a^2(u-v)^t C(u-v)=
+ p(K',K')+p(L',L')-2p(K',L')+2h(Z,Z)-2h(K,Z).
+\]
+两个负贡献由 (4)–(6) 受控，其余非负。除以 $a^2$，得\par
+\[
+                     \boxed{\,w^t C w\ge0\quad(Pw=w)\,}             \tag{7}
+\]
+先对整数固定列取正负部分，再由稠密性扩到实固定空间。$C$ 在其上对称，故也给复固定空间上的 Hermitian 半正定性。此证明不使用标号在覆盖上有对端实现，亦不使用 Nakayama 自同构在全部模上有限阶。\par
+\papersection{去底商相同时的标号转移与分次签名}
+仍用第 12 章的源行约定。本章先不用 tame。设 $A,A_0$ 基本自入射，无半单块，具有同一去底商 $R$ 以及同一顶到底置换 $\pi$。取 $A$ 上满足第 12 章三条件的约化标号 $X_i$。两套实际单模系在第 1 章的非孤立块上均满足这些条件。\par
+\papersub{同时保住两向过投射维数}
+标号在约化模簇内有开轨道。具体地，固定 $U$，$h(U,Y)$ 上半连续。普通 Hom 上半连续，$p_A(U,Y)$ 是第 12 章盖到内射包的秩，下半连续。由正交及检测，$X_i$ 附近按同一维数向量在 $R$ 模簇内有 $h(X_j,Y)=\delta_{ij}$，因而 $\dim\operatorname{Hom}(X_i,Y)$ 及 $p_A(X_i,Y)$ 均局部恒定。常秩消元使恒等延成一支局部正则同态，缩小到行列式非零处即为同构。\par
+固定开轨道模 $X$，记其根基为 $L$，顶在两端给投射盖 $Q,Q_0$，去底后为 $R$ 上的盖 $\bar Q$。左右单底理想相同，故逐顶点\par
+\[
+           \operatorname{rad}P_i\simeq (Re_{\pi i})^*,
+            \qquad U=\operatorname{rad}Q\simeq
+                              U_0=\operatorname{rad}Q_0 .
+\]
+任一 $U\to L$ 都杀掉 $Q$ 的单底，否则某个 $\operatorname{rad}P_i$ 单入 $L$。逆向到 $P_i$ 的箭由内射性延至 $X$，像在根基内，否则 $X$ 有投射项。于是此嵌入在 $X$ 中分裂，直和项却落在根基内，矛盾。故\par
+\[
+             \operatorname{Hom}_R(U,L)
+                  \simeq\operatorname{Hom}_R(\operatorname{rad}\bar Q,L)
+                  \simeq\operatorname{Hom}_R(U_0,L).
+\]
+不要求任选的 $U\simeq U_0$ 在去底后诱导恒等。\par
+在中间箭空间，盖限制有 $\operatorname{Aut}_R\bar Q\times\operatorname{Aut}_R L$ 的开轨道。满射 $a$ 给商 $\bar Q/\ker a$，局部可用非零子式作正则坐标；同构商的盖同构可提升，正好对应此群的同轨条件。因 $X$ 开轨道，得到断言。盖自同构可提升到两端的盖，故两端根基限制在各自完整的源靶换基下也有开轨道。以任一同构识别 $U,U_0$ 后都在同一不可约线性空间内，故同轨。取核及对偶分别得\par
+\[
+          \Omega_A X\simeq\Omega_{A_0}X,\qquad
+          \Sigma_A X\simeq\Sigma_{A_0}X
+                         \quad\text{作为 }R\text{ 模}.
+\]
+再用 $p_A(Y,X)=\dim\operatorname{Hom}(Y,Q)-\dim\operatorname{Hom}(Y,\Omega_A X)$ 和对偶式，得任意约化模 $Y$ 与 $X$ 的两向 $p_A,h$ 均保持。这里没有比较两件任意约化模间的过投射箭。\par
+\papersub{不预设转移后仍生成}
+$A_0$ 端各 $X_i$ 已正交且双向检测。投射组成列由 $R,\pi$ 确定，故第 12 章的 $M$、各约化 $Y$ 的 $\Phi(Y)$ 相同。由旧端的幺模性 $d(Y)$ 在新端仍为非负整列，$\ell(Y)=0$ 恰为稳定零。对新端任一非零 $X_i\to Y$，(1) 的核计算给 $d(Y)=e_i+d(Y')$，其中 $Y'$ 为锥。故任意抽层都终止。此处只用第 12 章的列计算，未预用新端的 Nakayama 稳定性。\par
+若 $\nu_A X_i=X_{\rho i}$，则对任意约化 $Y$ 有\par
+\[
+ p_{A_0}(Y,\nu_{A_0}X_i)=p_{A_0}(X_i,Y)
+              =p_A(X_i,Y)=p_A(Y,X_{\rho i})=p_{A_0}(Y,X_{\rho i}).
+\]
+两个靶的普通组成列也相同，因为 $\pi$ 已固定。故 $d(\nu_{A_0}X_i)=e_{\rho i}$，长度一即 $\nu_{A_0}X_i\simeq X_{\rho i}$。所以第 12 章三条件及置换全部转移。无须诱导稳定等价。若 $A$ tame，则 $A_0$ 也 tame，因为约化模是共同的 $R$ 模，非投射不可分解模在两端完全相同。给定 tame 参数族，满足单底消去的参数是可构造的，限制到余有限开集后恒等式作为多项式关系在全轴成立。\par
+\papersub{整数分次提升和矩阵}
+将有分次的 $A_0$ 简写为 $A$。幂等元取零次，投射顶在零次时全部单底有同一整数次数 $d\ne0$。缩放保持根基、单底及标号的开轨道性质。对每个 $X_i$，保其同构类的缩放参数组成含开集的子群，故为 $k^\times$。取阶 $b$ 充分大且与特征互素的根 $\zeta$。扭转同构 $\theta$ 满足对齐次 $a$ 有 $\theta(xa)=\zeta^{\deg a}\theta(x)a$。以广义特征空间为顶点，非零齐次作用给从 $\lambda$ 到 $\lambda\zeta^{\deg a}$ 的箭，标为 $\deg a$。任何简单无向回路沿正反方向累积的标数为 $b$ 的倍数。取 $b>\dim X_i\cdot\max |\deg a|$，这些数皆为零，故可赋整数度。这也是第 11 章对缩放不变模使用的赋度法。\par
+将各标号最低度置零，普通投射取顶度零，记向上换度 $r$ 为 $rZ$。齐次 Frobenius 泛函给保度扭转，故\par
+\[
+                \nu_{\rm gr} Z_i\simeq(-d)Z_{\Pi i}.
+\]
+这里 $\Pi$ 也记相应置换，已用到第 11 章所述同构的不可分解提升只差换度。写\par
+\[
+         M(t)_{ij}=\sum_r p_{\rm gr}(rZ_i,Z_j)t^r,\qquad
+         \Phi_t(Y)_i=\sum_r p_{\rm gr}(rZ_i,Y)t^r ,
+\]
+$p_{\rm gr}$ 只计保度、经分次投射的箭。普通 Hom 按度分解，过投射空间同样分解，因为经正则模分解的两支箭可逐次取齐次分量，给中间投射适当换度即可。于是每次都能挑一支非零稳定齐次首箭，忘次后 $\ell$ 降一。分次盖、内射包忘次仍为盖、内射包，分次三角忘次为稳定三角。对各次用第 12 章 (1)，换度 $s$ 使 $\Phi_t$ 乘 $t^s$。相同列生成给\par
+\[
+ M(t)^{-1}\in M_{n+m}(\mathbb Z[t,t^{-1}]),\qquad
+       M(t)^*=t^{-d} M(t)\Pi=t^{-d}\Pi M(t)\quad(|t|=1).           \tag{1}
+\]
+对偶式直接来自 $p_{\rm gr}(rZ_i,Z_j)=p_{\rm gr}((d-r)Z_j,Z_{\Pi i})$。这套记号的源为行。若对靶换同号的度，应同时反转次数。\par
+\papersub{有限覆盖上的正性}
+给根单位 $t$，设阶为 $q$，将度模 $q$。覆盖模就是 $\mathbb Z/q$ 分次模。各度的投射和单模为 $rP_a,rS_a$，覆盖基本自入射。普通标号的全部 $q$ 个移位仍正交且抽层终止，因前述稳定 Hom 分解和忘次长度下降。即使特征整除 $q$ 也成立。其 Nakayama 置换为 $(i,r)\mapsto(\Pi i,r-d)$。\par
+覆盖满足第 12 章的参数界。把普通模在各度复制，齐次作用按度移动。一个覆盖模忘次后再复制，恰为它全部移位之和，逐度分开原来的齐次源即可。故每件覆盖不可分解模是某个维数不超过它的普通不可分解模复制后的直和项。对每个普通一参数族，用分裂嵌入和回缩方程得到可构造关联。固定参数只有有限个不可分解直和项到同构，按换基轨道维数 $b$ 分层，所获不可分解部分维数至多 $b+1$。普通有限例外只给有限例外。取直和并允许换基时，同时记录各项的普通参数，则固定这些参数仍仅有限个同构类。故总维数 $D$ 的任一轨道维数层 $b$ 上界为 $b+D$。无需选取直和项的整体有理截面。\par
+用 $\widetilde M$ 表覆盖上第 12 章的矩阵。其 $(r,s)$ 块是 $M(t)$ 的系数中指数同余于 $r-s$ 者之和。于是向量 $(t^{-s}v)_s$ 上的作用恰为 $M(t)$，覆盖置换作用为 $t^{-d}\Pi$。两项计算均在复数上对整数矩阵作分解。\par
+\papersub{两次签名}
+固定 $\Pi$ 的特征值 $\lambda=e^{i\alpha}$，$\alpha/(2\pi)\in\mathbb Q$。记前后两段该特征空间维数为 $n_\lambda,m_\lambda$。由 (1)，在该空间上\par
+\[
+               e^{i(\alpha-d\theta)/2} M(e^{i\theta})
+\]
+为连续非退化 Hermitian 形，签名不变。取 $d\theta=\alpha$ 和 $d\theta=\alpha+2\pi$ 两处，分别用相应 $t=e^{i\theta}$ 的有限覆盖。所考虑空间在覆盖 Nakayama 固定空间内，且 $\widetilde M$ 和逆矩阵均保持它。在这两处，\key{未乘相位}的 $M(t)$ 前块半正定，逆矩阵后块半负定。分别由第 12 章 (7) 对覆盖普通单模和提升标号使用，后者用右下块为 $-C^t$。因可逆，正惯性至少为 $n_\lambda$，负惯性至少为 $m_\lambda$，故签名恰为 $n_\lambda-m_\lambda$。两处所乘的相位分别为 $1,-1$。签名不变强迫 $n_\lambda=m_\lambda$。相加即得\par
+\[
+                                    n=m .
+\]
+还可由全部特征值重数恢复同一代数内的循环型。跨代数只在非孤立块上使用该比较，孤立部分单独等数。第 11 章的无内箭真轨情形由此闭合。\par
+\clearpage
+\papersection{所有真角均表示有限时的轨道比较}
+设 $A,B$ 为前述一对基本连通表示无限 tame 自入射块，所有非零真 Nakayama 稳定角均表示有限。仍记 $P_i=e_iA$ 的底为 $S_{\pi i}$，故 $\nu$ 在单模上作用为 $\pi^{-1}$。本章证明至少有下列结论之一成立。或者 $s(A)=s(B)$，或者至少一端 $\Lambda$ 满足\par
+\[
+               m_\Lambda(Cn)\ge c\,2^n/n\quad(n\ge n_0)
+\]
+其中 $C,n_0$ 为正整数，$c>0$。附录 A 至 F 逐项给出所用的乘法计算。\par
+\papersub{内箭与分离图}
+若任一端存在一条真 $\pi$ 轨道，其内部无箭，则第 11 章构造出同去底商、同置换且单底具有共同正次数的代数。第 12、13 章将单模原像的项数同本端单模数比较，得到 $s(A)=s(B)$。以下每条轨道内部均有箭。唯一轨道的情形自动满足这一条件。\par
+对固定一端，设轨道数为 $r$。若 $r\ge2$，每个顶点均有至少一支内部出箭和一支外部出箭，入箭亦然。因为连通自入射的箭图强连通，对每轨存在跨出的箭，应用 $\pi$ 后遍及该轨。强连通也可直接由非零箭 $i\to j$ 能补至单底得到路径 $j\to\pi i$，且每点都能走到其 $\pi$ 像。若 $r=1$，每点出入度相等且恒定，等于一时为表示有限的 Nakayama 代数，故也至少为二。\par
+用根基平方零商的分离图。tame 使其二部邻接阵谱半径至多二，因为分离图各分量为 Dynkin 或扩展 Dynkin。两侧每点度数至少二，故恰为二。若 $r\ge3$，取有箭相接的两轨之和为角。原有内部箭保留，角连通自入射且仍有两轨，故其分离图又有每点度数至少二，违反表示有限。因此\par
+\[
+               r\in\{1,2\},\qquad
+               Q_{\rm fold}=(2)\ \text{或}\
+                     \begin{pmatrix}1&1\\1&1\end{pmatrix}.         \tag{1}
+\]
+当 $r=2$，每点恰一支跨出箭、恰一支跨入箭。两轨同长，记为 $q$。当 $r=1$，以 $q$ 记唯一的轨长。\par
+\papersub{排除具有指数增长小商的情形}
+记 $J$ 为当前块的根基。附录 A 给出一个一般元素 $u\in J$ 使 $J^2=uJ=Ju$。附录 B 在 $J/\operatorname{soc}A$ 上用左右消去滤过定义箭的长度数。称长度数至少四的方向为长方向。若无长方向，附录 B.4 给出去底商不变且单底同次的实现，由第 13 章得到等数。\par
+有长方向时，考虑附录 B.2 的辅助代数 $B_4$。若它不是一维域因子的直积，连通性迫使全部箭都长。分三种情形讨论。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}根基平方零圈型给出附录 C 的商，与 tame 矛盾。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}二阶矩阵块型中，记点对数为 $h$，最长路径长为 $L$。若 $L\ge5$，附录 D 的换箭使附录 E.2 的小商出现，给出所需指数下界。若 $L=4$ 且 $h\nmid L-3$，则附录 D.4 与第 13 章给出等数。因此只须保留 $L=4$、$h=1$ 的二点矩阵型。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}若 $B_4$ 为一维域因子的直积且全体方向都长，则模去 $J^3$ 后每支箭只有唯一非零后继，直行二步积给基。附录 E.1 给出指数下界。长短方向同时出现时转入附录 F。\par
+\papersub{剩下两种乘法的比较}
+附录 F 证明，在长短混合的情形，若不能从共同单底次数得到等数，则有两条轨道，均长 $q$。三个方向长度为三，第四个长度为 $n\ge4$，且 $q\mid n-3$。在同去底商的实现上，Nakayama 自同构的 $q$ 次幂为内自同构。由第 13 章转移标号时保持的置换，原端每个对端单模原像都被 $\nu^q$ 固定。\par
+若两端均为混合情形，令轨长分别为 $q_A,q_B$。对端单模的 $\nu$ 轨长均为 $q_B$，其原像被 $\nu^{q_A}$ 固定，故 $q_B\mid q_A$。反向同理，故 $q_A=q_B$，两端各有 $2q_A$ 个单模。两端同为二点矩阵型时均有两个单模。\par
+最后比较一个混合块与一个二点矩阵块。设 $\Lambda$ 是其中一端。第 1 章证明下列群及其同构类由加性稳定范畴确定，\par
+\[
+  G_\Lambda=K_0(\mathcal T_\Lambda)/(1-\nu)K_0(\mathcal T_\Lambda).
+\]
+把普通单模生成元按 $\pi$ 轨道合并，每轨取一个投射组成关系即可。混合块的关系矩阵及群阶由附录 F.5 给出，\par
+\[
+             D=\begin{pmatrix}4&2\\2&n+1\end{pmatrix},
+             \qquad |G_\Lambda|=|\det D|=4n .
+\]
+二点矩阵块的三个中间根基层各含两个顶点一次，另有顶、底各一份。一轨时关系为 $(8)$，两轨时关系矩阵为 $\left(\begin{smallmatrix}5&3\\3&5\end{smallmatrix}\right)$，群阶分别为八和十六。由 $n\ge4$ 得 $4n=16$，于是 $n=4$。又 $q\mid n-3$，故 $q=1$。混合端也只有两个单模，完成比较。\par
+\papersection{定理 A 的证明}
+\papersub{相应连通块的选择}
+由第 1 章，去掉半单因子并将稳定孤立对象逐件计数后，其余连通块两两对应。表示有限块的计数由第 1 章完成。第 9 章所引 Krause–Zwara 的端长比较保证另一端亦为 tame，并允许在基本化及稳定等价时对累计族数作线性尺度的比较。\par
+设 $s(A)\ne s(B)$。必有一对对应的表示无限连通块 $A_1,B_1$，其非投射单模数不同。以下先在基本化后的块上工作。取其中一端为实际模的计算端，记为 $\Lambda$。若该端含有非周期不可分解对象，第 2、3 章给出非空的相容管族。若所有不可分解对象都平移周期，只要存在稳定管 $C$ 满足\par
+\[
+      b_C(\Sigma^jN_1(C))=0\qquad(j\in\mathbb Z),
+\]
+则取包含该管全部移位的极大相容管族。上述判别只用对象的平移、移位及稳定 Hom 维数，故在两端一致。\par
+\papersub{有相容管的情形}
+令 $\mathcal U$ 为第 3 章所得管族的加性闭包，$\mathcal W=\mathcal U^\perp$。若 $\mathcal W=0$，第 4 章分别对本端单模以及对端单模的原像应用两层例外序列的论证。两套标号均在同一端计算，故所得遗传商 $\mathcal R$ 相同。两次取 Grothendieck 群的秩得到\par
+\[
+        2s(A_1)=\operatorname{rk}K_0(\mathcal R)=2s(B_1),
+\]
+与选块条件矛盾。\par
+若 $\mathcal W\ne0$，其对象逐件平移周期。第 5、6 章把有限个可见对象在 $\mathcal W$ 上的限制组织成完备整序。第 7 章排除每张有限表都为遗传序的可能。由第 8、9 章，在某个固定的 $C_0>0$ 下，维数不超过 $C_0n$ 的实际不可分解模中，至少有 $c2^n/n$ 组互不相交的无限同构类集合。每条代数一参数族只能在其中一组中取无穷多个同构类，故 $m_\Lambda(C_0n)\ge c2^n/n$。\par
+\papersub{无相容管及增长量的传递}
+若无相容起始管，两端均由第 10 章得到所有非零真 Nakayama 稳定角表示有限。由第 14 章及单模数不同，至少一端仍满足 $m_\Lambda(C_0n)\ge c2^n/n$。\par
+最后令 $\gamma_\Lambda(N)$ 为端长不超过 $N$ 的一般模（generic modules）的同构类数。由第 9 章，$\gamma_\Lambda(N)\le m_\Lambda(N)\le N\gamma_\Lambda(N)$。前述下界给出\par
+\[
+        \gamma_\Lambda(C_0n)\ge (c/C_0)\,2^n/n^2.
+\]
+在一般模上进行基本化、跨端等价及逆基本化，只须将自变量乘以一个固定正整数。取两端所需尺度的较大值为 $C$，并将 $n_0$ 增大到 $cn_0\ge C_0$，即得定理 A 的下界。块上的增长也受原代数控制，因为块幂等元作用在自由参数族上的像是秩恒定的直和项。该下界与任一端累计次指数增长矛盾。定理 A 的论证至此结束。\par
+\clearpage
+\papersection{节点分离与一般代数}
+本章说明推论 B 如何从定理 A 得到。采用 Xi–Zhang 的 $k$-线性稳定等价约定。其论文使用左模，应用于右模时将代数换为对立代数，并相应地转换端环约定。取 $k$-对偶保持普通模的不可分解性和维数，双模参数族可在自由基中转置各作用矩阵，故取对立不改变增长条件。\par
+\papersub{幂等角的增长估计}
+\par\noindent \key{引理。} 设 $R$ 为 tame 代数，$e^2=e\in R$，$D=eRe$。若 $e\ne0$，对每个正整数 $d$ 均有\par
+\[
+          \mu_D(d)\le\sum_{j=1}^{d\dim_k(eR)}\mu_R(j).
+\]
+特别地，$D$ 仍为 tame 或表示有限，且多项式增长传给 $D$。\par
+\par\noindent \key{证明。} 对右模取函子\par
+\[
+ L:\mathrm{mod}\,D\longrightarrow\mathrm{mod}\,R,\quad X\longmapsto X\otimes_D eR,
+ \qquad U:\mathrm{mod}\,R\longrightarrow\mathrm{mod}\,D,\quad Y\longmapsto Ye.
+\]
+伴随 $L\dashv U$ 的单位 $X\to ULX$ 由 $x\mapsto x\otimes e$ 给出，其逆为 $x\otimes ere\mapsto xere$。故 $L$ 全忠实，$\operatorname{End}_R(LX)\cong\operatorname{End}_D(X)$。若 $X$ 不可分解，则 $LX$ 的端环局部，因而 $LX$ 不可分解，且 $\dim_k LX\le d\dim_k(eR)$。\par
+对上述范围内每个维数 $j$ 选取最小覆盖族。若 $M$ 为其中一个 $k[t]$-$R$ 双模，则 $Me$ 是有限自由 $k[t]$-模 $M$ 的直和项，因 $k[t]$ 为主理想整环而自由。对每个 $\lambda\in k$，\par
+\[
+       (M/(t-\lambda)M)e\simeq Me/(t-\lambda)Me .
+\]
+只保留 $Me$ 秩为 $d$ 的族。维数范围内的有限个例外限制后仍只给有限个例外，而每个不可分解的 $d$ 维 $X$ 均由 $(LX)e$ 恢复。由此得到所述估计。$e=0$ 时角没有非零模，结论直接成立。\par
+\papersub{从自入射角传回非投射单模数}
+令 $\nu_R=D_k\operatorname{Hom}_R(-,R)$，其中 $D_k=\operatorname{Hom}_k(-,k)$。称投射右模 $P$ 为 $\nu$-稳定投射模，若 $\nu_R^iP$ 对所有 $i\ge 1$ 仍投射。取所有两两不同构的不可分解 $\nu$-稳定投射模各一份的直和 $P_R^\circ$。它的端环为 Frobenius 部分 $\Lambda_R$，在相应的端环乘法约定下可写为 $eRe$。若没有这样的非零投射模，约定 $\Lambda_R=0$。非零的 Frobenius 部分自入射。\par
+\par\noindent \key{推论 B 的证明。} 可先删去半单直积因子。节点指既非投射也非内射、且以之为首项的几乎分裂列中项投射的单模。按 \href{https://arxiv.org/pdf/2207.10848v4\#page=15}{Xi–Zhang，引理 3.13} 分离两端节点，得到无节点的 $A',B'$。两者稳定等价，且\par
+\[
+                    s(A')=s(A),\qquad s(B')=s(B).
+\]
+引理 3.13(4) 的证明中构造了幂等元 $f\in\Lambda_A$ 使 $\Lambda_{A'}\simeq f\Lambda_A f$，这里取相容的基本代表。因此，若 $\Lambda_A$ 有多项式增长，由第 16.1 节可知 $\Lambda_{A'}$ 也有。若原先仅知 $A$ 有多项式增长，先将该节用于 $\Lambda_A=eAe$ 即可。\par
+由 \href{https://arxiv.org/pdf/2207.10848v4\#page=16}{Xi–Zhang，引理 3.14(2)}，$\Lambda_{A'}$ 和 $\Lambda_{B'}$ 稳定等价。若其中一端为零，另一端的稳定范畴为零，两端非投射单模数均为零。否则对两个自入射代数应用定理 A 得到 $s(\Lambda_{A'})=s(\Lambda_{B'})$。再由同一引理的计数回传，$s(A')=s(B')$，故 $s(A)=s(B)$。\par
+\par\noindent \key{适用范围。} 原文的引理 3.13(4) 陈述的是表示有限性。此处用的是该引理证明中的角代数同构与第 16.1 节的增长估计。Xi–Zhang 第 2 节将稳定等价定义为 $k$-范畴的等价，因此本章保留 $k$-线性。本文未对一般代数上仅有加性等价的情形作进一步断言。\par
+\clearpage\appendix\phantomsection\pdfbookmark[1]{附录　末端轨道的乘法分析}{appendices}
+\papersection{一般根基元素与低次乘法}
+$A$ 为代数闭域 $k$ 上基本有限维 tame 自入射代数，$J=\operatorname{rad}A$，$n$ 为顶点数。以下只谈实际代数的乘法，tame 性在对应块间的传递见第 9 章。没有全局周期假设。$G_i=J^i/J^{i+1}$，$R=G_0=k^n$，$G=\operatorname{gr}_J A$。\par
+\papersub{一次图二入二出时}
+\par\noindent \key{定理。} 若每点二入二出，则对 $J$ 中一般的单个元素 $u$ 有\par
+\[
+           \boxed{\quad J^2=uJ=Ju,\qquad
+                     J^{d+1}=u^d J=Ju^d\quad(d\ge1).\quad}           \tag{1}
+\]
+相应地，在 $G$ 中左右乘 $\bar u$ 分别给出 $G_i\to G_{i+1}$ 的满射，$i\ge1$。故每个出发点以及每个终点的逐层重数和从第一层起均不增，各自从二开始。\par
+\par\noindent \key{证明。} 分离图是若干偶圈，允许平行二边圈。以 $X_i$ 表示顶点 $i$ 的单模。对每一分量取源侧、靶侧的指标向量 $x,y$，它们在相应支撑上取值一。记 $X^x=\bigoplus_i X_i^{x_i}$，对 $y$ 同样约定。取该分量源点的投射和 $P_x$。在 $P_xJ/P_xJ^2$ 的每个靶点上，取一般的一维商，合为 $X^y$。对应到 $P_x$ 的两层商 $M$，其顶是 $X^x$、底是 $X^y$，且一般地有 $\tau M\simeq M$。事实上，两层模由该分离圈上各维数为一的表示给出。取各箭的标量均非零，则作用于顶和根基层的端同态在相邻位置为相同标量，故沿圈一致。对这两层诱导零的端同态的复合为零，因此端环局部。圈上交替相除所得的标量积在各点换基下不变，且改变一支箭的系数可取遍 $k^\times$。故一般选择避开固定维数下有限多个非齐次同构类，逐维齐次性给出所需结论。$P_x\to M$ 是投射盖。\par
+核 $K=\Omega M$ 在 $P_xJ/P_xJ^2$ 中的像于每个靶点一维。其顶也恰好每个靶点一维，因为 $h(K,X_i)=h(X_i,\tau M)=y_i$。所以\par
+\[
+                 KJ=P_xJ^2,\qquad K=wA
+\]
+其中 $w$ 是把每个核直线的一支非零提升相加的元素。第一式由商的重数和 $KJ\subset P_xJ^2$，第二式由顶生成。因一维商的一般选择给出一般的核直线，$w$ 可在 $P_xJ$ 的一个稠密开集内选。\par
+把所有分量加起来时，源支撑划分全部顶点，靶支撑也分别划分全部顶点。因此 $u=\sum w$ 的各个分量可由右乘相应靶幂等元和恢复，$uA=\bigoplus K$，故 $uJ=J^2$。左右翻转在反代数得到 $Ju=J^2$ 的另一个稠密开条件。取交即可。乘上 $J$ 的幂得全部 (1)。右乘保持出发点，左乘保持终点，故分点非增。\par
+特别，$G_2$ 维数为 $2n$ 就等价于第二层二入二出，$G_3$ 维数为 $2n$ 就同时给前两层及第三层二入二出。不能反过来假设二入二出的第一层自动强制以后的层都满。\par
+\papersub{第三层仍满时的有单位代数}
+以下假设第一层二入二出且 $\dim G_3=2n$，在 $G$ 中仍记一般一次元素为 $u$。由 (1)，在 $G_1\to G_2\to G_3$ 上，左右乘 $u$ 都是同构。由此可构造一个有单位结合代数 $B$ 及其自同构 $\sigma$，满足\par
+\[
+       \dim B=2n,\qquad R\subset B,\qquad
+                  \dim e_i B=\dim B e_i=2.
+\]
+以 $Q_{ij}$ 记从顶点 $i$ 到 $j$ 的箭数。定义分次代数\par
+\[
+        \Gamma=R\oplus\bigoplus_{a\ge1} B z^a,\qquad
+                (b z^a)(c z^d)=b\,\sigma^a(c)\,z^{a+d}.             \tag{2}
+\]
+有满的分次同态 $\Gamma\to G$，在 $0,1,2,3$ 次是同构。对 $G$ 更高层，允许出现新的齐次核。\par
+\par\noindent \key{构造。} 向量空间 $B=G_1$。先用原来的乘法定义\par
+\[
+         ua=\sigma(a)u,\qquad ab=\mu(a,b)u .
+\]
+$\sigma$ 是线性同构，$\sigma(u)=u$。比较 $u(ab)$ 与 $(ua)b$，再用 $G_1\to G_3$ 右乘 $u^2$ 单，得\par
+\[
+     \sigma\mu(a,b)=\mu(\sigma a,\sigma b).
+\]
+比较 $(ab)c$ 与 $a(bc)$，得\par
+\[
+            \mu(\mu(a,b),\sigma c)=\mu(a,\mu(b,c)).
+\]
+置 $a\circ b=\mu(a,\sigma^{-1}b)$，这两式给结合律和 $\sigma$ 保乘法。因 $\mu(a,u)=a,\ \mu(u,b)=\sigma b$，单位为 $u$。\par
+把 $r\in R$ 嵌入为 $ru$。其左乘在 $B$ 上就是原来的 $a\mapsto ra$，故嵌入保乘法且忠实。原来的右乘 $r$ 对应 $B$ 上右乘 $\sigma(ru)$，因为 $(ar)u=a(ru)$。由此得左右维数，并得\par
+\[
+                 Q_{ij}=\dim e_i B\,\sigma(e_j).
+\]
+这里及以下 $e_i$ 表示已嵌入的新幂等元。把 $b z^a$ 送到 $b u^{a-1}\in G_a$，其中右边用原分次乘法。上面各式及 $u b=\sigma(b)u$ 逐步移项，给 (2) 的乘法相容性。由 (1) 满，且低次维数相同。\par
+\papersub{三类可能的乘法}
+假定原箭图连通。$B$ 只有下列三种类型。说箭及关系时均在 $G$ 的一、二次中，尚未把它们提升成 $A$ 中的精确等式。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][l]{\textcolor{accent}{1.}}$B=k^{2n}$。每个 $e_i$ 含两个原始幂等元。以这些原始幂等元作箭基，$\sigma^{-1}$ 给每支箭唯一可接的后继，也给唯一前驱。所有其他二步积为零。长度三及以内的直行字逐层成基。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][l]{\textcolor{accent}{2.}}$B$ 为若干 $\operatorname{Mat}_2(k)$ 的直积，$\sigma$ 循环置换这些块。每个块有两个点，箭从一对点到下一对点为完全二部图。对固定起点终点，经过两个中间点的两条二步路径均非零，且在同一个一维空间。也允许只有一个块。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][l]{\textcolor{accent}{3.}}$B$ 为若干同长定向圈的根基平方零代数的直积。圈长可为一。$\sigma$ 在简单模位置上给出与圈后继 $r$ 交换的置换，记此置换的逆为 $p$。箭有两种\par
+\[
+                 X_i:i\to pi,\qquad Y_i:i\to pr i .
+\]
+在合适的箭基下，$XX,XY$ 为二次基，$YY=0$，$YX$ 为 $XY$ 的非零倍数，比例可以依赖起点。群 $\langle p,r\rangle$ 传递。\par
+\par\noindent \key{证明。} 进一步将 $e_i$ 分成原始幂等元。若可分，两个直和项各有一维右理想及一维左理想，因此各给中心的一个 $k$ 直因子。若不可分，右理想的单顶维数只可能一或二。若为二，右理想就是单模，相应的矩阵块在半单商中为二阶。该块的每个原始幂等元两侧理想均已被二阶块用满，故给二阶矩阵直因子。余下所有原始幂等元都是左右投射长二、单顶均一维。其根基各一维且被根基消去，故余下部分是定向圈模根基平方。三个类型的中心直因子和分别被 $\sigma$ 保持，每个 $e_i$ 全落在某一个类型中。由 $Q_{ij}=\dim e_iB\sigma(e_j)$ 和连通性，只能出现同一种类型。\par
+第一类的乘法由原始幂等元相乘直接给出。第二类在每个块中，$e_i$ 是秩一投影，$\sigma(e_j)$ 也是。连续两箭相乘时，两者在中间位置共用同一秩一投影。在矩阵单位线之间，两非零元素相乘仍非零。第三类可同时将 $\sigma(e_i)$ 共轭到 $e_{p^{-1}i}$。具体地，若 $f_i,g_i$ 是两套模根基相同的完备正交幂等元，则 $w=\sum_i g_i f_i$ 模根基为一且 $wf_i=g_iw$。改变 $\sigma$ 为 $\operatorname{Int}(w)\sigma$ 只需在 (2) 取新字母 $w z$，正次数向量空间不变。此时用点幂等元及圈箭作基，得所列乘法。连通性给传递性。\par
+\papersection{消去滤过与长短方向}
+设 $A$ 是代数闭域上的基本连通有限维 tame 自入射代数，普通箭图二入二出。下文不假设第三层满维，也不假定存在直行箭基。记 $J=\operatorname{rad}A$，$Z=\operatorname{soc}A$，$H=J/Z$，$V=J/J^2$。每个投射的单底在 $J^2$ 内，否则该投射只有一个单根基层，与二出矛盾。$H$ 是无单位结合代数。取在各点单底基上为一、在选定的按端点补空间上为零的 Frobenius 泛函 $\lambda$、顶到底置换 $\pi$ 和满足 $\lambda(xy)=\lambda(y\sigma x)$ 的自同构 $\sigma$。\par
+\papersub{同一个左右滤过}
+由附录 A 式 (1)选 $u\in J$，使\par
+\[
+         J^{a+1}=u^aJ=Ju^a\quad(a\ge1).
+\]
+同一式子在 $H$ 也成立。写 $K_0=0$。对 $d\ge1$，在 $H$ 中有\par
+\[
+ K_d=\ker R_u^d=\{x:xH^d=0\}
+       =\{x:H^d x=0\}=\ker L_u^d .                                \tag{1}
+\]
+例如 $x u^d\in Z$ 等价于 $xu^dJ=0$，即 $xJ^{d+1}=0$，也即 $xJ^d\subset Z$。左侧同理，因 $\sigma(J)=J$，用 Frobenius 恒等式旋转并用非退化性便得左右消去条件等价。由此\par
+\[
+      K_d H^a + H^a K_d\subseteq K_{\max(d-a,0)}.                  \tag{2}
+\]
+$K_d$ 按端点分解且受 $\sigma$ 保持。\par
+在 $V=H/H^2$ 选按端点且适配 $(K_d+H^2)/H^2$ 的基。给每支基箭 $\alpha$ 定长度数 $L_\alpha$ 为其第一次出现的下标加一。选其提升使\par
+\[
+             \alpha J^{L_\alpha}=0,\qquad
+             J^a\alpha J^b=0\quad(a+b\ge L_\alpha).
+\]
+长度数最小为二。$H$ 的一组基为\par
+\[
+                    \alpha u^j,\quad 0\le j<L_\alpha-1.             \tag{3}
+\]
+左乘版本 $u^j\alpha$ 也是一组基。事实上右乘 $u^j$ 从 $V$ 满到 $H^{j+1}/H^{j+2}$，核正是 $(K_j+H^2)/H^2$，因为 $H^{j+2}=H^2 u^j$。这逐层证明 (3)，各列正是 Jordan 链。\par
+在每个顶点，发出的两个长度数与进入的两个长度数作为多重集相等。理由是\par
+\[
+               H\times H\longrightarrow k,\qquad (x,y)\mapsto
+                          \lambda(xy)                              \tag{4}
+\]
+非退化，因在 $J$ 上其左右核都是 $Z$。它将 $e_iH$ 与 $He_{\pi i}$ 完美配对，且右乘 $u$ 与左乘 $u$ 互伴。故 $i$ 处发出的长度数与 $\pi i$ 处进入的长度数相同。由 $\sigma$ 保持 (1)，后者同 $i$ 处进入的长度数。\par
+\papersub{分离长方向的乘法}
+对 $q\ge3$、$1\le j<q$，置\par
+\[
+      G_j(q)=H^j/\bigl(H^{j+1}+H^j\cap K_{q-j-1}\bigr).             \tag{5}
+\]
+这里 $H^j$ 是去底商中的幂。只要次数之和小于 $q$，乘法就良定义且满足结合律，由 (2) 即得。原顶点代数作用也保留。在 (3) 中，$G_j(q)$ 的基恰为\par
+\[
+                          \alpha u^{j-1},\qquad L_\alpha\ge q .
+\]
+这是因为核滤过和像滤过在同一组 Jordan 链上逐个位置可见。因此乘 $u$ 在相邻两层间左右都是同构。$q$ 越大，所得层空间越小，逐层投影与乘法、左右乘 $u$ 均相容。\par
+称 $L\ge4$ 的箭为长箭，$L=3$ 的记为 $S$，$L=2$ 的记为 $W$。若存在长箭，则 (5) 对 $q=4$ 的前三层可逐式使用附录 A.2。特别有一个以一次层为向量空间、以 $u$ 的类为单位的结合代数 $B_4$ 和一个自同构 $\theta$，次数一与二的乘法为 $a\,\theta(b)$，以右乘 $u$ 识别相邻两层。对 $q>4$ 同样得到 $B_q$，每个非零 $B_q$ 都是 $B_4$ 的与自同构相容的有单位商。对各点幂等元像 $p_i$，\par
+\[
+       \dim p_i B_4=\dim B_4 p_i
+              =\#\{\alpha:s(\alpha)=i,\ L_\alpha\ge4\}\in\{0,1,2\}.
+\]
+在这里一次箭右乘 $e_i$ 对应 $B_4$ 中右乘 $\theta(p_i)$。所以等式由 §1 的逐点平衡得到。允许 $p_i=0$。\par
+\par\noindent \key{分类。} 若 $B_4$ 不为一维域因子的直积，则全部箭均长。此时或者是附录 A 的二阶矩阵块型，或者是附录 A 的根基平方零圈型，后者已由附录 C 排除。\par
+证明与附录 A.3 的差别在于可能只剩一条长箭。若两侧维数为一，$p_i$ 自己给一个一维中心直因子。若为二且能再分，则两份各给一个一维中心直因子。其余情形同附录 A.3，只能是矩阵块或根基平方零圈块。所有属于后两类的顶点都用满两条入箭及两条出箭，且由 $\theta$ 保持这两种块的各自总和，故它们与其他类型间没有任何箭。连通性给结论。若全部箭均长，去底商的一、二、三层已各满 $2n$ 维，原代数同层满维由附录 A 式 (1) 得到。\par
+\papersub{长箭圈与长字}
+现在设 $B_4$ 是一维域因子的直积。以这些原始幂等元为长箭在 $G_1(4)$ 中的基，$\theta^{-1}$ 给长箭的一个后继置换 $g$。每个 $B_q$ 只删除若干完整的 $g$ 圈，故上述基适配全部更高滤过，按 §1 提升，$L$ 在每个 $g$ 圈恒定。在 $G_1(4)$ 上，$\sigma$ 保持长箭基线并与 $g$ 交换，记诱导置换为 $\sigma_0$。这是因为按起点看，乘遍一次层得到一维像的方向恰为各基线。只有一支长箭时也成立。\par
+记 $U_\alpha(b)$ 为从长箭 $\alpha$ 开始沿 $g$ 的长 $b$ 字。由 (5)，$U_\alpha(j)$ 在 $G_j(q)$ 中对 $L_\alpha\ge q$ 给基。为看清高次，先在二次层用 $a\theta(b)$，再逐次利用 $ua=\theta(a)u$ 移项，直至 $j<q$。特别\par
+\[
+               U_\alpha(L_\alpha-1)\ne0\quad\text{在 }H\text{ 中}.
+\]
+所以在原代数还有一箭可右接至非零单底。任意一对长箭 $\delta,\epsilon$ 若 $\epsilon\ne g\delta$，则\par
+\[
+                  \delta\epsilon\in J^3+\operatorname{ann}_A J^2,    \tag{6}
+\]
+由 $G_2(4)$ 及 (1)。在已经写出的 $L_\alpha-1$ 支同长度数的箭后面试接一箭，若长度数较小，整字由 §1 消去。若长且转弯，(6) 中第二部分被其余至少两支箭消去，第一部分升长后还剩原长度数的箭，故也消去。因此\par
+\[
+     U_\alpha(L_\alpha)\ne0,\qquad
+               g^{L_\alpha}\alpha=\sigma_0\alpha.                   \tag{7}
+\]
+第二式用 $\lambda$ 旋转第一箭。在余下 $L_\alpha-1$ 支箭后，$\sigma(\alpha)$ 模长箭基线以外的短分量及 $J^2$ 分量均不贡献。\par
+对 $j\ge3$，$H^j/H^{j+1}=G_j(j+1)$ 的基为所有长箭的 $U_\alpha(j)$，取 $L_\alpha>j$。二次层的长方向是 $U_\alpha(2)$，还要加入 $(H^2\cap K_1)/(H^3\cap K_1)$。末前缀 $A_\alpha=U_\alpha(L_\alpha-1)$ 属 $K_1$，接箭时只有直行接法非零，左右都成立。\par
+\papersub{短方向留下什么}
+由 (4)，$K_1=(H^2)^\perp$，它与 $V$ 完美配对。其在 $V$ 中的像是 $W$，限制 (4) 到 $K_1$ 的左右核都是 $K_1\cap H^2$。所以 $W$ 自身有非退化的扭曲双线性型。$K_1\cap H^2$ 是 $V/W$ 的对偶。对全部长箭，末前缀在此空间中给出与长箭配对的坐标线，均消去 $S$。剩下的坐标可取为消去长箭、与 $S$ 对偶的向量。这就补齐了 §3 的二次层基，因为 $H^3\cap K_1$ 由所有长末前缀张成，可在 (3) 中数维数后用 §3 的独立性。\par
+当 $x$ 是 $S$ 的提升时，$xH+Hx\subseteq K_1\cap H^2$。因此所有含 $S$ 的二次积在去底商中已经是末端项。它们由\par
+\[
+                              \lambda(xyz)                          \tag{8}
+\]
+完全决定，其中至少一支为 $S$，其余两支只需知道模 $J^2$ 的类。对 $S$ 自己的提升须谨慎，若只改它而另外两支均长，(8) 可能改变。只要其中至少两支为 $S$，改变任何一支到同一类的合适提升都不改变 (8)。含 $W$ 的三次积皆零。这里未断言 (8) 给出唯一的转弯后继。特别是 (5) 在 $q=3$ 只给两个正次层，不能套用需要三层的有单位结合代数构造。\par
+若没有长箭，$J^4=0$。对含 $W$ 的二次积，只有单底可能非零，可先在不改变去底商和单底置换的前提下去掉 $W$ 与其他箭之间的单底杂项。对两支 $S$ 的二次积也可同样去掉其单底分量。具体地选按端点的基 $S,W$，再选 $K_1\cap H^2$ 的提升作二次基，在箭乘箭上只改所指定的单底系数。三根基元的乘积不变，故结合。单底检验对 $W$ 用其自身的完美配对，对非零 $S$ 方向用右乘 $J^2$，由 $K_1$ 的定义其核在 $V$ 上只有 $W$，二次及以上不变。新实现仍自入射。给 $W$ 度三、$S$ 度二、二次基度四、单底度六，即得非零单底整数分次。由第 13 章得到两端等数。\par
+余下的问题是长箭与 (8) 同时出现时的限制。不能把 $S$ 当作自带直行圈的方向。\par
+\papersection{根基平方零圈型的参数矛盾}
+这里排除附录 A.3中的全部第三类。用两次显式矩阵消元，不要求降到一个顶点，也不要求置换群阶可逆。证明对一个三次根基为零的商进行，不使用自入射性。局部情形可对照 \href{https://noah.nrw/ubbihs/download/pdf/5112016\#page=2}{Ringel，The representation type of local algebras，(1.2)(c)}。\par
+\papersub{定理}
+设 $I$ 为非空有限集，$p,r$ 是其两个可交换置换，$k$ 为代数闭域。考虑箭图\par
+\[
+            X_i:i\to pi,\qquad Y_i:i\to pr i
+\]
+及关系\par
+\[
+       X_iY_{pi}=\lambda_i Y_i X_{pr i},\qquad
+       Y_iY_{pr i}=0,\qquad\text{所有三步路径为零},                    \tag{1}
+\]
+其中 $\lambda_i\in k^\times$ 任意。路径按行走顺序写，用右模，向量空间中的矩阵按列向量左乘。\par
+\par\noindent \key{定理。} 有此商的任何有限维代数都不 tame。具体地，令 $n=|I|$，对每个正整数 $a$，存在总维数 $36na$ 的一个矩阵族，至少有 $4na^2$ 个独立参数，每种模同构类在该族中的纤维维数至多 $2na^2$。因而不可能用有限多个至多 $36na$ 维的模族覆盖全部同构类。\par
+特别，若 $A$ 满足附录 A 前三层全满的假设，则附录 A.3 \key{只余第一、二类}。原因是其第三类的 $A/J^3$ 正好有 (1) 的呈示，前两层的基和二次乘法已确定，根基提升的三次修正全消失。\par
+\papersub{三步链模与两次消元}
+置\par
+\[
+              s=p^{-1}r,\qquad t=p^{-1}r^2,\qquad
+                        \mu_i=\lambda_{p^{-1}i}.
+\]
+在每个 $i$ 放一个相同向量空间 $V$ 作为从 $i$ 开始的链首 $V_i$，沿 $X$ 放连续两份副本。即第 $i$ 点的总空间是\par
+\[
+                    V_i\oplus V_{p^{-1}i}\oplus V_{p^{-2}i}.
+\]
+$X_i$ 把前两项恒等送到下一点的第二、三项，消去第三项。令\par
+\[
+        Y_i=\begin{pmatrix}0&0&0\\ N&0&0\\ Z_i&\mu_i N&0\end{pmatrix},
+             \qquad V=W\oplus W,\qquad
+                     N=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+\]
+这里 $Y_i$ 的靶为 $pr i$ 点的总空间，$Z_i$ 从 $V_i$ 映向 $V_{s i}$。由 $N^2=0$，关系 (1) 对任意 $Z_i$ 成立。\par
+从一组 $Z$ 到另一组 $Z'$ 的同构必须与 $X$ 交换，逐点矩阵必为\par
+\[
+    \begin{pmatrix}
+       g_i&0&0\\ f_i&g_{p^{-1}i}&0\\ h_i&f_{p^{-1}i}&g_{p^{-2}i}
+    \end{pmatrix},\qquad g_i\text{ 可逆}.
+\]
+直接写出与 $Y$ 交换的条件，得\par
+\[
+       g_{ri}N=Ng_i,\qquad
+          Z'_i g_i-g_{s i}Z_i=f_{ri}N-\mu_i N f_i .                 \tag{2}
+\]
+第一式解为\par
+\[
+               g_i=\begin{pmatrix}
+                      A_i&0\\ B_i&A_{r^{-1}i}
+                    \end{pmatrix},\qquad A_i\text{ 可逆}.
+\]
+现在只选下列子族\par
+\[
+             Z_i=\begin{pmatrix}0&M_i\\0&L_i\end{pmatrix}.
+\]
+在 (2) 第二式，右上块为零，而右下块加 $\mu_i$ 倍的下标 $r^{-1}i$ 左上块也为零。因此同构蕴涵\par
+\[
+ \begin{split}
+        A_{s i} M_i&=M'_i A_{r^{-1}i},\\
+        L'_i A_{r^{-1}i}
+         &=A_{p^{-1}i} L_i+B_{s i}M_i-\mu_i M'_{r^{-1}i}B_{r^{-1}i}.
+ \end{split}                                                         \tag{3}
+\]
+只用必要条件。把 $i=rj$，固定 $M_{rj}=D_j$，改记 $K_j=L_{rj}$，得\par
+\[
+ \begin{split}
+                A_{tj}D_j&=D_j A_j,\\
+                K'_j A_j&=A_{s j}K_j+B_{t j}D_j-\mu_{r j}D_{r^{-1}j}B_j .
+ \end{split}                                                         \tag{4}
+\]
+要点在于首行的换基群已显著缩小，第二行还要除去全部 $B_j$ 的变化。下节逐一计算。\par
+\papersub{第二行的对偶空间}
+把 $D_j:W_j\to W_{tj}$ 看作按 $t$ 行走的定向圈表示 $D$，所有 $W_j$ 都是 $W$。令 $E=\operatorname{End}(D)$。在 (4) 中 $A\in E^\times$。令\par
+\[
+ \mathcal V=\bigoplus_j\operatorname{Hom}_k(W_j,W_{s j})
+            \Big/
+      \left\{\left(B_{t j} D_j-\mu_{r j}D_{r^{-1}j}B_j\right)_j\right\}.
+\]
+这里 $B_j:W_j\to W_{r^{-1}j}$ 全部独立任意。因 $A$ 交换 $D$，右乘 $A_j^{-1}$ 使括号内的 $B_j$ 改成 $B_j A_j^{-1}$。故 (4) 表示 $K'$ 的商类在 $K$ 的 $E^\times$ 轨道内，群作用为\par
+\[
+                         K_j\longmapsto A_{s j}K_j A_j^{-1}.
+\]
+用 $\sum_j\operatorname{tr}(H_j K_j)$ 配对，其中 $H_j:W_{s j}\to W_j$。令每个 $B_j$ 的系数为零，得\par
+\[
+          D_{t^{-1}j}H_{t^{-1}j}=\mu_{r j}H_j D_{r^{-1}j}.
+\]
+令 $j=t l$，右边的 $D_{r^{-1}j}$ 即 $D_{s l}$。故\par
+\[
+           \mathcal V^\vee=\operatorname{Hom}(D^\sharp,D),\qquad
+   (D^\sharp)_l=W_{s l},\qquad
+                D^\sharp_l\text{ 的出箭为 }\mu_{r t l}D_{s l}.        \tag{5}
+\]
+对偶群作用是 $H_j\mapsto A_j H_j A_{s j}^{-1}$。这里 $\sharp$ 对表示先重标号再逐箭缩放，是范畴自等价，所有缩放数非零。\par
+\papersub{选择两种长度}
+令 $U_{j,d}$ 是从 $j$ 出发的 $d$ 个基向量的链，按 $t$ 走，末端映零。取\par
+\[
+                     D=\bigoplus_{j\in I}
+                           (U_{j,2}\oplus U_{j,4})^a .
+\]
+每点 $W_j$ 恰有维数 $6a$。$D^\sharp\simeq D$，因为链上的非零系数逐位置归一，且每个起点都有相同重数。选定同构后，(5) 识别为向量空间 $E$，作用为\par
+\[
+                       H\longmapsto A H \theta(A)^{-1}              \tag{6}
+\]
+其中 $\theta$ 为 $E$ 的代数自同构。记 $\mathfrak b=\operatorname{rad} E$。于是 $\mathfrak b,\mathfrak b^2$ 均受 (6) 保持，在 $\mathfrak b/\mathfrak b^2$ 上作用只经 $(E/\mathfrak b)^\times$。\par
+为清楚起见直接计算\par
+\[
+           \dim E/\mathfrak b=2na^2,\qquad
+                     \dim\mathfrak b/\mathfrak b^2\ge4na^2 .        \tag{7}
+\]
+一支链同态由首向量的像决定。若源长 $d$、靶长 $d'$，按靶位置 $b$ 从零起计，允许的位置满足 $b\ge\max(0,d'-d)$ 且该位置的点恰好是源起点。单位置同态沿余链同步走到零，复合时位置相加或复合为零。普通重复经过同一点时仍按位置逐一取基。\par
+同长同起点的零位置同态，按重数取矩阵，给 $2n$ 个 $\operatorname{Mat}_a(k)$。其余同态形成幂零理想。确实其中零位置只可能从长四到长二，连续两次不能都零位置，足够长的复合必到位置四或以上而为零。故此理想恰为 $\mathfrak b$。对每个靶起点和每对副本，以下四种位置都不在根基平方内。\par
+\begin{center}\small\begin{tabular}{cccc}\toprule
+ 源长  &  靶长  &  靶位置  &  两支根基箭复合的最小可能位置 \\
+\midrule
+ 2  &  2  &  1  &  2 \\
+ 4  &  4  &  1  &  2 \\
+ 4  &  2  &  0  &  1 \\
+ 2  &  4  &  2  &  3 \\
+\bottomrule\end{tabular}\end{center}
+每一行的源起点由靶起点和位置唯一指定。下界由分别经长二、长四的链计算，复合为零也不影响。因此 (7) 成立。\par
+\papersub{参数矛盾}
+在 $\mathcal V=E^\vee$ 的上述识别下，取消去 $\mathfrak b^2$ 的泛函。把它们限制到 $\mathfrak b/\mathfrak b^2$ 给满射。为此满射选择线性截面，再从 $\mathcal V$ 到全部 $K$ 矩阵选线性代表。这样得到一个维数至少 $4na^2$ 的仿射参数族，参数在 $\mathfrak b/\mathfrak b^2$ 上逐一不同。\par
+若两个模同构，(2)–(6) 保证上述限制在同一对偶轨道内。由 (6)，其轨道维数至多 $2na^2$。即使剩余高层换基很大，也不会改变这个轨道界。总模维数为 $3n\cdot2\cdot6a=36na$。若代数 tame，所有同构类由有限多个维数至多 $36na$ 的参数族覆盖。像第 34 稿 §1一样加入可逆交织矩阵并投影，固定一个同构类的参数纤维维数至多 $2na^2$，得到\par
+\[
+                         4na^2\le36na+2na^2 .
+\]
+取 $a>18$ 即矛盾。沿商映射膨胀不改变模同构，故同样排除任何有此商的 tame 代数。\par
+本证明没有使用分次覆盖的表示型下降。它允许 $p$ 或 $r$ 有固定点、两箭同端点、底域特征整除置换群阶。起决定作用的是未分次的 $Z_i$ 项。若仅保留从一层到紧邻一层的箭，(4) 第二行中的参数并不存在。\par
+\papersection{矩阵块的高次修正}
+沿用附录 A.3的第二类。下文不假设对称性、双模周期或任何三角剖分。先在给定代数上做乘法计算，再把单模数推论传给普通加性稳定等价的任意自入射端。\par
+\papersub{定理}
+令 $A$ 为代数闭域 $k$ 上基本连通有限维自入射代数。顶点分成 $h$ 对，记作 $(a,i)$，$a\in\mathbb Z/h,\ i=0,1$。每对到下一对有四支箭 $x^a_{ij}:(a,i)\to(a+1,j)$，无其他箭。假定在 $G=\operatorname{gr}_J A$ 中\par
+\[
+     x^a_{i1}x^{a+1}_{1k}=x^a_{i0}x^{a+1}_{0k}\ne0                 \tag{1}
+\]
+对所有下标成立。令 $L=\max\{d:J^d\ne0\}$，假定 $L\ge4$。附录 A 给出的矩阵块满足 (1)，因为每块可取标准矩阵单位，且在该附录 (2) 用 $wz$ 替换 $z$ 可把块间同构调成矩阵单位逐一对应。具体地，两组完整矩阵单位在二维空间上各给一组基，换基即内共轭，可以在各目标块独立进行。\par
+\par\noindent \key{结论。} 每个投射模的最长路径均为 $L$，其底置换为\par
+\[
+                   \pi(a,i)=(a+L,\rho_a(i))
+\]
+其中 $\rho_a$ 是两个字母的置换。这里 $\pi$ 从顶指向底，是第 1 章的 $\nu$ 标号置换的逆。若以下任一条件成立，则 $A$ 与 $\operatorname{gr}_J A$ 有同构的去底商及相同的底置换。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}$h\nmid L-3$。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}$\operatorname{char} k\ne2$ 且 $\prod_a\operatorname{sgn}\rho_a=-1$。\par
+其余情况，在去底商中经适当换箭，(1) 左右差至多有一个独立参数，且只在第 $L-1$ 层。这个参数为零时同样得到上述同构。\par
+\papersub{各层与投射底}
+在 $G$ 中，固定长度、起点、终点的一切正长路径都有相同的像。因为可在任一内部位置换掉第二下标，由 (1) 一次改一个。所以每个正层在每对允许的端点之间至多一维。\par
+取一条长 $L$ 的非零路径，在 $A$ 中选择普通箭代表。它在分次代数仍非零，任意更改内部位置后的路径也非零。取 Frobenius 泛函在各投射底上非零，设它的自同构为 $\gamma$，即 $\lambda(bc)=\lambda(c\,\gamma(b))$。对该路径任一内部点，切成 $bc$，则 $c\,\gamma(b)$ 非零且在 $J^L$，因为 $\gamma$ 保持根基幂。故该内部点也能出发走长 $L$。特别下一对两个点都能出发。逐对重复得全部点均能出发。\par
+每点末层落在单底，故一维，得到所述 $\pi$，并有 $\operatorname{soc}A=J^L$。任一长 $d$、$1\le d<L$、端点合适的路径都可作某个非零最长路径的前缀，因为可任改内部位置，因而在分次层上非零。每层除顶和底外，从每一点出发各有两个基元素。由同一前后缀配对，$G$ 也自入射且底置换相同。事实上固定起点 $i$ 和某个次数，按终点分开后，每个非零分量都可补到该点指定的底。非齐次元素取最低次数检测，较高项在补到最长长度后全消失。故每个投射的底仍简单，且所有底互异。\par
+以 $P^a_{ik}(d)$ 表示从 $(a,i)$ 到 $(a+d,k)$、所有内部下标为零的长 $d$ 路径。对 $1\le d<L$ 它们给每层的标准基。后面只用到这些分次基及单底，不预设普通路径已经能彼此替换。\par
+\papersub{各次消元}
+选定 (1) 的任意普通箭提升，令\par
+\[
+          \Delta^a_{ik}=x^a_{i1}x^{a+1}_{1k}-x^a_{i0}x^{a+1}_{0k}.
+\]
+这些差在 $J^3$。归纳假定全在 $J^d$，$3\le d\le L-1$。若 $h\nmid d-2$，相应端点不合，已在 $J^{d+1}$。若 $h\mid d-2$，记在 $J^d/J^{d+1}$ 的各坐标为\par
+\[
+                      \Delta^a_{ik}\equiv c^a_{ik} P^a_{ik}(d).
+\]
+换箭\par
+\[
+                  x^a_{ij}\longmapsto
+                         x^a_{ij}+w^a_{ij} P^a_{ij}(d-1)
+\]
+不动更低层，给出\par
+\[
+     c^a_{ik}\longmapsto c^a_{ik}
+            +(w^a_{i1}-w^a_{i0})+(w^{a+1}_{1k}-w^{a+1}_{0k}).        \tag{2}
+\]
+这是因为两个修正相乘次数至少 $d+1$。换箭后的标准长 $d$ 路在该层上仍是原基。\par
+对长三路径在两个内部指标分别取差，按两个顺序计算，得到精确恒等式\par
+\[
+ \Delta^a_{i1}x^{a+2}_{1j}-\Delta^a_{i0}x^{a+2}_{0j}
+       =x^a_{i1}\Delta^{a+1}_{1j}-x^a_{i0}\Delta^{a+1}_{0j}.
+\]
+当 $d+1<L$，模 $J^{d+2}$ 比较得\par
+\[
+                      c^a_{i1}-c^a_{i0}
+                            =c^{a+1}_{1j}-c^{a+1}_{0j}               \tag{3}
+\]
+对任意 $i,j$ 成立。因为两边都要比较到同一非零标准基。将下标 $0,1$ 看作域中数，唯一写\par
+\[
+                c^a_{ik}=t_a+b_a i+d_a k+s_a i k .
+\]
+由 (3) 得 $s_a=0,\ d_a=b_{a+1}$。所有这些项可同时消去。例如在 (2) 取\par
+\[
+                      w^a_{ij}=-t_a j-b_a i j ,
+\]
+则两项之和恰为 $-t_a-b_a i-b_{a+1} k$。这也适用于 $h=1,2$，因 (2) 本就把同一支箭的两次作用都计入。\par
+\papersub{末前层的一个参数}
+若 $d=L-1$ 且 $h\mid L-3$，则 (3) 仅在 $j=\rho_a(i)$ 时从末层非零性得到。令 $\epsilon_a=\rho_a(0)\in\{0,1\}$，$q_a=\operatorname{sgn}\rho_a$，则 $\rho_a(i)=\epsilon_a+q_a i$。得到\par
+\[
+                   d_a=b_{a+1}+\epsilon_a s_{a+1},
+                     \qquad s_a=q_a s_{a+1}.                        \tag{4}
+\]
+按上一节的换箭消掉 $t_a,b_a$ 后，系数成为\par
+\[
+                         c^a_{ik}=s_{a+1}\rho_a(i) k .               \tag{5}
+\]
+所以最多只剩一个参数。若总符号负且特征不为二，它必为零。特征二时 (4) 只给 $s_a=s_{a+1}$，不作符号排除。$h\nmid L-3$ 时该层原本没有修正。\par
+若最后没有参数，全部 $\Delta$ 都落在单底中。在 $A/\operatorname{soc}A$ 中，以 (1) 和所有长 $L$ 路径为零给出的代数满到该商。逐层换内部指标知其维数至多 $2h+4h(L-1)$，而这正是 §2 算出的去底商维数，故同构。它亦即 $G/\operatorname{soc}G$。这里不需在原代数中再消去单底修正。\par
+当去底商同构且顶到底置换相同时，伴随分次代数的各投射单底同处次数 $L$，由第 13 章即得等数。\par
+\papersection{两类小商的指数增长}
+$k$ 代数闭，$\mu_\Lambda(d)$ 计维数 $d$ 的不可分解模除有限例外外所需一参数族的最小条数。以下两定理只用商的乘法，不要求母代数 $\Lambda$ 自入射、周期或具备分次。若母代数 tame，则在两种情形中都有固定 $C$ 使\par
+\[
+                \sum_{d\le Cn}\mu_\Lambda(d)
+                           \ \ge\ 2^{n-O(1)}/n
+\]
+对所有充分大的 $n$ 成立。特别母代数不具有多项式增长。\par
+\papersub{分裂的两步积}
+设 $\Lambda$ 有如下非空商。箭图每点二入二出，允许环与重箭。箭集有一个后继置换 $g$，$s(g\alpha)=t(\alpha)$。每支箭仅有 $\alpha\,g\alpha$ 非零，这些直行二步路径独立，所有三步积为零。这是串代数。\par
+固定一支正箭为首箭。一轮走 $a=1$ 或 $2$ 支正箭，若取两支则第二支沿 $g$。再逆走一支箭，必须用末点的另一支入箭。下一轮的首箭必须是当前点的另一支出箭。两种选择分别在首箭集合上给置换，因为同终点换箭、同起点换箭和 $g$ 均是置换。取两置换阶数的公倍数 $m$。\par
+对一个长 $n>1$ 的本原二元循环词，每个字母连续重复 $m$ 轮，从固定首箭开始必能闭合。所得带的正向段长为 $1$ 或 $2$，反向段长总为 $1$，满足所有串条件，包括接缝。该带本原。因为任何保持箭及其正逆方向的旋转周期也保正向段首及其长度，而段长发生跳变的位置全部落在同一模 $m$ 类，这样的周期必移动 $m$ 的倍数个段。再用原词的本原性即得。不同循环词不能给互为旋转的带，反向取逆也不能相混，因为取逆后会出现长二的反向段。\par
+用 \href{https://doi.org/10.1080/00927878708823416}{Butler–Ringel 的串与带分类}，同构判据亦可核对\href{https://arxiv.org/pdf/2604.03108\#page=8}{Easwar–Kuber–Mittal，第 8 页}，每条带的秩一表示给无穷多个不可分解模，不同带之间无同构。它们的维数至多 $3mn$。本原循环词至少有 $(2^n-2^{\lfloor n/2\rfloor+1})/n$ 个。§4 说明在母代数上同样须用指数多条族。\par
+\papersub{二阶矩阵块的四步截断}
+设 $h\ge1$，顶点为 $(a,i)$，$a\in\mathbb Z/h,\ i=0,1$，每对到下一对有四支箭。不论经过哪个中点，两条同起同终的二步路径相等。除此只加所有四步路径为零。若 $\Lambda$ 有此商，则也有上面的增长下界。\par
+证明在覆盖上直接进行，不对覆盖次数取逆。设 $R$ 为该箭图只取二步相等关系后的完备路径代数。具体地在 $M_{2h}(k[[t]])$ 中取常数项为对角阵、正 $d$ 次项只在行组 $a$ 列组 $a+d$ 允许任意 $2\times2$ 块的级数。箭映到 $t$ 乘相应矩阵单位。固定两端及正长度的所有路径都能逐个改内部点而变为同一个标准字，故这个表示准确给出 $R$。$J_R$ 为零常数项部分，$J_R^d$ 为次数至少 $d$ 的部分，$R$ 对中心 $k[[t^h]]$ 有限自由且完备。所要的商为 $R/J_R^4$，维数 $14h$。\par
+取本原词 $l=(l_j)_{j\in\mathbb Z/n}$，$l_j\in\{1,2\}$，满足\par
+\[
+                   \sum_j(3-l_j)\equiv 1\pmod h.                     \tag{1}
+\]
+任意给定前 $n-h$ 个字母后，最后 $h$ 个总能补出所需的 $1$ 的个数模 $h$。去掉全部非本原词再按旋转取代表，至少有 $(2^{n-h}-2^{\lfloor n/2\rfloor+1})/n$ 组。另取 $\lambda\in k^\times$，写\par
+\[
+                 T_b e_j=c_{b,j}e_{j+1},\qquad
+  c_{0,0}=\lambda,\qquad c_{b,j}=1\quad((b,j)\ne(0,0)).
+\]
+在每组内将 $n$ 份排成两个 $n$ 块。定义常矩阵\par
+\[
+ U_a^{-1}=\begin{pmatrix}I&0\\I&I\end{pmatrix},\qquad
+ V_b^{-1}=\begin{pmatrix}T_b&I\\I&0\end{pmatrix}.
+\]
+$U,V$ 为按组对角的相应矩阵。再定义 $D_l$，每行恰一个非零项。第一块行 $(a,j)$ 在第一块列 $(a+l_j,j)$ 填 $t^{l_j}$，第二块行 $(a,j)$ 在第二块列 $(a+3,j)$ 填 $t^3$。置\par
+\[
+              v=U D_l V^{-1}\in M_n(J_R),\qquad
+              Y_{l,\lambda}=\operatorname{coker}(v:R^n\to R^n).    \tag{2}
+\]
+采用列向量上的右模。虽然辅助常矩阵无须属于 $M_n(R)$，乘积仍满足次数与行列组的条件。$v$ 在分式域上可逆，逆矩阵只有 $-1,-2,-3$ 次，仍满足相应次数的组移位。因此 $v^{-1} M_n(J_R^4)\subset M_n(R)$，即余核被 $J_R^4$ 消去，维数不超过 $14hn$。\par
+\papersub{极小投射表示辨认循环词}
+(2) 是 $R$ 上的极小投射分解，因为左箭单且模根基为零。两份余核同构给出一对单位矩阵 $L,K$，满足\par
+\[
+                          Lv=v'K .                                  \tag{3}
+\]
+非平凡直和分解会给出非平凡幂等对。这里可以在 $R$ 上取极小投射盖，因为它是完备的半完美环。亦可先对两直和项分别取投射盖，再利用 (2) 的核为投射，按核的直和分解取投影。过到商后同构与直和分解均不变。\par
+令 $L_*=U^{-1}LU$，$K_*=(V')^{-1}KV$。有 $L_*D_l=D_{l'}K_*$。$L,K$ 常数项在各组中都按原来两个点对角。故每组 $L_*(0)$ 下三角，$K_*(0)$ 上三角。比较高低两块的交叉项，由 $1,2<3$，前者的左下角及后者的右上角都为零。详言之，左下角每列所乘的次数为该列的 $l_j$，右侧至少三次。右上角则对每行用 $l'_i$。因此可写\par
+\[
+ L_{*,a}(0)=\operatorname{diag}(A_a,A_a),\qquad
+ K_{*,b}(0)=\operatorname{diag}(B_b,D_b),\qquad
+ B_b T_b=T'_b D_b .
+\]
+末式由 $V_b$ 换基直接算出。高块给 $D_{a+3}=A_a$。低块逐位置比较两边较小的次数得\par
+\[
+\begin{array}{ll}
+   A_a(i,j)=0 &(l'_i>l_j),\\
+   B_b(i,j)=0 &(l'_i<l_j),\\
+   A_a(i,j)=B_{a+l_j}(i,j)&(l'_i=l_j).
+\end{array}                                                         \tag{4}
+\]
+例如比较行组 $a$ 列组 $a+l_j$ 的 $l_j$ 次项，若 $l'_i>l_j$ 则右边为零。比较行组 $b-l'_i$ 列组 $b$ 的 $l'_i$ 次项给另一方向。由移位还得到\par
+\[
+ B_{a+3}(i+1,j+1)=
+      \frac{c'_{a+3,i}}{c_{a+3,j}}\,A_a(i,j).                        \tag{5}
+\]
+若初始字母相等且 $A_a(i,j)\ne0$，沿 (5)、(4) 走到首次不同的字母，靶词只能较大。因此等字母块内仅允许从 $j$ 读出的源序列向从 $i$ 读出的字典序不小的靶序列非零。\par
+单位对时所有常数块可逆。由 (4) 两种反向三角限制，两词中字母重数相等，等字母块可逆。取一个非零行列式项，得到源、靶循环序列多重集之间的逐个不减匹配。逆对给反向不减匹配。于是两多重集相同，两词为同一选定代表。因本原性，各起点的序列不同，等字母块按序列排序成三角阵，每个主对角元都非零。此时 (5) 与 (4) 在主对角上的传递走的是\par
+\[
+                      (a,j)\longmapsto(a+3-l_{j+1},j+1).
+\]
+由 (1) 它是一个长 $hn$ 的圈。乘遍该圈得 $\lambda'=\lambda$。这里每个 $(a+3,j)$ 都恰出现一次。\par
+同一余核的幂等对同样只能在各等字母块内呈上述三角形。所有主对角值沿此圈相等，因而全为零或全为一。分字母排块后 $A_a$ 与 $B_b$ 的整阵各为分块三角，故这些幂等阵也同时全零或全为单位。由 $D_{a+3}=A_a$ 和常数换基，原幂等对模根基平凡，从而自身平凡。故余核不可分解。以上没有用 $h$ 或 $n$ 在 $k$ 中可逆。\par
+\papersub{为何母代数也需要指数多条族}
+上述每个词都给出无穷多个不同构的不可分解 $\Lambda$ 模，且不同词之间没有同构。对任意一条有理一参数 $\Lambda$ 模族，“该参数处的模同构于指定词的某个模”是可构造条件。§1 用秩一带的矩阵，§2 在 $R/J_R^4$ 上对 (2) 取余核，再按秩分片选基。所有矩阵依赖参数均为可构造。消去同构矩阵与词参数即可。不同词在同一参数轴上给不交的可构造集，一条轴至多有一个这样的无限集。故覆盖给定维数范围时，每个词至少要占用一条单独的族，有限例外不影响计数。此论证也适用于可数代数闭域。\par
+\papersub{全长情形的应用}
+若长方向全长且在附录 A 为分裂型，$A/J^3$ 满足 §1。若为二阶矩阵块型且最大长度 $L\ge5$，用附录 D §3 消掉二步差的三次修正，$A/J^4$ 满足 §2。故多项式增长时这两个情形都排除。这里只排除了每个方向均长的分裂型，短方向不能随意删掉二步关系后套用 §1。\par
+\papersection{长短方向混合时的乘法}
+以下全在一端的实际基本连通代数上论证。结论不需要先有多项式增长。\par
+\papersub{假设及两种消去}
+设自入射代数 tame，表示无限，所有非空真 Nakayama 稳定角表示有限，顶到底置换 $\pi$ 的每轨均有内部箭。由第 14.1 节，只有一轨或两轨，箭图二入二出，两轨时每点的两支出箭分属本轨和另一轨，两轨同长。记轨长为 $q$。\par
+记 $J$ 为根基，$Z$ 为单底理想，$H=J/Z$，取按端点的 Frobenius 泛函 $\lambda$，即只在 $e_i A e_{\pi i}$ 才可能非零，且不消去各点单底。令 $\lambda(ab)=\lambda(b\sigma a)$。附录 B 给出每支箭的长度数 $L$，长箭为 $L\ge4$，短箭分为 $S$ 型 $L=3$ 和 $W$ 型 $L=2$。箭的提升总选作遇到另外至少 $L$ 个根基因子即消去。假设长箭和短箭同时存在。\par
+逐点的出、入长度数多重集相同。长箭在长方向层 $G_j(4)$ 上有直行后继 $g$，长度数沿 $g$ 恒定，正确后继的乘积给 $G_2(4)$ 的基，转弯积在该层为零。直行长 $L$ 字给单底。此处没有对短箭指定后继。\par
+第一种消去是修改箭乘箭的单底分量。选按端点的顶点、箭、深层基及单底基。保持 $W$ 与 $W$ 的乘法，其他箭对的单底分量均可去掉。三根基元的乘积不变，故结合。右单底仍为 $Z$，因为在 $H$ 内 $K_1=\operatorname{ann}_H H$ 与一次层完美配对，$K_1\cap H^2$ 对偶于非 $W$ 箭方向，$W$ 自身有非退化配对。具体地，先用右乘 $W$ 检出 $K_1$ 模深层的分量，再用其余箭检出深层分量。左右同理。新代数仍自入射，同去底商、同顶底置换，故可用第 13 章转移满足第 12 章条件的标号系统及系统上的 Nakayama 置换。\par
+第二种消去涉及 $S$。由附录 B，$S$ 与任意箭的积在 $H$ 内属于 $K_1\cap H^2$，故由再补一箭的三次型\par
+\[
+                             T(a,b,c)=\lambda(abc)
+\]
+决定。至少两支为 $S$ 时，三次型只看相应箭类，换入 $J^2$ 项时仍留一支短箭，因而为零。设 $t$ 为一般根基元，左乘 $t$ 由短箭 $S$ 的空间同构到\par
+\[
+                     (K_1\cap H^2)/(K_1\cap H^3).
+\]
+这由左 Jordan 链逐条可见。该商与 $S$ 完美配对，分母恰消去全部 $S$。故在各点，$T(t,-,-)$ 配对进入和发出的 $S$ 方向非退化。这里只用一般 $t$，不要求 $t$ 由短箭合成。\par
+\papersub{两轨时跨轨箭必短}
+两轨记为 $U,V$。记内部箭为 $u,x$，跨轨箭为 $v:U\to V$、$w:V\to U$，下标由起点确定。每轨内部用 $\pi=+1$ 编号，各类型均有固定位移。按长度平衡，$v,w$ 同长。\par
+若 $v,w$ 都长，且 $g(v)=w$ 在某处成立，则 $vw$ 在 $G_2(4)$ 中非零。在 $U$ 的角中，$vw$ 不能在角根基平方中。因为后者投到 $G_2(4)$ 只能由 $uu$ 给出，而 $uu$ 要么为零，要么是另一基向量。这样 $vw$ 和原来的 $u$ 在每个起点都给两支独立一次箭，终点也各有两支入箭。角的分离图已有圈，违反表示有限。同理排除 $g(w)=v$。只可能 $g(v)=x,\ g(w)=u$，全箭都长，也矛盾。故跨轨箭必短。\par
+在一轨时，每点恰有一长一短。两轨时长箭都在内部，每点至多一长。以下各长方向都只有一个内部直行字。\par
+\papersub{一长一短而短方向没有全短三次积}
+先合并处理以下情形。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}一轨，每点一长 $X$ 和一支 $S$ 箭 $Y$，且 $Y^3$ 处处为零。\par
+\par\noindent\hangindent=1.55em\hangafter=1\makebox[1.55em][c]{\textcolor{accent}{$\bullet$}}两轨，$u,x$ 均长，$v,w$ 均为 $S$。记内部为 $X$，跨轨为 $Y$。全短三次积不可能回到起点的 $\pi$ 像，故为零。\par
+两类均由第 1 节的满秩收缩得 $T(X,Y,Y)\ne0$，逐点成立。旋转后另外两个位置也非零，因为始终有两支短箭，且 $\sigma$ 在短箭空间上逐线置换。设 $p,d$ 分别为长、短方向的后继顶点置换。于是 $d^2p=\pi$，而 $d$ 与 $\pi$ 交换，故 $p,d$ 交换。\par
+在 $A/J^3$ 中，每点的 $XX$ 给长二次方向，另一个方向对偶于相应的短箭。$XY,YX$ 均在第二方向非零，$YY$ 在此方向为零。各点单底都在 $J^3$ 中，因而全部关系为\par
+\[
+                  YY=0,\qquad XY=\lambda_i YX,\qquad J^3=0
+                         \quad(\lambda_i\ne0).
+\]
+附录 C 取 $r=p^{-1}d$ 即排除 tame。这个论证允许 $X,Y$ 平行。\par
+\papersub{一轨的其余情形及两轨有跨轨 W 的情形}
+一轨有 $W$ 时，只需保留直行长字及 $W$ 的二次配对，各长箭赋度 $1/L$，$W$ 赋度 $1/2$ 即可。两轨的 $v,w$ 为 $W$ 时同样处理，内部 $S$ 若有则由满秩收缩知其三次幂非零，赋度 $1/3$。各次赋度均在第 1 节的单底修改后进行，取公分母即可得整数分次。\par
+余下一轨有 $S$ 箭 $Y$，其三步字均非零，因 $\sigma$ 逐点传递。若 $T(X,Y,Y)$ 非零，$X,Y$ 必平行，因为两条位移满足 $d_X+2d_Y=3d_Y=1$。此时逐点以\par
+\[
+                      X-\frac{T(X,Y,Y)}{T(Y,Y,Y)}Y
+\]
+替换 $X$。这唯一指定一次层中的长线，故受 $\sigma$ 保持到相应点。两短一长的全部三次型都归零。未平行时相同结论已成立。\par
+再逐点消去 $T(Y,X,X)$。若该项非零，$d_Y+2d_X=Ld_X=1$，故可在 $Y$ 上加适当倍的 $X^{L-2}$，用 $X^L$ 的非零系数消去。它仍是合适的 $S$ 提升，且不改变前一步。要推出其他位置也为零，只旋转位于首位的长箭，将 $XXY$ 旋成 $XYX$ 再旋成 $YXX$。长箭的高次修正因仍有 $Y$ 而消失。这样不必对新 $Y$ 的高次修正作任何相容假设。\par
+此时混合二次积在 $H$ 中已为零。直行长真前缀和 $Y,Y^2$ 给去底根基基，故修改单底后赋度 $1/L,1/3$。所有已赋度情形均由第 13 章给等数。\par
+\papersub{两轨跨轨 S 的最后情形}
+设 $x$ 长，$v,w$ 为 $S$。由 $V$ 上的收缩非退化，$T(u,v,w)\ne0$，故 $u$ 不能为 $W$。若 $u$ 长则第 3 节已排除。因此\par
+\[
+                     L_u=L_v=L_w=3,\qquad L_x=n\ge4.
+\]
+在 $H$ 中取基\par
+\[
+             u,v,w,\ uv,vw,wu,\ x,x^2,\ldots,x^{n-1}
+\]
+并理解为各自所有起点处的向量。三条短二次路径按可接箭分别对偶于 $w,u,v$，不能与 $x$ 配对。长方向末前缀只对偶于 $x$。这说明它们独立且数目正确。\par
+涉及短箭的非零三步字，按轨道和旋转只可能为 $uvw,\ u^3,\ vxw$。$uvw$ 必非零，另两类各自要么全零，要么逐起点非零。这里每次旋转都至少有两支短箭，故只用 $\sigma$ 在一次层的作用。两个 $x$ 和一支短箭不能形成闭合到 $\pi$ 的路径，三个 $x$ 只给长前缀。第 1 节去掉箭乘箭的单底分量后，所有乘法的齐次性等价于如下赋度条件，记 $a,b,c,d$ 分别为 $u,v,w,x$ 的度。\par
+\[
+ \begin{split}
+               nd=1,\qquad a+b+c=1,\\
+               3a=1\quad(u^3\ne0),\qquad b+d+c=1\quad(vxw\ne0).
+ \end{split}
+\]
+确实每个含短箭的二次积按与补箭的配对写在末前缀内，对应每个非零系数恰须三步总度为一。若末两条件少一个，均有有理解，故已给等数。\par
+两条件都在时，箭位移在 $\mathbb Z/q$ 中满足同组方程。所以 $d_x=d_u$，$3d_x=1$，$q\mid n-3$。对第 1 节修改后的代数，重取在单底基上为一、在顶点和上述真前缀上为零的泛函。用 $g=(u\,v\,w)(x)$ 记直行后继，$f=(u)(v\,x\,w)$ 记其余后继，两者均按实际端点理解。写 $\sigma_0$ 为逐箭的 $\pi$ 平移。设 $B_y$ 是箭 $y$ 起始的直行满长字。则\par
+\[
+       \sigma(y)=
+       \frac{\lambda(B_y)}{\lambda(B_{gy})}\sigma_0 y
+       =\frac{\lambda(y\,fy\,f^2y)}
+                    {\lambda(fy\,f^2y\,f^3y)}\sigma_0 y .
+\]
+第一式可逐基检验。与 $y$ 配对时，顶点、单底及单箭都给零，只有直行补段的值非零。对 $x$ 是 $x^{n-1}$，对 $u,v,w$ 分别是 $vw,wu,uv$。这些补段从另一侧恰好接 $\sigma_0y$。第二式由对非零三步字旋转得到。因此 $\sigma^q$ 在四种箭上乘常数 $Z_u,Z_v,Z_w,Z_x$，且按轨相乘得\par
+\[
+                         Z_x=Z_u=1,\qquad Z_u Z_v Z_w=1.
+\]
+故 $\sigma^q$ 为内自同构。由第 13 章，对端单模原像的每个对象均被 $\nu^q$ 固定。无须断言原代数的所有模都被固定。\par
+原代数的折叠 Cartan 关系由上列前缀和顶、底给出\par
+\[
+                   \begin{pmatrix}4&2\\2&n+1\end{pmatrix}.
+\]
+因而第 14.3 节的比较全数适用。混合型对混合型由互相整除给轨长相等，混合型对仅余的两点矩阵型由群阶给 $n=4$ 再得 $q=1$。\par
+\clearpage\markboth{主要参考文献}{}\phantomsection\addcontentsline{toc}{section}{主要参考文献}\section*{主要参考文献}\small
+\par\medskip\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textcolor{accent}{[1]}}M. Auslander, I. Reiten, S. O. Smalø. Representation Theory of Artin Algebras. Cambridge University Press, 1995.\par
+\par\medskip\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textcolor{accent}{[2]}}M. C. R. Butler, C. M. Ringel. \href{https://doi.org/10.1080/00927878708823416}{Auslander–Reiten sequences with few middle terms and applications to string algebras}. Comm. Algebra 15 (1987), 145–179.\par
+\par\medskip\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textcolor{accent}{[3]}}A. Chan, S. Koenig, Y. Liu. \href{https://arxiv.org/abs/1305.2576}{Simple-minded systems, configurations and mutations for representation-finite self-injective algebras}. 定理 3.6 及推论 4.6。\par
+\par\medskip\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textcolor{accent}{[4]}}L. Chen, Z. Chen, Y. Wen, W. Xia. \href{https://arxiv.org/abs/2611.41684}{Auslander–Reiten translation and the representation dimension of tame algebras}. 定理 1.1、命题 5.2 及注 5.3。\par
+\par\medskip\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textcolor{accent}{[5]}}W. W. Crawley-Boevey. On tame algebras and bocses. Proc. London Math. Soc. (3) 56 (1988), 451–483. 定理 D。\par
+\par\medskip\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textcolor{accent}{[6]}}H. Krause, G. Zwara. \href{https://doi.org/10.1112/S0024609300007293}{Stable equivalence and generic modules}. Bull. London Math. Soc. 32 (2000), 615–618.\par
+\par\medskip\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textcolor{accent}{[7]}}N. Li, Y. Liu. \href{https://arxiv.org/abs/2107.09393}{The liftability question for stable equivalences between representation-finite self-injective algebras}. 定理 1.2(3)，第 11 章使用其中的非标准情形。\par
+\par\medskip\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textcolor{accent}{[8]}}K. Bongartz. \href{https://arxiv.org/abs/2305.17418}{On representation-finite selfinjective algebras, coverings, multiplicative bases ...}. 第 11.2 节，定理 19(1)。\par
+\par\medskip\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textcolor{accent}{[9]}}R. Martínez-Villa. Properties that are left invariant under stable equivalence. Comm. Algebra 18 (1990), 4141–4169.\par
+\par\medskip\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textcolor{accent}{[10]}}C. Xi, J. Zhang. \href{https://arxiv.org/abs/2207.10848v4}{New invariants of stable equivalences of algebras}. 第 2 节与第 3.3 节，引理 3.13、3.14。\par
+\par\medskip\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textcolor{accent}{[11]}}G. Zhou, A. Zimmermann. \href{https://arxiv.org/abs/1005.1150}{Auslander–Reiten conjecture for symmetric algebras of polynomial growth}. 有关对称代数的背景。\par
+\end{document}

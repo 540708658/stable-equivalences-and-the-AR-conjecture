@@ -1,0 +1,239 @@
+\section{Evaluation and polynomial matrices}\label{sec:orders}
+	We will describe the natural transformations modulo $\Phi$ by matrices over complete discrete valuation rings.
+	There are two parts to the construction.
+	First we produce a dense algebra of actual morphisms and prove that it has finite codimension in a product of polynomial matrix algebras.
+	Then we determine which finite points of these affine lines occur upon completion.
+	We make the first construction here and study the points in the next section.
+
+\subsection{The filtration}
+	Choose once and for all a mouth $G_i$ with a transversal in each direction of $\mathcal U$ as in Lemma~\ref{t:iterate}.
+	We may require that no two of the chosen tubes be adjacent shifts of each other, by the freedom of choice in Proposition~\ref{t:generic}.
+	Call these the base tubes and use $T$ for their simultaneous evaluation.
+	Write $q_X^n\colon X\to T^nX$ for the composite of the evaluation arrows, with $q_X^0=1$.
+	For $X,Y\in\mathcal V$ put
+	\begin{equation}\label{t:An}
+		A_n(X,Y)=D(X,T^nY),\qquad
+		A_*(X,Y)=\bigcup_{n\ge0}A_n(X,Y)
+		\ \subseteq\ \mathcal B(M_X,M_Y).
+	\end{equation}
+	The embedding on the $n$-th term sends $g$ to the class of $(M_{q_Y^n})^{-1} M_g$ and uses Proposition~\ref{t:restrictions}.
+	The transition maps are postcomposition with the next evaluation arrows.
+	The space of natural transformations carries the topology of pointwise convergence with discrete values, and $\mathcal B$ has the quotient topology.
+
+	\begin{lemma}\label{t:density}
+		Composition sends $A_m(Y,Z)A_n(X,Y)$ into $A_{m+n}(X,Z)$.
+		Further
+		\begin{equation}\label{t:filter}
+			\dim_k A_n(X,Y)=n\sum_i b_i(X)b_i(Y)+\epsilon(X,Y)
+			\qquad(n\gg0).
+		\end{equation}
+		The subspace $A_*(X,Y)$ is dense in $\mathcal B(M_X,M_Y)$, which is complete and separated.
+		Before dividing by $\Phi$, the analogous union of spaces of natural transformations induced by actual morphisms is dense in $\Nat(M_X,M_Y)$.
+	\end{lemma}
+	\begin{proof}
+		For a representative $a\colon Y\to T^m Z$ take $n$ successive morphisms of evaluation triangles to obtain $a'\colon T^nY\to T^{n+m}Z$ with
+		$a'q_Y^n=q_{T^mZ}^n a$.
+		Composition with $a'$ gives the assertion about products.
+		By \eqref{t:eval3} and $\epsilon(X,Y)=-\epsilon(Y,\tau X)$ we have
+		$\epsilon(X,T^nY)=\epsilon(X,Y)+n\sum_i b_i(X)b_i(Y)$.
+		Lemma~\ref{t:iterate} gives $d(T^nY,\tau X)=0$ for large $n$, proving \eqref{t:filter}.
+
+		A space of natural transformations between these functors is a closed linear subspace of a product of finite dimensional discrete spaces.
+		It is linearly compact, that is, closed affine subspaces with the finite intersection property have a common point.
+		Indeed a system of continuous linear equations in a product with each finite subsystem consistent assigns a well-defined linear functional to the span of its finitely supported rows.
+		Extend it to the direct sum of the coordinate duals.
+		This gives a solution in the product, and closed linear subspaces are intersections of such kernels.
+		In particular continuous linear images in a separated space of this kind are closed, by applying the intersection property to the inverse images of the neighborhoods of a point in the closure.
+		Finite dimensional subspaces are closed and discrete.
+		Thus the quotient by the finite dimensional $\Phi$ is separated and linearly compact.
+		The same intersection property applied to congruences modulo open subspaces gives completeness.
+
+		For a finitely generated $N\subseteq M_X$ realize $N$ by $R\to X\to X'\to\Sigma R$ as in \eqref{t:fiber}.
+		The kernels of restriction to $\mathcal B(N,M_Y)$ form a base of neighborhoods of zero.
+		Indeed vanishing on generators is a finite set of conditions, and any factorization through a representable on $N$ extends to one on $M_X$ by injectivity of the representable.
+		By Lemma~\ref{t:cokernels} the image of $A_n(X,Y)$ on $N$ has dimension
+		\[
+			d(X,T^nY)-d(X',T^nY)
+			=\epsilon(X-X',Y)\qquad(n\gg0),
+		\]
+		using \eqref{t:filter} and $b(X)=b(X')$.
+		This is the dimension of $\mathcal B(N,M_Y)$ itself.
+		The asserted density follows.
+		Finally $\Phi(M_X,M_Y)$ is already obtained at $n=0$ by \eqref{t:resideal}, proving the last assertion.
+	\end{proof}
+
+\subsection{Leading coefficients in a single direction}
+	For the remainder of this section let $X$ be a finite sum of nonzero visible objects.
+	We abbreviate
+	\[
+		b_i=b_i(X),\quad A_n=A_n(X,X),\quad A_*=A_*(X,X),\quad
+		E_X=\End M_X,\quad B_X=\mathcal B(M_X,M_X).
+	\]
+	Only the directions with $b_i>0$ are used in a product of matrix rings.
+	Compute Hom on the transversal $G_i(u_i)$ with $G_i(0)=G_i$, as in Lemma~\ref{t:iterate}.
+	Use bases of the free modules regular at zero.
+	The matrices of a map in these bases are rational in $u_i$, since the presentations are defined along an affine line and the eliminations can be made over $k[u_i]_{(u_i)}$.
+	For $g\colon X\to T^nX$ put
+	\begin{equation}\label{t:matrix}
+		\rho_i(g)=H(G_i(u_i),q_X^n)^{-1}H(G_i(u_i),g)
+				\in\Mat_{b_i}(k(u_i)).
+	\end{equation}
+	The equality of the general ranks on the transversal and $\chi_i$ shows that the $\rho_i$ give a faithful representation of $A_*$ in the product of these algebras.
+	The commutative squares for evaluation give compatibility with multiplication.
+
+	\begin{lemma}\label{t:poles}
+		The filtration $A_n$ consists exactly of the elements whose entries have pole order at most $n$ at $u_i=0$ in every direction $i$.
+		For every sufficiently large $n$ and each $i$ one can prescribe an arbitrary coefficient of $u_i^{-n}$ in $A_n$ with all other directions identically zero.
+		In particular there is a map $X\to T^n X$ of general rank $b_i$ in direction $i$ and general rank zero in all the other directions.
+	\end{lemma}
+	\begin{proof}
+		By Lemma~\ref{t:iterate} each evaluation has matrix $u_i$ times an invertible matrix locally, proving the upper bound.
+		For the converse suppose $g\colon X\to T^m X$ has normalized pole orders less than $m$, with $m>0$.
+		Then $H(G_i,g)=0$ at every base mouth, so $g=hq_X$.
+		For $Y=T^{m-1}X$ we have $\delta_Y hq_X=0$.
+		Indeed each component to $\Sigma G_i\cong\Ser G_i$ pairs to zero with every map from $G_i$ since $H(G_i,q_X)=0$.
+		Thus $g=q_Y f$ for a map $f\colon X\to Y$.
+		This reduces the filtration degree by one and proves the first assertion.
+		The same argument shows that simultaneous evaluation in source and target gives isomorphisms on $D$.
+		Given $h\colon TX\to TY$, solve $hq_X=q_Y f$ in this way, with the class of $f$ unique by invertibility in $\mathcal Q$.
+
+		Evaluate now at $G_i$ alone, using $T_i$ for this operation.
+		By \eqref{t:eval3},
+		\[
+			d(X,T_i^nX)\ge n b_i^2+\epsilon(X,X).
+		\]
+		Take a map $v\colon L\to X$ in $\mathcal V$ whose image in $\mathcal Q$ is the entire part outside $i$ of $\overline X$, using Proposition~\ref{t:semisimple} and the subobject lifting property.
+		For each $f\colon X\to T_i^nX$ the composite $fv$ has rank zero in direction $i$.
+		In particular $H(G_i,fv)=0$.
+		The same pairing with the components of the connecting map as above lifts $fv$ to the preceding evaluation target.
+		The lift still has rank zero in direction $i$, so this process leads to a map $L\to X$.
+		Since $v$ is generically surjective outside $i$, the dimension of the simultaneous image of all $f$ outside $i$ is at most $d(L,X)$.
+
+		Evaluations at distinct base mouths commute on isomorphism classes with their composite arrows.
+		Indeed each evaluation preserves the entire basis space at the other mouth by orthogonality of the mouths and their adjacent shifts.
+		The octahedral axiom gives the fiber of the composite as the direct sum of the two fibers, since the extension group between the latter is zero.
+		The two components of the map from this sum give the original bases.
+		Thus one can perform the remaining evaluations after $T_i^n$ to obtain $T^n$.
+		Writing $A_*^{(i)}$ for the elements supported only at $i$, we have proved
+		\[
+			\dim_k(A_n\cap A_*^{(i)})\ge n b_i^2-O_X(1).
+		\]
+		The quotient of consecutive terms on the left embeds in $\Mat_{b_i}(k)$ by its leading coefficient, by the first assertion.
+		The sum of its codimensions up to level $n$ is bounded independently of $n$.
+		These nonnegative integers are therefore eventually zero.
+	\end{proof}
+
+\subsection{Central elements in arbitrary characteristic}
+	\begin{lemma}\label{t:center}
+		For every sufficiently large $L$ there is a central element $z\in A_*$ of pole order $L$ in every direction.
+		It is a sum of central elements $z_i$ supported separately on the directions.
+		The algebra $A_*$ is free of rank $L\sum_i b_i^2$ over $k[z]$.
+		Over $k(z)$ its center is a product of fields $K_i\subseteq k(u_i)$ with $[K_i:k(z)]=L$, and its $i$-th component has dimension $b_i^2$ over $K_i$.
+	\end{lemma}
+	\begin{proof}
+		Fix $i$ and put $b=b_i$.
+		For two $b$ by $b$ matrices $x,y$ consider the polynomial
+		\begin{equation}\label{t:vandermonde}
+			\sum_{\alpha,\beta\in\mathfrak S_{\{0,\ldots,b-1\}}}
+			\operatorname{sgn}(\alpha)\operatorname{sgn}(\beta)
+			\prod_{j=0}^{b-1}\big(x^{\alpha(j)}y x^{\beta(j)}\big)
+		\end{equation}
+		with increasing $j$ from left to right.
+		When $x$ is diagonal, the coefficient of the product along an index sequence $i_0,i_1,\ldots,i_b$ is a product of two Vandermonde determinants, one at the first $b$ indices and the other at the last $b$ indices.
+		It vanishes unless each list contains all $b$ indices.
+		Then $i_b=i_0$ and a cyclic change of the starting index leaves the product of determinants unchanged.
+		Hence the matrix is scalar.
+		Conjugation and density give this for arbitrary $x,y$.
+
+		With $x$ diagonal of distinct eigenvalues and $y$ a cyclic permutation matrix, the scalar is nonzero.
+		Replace $y$ by $y+s v$ and take the coefficient of $s$.
+		This is still a scalar polynomial, nonzero for the same $x,y$ and $v$ the matrix unit of a single edge of the cycle.
+		In fact each path contributing to a diagonal entry goes through that edge exactly once.
+		For $b=1$ use $v$ itself.
+		Choose elements of $A_*^{(i)}$ with these leading matrices by Lemma~\ref{t:poles}.
+		With the pole orders of $x,y$ fixed and that of $v$ varying, the resulting scalar has pole order a fixed integer plus the pole order of $v$, by multihomogeneity.
+		This gives central elements of every sufficiently large pole order on this direction alone.
+
+		Choose all $z_i$ of the same order $L$ and put $z=\sum_i z_i$.
+		Multiplication by $z$ gives isomorphisms of successive quotients $A_n/A_{n-1}\to A_{n+L}/A_{n+L-1}$ for large $n$ by Lemma~\ref{t:poles}.
+		Subtracting highest coefficients gives finite generation over $k[z]$.
+		There is no torsion since $z$ is nonconstant on every direction.
+		The rank of this free module equals the dimension of $A_*/z A_*$.
+		For large $n$ the latter dimension is $\dim A_n-\dim A_{n-L}$ since $A_n\cap z A_*=z A_{n-L}$.
+		This gives the stated rank by \eqref{t:filter}.
+		The same calculation gives rank $L b_i^2$ on $A_*^{(i)}$ and $L$ on its scalar submodule, by the preceding paragraph.
+		The leading matrices show that the image on each direction spans the full matrix algebra over $k(u_i)$, by taking lifts of a basis at a common pole order.
+		Thus a central element must be scalar there.
+		After inverting nonzero polynomials in $z$ the elements $z_i/z$ are the projections on the individual components.
+		Their central subalgebras are the localizations of the scalar submodules just computed, by clearing denominators.
+		Each is a finite dimensional domain over $k(z)$, hence a field.
+		The two dimension statements follow.
+	\end{proof}
+
+\subsection{A polynomial matrix algebra of finite codimension}
+	\begin{proposition}\label{t:polynomial}
+		For a suitable rational parameter $x_i$ in each direction there is an inclusion of unital algebras
+		\begin{equation}\label{t:polymat}
+			A_*\ \subseteq\ \mathscr O_X=\prod_i\Mat_{b_i}(k[x_i]),
+			\qquad \dim_k(\mathscr O_X/A_*)<\infty .
+		\end{equation}
+		Here $x_i$ has pole order one at $u_i=0$, and $z$ acts on the $i$-th component by a polynomial $z_i(x_i)$ of degree $L$.
+		The summand projections for any prescribed decomposition of $X$ can be taken to be the standard block projections of sizes $b_i$ of the corresponding summands.
+	\end{proposition}
+	\begin{proof}
+		We include the field and matrix arguments to cover arbitrary characteristic.
+
+		\smallskip
+		\noindent\emph{The parameters.}
+		For an intermediate field $k\subsetneq K\subseteq k(u)$ choose $x=P(u)/Q(u)\in K$ of smallest positive degree $d=\max(\deg P,\deg Q)$, with $P,Q$ coprime.
+		After a fractional linear change take $P$ monic of degree $d$ and $\deg Q<d$.
+		For a monic polynomial over $k(u)$ use as height the $u$-degree of the primitive polynomial in $k[u][T]$ obtained by clearing denominators.
+		Heights add on multiplication by the primitive polynomial lemma.
+		The degree of any rational coefficient is bounded by the height.
+		The monic polynomial $P(T)-xQ(T)$ has height $d$.
+		In a factorization over $K$, every monic factor with a nonconstant coefficient has height at least $d$.
+		A nontrivial factorization would therefore give a nonconstant factor in $k[T]$, dividing both $P$ and $Q$, a contradiction.
+		Hence $[k(u):K]=d=[k(u):k(x)]$ by the same polynomial for the two fields.
+		This proves $K=k(x)$.
+		The degree formula for an arbitrary nonconstant rational function follows as well from irreducibility of $P(T)-ZQ(T)$ over $k(Z)$, using its degree one in $Z$ and coprimality.
+
+		Apply this to $K_i$ and choose $x_i$ with a pole at $u_i=0$.
+		Its pole order is one since all pole orders of rational expressions in $x_i$ there are multiples of this order, and Lemma~\ref{t:center} gives all sufficiently large orders.
+		The degree of $z_i$ in $x_i$ is $L$ by $[K_i:k(z)]=L$.
+		Its pole at infinity has order $L$, so it is a polynomial in $x_i$.
+
+		\smallskip
+		\noindent\emph{Splitting the matrix algebra.}
+		Write $K=k(x_i)$, $b=b_i$, and let $D_i$ be the $i$-th component over $K$ in Lemma~\ref{t:center}.
+		It has dimension $b^2$ and becomes $\Mat_b(k(u_i))$ after scalar extension, by the spanning assertion and equality of dimensions.
+		Choose a nonzero matrix $a\in D_i$ of minimum rank $r$.
+		We can choose $b'\in D_i$ with $ab'a\ne0$ by the same spanning assertion.
+		Then $ab'$ is invertible on $\Im a$, since $ab'a$ has rank $r$.
+		The projection to the invertible part of $ab'$ is a polynomial in it over $K$ by the coprime nilpotent and invertible factors of its minimal polynomial.
+		We obtain an idempotent $e$ of rank $r$.
+		The corner $eD_i e$ has dimension $r^2$ and becomes the full $r$ by $r$ matrix algebra after extension.
+
+		The determinant on this corner in a $K$-basis is a homogeneous form of degree $r$ over $K$.
+		Indeed the general element after extension is a general matrix, so its first $r$ powers starting with the identity are independent and its minimal polynomial is its characteristic polynomial.
+		The unique relation expressing the next power is obtained by linear elimination over the field of rational functions in the coordinates over $K$.
+		The coefficients, polynomial after extension, therefore lie in the polynomial ring over $K$, by comparing coefficients after clearing a denominator.
+		This argument also applies in inseparable extensions.
+
+		If $r>1$, put polynomials in $x_i$ of degree at most $m$ in the $r^2$ coordinates of the determinant.
+		Clearing fixed denominators and equating coefficients to zero imposes at most $rm+O(1)$ homogeneous equations of positive degree in $r^2(m+1)$ variables over $k$.
+		For large $m$ there is a nonzero common zero by the dimension theorem for homogeneous equations over an algebraically closed field.
+		This gives a nonzero singular element of the corner, contrary to minimality of $r$.
+		Thus $r=1$.
+		The action on the left ideal $D_i e$ is an isomorphism to $\Mat_b(K)$, as is seen after scalar extension.
+
+		\smallskip
+		\noindent\emph{Integral matrices.}
+		In $K^b$ take the sum of the images of $k[x_i]^b$ under the projection of $A_*$, including the identity.
+		This is a stable lattice, finite over $k[x_i]$ by finite generation of $A_*$ over $k[z]$.
+		It is free and of full rank.
+		Split it by the given summand idempotents and take bases on each part.
+		The ranks of these projections agree with their transversal ranks, because after scalar extension the two matrix representations differ only by change of basis, as one sees using matrix units.
+		This proves the inclusion with the required blocks.
+		The two sides are finite free $k[z]$-modules of the same rank.
+		The quotient is a finitely generated torsion module over $k[z]$, hence finite dimensional over $k$.
+	\end{proof}

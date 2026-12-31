@@ -1,0 +1,26 @@
+{
+  "id": "",
+  "verdict": "UNCHECKED",
+  "verdict_options": [
+    "UNCHECKED",
+    "PASS",
+    "PASS_WITH_REPAIR",
+    "CONDITIONAL",
+    "GAP",
+    "FALSE"
+  ],
+  "field_and_equivalence": "",
+  "dependencies_used": [],
+  "source_locations": [
+    {
+      "path": "",
+      "line_or_section": "",
+      "source_sha256": ""
+    }
+  ],
+  "independent_argument": "",
+  "first_unjustified_step": "",
+  "counterexample_or_patch": "",
+  "downstream_effect": "",
+  "remaining_checks": []
+}

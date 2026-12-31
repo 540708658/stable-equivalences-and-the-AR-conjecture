@@ -1,0 +1,176 @@
+\subsection{Two orbits when the simple modules are fixed by the square of the translation}
+
+	We now assume $\tau^2 S_i\cong S_i$ for all simple modules of $A$.
+	We allow the corners on the individual orbits to be representation-infinite.
+	By Corollary~\ref{int:all-short} we may assume $J^4\ne0$.
+	The following calculation will avoid any assumption on which of the arrows in \eqref{int:eq-uvwx} are long.
+
+	\begin{lemma}\label{int:two-traces}
+		Suppose that there are two orbits.
+		Then $s(A)=s(B)$ or we have the remaining case of Proposition~\ref{int:matrix-form} with $h=q$, or we have the products \eqref{int:eq-paths} with all $c_\alpha\ne0$ and
+		\begin{equation}\label{int:eq-two}
+			\begin{gathered}
+				g=(u\,v\,w)(x),\qquad f=(u)(v\,x\,w),\\
+				L_u=L_v=L_w=3a,\qquad L_x=b,\qquad
+				a\geq1,\quad b\geq3,\quad (a,b)\ne(1,3).
+			\end{gathered}
+		\end{equation}
+	\end{lemma}
+
+	\begin{proof}
+		At a fixed source, there are two paths of length two into each target orbit and one relation between them modulo $J^3$, by Lemma~\ref{int:rotation}.
+		Up to rotation, there are four possible nonzero triple products of extensions, given by the arrows dual to
+		\begin{equation}\label{int:eq-triples}
+			uuu,\qquad uvw,\qquad vxw,\qquad xxx .
+		\end{equation}
+		Nonvanishing for one starting vertex implies nonvanishing for all starting vertices in the same orbit by the exact equivalence $\nu$.
+		At least one of the two middle products is nonzero, since the relation between $uv$ and $vx$ has at least one nonzero coefficient.
+		Here we apply Lemma~\ref{int:rotation} to the extension products.
+		The following computations of paths are in the algebra itself or in its radical layers.
+
+		Suppose first that both middle extension products in \eqref{int:eq-triples} are nonzero.
+		By Lemma~\ref{int:rotation}, the quadratic relations in $J^2/J^3$ can be written as
+		\begin{equation}\label{int:eq-four}
+			vw=\alpha u^2,\qquad wv=\delta x^2,\qquad
+			uv=\beta vx,\qquad wu=\gamma xw,\qquad \beta\gamma\ne0 .
+		\end{equation}
+		For example, the paths $vw$ and $wv$ have nonzero coefficients in their respective relations by rotation of the two middle products.
+		The elements $u^2,x^2,vx,xw$ thus give a basis over all sources.
+		Nonvanishing of $\alpha,\delta$ is equivalent to nonvanishing of the first and last extension products in \eqref{int:eq-triples}, respectively.
+		As before, a coefficient denotes a scalar at each source.
+
+		If $\alpha=\delta=0$, take $X=u,x$ and $Y=v,w$ on the two orbits.
+		The two endpoint permutations commute by the last two relations of \eqref{int:eq-four}.
+		We obtain the forbidden quotient of Proposition~\ref{int:square-zero}.
+		If $\alpha\delta\ne0$, the displacements of $u,x$ are equal, say to $t$, and the sum of the displacements of $v,w$ is $2t$ by \eqref{int:eq-four}.
+		Translating the indices on $V$ makes all four displacements equal to $t$.
+		The nonzero triple product gives $3t=1$ in $\Z/q\Z$.
+		Thus arranging pairs in steps of $t$ gives exactly the hypotheses of Section~\ref{int:matrix}, with $h=q$.
+
+		Suppose that just one of $\alpha,\delta$ is nonzero.
+		By symmetry let $\alpha\ne0$ and $\delta=0$.
+		In the algebra associated to the radical filtration, $vwv=wvw=0$, whence
+		\[
+			u^2v=vx^2=x^2w=wu^2=0
+		\]
+		by \eqref{int:eq-four}.
+		Using the same relations, all paths of length three starting in $U$ are multiples of $u^3$ and those starting in $V$ are multiples of $x^3$ in the third layer.
+		For instance $wuv$ is a multiple of $wvx$ there and hence zero.
+		Moreover $u^4$ is a multiple of $u^2vw$ and so is zero in the fourth layer.
+		All paths of length four starting in $U$ are therefore zero in this layer.
+		Nilpotence gives $e_UJ^4=0$, where $e_U=\sum_{i\in U}e_i$.
+		In the original algebra any path of length at least four passing through $U$ is zero as well.
+		Indeed, multiply by an arbitrary element on the right and move the segment up to a vertex in $U$ to the end under $\lambda$.
+		The resulting product lies in $e_UJ^4$.
+
+		At a source in $U$ the third layer is nonzero by simplicity of the socle and the dimension of the second layer.
+		Hence $u^3$ and $uvw$ are nonzero socle elements.
+		Rotation gives nonzero $vwu$ and $wuv$.
+		The last two relations of \eqref{int:eq-four} and rotation also give nonzero $vxw,xwv,wvx$.
+		In these calculations all higher errors vanish since the products have length at least four and still pass through $U$.
+		In particular $wuv$ in the algebra is a nonzero socle element, though its image in the third layer is zero.
+
+		Let $b$ be the maximal length of a nonzero path.
+		Since $b\geq4$, at each source in $V$ the layers of degrees $3,\ldots,b$ are spanned by the corresponding powers of $x$, all nonzero in their layers.
+		This follows from the third layer calculation, the vanishing through $U$ and transitivity of $\pi$ on $V$.
+		In the algebra we have $wv\in J^3$, $(wv)x\ne0$ and $(wv)J^2=0$.
+		Expanding in powers of $x$ and multiplying by two more $x$'s shows that
+		\[
+			wv=c_w x^{b-1}\pmod Z,\qquad c_w\ne0 .
+		\]
+		The other three relations of \eqref{int:eq-four} hold modulo $Z$, since a path of length at least three with one endpoint in $U$ lies in $Z$.
+		The paths $uv,vw,wu$ give the proper prefixes of length two on the cycle $(u\,v\,w)$.
+		These and the powers of $x$ of lengths $2,\ldots,b-1$ give a basis of $J^2/Z$ by the layer calculation.
+		Any triple with an endpoint in $U$ and containing a straight pair and a turn has zero third layer by \eqref{int:eq-four}, hence vanishes in $A$.
+		The four triples from $V$ to $V$ are $xxx,wuv,wvx,xwv$, each consisting entirely of straight pairs or entirely of turns.
+		All the full paths and the triples along $f$ end at the image of the source under $\pi$.
+		This proves \eqref{int:eq-paths} and \eqref{int:eq-two} for $a=1$.
+
+		It remains to consider the case of just one nonzero middle extension product in \eqref{int:eq-triples}.
+		Interchanging $U,V$ if necessary, suppose that the product for $uvw$ is zero.
+		Then the product for $uuu$ must be nonzero, since otherwise there would be no quadratic relation from $U$ to $U$.
+		Lemma~\ref{int:rotation} gives the following products in $J^2/J^3$,
+		\begin{equation}\label{int:eq-one-trace}
+			u^2=vx=xw=0,\qquad wv=\delta x^2,\qquad
+			uv,vw,wu,x^2\ \text{a basis at their respective sources}.
+		\end{equation}
+		If $\delta=0$ apply Lemmas~\ref{int:prefix}, \ref{int:turns} and~\ref{int:inactive}.
+		The cycle of types $(u\,v\,w)$ has assigned length divisible by three, and $J^4\ne0$ excludes $(a,b)=(1,3)$.
+
+		Let $\delta\ne0$.
+		By case (2) of Lemma~\ref{int:prefix} we have
+		\[
+			L_x=3,\qquad L_u=L_v=L_w=L=3a\geq6.
+		\]
+		We must treat the turns separately because $wv$ has a nonzero quadratic term.
+		Use the representatives of that lemma.
+		Every path with an $x$ of length at least four is zero.
+		Thus $vx,xw$ are annihilated by the radical modulo $Z$.
+		They are linear combinations of last proper prefixes modulo $Z$.
+		Indeed, if a shorter prefix occurs, multiply a shortest such prefix on the right by its straight successor.
+		It gives a nonzero proper prefix in the next layer.
+		No other term can cancel this prefix since a path of length at least three with a turn lies in the next radical power.
+		By the endpoints the only possibilities for $vx,xw$ are multiples of $A_u,A_w$, respectively.
+		They are nonzero modulo $Z$, since $wvx$ and $xwv$ are nonzero multiples of $x^3$ in $A$ by \eqref{int:eq-one-trace}.
+		The higher errors vanish on multiplication by $x$.
+
+		The only possible terms of $wv-\delta x^2$ modulo $Z$ are multiples of $(wuv)^j$, $1\leq j<a$.
+		For each such term subtract from $v$ the same multiple of the word obtained by deleting the first $w$.
+		Each $v$ has only one such predecessor $w$, and the endpoints of the corrections agree.
+		Using the words before the change for all corrections at once gives $wv=\delta x^2$ modulo $Z$.
+		The corrections have length at least two, so on multiplying by $x$ their contribution is at most a socle element.
+		The paths of length $L$ and the last proper prefixes of length $L-1$ modulo $Z$ are unchanged.
+
+		Finally remove the terms of $u^2$ of lengths $m=3,\ldots,L-2$ successively modulo $Z$.
+		Suppose all lower terms have been removed.
+		For $i\in U$ denote the endpoint of $u_i$ by $i'$.
+		We give the degree $m$ calculation, with coefficients understood to be zero for incompatible endpoints.
+		\begin{enumerate}
+			\item If $m=3j$, the terms are $A_i(uvw)^j+B_i(vwu)^j$.
+			Comparing $(u^2)u=u(u^2)$ in degree $m+1$ gives $A_i=B_{i'}$, since the other joins contain $uu$.
+			Subtract $B_i(vwu)^{j-1}vw$ from $u_i$ at every $i$.
+			The changes in the two positions remove $B_i$ and $A_i$, respectively.
+			\item If $m=3j+1$, the only term is $A_i(uvw)^ju$.
+			Subtract $A_i(uvw)^j$ from $u_i$.
+			The new join in the second position contains $uu$ and gives zero in degree $m$.
+			\item If $m=3j+2$, the only term is $B_i(vwu)^jvw$.
+			The two sides of $(u^2)u=u(u^2)$ in degree $m+1$ start with $v$ and $u$, respectively.
+			They are independent proper prefixes since $m+1\leq L-1$.
+			Thus $B_i=0$.
+		\end{enumerate}
+		In the first two cases the corrections are parallel to $u_i$ by bijectivity of the last arrow $u$ on $U$.
+		Products of two corrections have length at least $2m-2\geq m+1$.
+		None of these changes affects the other three turn formulas modulo $Z$.
+
+		We have obtained $u^2=c_u A_v$ modulo $Z$.
+		If $c_u\ne0$ at one source, right multiplication by $u$ gives a nonzero socle element in $A$.
+		Associativity forces the next coefficient to be nonzero and three successive $u$'s have displacement one.
+		Thus the displacement of $u$ generates $\Z/q\Z$, and the coefficient is nonzero at every source.
+		The other three turns are nonzero multiples of the indicated last proper prefixes modulo $Z$.
+		By the extension property in Lemma~\ref{int:prefix}, they give nonzero triples exactly along $f$.
+		This applies also to $wv=\delta x^2$ modulo $Z$, since $x^2$ extends only by $x$ on either side.
+		All mixed triples therefore vanish.
+		As before the endpoints give $f^3\alpha=\sigma_0\alpha$ at every nonzero turn.
+		We obtain \eqref{int:eq-paths}, and Lemma~\ref{int:inactive} completes the proof.
+	\end{proof}
+
+\subsection{Three orbits}
+
+	\begin{lemma}\label{int:three-orbits}
+		If $A$ has three orbits and $\tau^2$ fixes its simple modules, then $s(A)=s(B)$ or \eqref{int:eq-paths} holds with all $c_\alpha\ne0$ as follows.
+		Each orbit has one internal arrow type $X$ and one type $Y$ going to the next orbit.
+		The permutation $g$ alternates $X$ and $Y$, hence gives a single cycle of length six on the six types.
+		The permutation $f$ fixes the three internal types and permutes the other three cyclically.
+		All assigned lengths are $6m$ for some $m\geq1$.
+	\end{lemma}
+
+	\begin{proof}
+		Recall that there are no rigid orbits.
+		By Lemmas~\ref{int:two-in-out} and~\ref{int:quadratic} the folded arrow matrix is $I+P_3$ and the folded second radical layer has matrix
+		\[
+			(I+P_3)^2-(I+P_3^t)=2P_3 .
+		\]
+		Thus $XX,YY$ vanish modulo $J^3$ and $XY,YX$ give the basis of the second layer at each source.
+		Apply Lemmas~\ref{int:prefix}, \ref{int:turns} and~\ref{int:inactive}.
+		The six types form one cycle of $g$ and $\sigma_0$ preserves the types, giving the assertion on the assigned lengths.
+	\end{proof}

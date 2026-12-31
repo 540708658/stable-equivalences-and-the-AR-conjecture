@@ -1,0 +1,575 @@
+\documentclass[UTF8,12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=16pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{navy}{HTML}{142F49}\definecolor{sea}{HTML}{006A63}\definecolor{mid}{HTML}{546979}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={截断多项式张量因子的稳定等价与导出提升},bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}稳定 AR 猜想\quad\color{mid}截断多项式张量因子}
+\fancyhead[R]{\small\color{sea}\rightmark}
+\fancyfoot[L]{\small\color{mid}研究札记\enspace / \enspace 2026 年 12 月 15 日}
+\fancyfoot[R]{\small\color{navy}\thepage\enspace / \enspace 22}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}\linespread{1.23}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\hd}[1]{\par\smallskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\pg}[3]{\clearpage\markright{#2}\pdfbookmark[1]{#3}{s#1}{\Large\bfseries\color{sea}\ifnum#1<10 0\fi#1}\quad{\LARGE\bfseries\color{navy}#3}\par\smallskip}
+\newcommand{\bt}[1]{\par\vfill{\color{sea!45}\hrule height .6pt}\smallskip{\small\color{mid}#1\par}}
+\newcommand{\B}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{sea!6}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\md}{\text{-}\mathrm{mod}}
+\newcommand{\sm}[1]{\underline{#1\md}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Q}{\mathbb Q}
+\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\add}{add}
+
+\DeclareMathOperator{\Filt}{Filt}\DeclareMathOperator{\Ann}{Ann}\DeclareMathOperator{\topm}{top}
+\DeclareMathOperator{\End}{End}\DeclareMathOperator{\domd}{domdim}\DeclareMathOperator{\gld}{gl.dim}
+\DeclareMathOperator{\fd}{findim}\DeclareMathOperator{\FD}{Findim}\DeclareMathOperator{\inj}{id}\DeclareMathOperator{\pd}{pd}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Ker}{ker}
+\newcommand{\E}{\mathcal E}\newcommand{\V}{\mathcal V}\newcommand{\PP}{\mathcal P}
+\newcommand{\U}{\mathcal U}\newcommand{\X}{\mathcal X}\newcommand{\Y}{\mathcal Y}
+\newcommand{\AR}{\mathsf{StAR}}\newcommand{\StM}{\mathsf{StAR}_{\mathrm{M,si}}}
+\newcommand{\dimk}{\dim_k}\newcommand{\rr}{\mathfrak r}\newcommand{\jj}{\mathfrak j}
+\newcommand{\sHom}{\underline{\Hom}}\newcommand{\sEnd}{\underline{\End}}
+\newcommand{\D}{D_k}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\fin}{\hfill$\square$}\newcommand{\st}[1]{\par{\bfseries\color{navy}#1}\quad}
+\newcommand{\imod}[1]{#1\text{-}\mathrm{inj}}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\begin{document}
+
+
+\newcommand{\Db}{\mathrm D^{\mathrm b}}
+\newcommand{\Kb}{\mathrm K^{\mathrm b}}
+\newcommand{\Ds}{\mathrm D_{\mathrm{sg}}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dg}{\partial}
+\newcommand{\prh}{\mathcal P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\thk}{\operatorname{thick}}
+\newcommand{\can}{\eta}
+\newcommand{\Dt}{D_\ell}
+\newcommand{\vc}{\nu_C}
+\newcommand{\va}{\nu_A}
+\newcommand{\simM}{\sim_{\mathrm{StM}}}
+\newcommand{\simD}{\sim_{\mathrm{der}}}
+\pg{1}{主要结果}{截断多项式张量因子的稳定等价}
+设 $k$ 为代数闭域，特征任意。所有代数均为有限维 $k$-代数，模均为有限维左模。令 $C$ 为任意自入射代数，固定整数 $\ell\ge2$，记
+\[
+      \Dt=k[t]/(t^\ell),\qquad A=C\otimes_k\Dt,\qquad
+      n(C)=\#\{\text{$C$ 的单模同构类}\}.
+\]
+以 $\can_A:\Db(A\md)\to\Ds(A)\simeq\sm A$ 表示奇异商。$k$ 作为 $\Dt$-模时取 $t=0$。
+
+\B{\textbf{定理 P}\quad 稳定范畴 $\sm A$ 的每个 simple-minded system（sms）都可写为
+\[
+        \X=\big\{\can_A(P_i^\bullet\otimes_k k)\mid i\in I\big\},
+\]
+其中 $\{P_i^\bullet\}_{i\in I}$ 为 $\Db(C\md)$ 中被 Nakayama 函子置换的 simple-minded collection（smc）。反向构造也成立。若 $C$ 没有半单直因子，上述对应在同构类上为双射。}
+
+\hd{三个推论}
+\textbf{计数。} $|\X|=n(C)=n(A)$。任意自入射代数到 $A$ 的加性稳定等价保持非投射单模数。
+
+\textbf{提升。} 若自入射 $B$ 没有半单直因子，则从 $B$ 到 $A$ 的每个 Morita 型稳定等价都可提升。除去源端的 Morita 等价，可以把导出等价取成某个 $C'\to C$ 的标准导出等价与 $\Dt$ 的张量积。
+
+\textbf{消去。} 对任意自入射代数 $C,E$，有
+\[
+         C\otimes_k\Dt\simM E\otimes_k\Dt
+          \quad\Longleftrightarrow\quad C\simD E .
+\]
+左边指存在 Morita 型稳定等价，右边指存在 $k$ 线性导出等价。
+\bt{本文不采用一般的 simple-image 假设。稳定等价只要求加性时，本页仅断言计数。各提升结论使用 Morita 型条件。}
+
+\pg{2}{记号和证明安排}{要从稳定范畴中恢复什么}
+对自入射代数 $R$，$\sm R$ 的态射是模同态模去经投射模分解的箭，后者记作 $\prh_R(Y,Z)$。稳定 Hom 和 End 记作 $\sHom_R,\sEnd_R$。平移 $\Sigma=\Omega^{-1}$ 为余合痕，$\nu_R=\D R\otimes_R-$ 为 Nakayama 函子，$\D=\Hom_k(-,k)$。自入射时 $\nu_R$ 为正合自等价。
+
+\hd{两种生成条件}
+稳定范畴中的 sms 是一族有限个对象 $\X=\{X_i\}_{i\in I}$，使得
+\[
+    \dimk\sHom_R(X_i,X_j)=\delta_{ij},
+\]
+且包含 $\X$、对三角扩张和直和项封闭的最小满子范畴为 $\sm R$。扩张指三角的左右项给定时取中项。选取各 $X_i$ 的无投射项代表。
+
+有界导出范畴 $\Db(C\md)$ 中的 smc 是有限族 $\{P_i\}$，满足
+\[
+ \dimk\Hom_{\Db}(P_i,P_j[s])=
+ \begin{cases}0&s<0,\\ \delta_{ij}&s=0,\end{cases}
+ \qquad\thk(P_i:i\in I)=\Db(C\md).
+\]
+这里 $\thk$ 还允许全部移位与取锥。使用上链复形，$\dg^p:P^p\to P^{p+1}$，$P[s]^p=P^{p+s}$，微分为 $(-1)^s\dg^{p+s}$。
+
+\hd{证明次序}
+先从 $\X$ 还原 $P_i$。第 3--5 页处理滤过、Nakayama 作用及分次。第 6--9 页证明忘掉 $t$ 后至多剩一个非投射项，并把 $t^\ell=0$ 化为普通复形。第 10--13 页证明正交、生成与计数。
+
+再从 $P_i$ 比较原稳定对象。第 14--17 页给出链级公式。第 18--20 页证明反向构造、唯一性及提升。第 21--22 页处理消去与应用。
+\bt{两个项目的接口是同调项目《AR-Gorenstein》TA14--16 的 $\ell=2$ 计数证明，以及准遗传项目《QH-AR-pairing》§§17--19 的极小弱核。以下把两处需要的论证都写出。}
+
+\pg{3}{最短滤过}{非零箭的纤维严格缩短滤过}
+在 Hom 有限的 $k$ 线性 Krull--Schmidt 三角范畴 $\T$ 内取 sms $\X$。记 $\FF_a$ 为从零出发，以单个 $X_i$ 为一层，至多用 $a$ 层所得的对象。加一层写作三角
+\[
+                 Y'\xrightarrow u Y\xrightarrow g X_j\longrightarrow\Sigma Y'.
+\]
+用八面体公理把右端滤过的最后一层移到最外层，对右端层数归纳，得到 $\FF_a$ 和 $\FF_b$ 的扩张属于 $\FF_{a+b}$。这也说明从左端逐层写与从右端逐层写需要的最小层数相同。
+
+\hd{引理 1\quad Dugas 缩短引理}
+若 $Y\in\FF_a$，$f:Y\to X_i$ 非零，则三角 $Y_f\to Y\xrightarrow f X_i\to\Sigma Y_f$ 中的纤维 $Y_f\in\FF_{a-1}$。此外 $\FF_a$ 对直和项封闭。
+
+\textbf{证明。} 对 $a$ 同时归纳，$a=0$ 显然。取上方三角，令 $Y'\in\FF_{a-1}$。若 $fu=0$，则 $f=hg$，其中 $h:X_j\to X_i$ 非零而可逆，故 $Y_f\simeq Y'$。若 $fu\ne0$，归纳得 $fu$ 的纤维 $Z\in\FF_{a-2}$，八面体给出 $Z\to Y_f\to X_j\to\Sigma Z$。
+
+设 $Y=V\oplus W$。若 $g|_V=0$，则包含 $V\to Y$ 经 $u$ 分解，故 $V$ 为 $Y'$ 的直和项。否则对 $(g|_V,0)$ 应用上段，其纤维为 $g|_V$ 的纤维与 $W$ 的直和。由归纳，$g|_V$ 的纤维属于 $\FF_{a-1}$，因而 $V\in\FF_a$。交换 $V,W$ 即可。\fin
+
+定义 $h(Y)=\min\{a:Y\in\FF_a\}$，由生成性，$h(Y)$ 有限。若 $Y\ne0$，最短滤过的 $g$ 非零，否则 $Y$ 已是 $Y'$ 的直和项。对任一非零 $f:Y\to X_i$，引理和纤维三角给出 $h(Y_f)=h(Y)-1$。对偶地，任一非零 $X_i\to Y$ 的锥长度也为 $h(Y)-1$。
+\bt{参看 \href{https://arxiv.org/pdf/1207.7338\#page=4}{Dugas，\textit{Torsion pairs and simple-minded systems in triangulated categories}，引理 2.6、2.7}。后文只需长度和直和项封闭性。}
+
+\pg{4}{几乎消失箭}{Nakayama 函子自动置换成员}
+设 $\T$ 如第 3 页，且有 Serre 函子 $\mathbb S$，即双函子同构 $\D\Hom_\T(Y,Z)\simeq\Hom_\T(Z,\mathbb S Y)$。对自入射代数的稳定模范畴，$\mathbb S=\Omega\nu_R$，故 $\mathbb S\Sigma\simeq\nu_R$。
+
+\hd{引理 2}
+$\mathbb S\Sigma$ 置换每个 sms $\X$。此处可直接用最短长度证明。
+
+\textbf{证明。} 固定 $X_i$，取 $W=\Sigma X_i$。将 $\End_\T(W)$ 上杀根基、在恒等上取值一的线性型，通过 Serre 对偶写成 $\delta:W\to\mathbb S W$，补三角
+\[
+            U\longrightarrow V\xrightarrow v W
+                    \xrightarrow\delta\Sigma U=\mathbb S W .
+\]
+每支没有右逆的箭 $a:Y\to W$ 都满足 $\delta a=0$，因为对任何 $b:W\to Y$，$ab$ 属于根基。对偶地，$c:\mathbb S W\to Z$ 没有左逆则 $c\delta=0$，可写 $Z=\mathbb S Z'$、$c=\mathbb S c'$ 后用同一配对。
+
+三角旋转给出非零箭 $X_i\to U$，其锥为 $V$，故 $h(V)=h(U)-1$。假设 $\mathbb S W$ 不在 $\X$ 中。取非零 $f:W\to X_j$。若 $fv=0$，有 $f=c\delta$，而 $c:\mathbb S W\to X_j$ 没有左逆，矛盾。故 $fv\ne0$。
+
+取三角 $W'\xrightarrow a W\xrightarrow f X_j\to\Sigma W'$。八面体给出
+\[
+             U\longrightarrow V_{fv}\longrightarrow W'
+                     \xrightarrow{\pm\delta a}\Sigma U .
+\]
+因 $fa=0$ 且 $f\ne0$，$a$ 无右逆，故 $\delta a=0$。于是 $U$ 为 $V_{fv}$ 的直和项，而 $h(V_{fv})=h(U)-2$，与引理 1 矛盾。遂有 $\mathbb S\Sigma X_i\in\X$，有限性给出置换。\fin
+\bt{证明用到两次缩短，一次从左端开始，另一次从右端开始。因而不需要预先假设 $\X$ 来自模范畴的等价，也不需要预先知道成员数。}
+
+\pg{5}{取内部分次}{在任意特征下把成员分次}
+在 $A=C\otimes_k\Dt$ 中令 $\deg C=0,\deg t=1$。写 $Y^a$ 表示分次模的第 $a$ 次，$\langle b\rangle$ 把原第 $a$ 次移到第 $a+b$ 次。忘掉分次及 $t$ 的限制函子记为 $V:A\md\to C\md$。
+
+\hd{引理 3}
+每个 $X_i$ 可赋予上述分次，且唯一到整体移位。
+
+\textbf{证明。} 令 $X_i(\lambda)$ 保留 $C$-作用，把 $t$ 的作用乘 $\lambda\in k^\times$。普通 Hom 维数 $\dimk\Hom_A(X_i(\lambda),X_j)$ 上半连续，因为是矩阵核的维数。$\dimk\prh_A(X_i(\lambda),X_j)$ 下半连续，因为取 $X_i\to A$ 的基，同时扭转源靶，再用伸缩自同构把扭转后的正则模认回 $A$，就得到随 $\lambda$ 代数变化的基。与固定的 $A\to X_j$ 的基复合取秩即可。
+
+故在 $1$ 附近，所有稳定 Hom 维数至多为 $\delta_{ij}$。由引理 1，$X_i(\lambda)$ 至少向某个成员有稳定非零箭。故对 $j=i$ 稳定维数为一，普通 Hom 与经投射分解的维数也各自不变。用恒秩线性方程组的非零极大子式，把恒等映射延成开邻域上的一族同构。保持同构类的 $\lambda$ 构成含开集的子群，由 $k^\times$ 不可约即为全体。
+
+取阶数大于 $\dimk X_i$ 且与特征互素的 $\lambda$，得到 $C$-线性可逆 $g$，满足 $gt=\lambda tg$。作用 $t$ 把广义 $\alpha$ 特征空间送至广义 $\lambda\alpha$ 特征空间。每个乘 $\lambda$ 的轨道上至少缺一个特征值，沿余下的链依次赋整数次数即可。
+
+两种提升间的忘次同构及其逆分解成齐次部分。恒等的零次部分为若干对相反次数分量的复合之和。因 $\End_A(X_i)$ 局部，其中一项可逆，等维性给出齐次同构。\fin
+\bt{内部分次与复形的上链次数将分开使用。引理 3 只为各个成员分别取分次，不要求先给稳定等价本身分次。}
+
+\pg{6}{投射分解}{经诱导模分解的箭}
+令 $X=\bigoplus_{i\in I}X_i$，$d\in\End_C(VX)$ 为 $t$ 的作用。写 $R=\End_C(VX)$，$J=\prh_C(VX,VX)$ 为 $R$ 的双边理想。定义
+\[
+ \Theta_d:R\longrightarrow\End_A(X),\qquad
+ u\longmapsto\sum_{r=0}^{\ell-1}d^{\ell-1-r}u d^r .
+\]
+因 $d\Theta_d(u)-\Theta_d(u)d=d^\ell u-u d^\ell=0$，值确为 $A$-线性。
+
+\hd{引理 4}
+$\Theta_d(J)=\prh_A(X,X)$，并且 $\Theta_d(R)=\Theta_d(J)$。
+
+\textbf{证明。} 对任一 $C$-模 $U$，写 $I(U)=A\otimes_C U$。每支 $A$-线性箭 $X\to I(U)$ 都由某支 $C$-线性箭 $b:VX\to U$ 唯一给出，公式为
+\[
+       x\longmapsto\sum_{r=0}^{\ell-1} t^{\ell-1-r}\otimes b(d^r x).
+\]
+取 $t^{\ell-1}$ 系数得到 $b$，逐次使用与 $t$ 交换得其余系数。每支 $I(U)\to X$ 又由 $c:U\to VX$ 给出，$t^j\otimes u\mapsto d^jc(u)$。复合为 $\Theta_d(cb)$。所有 $A$-投射模是 $I(C^a)$ 的直和项，故得第一式。
+
+若某个 $\Theta_d(u)$ 稳定非零，则有某个对角分量 $X_i\to X_i$ 稳定非零。该分量可逆，因为 $\End_A(X_i)$ 局部且经投射分解的理想为真理想。取 $U=VX$，上面的公式使 $X_i$ 成为 $I(VX)$ 的直和项。
+
+对不可分解 $C$-模 $U$，有 $\End_A I(U)=\End_C(U)\otimes_k\Dt$，商去 $(t)$ 后局部，故本身局部。再有
+\[
+             \sEnd_A I(U)=\sEnd_C(U)\otimes_k\Dt ,
+\]
+因为经 $I(C^a)$ 分解的每个系数都经 $C$-投射模分解，逆向逐个系数诱导即可。故 $X_i\simeq I(U)$ 会使稳定自同态维数被 $\ell$ 整除，与维数一矛盾。\fin
+\bt{第二式是针对 sms 的特殊结论。第一式对任意 $A$-模均成立。这里的 $J$ 表示经投射模分解的理想，未假设它等于环的根基。}
+
+\pg{7}{关键比较}{用对偶数消去高次微分}
+\B{\textbf{命题 5}\quad 限制函子给出的环同态
+\[
+       \sEnd_A(X)\longrightarrow \sEnd_C(VX)
+\]
+满射。特别地，$VX_i$ 至多含有一个非投射不可分解直和项，重数也计在内。}
+
+\textbf{证明。} $A$ 限制到 $C$ 为自由模，故上述同态有定义。作用 $d$ 在各 $X_i$ 上为幂零自同态，在除环 $\sEnd_A(X_i)$ 中只能为零。由引理 4，存在 $h\in J$ 使
+\[
+                         \Theta_d(h)=d .
+\]
+任取 $s\in R$。再由引理 4，取 $p\in J$ 使 $\Theta_d(p)=\Theta_d(s)$。记 $w=s-p$，故 $\Theta_d(w)=0$。
+
+在 $R\otimes_k k[\epsilon]/(\epsilon^2)$ 中令 $d'=d+\epsilon w$。不需要 $d$ 与 $w$ 交换，按 $w$ 出现的位置展开即得
+\[
+                  (d')^\ell=d^\ell+\epsilon\Theta_d(w)=0 .
+\]
+写 $\Theta_{d'}(h)=d+\epsilon u$。系数 $u$ 是若干含有 $h$ 的单项式之和，故 $u\in J$。代入交换子恒等式
+\[
+  0=(d')^\ell h-h(d')^\ell
+    =d'\Theta_{d'}(h)-\Theta_{d'}(h)d'
+    =\epsilon(du+wd-dw-ud).
+\]
+所以 $d(w-u)=(w-u)d$，即 $w-u$ 是 $A$-同态，而 $s-(w-u)=p+u\in J$。满射得证。
+
+取 $X_i$ 对应的幂等元作两侧截取，得 $\dimk\sEnd_C(VX_i)\le1$。两个非投射直和项会给出两个线性无关的稳定投影，故不可能。\fin
+\bt{这一步同时处理 $\ell=2$、$\ell>2$ 以及特征整除 $\ell$ 的情形。关键是让整个 $\Theta$ 随 $d$ 作一阶变化，计算没有除以 $\ell$。}
+
+\pg{8}{两个函子}{把普通复形拉长再收缩}
+对上链复形 $P$ 定义 $r_p=1$（$p$ 偶）或 $r_p=\ell-1$（$p$ 奇）。定义起始次数
+\[
+          a_{2j}=\ell j,\qquad a_{2j+1}=\ell j+1
+          \quad(j\in\ZZ),\qquad a_{p+1}=a_p+r_p .
+\]
+有界复形 $P$ 的分次 $A$-模 $\E(P)$ 在 $a_p,\ldots,a_{p+1}-1$ 各放一份 $P^p$。$t$ 在同一组内为恒等，从末份到下一组为 $\dg^p$。因 $r_p+r_{p+1}=\ell$，任意连续 $\ell$ 步都经过相邻两个微分，故 $t^\ell=0$。
+
+对分次 $A$-模 $Y$ 及 $s\in\ZZ$ 定义有界复形 $F_sY$，微分交替为 $t,t^{\ell-1}$，具体为
+\[
+ (F_sY)^{2j}=Y^{\ell j+s}
+       \xrightarrow{t} (F_sY)^{2j+1}=Y^{\ell j+s+1}
+       \xrightarrow{t^{\ell-1}}(F_sY)^{2j+2}=Y^{\ell(j+1)+s}.
+\]
+记 $P\{b\}$ 为不改微分符号的移位，$P\{b\}^p=P^{p+b}$。各次乘 $(-1)^{pb}$ 给出 $P\{b\}\simeq P[b]$。
+
+\hd{引理 6}
+函子 $\E$ 从有界复形及上链映射到分次模及零次箭全忠实，像对直和项封闭。另有
+\[
+ F_{\ell b+c}\E(P)\simeq
+ \begin{cases}
+ P\{2b\} & c=0,\\
+ P\{2b+1\} & c=\ell-1,\\
+ \text{可缩复形} & 1\le c\le\ell-2 .
+ \end{cases}
+\]
+\textbf{证明。} 组内恒等迫使零次箭在每份上相同，组间交换式恰为上链条件。幂等上链映射可逐项分裂，故像对直和项封闭。前两行逐项读取即可。中间的 $c$ 先读到恒等，再读到经过两个微分的零箭，故可缩。\fin
+\bt{当 $\ell=2$ 时，每组只有一份，第三种情形为空。$F_s$ 逐项正合，把分次短正合列送到复形的短正合列。}
+
+\pg{9}{恢复单个对象}{用一个分裂的核识别复形}
+\hd{引理 7}
+设 $Y$ 为不可分解分次 $A$-模，$d=t$ 在忘次后经 $A$-投射模分解。则 $Y$ 经过某个内部分次移位后同构于 $\E(P)$。
+
+\textbf{证明。} 让 $VY$ 保留内部次数，定义 $\pi:I(VY)\to Y$，$t^j\otimes x\mapsto d^jx$。取零次满箭的核
+\[
+ W=\ker\big((d,\pi):Y\langle1\rangle\oplus I(VY)\to Y\big).
+\]
+由假设，$d$ 可沿 $\pi$ 提升。取提升的零次部分，得分次箭 $b:Y\langle1\rangle\to I(VY)$ 满足 $\pi b=d$。故 $x\mapsto(x,-b x)$ 分裂第一投影 $W\to Y\langle1\rangle$。
+
+现在直接分解 $W$。对 $x\in Y^q$，记
+\[
+ \begin{aligned}
+ u(x)&=(x,-1\otimes dx) &&\text{在次数 }q+1,\\
+ v_j(x)&=(d^{j-1}x,-t^j\otimes x)
+                    &&\text{在次数 }q+j,\quad 1\le j<\ell .
+ \end{aligned}
+\]
+这些拷贝给出 $C$-模直和分解。先由第二坐标中 $t^j$ 的系数读出全部 $v_j$，再由第一坐标读出 $u$，最后的常数项由核条件决定。作用为
+\[
+   tu(x)=v_1(dx),\qquad tv_j(x)=v_{j+1}(x)\ (j<\ell-1),
+   \qquad tv_{\ell-1}(x)=u(d^{\ell-1}x).
+\]
+将 $u(Y^{\ell b+s})$ 与各 $v_j(Y^{\ell b+s+1})$ 放在一起，$b$ 遍历整数，便有
+\[
+                 W\simeq\bigoplus_{s=0}^{\ell-1}\E(F_sY)\langle s+1\rangle .
+\]
+由 Krull--Schmidt 性，$Y\langle1\rangle$ 是右端某一项的直和项，使用引理 6 即得。\fin
+\bt{引理 7 只用到 $d$ 经投射模分解。命题 5 的作用在下一页，负责控制所得普通复形中可能出现的非投射项。}
+
+\pg{10}{上链映射}{齐次箭记录所有同伦次数}
+由引理 3、7，分别选取提升使 $X_i=\E(P_i)$。由命题 5，当 $\ell>2$ 时，重复 $\ell-1$ 份的奇数项只能是投射模。若有非投射直和项，移动复形偶数次使该项在零次，并调整内部分次。$\ell=2$ 时可用任意整数移动。这样
+\[
+                    P_i^p\ \text{均投射且内射}\quad (p\ne0).
+\]
+没有非投射直和项的情形暂不移动。
+
+\hd{引理 8}
+对任意 $i,j$ 和任意整数 $s$，有
+\[
+ \dimk\Hom_{\Kb(C\md)}(P_i,P_j[s])
+       =\begin{cases}1&i=j,\ s=0,\\0&\text{其余情形}.\end{cases}
+\]
+\textbf{构造。} 写 $P=P_i,Q=P_j$。取上链映射 $f:P\to Q\{s\}$，构造如下内部次数 $b$ 的箭 $g:\E(P)\to\E(Q)$。
+
+若 $s=2r$，则 $b=\ell r$。从第 $p$ 组到第 $p+s$ 组在各份上都用 $f^p$。
+
+若 $s=2r+1$，取 $b=\ell r+\ell-1$，把偶组送到奇组的\textbf{末份}。对每个 $m\in\ZZ$，约定源奇组的第 $k$ 份在内部次数 $\ell m+k$。
+\[
+\begin{array}{c|c|c}
+ \text{源的位置}&\text{靶的位置}&\text{所用的箭}\\ \hline
+ 2m &2m+s\text{ 的末份}&f^{2m}\\
+ 2m+1\text{ 的首份}&2m+1+s&f^{2m+1}\\
+ 2m+1\text{ 的第 }k\text{ 份},\ k\ge2&
+ 2m+2+s\text{ 的第 }k-1\text{ 份}&
+ \dg_Q^{2m+1+s} f^{2m+1}
+\end{array}
+\]
+前两行之间的交换式为 $\dg_Q^{2m+s}f^{2m}=f^{2m+1}\dg_P^{2m}$。到下一偶组时用 $\dg_Q^{2m+1+s} f^{2m+1}=f^{2m+2}\dg_P^{2m+1}$。其余各步由恒等和第三行的定义给出。
+\bt{$\ell=2$ 时第三行不存在，两支交换式仍成立。奇数情形的内部次数为 $\ell r+\ell-1$，保证在收缩后逐项读回 $f$。}
+
+\pg{11}{从同伦到导出}{比较映射在非正次数是同构}
+\textbf{引理 8 的证明续。} 对上页的 $g$，按 $F_0$ 读取源、按 $F_b$ 读取靶，得到 $F_0\E(P)=P$ 到 $F_b\E(Q)=Q\{s\}$ 的箭，恰为 $f$。每个分次自由模的内部分次移位在任一 $F_c$ 下都是可缩复形，因为长度为 $\ell$ 的一段恰取出相邻两项，其间为恒等。分次投射模亦然。
+
+若 $g$ 忘次后稳定为零，则把 $g$ 经有限秩自由模的分解取齐次分量之和，分别调整中间自由模的内部移位，即得经分次投射模的分解。故 $f$ 零伦。由正交性，$i\ne j$ 时 $g$ 稳定为零。若 $i=j$ 而 $s\ne0$，则 $b\ne0$，齐次箭 $g$ 幂零，亦稳定为零。
+
+在 $i=j,\ s=0$ 时，$g$ 模经投射分解的箭为恒等的标量倍，故 $f$ 模零伦箭亦然。若 $P_i$ 可缩，则它是若干相邻两项间恒等的直和。拉长后各为 $I(U)$ 的移位，$X_i$ 成为诱导模的直和项，与第 6 页矛盾。\fin
+
+\hd{引理 9}
+设有界复形 $P,Q$ 分别在零次外逐项投射、逐项内射。则
+\[
+   \Hom_{\Kb}(P,Q[s])\longrightarrow\Hom_{\Db}(P,Q[s])
+                 \quad(s\le0)
+\]
+为同构。
+
+\textbf{证明。} 考虑普通 Hom 复形到 $\mathbf R\Hom_C(P,Q)$ 的比较映射之锥。可对源逐项用函子性 bar 投射分解后取总复形，故任一变量的逐项分裂短正合列都给出比较锥的短正合列。源为有界投射复形或靶为有界内射复形时，比较锥无上同调。先去掉正次子复形，再去掉负次商复形，对两个变量分别如此。于是锥的上同调等于只用 $P^0,Q^0$ 两个模所算的结果。对两个模，比较锥在次数 $\le0$ 的上同调全零，长正合列给出结论。\fin
+\bt{正次数的比较没有被用来证明 smc 的正交性。一般模的正次 Ext 可以非零，故不能直接在所有次数中把两个范畴等同。}
+
+\pg{12}{生成与计数}{从分次滤过得到整个导出范畴}
+\hd{命题 10}
+$\{P_i\}_{i\in I}$ 在 $\Db(C\md)$ 中构成 smc。特别地 $|I|=n(C)$。
+
+\textbf{证明。} 引理 8、9 给出全部需要的 Hom 等式。为证明厚生成，设 $\mathcal L=\thk(P_i:i\in I)$。由引理 6，任一 $X_i\langle c\rangle$ 在 $F_0$ 下的像都在 $\mathcal L$ 中。
+
+取任意分次 $A$-模 $Y$，对忘次后的稳定长度 $h(Y)$ 归纳，证明 $F_0Y\in\mathcal L$。长度零时，忘次后 $Y$ 为投射模。取恒等经自由模分解的零次部分，得 $Y$ 为分次投射模，故 $F_0Y$ 可缩。
+
+若 $h(Y)>0$，由引理 1，存在忘次后稳定非零的 $Y\to X_i$。至少一个齐次部分稳定非零，把靶移为 $X_i\langle c\rangle$ 使此箭为零次。给源加一个分次投射模 $H$ 以补成满射，得到分次短正合列
+\[
+        0\longrightarrow L\longrightarrow Y\oplus H
+          \longrightarrow X_i\langle c\rangle\longrightarrow0 .
+\]
+忘次后的稳定纤维为 $L$，故 $h(L)=h(Y)-1$。由 $F_0$ 的逐项正合性，得到导出范畴的三角。$F_0L$ 与 $F_0(X_i\langle c\rangle)$ 已在 $\mathcal L$，而 $F_0H$ 可缩，故 $F_0Y\in\mathcal L$。
+
+将任意 $C$-模置于内部零次、令 $t=0$，$F_0$ 所得恰为该模的零次茎复形。由有界截断，$\mathcal L=\Db(C\md)$。最后由 \href{https://arxiv.org/pdf/1203.5657\#page=15}{Koenig--Yang，命题 5.4、推论 5.5}，smc 的成员数是 $K_0(\Db(C\md))$ 的秩 $n(C)$。\fin
+\bt{由于 $t$ 幂零且中心，$A$ 的单模都是 $C$ 的单模沿 $A\to C$ 的膨胀。因此 $n(A)=n(C)$。到这一页已经完成对任意 sms 的计数。}
+
+\pg{13}{归一化}{固定非投射项所在的次数}
+\hd{引理 11}
+若 $C$ 无半单直因子，则各 $P_i^0$ 都含唯一一个非投射不可分解直和项，且 $\vc$ 置换 $\{P_i\}_{i\in I}$。
+
+\textbf{证明。} 若有 $P_i$ 完全由投射内射模组成，则与 $P_i$ 有关的 Hom 在所有次数均可直接在同伦范畴计算。由引理 8，$P_i$ 与其他成员的全部移位双向正交，且 $P_i$ 只有零次自同态 $k$。所以 $\thk(P_i)$ 恰由有限个 $P_i$ 的移位的直和组成。确实，各次之间无箭，同次矩阵可消元为恒等块与零块，取锥仍在此列。
+
+由生成性，$\Db(C\md)$ 是 $\thk(P_i)$ 和其余成员生成的厚子范畴的正交直和。取正则模 $C$ 的不可分解投射直和项，至少一个属于 $\thk(P_i)$，否则 $C$ 到 $P_i$ 的全部移位都没有箭，迫使 $P_i$ 无上同调。属于 $\thk(P_i)$ 的不可分解投射模均为同一移位的 $P_i$，因为两个不同移位之间会有非零次数的 Hom。这些投射模之间的自同态代数给出 $C$ 的一个矩阵代数直因子，矛盾。
+
+现在每个 $X_i$ 的唯一含非投射项的内部次数都是零。因 $\Dt$ 对称，$\va$ 在 $A$-模上由 $\vc$ 逐次作用并保留 $t$ 的箭得到。由引理 2，$\va$ 置换忘次后的成员。无投射项的稳定同构为模同构，引理 3 再将它变成齐次同构。唯一非投射项所在的次数迫使该同构为零次。施以 $F_0$，即得所需的 $\vc$ 作用。\fin
+
+\hd{半单直因子}
+按中心本原幂等元逐块处理。若某块 Morita 等价于 $k$，则 $\vc$ 在该块同构于恒等函子。用引理 8 或第 12 页可知，该块仅有一个成员，还原的复形同构于单模的某个移位。故一般情况下也得到 $\vc$-稳定的 smc。
+\bt{归一化对消除移位歧义很重要。若 $C$ 有半单块，来自这些块的移位可能在稳定范畴中重复，定理 P 只在无半单直因子时主张双射。}
+
+\pg{14}{奇异商中的比较}{把膨胀复形表示为一个模}
+\B{\textbf{命题 12}\quad 对每个有界 $C$-复形 $P$，如果 $P^p$ 在所有 $p\ne0$ 时为投射模，则在 $\Ds(A)$ 中
+\[
+                   \can_A(P\otimes_k k)\simeq \E(P)
+\]
+成立。右端忘掉内部分次，通过 $\sm A\simeq\Ds(A)$ 视为奇异商对象。}
+
+\hd{构造的目标}
+写 $P_+$ 为保留 $p\ge0$ 的直接截断子复形，$P_-$ 为保留 $p\le0$ 的直接截断商复形。两者在零次都有 $P^0$。记 $L$ 为以下只在次数 $\le0$ 非零的 $\Dt$-投射分解，$M$ 为只在次数 $\ge0$ 非零的内射余分解，图中的 $k$ 仅为增广端。
+\[
+\begin{array}{ccccccccc}
+ L:\ \cdots&\xrightarrow{t}&\Dt&\xrightarrow{t^{\ell-1}}&
+ \Dt&\xrightarrow{t}&\Dt&\twoheadrightarrow& k\\
+ M:\ k&\lhook\joinrel\longrightarrow&\Dt&\xrightarrow{t}&
+ \Dt&\xrightarrow{t^{\ell-1}}&\Dt&\xrightarrow{t}&\cdots
+\end{array}
+\]
+余增广 $k\to M^0$ 送 $1$ 到 $t^{\ell-1}$。正合性来自 $\ker(t^a:\Dt\to\Dt)=t^{\ell-a}\Dt$，$1\le a<\ell$。
+
+用上链总次数 $n=p+q$，总微分在第 $(p,q)$ 格上为
+\[
+       x\otimes z\longmapsto
+       \dg^p x\otimes z+(-1)^p x\otimes d^q z ,
+\]
+其中 $d^q$ 是 $L$ 或 $M$ 的微分。取好截断
+\[
+   Q_+=\tau_{\ge0}\operatorname{Tot}(P_+\otimes_k L),\qquad
+   Q_-=\tau_{\le0}\operatorname{Tot}(P_-\otimes_k M).
+\]
+在 $Q_+^0$ 取余核，在 $Q_-^0$ 取核。二者有界，除零次外各项均为 $A$-投射模。增广和余增广给出拟同构
+\[
+       Q_+\longrightarrow P_+\otimes_k k,\qquad
+       P_-\otimes_k k\longrightarrow Q_- .
+\]
+\bt{拟同构可先对未截断的总复形按有界的 $p$ 次数过滤。逐列只有 $q=0$ 处的上同调，且截断去掉的总次数无上同调。}
+
+\pg{15}{总次数零的余核}{正半边的符号与关系}
+将总次数零的 $P^p\otimes_k\Dt$（$p\ge0$）中的 $x\otimes t^j$ 记作 $[x t^j]_p$，在余核中沿用同一符号。总次数 $-1$ 到零的箭在第 $p$ 列的竖向部分为乘 $(-1)^p t^{r_p}$。于是 $Q_+^0$ 的关系恰为
+\[
+    [x t^{r_p+j}]_p=(-1)^{p+1}[(\dg^p x)t^j]_{p+1}
+                          \qquad (j\ge0).
+\]
+规定 $t^a=0$ 若 $a\ge\ell$。定义符号 $s_0^+=1$、$s_{p+1}^+=(-1)^{p+1}s_p^+$，$p\ge0$。以 $x_{p,j}$ 记 $\E(P_+)$ 第 $p$ 组中从零编号的第 $j$ 份上的 $x\in P^p$。定义
+\[
+  \alpha_+:\E(P_+)\longrightarrow Q_+^0,\qquad
+  x_{p,j}\longmapsto s_p^+[x t^j]_p,\qquad 0\le j<r_p.
+\]
+关系表明乘 $t$ 在组内前进一步，组末给出 $\dg^p$，故 $\alpha_+$ 为 $A$-线性。
+
+\hd{为什么没有额外关系}
+定义反向 $C$-线性箭，将 $[x t^j]_p$ 送到 $(s_p^+)^{-1}t^j x_{p,0}$。代入关系，左边给 $(s_p^+)^{-1}t^j(\dg^p x)_{p+1,0}$，右边给 $(-1)^{p+1}(s_{p+1}^+)^{-1}t^j(\dg^p x)_{p+1,0}$。系数相等，且在 $\E(P_+)$ 中 $t^\ell=0$。故反向箭良定义，并在生成元上与 $\alpha_+$ 互逆。
+
+按此识别，$Q_+^0\to P^0\otimes_k k$ 就是取第零组。$Q_+$ 的零次微分在 $x_{0,0}$ 上为总次数一的 $(\dg^0 x)\otimes1$，因为 $L^0$ 没有向外的微分。因此它杀掉 $\im\dg^{-1}\subset P^0$。
+\bt{这里 $s_p^+$ 的递推来自把竖向微分移到余核关系的另一侧。下一页的核使用另一套递推，不能在两边直接沿用同一符号。}
+
+\pg{16}{总次数零的核}{负半边的符号与基}
+把总次数零的向量记成 $y=(y_p)_{p\le0}$，其中 $y_p\in P^p\otimes_k\Dt$。向量属于 $Q_-^0$ 的条件逐列为
+\[
+            (\dg^{p-1}\otimes1)y_{p-1}+(-1)^pt^{r_p}y_p=0
+                         \quad(p\le0).
+\]
+定义 $s_0^-=1$，$s_{p+1}^-=(-1)^ps_p^-$（$p<0$）。定义
+$\alpha_-:\E(P_-)\to Q_-^0$，令 $x_{p,j}$（$0\le j<r_p$）的像只有如下可能非零的坐标
+\[
+ \begin{aligned}
+       y_p&=s_p^- x\otimes t^{\ell-r_p+j},\\
+       y_{p+1}&=(-1)^p s_p^-(\dg^p x)\otimes t^j
+                                             \qquad (p<0).
+ \end{aligned}
+\]
+第 $p$ 列因 $t^\ell=0$ 满足核条件。第 $p+1$ 列的两项系数分别为 $s_p^-$ 与 $(-1)^{p+1}(-1)^ps_p^-$，幂次均为 $r_{p+1}+j$，故和为零。第 $p+2$ 列用 $\dg^{p+1}\dg^p=0$。
+
+\hd{逐列读出唯一表示}
+若 $p$ 是 $y$ 的最左非零坐标，则 $y_p$ 被 $t^{r_p}$ 杀掉，故恰有唯一的 $r_p$ 个向量作为 $t^{\ell-r_p},\dots,t^{\ell-1}$ 的系数。减去相应的 $\alpha_-(x_{p,j})$，按 $p$ 递增重复，得到存在性与唯一性。
+
+在组内乘 $t$ 对应 $j$ 加一。若 $j=r_p-1$ 且 $p<0$，乘 $t$ 后只剩第 $p+1$ 列，等于 $s_{p+1}^-(\dg^p x)\otimes t^{\ell-r_{p+1}}$。这恰是 $\alpha_-((\dg^p x)_{p+1,0})$，因为连续微分复合为零。$p=0$ 时乘 $t$ 为零，故 $\alpha_-$ 是 $A$-同构。余增广在 $P^0\otimes_k k$ 上对应第零组的包含。
+\bt{总次数 $-1$ 到零的像在第零列只来自 $\dg^{-1}$。按上面的逐列算法减去前面各组时，第零列也仅被 $\im\dg^{-1}\otimes_k\Dt$ 中的元素改变。因此读出的第零组落在 $\im\dg^{-1}$ 内。}
+
+\pg{17}{接合与拟同构}{在一个有界复形中接合两边}
+定义有界复形 $Q$，在负次取 $Q_-^n$，正次取 $Q_+^n$，零次取 $\E(P)$。除进出零次外沿用原微分。
+
+第 16 页说明，$Q_-^{-1}$ 的像在 $\E(P_-)$ 的第零组属于 $\im\dg^{-1}$，故将像向量放入 $\E(P)$ 并令所有正组坐标为零后，仍与 $t$ 交换。理由是新增的作用 $\dg^0$ 杀掉 $\im\dg^{-1}$。这样定义 $Q^{-1}\to Q^0$。
+
+将 $Q_+^0$ 的微分沿 $\E(P_+)\subset\E(P)$ 延长为在负组上取零。第 15 页说明此微分杀掉第零组的 $\im\dg^{-1}$，故延长后仍与 $t$ 交换，且与进入零次的微分复合为零。这样得到 $Q^0\to Q^1$。
+
+\hd{比较两支拟同构}
+定义中间复形 $Q'$。在 $n<0$ 时取 $P^n\otimes_k k$，在 $n\ge0$ 时取 $Q_+^n$。连接箭把 $x\in P^{-1}$ 送到第零组的 $(\dg^{-1}x)_{0,0}$。箭为 $A$-线性，因 $t$ 杀掉该像。构造
+\[
+                 P\otimes_k k\ \longleftarrow\ Q'\
+                              \longrightarrow\ Q.
+\]
+左箭在负次取恒等、非负次取第 14 页的增广。比较子复形 $Q_+\to P_+\otimes_k k$ 及相同的负次商复形，左箭是拟同构。
+
+右箭在负次取第 14 页的余增广，在非负次为 $Q_+\subset Q$。第 16 页的第零组公式保证连接箭相容。商去共同子复形 $Q_+$ 后，所得恰是
+\[
+  (P_-\otimes_k k)/(P^0\otimes_k k)
+        \longrightarrow Q_-/(P^0\otimes_k k),
+\]
+其中分母是零次子复形。余增广在分母是恒等，故商箭和右箭都是拟同构。
+
+在奇异商中，先去掉 $Q$ 的正次子复形，再去掉余下复形的负次商复形。二者都完美，故只剩 $\E(P)$，命题 12 得证。\fin
+\bt{接合时没有要求整个 $\E(P_-)$ 都能作为子模放进 $\E(P)$。所需的包含仅定义在负次微分的像上，正是 $\dg^0\dg^{-1}=0$ 保证了这一点。}
+
+\pg{18}{由导出到稳定}{把整族复形同时实现为单模像}
+\hd{命题 13}
+设 $\{P_i\}$ 是 $\Db(C\md)$ 中被 $\vc$ 置换的 smc。存在自入射代数 $C'$ 及标准导出等价
+\[
+              H:\Db(C'\md)\longrightarrow\Db(C\md),
+              \qquad H(S_i')\simeq P_i ,
+\]
+其中 $S_i'$ 遍历 $C'$ 的单模。相应的标准导出等价
+\[
+ H_\ell:\Db((C'\otimes_k\Dt)\md)\longrightarrow\Db(A\md)
+\]
+在稳定范畴中把全部单模送到 $\{\can_A(P_i\otimes_k k)\}$。
+
+\textbf{证明。} 第一个断言使用 Al-Nofayee 的实现定理与 Rickard 的标准等价结果，具体组合见 \href{https://arxiv.org/pdf/1305.2576\#page=7}{Chan--Koenig--Liu，定理 2.10(1) 的证明}。若原文使用右模，对反代数应用即可。
+
+取实现 $H$ 的双边倾斜复形 $T$，其左边为 $C$、右边为 $C'$，记逆复形为 $T'$。则 $T\otimes_k\Dt$ 与 $T'\otimes_k\Dt$ 仍互逆。事实上，对中间代数作导出张量得到
+\[
+ (T\otimes_k\Dt)\otimes^{\mathbf L}_{C'\otimes_k\Dt}
+ (T'\otimes_k\Dt)\simeq
+ (T\otimes^{\mathbf L}_{C'}T')\otimes_k\Dt\simeq A ,
+\]
+另一顺序同理。对 $S_i'\otimes_k k$ 应用同一计算，得到 $P_i\otimes_k k$。这些 $S_i'\otimes_k k$ 是源的全部单模，均非投射。由 Rickard 的结果，$H_\ell$ 在自入射代数的稳定范畴间给出 Morita 型稳定等价。故其单模像为 sms。\fin
+
+\hd{定理 P 的存在性与反向}
+从 $\X$ 出发，由命题 10、引理 11 及半单块的处理，所得 $P_i$ 满足命题 13 的前提。命题 12 给 $\can_A(P_i\otimes_k k)\simeq X_i$。反向从 $\vc$-稳定 smc 出发，命题 13 直接给出 sms。
+\bt{标准导出等价指由双边倾斜复形作导出张量给出。这里张量扩张的是双边倾斜复形，所得稳定函子由奇异商得到。}
+
+\pg{19}{唯一性}{还原不丢失原来的导出对象}
+设 $C$ 无半单直因子。要证明双射，只需对任一 $\vc$-稳定 smc 的成员 $P$ 验证，先取 $\can_A(P\otimes_k k)$ 再按第 5--13 页还原，可以得到原来的 $P$。
+
+\hd{第一步\quad 选取复形代表}
+每个有界导出对象可用一个有界复形表示，使零次外各项投射内射。先取有界上方的投射分解，在低于上同调支撑且小于零的次数作好截断。然后按次数递增，把每个 $p<0$ 的项 $U$ 嵌入投射内射模 $J$，将 $U\to P^{p+1}$ 沿 $U\to J$ 作推出。前一箭接到 $J$，后一箭在新增的 $J$ 上取零。新旧复形间的包含之商是相邻两项 $J/U\xrightarrow{1}J/U$，故为拟同构。
+
+从该代表依次分裂出所有可缩的相邻恒等直和项，仍记所得复形为 $P$。引理 9 给出 $\End_{\Kb}(P)=k$。因此 $P$ 在上链复形范畴不可分解，否则至少一个直和项在同伦范畴为零，而有界可缩复形是相邻恒等的直和。由引理 6，$\E(P)$ 在分次模范畴不可分解。
+
+\hd{第二步\quad 由稳定同构恢复分次同构}
+写 $X$ 为 $\can_A(P\otimes_k k)$ 的无投射项代表。由命题 12、13，忘次后的 $\E(P)$ 有 $X$ 为直和项。取分裂箭 $X\to\E(P)\to X$，将两箭分解成齐次分量。恒等的零次部分为相反次数复合的和，其中一个复合可逆，因为 $\End_A(X)$ 局部。于是 $X$ 的某个内部移位为 $\E(P)$ 的分次直和项，必为全部。
+
+第 13 页说明 $VX$ 有唯一非投射项。由于 $P$ 的零次外都是投射模，这个非投射项已在 $\E(P)$ 的内部零次。引理 3 的唯一性说明按零次归一化得到的分次模恰为 $\E(P)$。施以 $F_0$ 即恢复 $P$。\fin
+\bt{半单块确有重复。例如 $C=k$ 时，$k$ 与 $k[2]$ 在 $\Db(k\md)$ 中不同，而 $\Dt$ 的单模的二次合痕同构于自身。}
+
+\pg{20}{给定等价的提升}{区分加性等价与 Morita 型等价}
+\hd{推论 14\quad 加性稳定等价}
+若 $B$ 自入射，$G:\sm B\to\sm A$ 是任意加性等价，则 $B$ 有 $n(C)$ 个非投射单模。
+
+\textbf{证明。} $B$ 的非投射单模的像两两正交，稳定自同态环为除环，在代数闭域上维数一。只需验证生成性。三角 $Z\xrightarrow u Y\xrightarrow f X\to\Sigma Z$ 中，若 $f\ne0$ 且 $X$ 不可分解，则 $u$ 是 $f$ 的右极小弱核。弱核性质来自 Hom 长正合列。若 $uv=u$ 且 $v$ 不可逆，Fitting 分解给出 $Z$ 的非零直和项 $Z'$ 使 $u|_{Z'}=0$。则 $X\to\Sigma Z\to\Sigma Z'$ 分裂满且杀掉 $f$，矛盾。两支右极小弱核互相分解，故源同构。
+
+任一无投射项 $B$-模在组成列的每一步取单商，满箭稳定非零，否则经投射覆盖分解，迫使源含投射项。所取子模仍无投射项，因为投射模内射。加性等价保持右极小弱核，故把每一步纤维的同构类送到相应纤维的同构类。于是得到 sms，用命题 10 即可。\fin
+
+\hd{推论 15\quad 提升给定的稳定函子}
+设 $B$ 自入射且无半单直因子，$G$ 为 Morita 型稳定等价。用 $G$ 的单模像构造命题 13 中的 $H_\ell$。以 $\overline H_\ell$ 表示稳定函子，则
+\[
+      (\overline H_\ell)^{-1}G:\sm B\longrightarrow
+                       \sm{(C'\otimes_k\Dt)}
+\]
+是将全体单模送到全体单模的 Morita 型稳定等价。由 Linckelmann 的定理，存在 Morita 等价 $J:B\md\to(C'\otimes_k\Dt)\md$ 实现上述稳定函子。因此 $H_\ell\circ\Db(J)$ 提升了 $G$。\fin
+\bt{Linckelmann 定理的用法见 \href{https://arxiv.org/pdf/1305.2576\#page=6}{Chan--Koenig--Liu，命题 2.6 的证明}。自入射且无半单直因子的假设保证这里的全部单模皆非投射。}
+
+\pg{21}{代数层面的消去}{两个截断变量未必互为坐标}
+\hd{引理 16}
+设 $C,E$ 为任意有限维代数。若 $C\otimes_k\Dt$ 与 $E\otimes_k\Dt$ 同构，则 $C\simeq E$。Morita 等价也可相应消去。
+
+\textbf{证明。} 写
+\[
+     \Lambda=C[x]/(x^\ell)=E[y]/(y^\ell)
+\]
+为同一代数的两种表示，变量均中心。中心为相应中心的截断多项式代数。模去幂零理想不改变交换环的幂等元集合，故可按中心本原幂等元逐块处理。设 $C,E$ 都连通，中心为局部环。写
+\[
+        y=\sum_{i=0}^{\ell-1} c_i x^i,\quad c_i\in Z(C),\qquad
+        x=\sum_{i=0}^{\ell-1} b_i y^i,\quad b_i\in Z(E).
+\]
+有 $c_0^\ell=b_0^\ell=0$。若 $c_1$ 为单位，固定 $C$、把 $x$ 送到 $y$ 得到自同态。模 $\rad(C)\Lambda$ 后常数项为零，线性项可逆，故可逆。对有限左 $C$-模 $\Lambda$ 用 Nakayama 引理，自同态满射而为自同构。商去变量即得 $C\simeq E$。若 $b_1$ 为单位同理。
+
+现在 $c_1,b_1$ 均非单位，在各自中心的根基中。于是 $y\in\rad(C)\Lambda+(x^2)$。由 $x$ 的展开，
+\[
+                  b_0\equiv x\pmod{\rad(C)\Lambda+(x^2)}.
+\]
+因 $b_0$ 中心且 $b_0^\ell=0$，同一论证表明固定 $C$、送 $x$ 到 $b_0$ 也是自同构。因此
+\[
+ C\simeq\Lambda/(b_0)\simeq (E/(b_0))\otimes_k\Dt
+             \simeq(\Lambda/(x,y))\otimes_k\Dt .
+\]
+交换 $x,y$ 给出 $E$ 的同一表达式。最后，取基本代数与张量 $\Dt$ 相容，因为每个本原幂等元的角环张量 $\Dt$ 后仍局部，且单模标号不变。故 Morita 版本也成立。\fin
+\bt{当 $C$ 自身还有一个截断变量时，两个变量可以互换。证明的第二种情形专门处理线性项都不可逆的可能性。}
+
+\pg{22}{消去与应用}{两端张量之后能检测导出等价}
+\hd{定理 17}
+设 $C,E$ 均为自入射代数。下列三件事等价。
+\[
+\begin{array}{ll}
+ (1)&C\otimes_k\Dt\simM E\otimes_k\Dt,\\
+ (2)&C\simD E,\\
+ (3)&C\otimes_k\Dt\simD E\otimes_k\Dt.
+\end{array}
+\]
+按 $(1)\Rightarrow(2)\Rightarrow(3)\Rightarrow(1)$ 证明。
+
+\st{\underline{$(1)\Rightarrow(2)$}} 取 $B=E\otimes_k\Dt$。推论 15 得到 $C'\simD C$ 且 $B$ 与 $C'\otimes_k\Dt$ Morita 等价。引理 16 给出 $E$ 与 $C'$ Morita 等价，故 $E\simD C$。
+
+\st{\underline{$(2)\Rightarrow(3)$}} 由 Rickard 的导出 Morita 理论，可选标准导出等价。把实现它的双边倾斜复形张量 $\Dt$，用第 18 页的计算。
+
+\st{\underline{$(3)\Rightarrow(1)$}} 两端自入射，标准导出等价在稳定范畴中诱导 Morita 型稳定等价。\fin
+
+\hd{直接后果}
+设 $D=\bigotimes_{a=1}^s k[t_a]/(t_a^{\ell_a})$，$s\ge1$，各 $\ell_a\ge2$。逐次应用定理 17，得到
+\[
+              C\otimes_k D\simM E\otimes_k D
+                   \quad\Longleftrightarrow\quad C\simD E .
+\]
+若 $\operatorname{char} k=p>0$ 且 $P$ 是非平凡有限阿贝尔 $p$ 群，取各循环直因子的生成元 $g_a$，$t_a=g_a-1$，上式适用于 $D=kP$。
+
+\hd{对稳定 AR 猜想的含义}
+对所有含这样的张量因子的自入射靶代数，计数、simple-image 和给定 Morita 型稳定等价的提升同时成立。若要由此研究一般情形，仍需解释怎样在加入变量时保留待研究的稳定系统或等价。定理 17 表明，要求张量后仍有 Morita 型稳定等价，已经要求原底代数导出等价。
+\bt{所有结果均以本文列出的假设为限。没有使用一般的 simple-image 猜想，也没有由张量后的计数推出任意自入射代数的稳定 AR 猜想。}
+
+\end{document}

@@ -1,0 +1,252 @@
+\section{Restriction to the orthogonal subcategory}\label{sec:restrictions}
+	Suppose from now on that $\mathcal W\ne0$.
+	We keep the assumption that the chosen family is complete in its directions.
+	We shall first recover $I/J$ on $\mathcal V$ from the restrictions of representable functors to $\mathcal W$.
+	Then we shall compute the two cokernels given by a map with fiber in $\mathcal W$.
+
+\subsection{The two kernels}
+	Put
+	\[
+		M_X=H(-,X)|_{\mathcal W},\qquad P_R=M_R\quad(R\in\mathcal W).
+	\]
+	The functors $P_R$ are the representables on $\mathcal W$.
+	We use $\mathcal A^+$ for the category of the $M_X$ and all their direct summands with natural transformations as morphisms, and $\mathcal A$ for the full subcategory of summands of $M_X$ with $X$ visible.
+	Write
+	\[
+		\Phi(L,L')=[P_R\mid R\in\mathcal W](L,L'),\quad
+		\phi(L,L')=\dim_k\Phi(L,L'),\quad
+		\mathcal B(L,L')=\Nat(L,L')/\Phi(L,L').
+	\]
+	Thus $\Phi$ consists of maps through a finite sum of representables.
+	We use the same quotient of natural transformations when the source is a subfunctor of a restriction.
+	Shifts, translation and the Serre functor act by precomposition with their inverses on $\mathcal W$.
+	For instance $(\Sigma L)(R)=L(\Omega R)$ and $M_{\Sigma X}\cong\Sigma M_X$.
+
+	\begin{proposition}\label{t:restrictions}
+		Every $L\in\mathcal A^+$ and its pointwise dual are injective in the respective functor categories.
+		For $X,Y\in\mathcal V$ we have
+		\begin{align}
+			\ker M(X,Y)&=J(X,Y),& I(X,Y)&=[\mathcal W](X,Y),\label{t:resker}\\
+			0\longrightarrow J(X,Y)&\longrightarrow I(X,Y)
+				\xrightarrow{M}\Phi(M_X,M_Y)\longrightarrow0,\qquad&
+			D(X,Y)&\lhook\joinrel\longrightarrow\mathcal B(M_X,M_Y).\label{t:resideal}
+		\end{align}
+		In particular
+		\begin{equation}\label{t:resdim}
+			h(X,Y)=d(X,Y)+d(Y,\Ser X)+\phi(M_X,M_Y).
+		\end{equation}
+		On any finite sum of objects of $\mathcal A$ the ideal $\Phi$ is finite dimensional and nilpotent.
+		For $L,L'\in\mathcal A^+$ there is a perfect pairing
+		\begin{equation}\label{t:phipair}
+			\Phi(L,L')\times\Phi(L',\Ser L)\longrightarrow k
+		\end{equation}
+		natural with respect to arbitrary natural transformations.
+	\end{proposition}
+	\begin{proof}
+		As $\mathcal W$ is thick, the restrictions of contravariant and covariant representables are filtered colimits of representables.
+		For instance the indexing objects for $M_X$ are maps $R\to X$ with $R\in\mathcal W$.
+		Two of them map into their sum with the row map to $X$.
+		Parallel morphisms are equalized by the map to the cone of their difference, since the map to $X$ factors through this cone.
+		The colimit is $M_X$ by evaluation.
+		Pointwise duality turns this colimit into an injective functor.
+		Indeed taking natural transformations into the dual amounts to dualizing the filtered colimit of the evaluations, which is exact.
+		Apply the same argument on the opposite category and use Serre duality to obtain injectivity of $M_X$ itself.
+		Summands inherit both properties.
+		Consequently $\Nat(-,L)$ is exact, and $\Nat(L,-)$ is exact on sequences of pointwise finite dimensional functors by duality.
+		The two Yoneda formulas give
+		\begin{equation}\label{t:yoneda}
+			\Nat(P_R,M_X)\cong H(R,X),\qquad
+			\Nat(M_X,P_R)\cong D_k M_X(\Ser^{-1}R)\cong H(X,R).
+		\end{equation}
+
+		\smallskip
+		\noindent\emph{A map with zero restriction.}
+		We first show that $\ker M\subseteq I$ on $\mathcal V$.
+		Suppose a generically invertible map $a\colon X\to Y$ has $M_a=0$.
+		Its fiber lies in $\mathcal U\oplus\mathcal W$.
+		The component $i\colon R\to X$ from the $\mathcal W$ part gives an epimorphism $P_R\to M_X$ and all its shifts have the same property.
+		Taking a fiber $L_0$ of $i$ gives an exact sequence
+		\[
+			0\longrightarrow M_{L_0}\longrightarrow P_R\longrightarrow M_X\longrightarrow0 .
+		\]
+		It splits by injectivity.
+		By \eqref{t:yoneda} the identity of $M_X$ is induced by an endomorphism of $X$ through $R$.
+		On every visible indecomposable summand the corresponding diagonal entry is radical, hence nilpotent.
+		Thus each such summand has zero restriction.
+
+		Assume now that $M_f=0$ for a map in $\mathcal V$ with $\chi_i(f)>0$.
+		Let $o$ be the orbit of $i$ under suspension on the directions.
+		For a visible $Z$ supported in $o$, take enough copies of shifts of $f$ to form $h\colon L\to L'$ with $\chi_j(h)\ge b_j(Z)$ for every $j\in o$.
+		Choose test mouths in these directions attaining these ranks.
+		By two applications of Lemma~\ref{t:interpolation} there are maps
+		\[
+			Z\longrightarrow T_\Delta L\xrightarrow{h'}T_\Delta L'
+			\longrightarrow T_{\Delta'} Z
+		\]
+		whose composite is invertible at all the test mouths.
+		Indeed prescribe an embedding into a complement to the kernel of the matrix of $h$, and then a left inverse on its image.
+		The middle arrow is given by a morphism of the evaluation triangles for $h$.
+		The evaluation arrows are isomorphisms upon restriction to $\mathcal W$ by orthogonality, and at the test mouths by the choice of $\Delta,\Delta'$.
+		Thus $M_{h'}=0$.
+		The composite is generically invertible by \eqref{t:kerneltest}, and the preceding paragraph gives $M_Z=0$.
+
+		By Corollary~\ref{t:one-orbit} there is a nonzero visible $Z$ supported in $o$.
+
+		No indecomposable $X$ can meet both $o$ and its complement.
+		Otherwise take sums $X_*,Z_*$ of shifts of $X,Z$ over one full orbit, and suitable multiples so that their $b_j$ agree for all $j\in o$.
+		Indeed summing cyclically makes the coordinates constant on $o$.
+		Interpolate a map $Z_*\to T_\Delta X_*$ invertible in the directions in $o$.
+		Remove the $\mathcal U$ part of its cone to obtain $L'$ with positive rank supported outside $o$.
+		We have $D(L',\Sigma Z_*)=D(\Sigma Z_*,\Ser L')=0$ by disjoint supports.
+		Also $[\mathcal W](L',\Sigma Z_*)=0$ since $M_{\Sigma Z_*}=0$.
+		By \eqref{t:pairings} and \eqref{t:surplus} this gives $H(L',\Sigma Z_*)=0$.
+		Thus $L'$ splits into $T_\Delta X_*$ by the cone triangle.
+		But every indecomposable summand of the latter still meets both parts, by Lemma~\ref{t:evalformula}.
+		This is a contradiction.
+
+		Separate the visible indecomposables supported in $o$ and the chosen tubes with directions in $o$ from all other indecomposables.
+		The two parts are orthogonal in both directions.
+		For visible objects use the same disjoint support argument and Serre duality, noting that the translates of the first part still have zero restriction.
+		For objects in the chosen tubes use \eqref{t:homlayers}, and for $\mathcal W$ use the vanishing of the restrictions.
+		Both parts are nonempty since $\mathcal W\ne0$.
+		This contradicts connectedness in Section~\ref{sec:stable}, proving $\ker M\subseteq I$.
+
+		\smallskip
+		\noindent\emph{The two ideals and the pairing.}
+		Serre duality gives $\ker M=[\mathcal W]^\perp$ on $\mathcal V$ in the sense of \eqref{t:ideals}.
+		As $J^\perp=I$, we have
+		\[
+			\ker M=I\cap[\mathcal W]^\perp=(J+[\mathcal W])^\perp=J .
+		\]
+		Dualizing gives $I=[\mathcal W]$.
+		Now \eqref{t:yoneda} gives \eqref{t:resideal}, and \eqref{t:pairings} gives \eqref{t:resdim}.
+		For a visible sum $X$ the ideal $[\mathcal W](X,X)$ is in the radical of $H(X,X)$.
+		Its image is finite dimensional and nilpotent, and the same holds on summands.
+		In particular there are no nonzero finite representable summands of $M_X$ for visible $X$.
+
+		By \eqref{t:pairings} the pairing on $I/J$ gives \eqref{t:phipair} for restrictions.
+		To extend it to arbitrary summands we verify naturality.
+		Factor the first variable as $L\xrightarrow{v}P_R\xrightarrow{w} L'$.
+		Here $w$ corresponds to $w_0\in L'(R)$ and $v$ to a functional $v_0$ on $L(\Ser^{-1}R)$.
+		For $z\in\Phi(L',\Ser L)$ the pairing is
+		\begin{equation}\label{t:phitrace}
+			\langle wv,z\rangle=v_0(z_R w_0)
+		\end{equation}
+		by the trace identity on actual maps.
+		Thus any natural transformation may be moved from one factor to the other by its action at $R$ or by the dual action at $\Ser^{-1}R$.
+		Both paired variables remain in $\Phi$.
+		The corresponding idempotent projections are adjoint, giving the perfect pairings on their images.
+	\end{proof}
+
+	\begin{remark}\label{t:tracecaution}
+		The restriction on $z$ in \eqref{t:phitrace} is necessary.
+		For nonzero visible $X$ choose $h\in J(X,\Ser X)$ with $\tr_X(h)\ne0$ by pairing with the surviving identity of $\Ser X$.
+		By \eqref{t:resker} we may factor $h$ through $R\in\mathcal W$, yet $M_h=0$.
+		With $z=1_{M_{\Ser X}}$ the expression on the right for this factorization gives $\tr_X(h)$, whereas the zero factorization gives zero.
+		We shall also use traces at a fixed $R$ for maps in a specified triangle, where the factorization is part of the data.
+	\end{remark}
+
+\subsection{The two cokernels}
+	First consider a triangle
+	\begin{equation}\label{t:fiber}
+		\Omega Y\xrightarrow{j} R\xrightarrow{i} X
+			\xrightarrow{g}Y\xrightarrow{p}\Sigma R,
+		\qquad R\in\mathcal W,\quad X,Y\in\mathcal V .
+	\end{equation}
+	Put $u=M_g$ and $N=\Im M_i=\ker u$.
+	Every finitely generated subfunctor of $M_X$ is obtained in this way.
+	Indeed take an epimorphism from a finite sum $P_R$ to the subfunctor, use Yoneda and complete $i$ to a triangle.
+	A summand of $Y$ in $\mathcal U$ would split into $X$, since its map to $\Sigma R$ would be zero.
+	For a generically invertible $g$ put
+	\[
+		Q_g^+(L)=\mathcal B(M_X,L)/\mathcal B(M_Y,L)u,\qquad
+		Q_g^-(L)=\mathcal B(L,M_Y)/u\mathcal B(L,M_X).
+	\]
+	We extend $\epsilon$ additively to formal differences of objects.
+
+	\begin{lemma}\label{t:cokernels}
+		In \eqref{t:fiber}, precomposition and postcomposition by $u$ are injective on the corresponding $\mathcal B$ spaces.
+		For $Z\in\mathcal V$ and $L\in\mathcal A^+$ we have
+		\begin{align}
+			Q_g^+(L)&\cong\mathcal B(N,L),&
+			D_k Q_g^+(L)&\cong Q^-_{\tau g}(L),\label{t:qdual}\\
+			\dim_k Q_g^+(M_Z)&=\epsilon(X-Y,Z),&
+			\dim_k Q_g^-(M_Z)&=\epsilon(Z,Y-X).\label{t:qsize}
+		\end{align}
+		The image of $D(X,Z)$ in $\mathcal B(N,M_Z)$ has dimension $d(X,Z)-d(Y,Z)$.
+		Moreover
+		\begin{equation}\label{t:pointvalue}
+			\begin{aligned}
+				\dim_k L(R)={}&\dim_k Q_g^+(L)\\
+				&+\dim_k\coker\big[\Phi(M_Y,L)\to\Phi(M_X,L)\big]\\
+				&+\dim_k\ker\big[\Phi(M_{\Omega Y},L)\to\Phi(M_{\Omega X},L)\big].
+			\end{aligned}
+		\end{equation}
+	\end{lemma}
+	\begin{proof}
+		Every map $N\to L$ extends to $M_X$ by injectivity.
+		If its restriction factors through a representable, extend the factor into that representable, then subtract the composite.
+		The difference factors through $\Im u$ and extends from $\Im u$ to $M_Y$.
+		This proves the first formula of \eqref{t:qdual}.
+
+		For injectivity first take $L=M_Z$.
+		If $v u\in\Phi$, write $v u=M_a$ with $a\in I(X,Z)$ by Proposition~\ref{t:restrictions}.
+		Then $ai=0$ by Yoneda and $a=cg$.
+		Since $g$ is generically invertible, $c\in I(Y,Z)$.
+		The map $v-M_c$ vanishes on $\Im u$, so it factors through $\Im M_p$ and the factor extends to $P_{\Sigma R}$.
+		This gives $v\in\Phi$.
+		If $u v=M_a\in\Phi$ in the other direction, then $pa=0$ by the second formula of \eqref{t:yoneda}.
+		Thus $a=gc$ with $c\in I$.
+		The map $v-M_c$ has image in $\Im M_i$ and lifts through $P_R$ by the exactness of $\Nat(M_Z,-)$ on pointwise finite dimensional functors.
+		This proves both injectivities, also on taking summands.
+
+		For a map $a\colon X\to Z$ with $M_a|_N\in\Phi$, the first extension argument and \eqref{t:yoneda} allow us to subtract a map through $\mathcal W$ so that $ai=0$.
+		Hence the kernel on $D(X,Z)$ is precisely $D(Y,Z)g$.
+		The latter has dimension $d(Y,Z)$ by generic invertibility.
+		An arbitrary map $N\to M_Z$ is induced from $a'\colon R\to Z$ with $a'j\in J(\Omega Y,Z)$ by \eqref{t:resker}.
+		It comes from an actual $X\to Z$ precisely when $a'j=0$.
+		Maps factoring through representables are included in this last case by the same extension argument.
+		By exactness of $H(-,Z)$ on the triangle, the further quotient is therefore
+		\[
+			\ker\big[J(\Omega Y,Z)\to J(\Omega X,Z)\big].
+		\]
+		Its dimension is $d(Z,\tau Y)-d(Z,\tau X)$ by duality and injectivity of postcomposition by $\tau g$ on $D$.
+		Adding these two dimensions gives the first formula of \eqref{t:qsize}.
+
+		Apply $\Nat(-,L)$ to the restricted triangle.
+		One obtains $Q_g^+(L)$ as the middle cohomology of
+		\begin{equation}\label{t:three}
+			\Phi(M_X,L)\xrightarrow{i^*} L(R)
+			\xrightarrow{j^*}\Phi(M_{\Omega Y},L).
+		\end{equation}
+		Indeed $L(R)=\Nat(P_R,L)$ and the kernel on this term consists of the maps descending to $N$.
+		The image from the left accounts for factorizations through representables.
+		Dualizing gives the middle term $\Nat(L,P_{\Ser R})$ and, by \eqref{t:phipair}, the two arrows are postcomposition by $\Ser j$ and $\Ser i$.
+		Exactness of $\Nat(L,-)$ on the restricted triangle and $\Ser\Omega=\tau$ give $Q^-_{\tau g}(L)$.
+		Equivalently $Q^-_g(L)\cong D_k Q^+_g(\tau L)$, which gives the second formula of \eqref{t:qsize} by Proposition~\ref{t:epsilon}.
+
+		The kernel of the first arrow of \eqref{t:three} is the image of $\Phi(M_Y,L)$, by the injectivity just proved on $\mathcal B$.
+		The image of the second arrow is the last kernel in \eqref{t:pointvalue} by exactness.
+		The dimensions of these images and of the middle cohomology give \eqref{t:pointvalue}.
+	\end{proof}
+
+	\begin{corollary}\label{t:mixedfiber}
+		Let $g\colon X\to Y$ be generically invertible with $X,Y\in\mathcal V$ and fiber $K\oplus R$, where $K\in\mathcal U$ and $R\in\mathcal W$.
+		The two injectivities of Lemma~\ref{t:cokernels} still hold.
+		For $Z\in\mathcal V$ we have
+		\[
+			\dim_k Q_g^+(M_Z)=\epsilon(X-Y,Z)-h(K,Z).
+		\]
+	\end{corollary}
+	\begin{proof}
+		Take the cone $X'$ of $K\to X$.
+		By the octahedral axiom $g$ factors as $X\xrightarrow{a}X'\to Y$ with fibers $K$ and $R$ respectively.
+		A summand of $X'$ in $\mathcal U$ would split into $Y$ by orthogonality to $R$, so $X'\in\mathcal V$.
+		The restriction of $a$ is invertible.
+		It remains to compute $\epsilon(X-X',Z)$.
+		The difference $d(X,Z)-d(X',Z)$ is the rank of $H(X,Z)\to H(K,Z)$ by \eqref{t:kerneltest} and generic invertibility.
+		Similarly $d(Z,\tau X')-d(Z,\tau X)$ is the rank of $H(Z,\tau X')\to H(Z,\Ser K)$, as maps in $I(Z,\tau X')$ vanish upon composition to $\Ser K$.
+		By Serre duality this is the rank of $H(K,Z)\to H(\Omega X',Z)$.
+		The two ranks sum to $h(K,Z)$ by exactness.
+		Apply Lemma~\ref{t:cokernels} to the second factor.
+	\end{proof}

@@ -1,0 +1,396 @@
+\section{Deleting the simple modules in the chosen tubes}\label{np:corners-section}
+	We return to the nonperiodic case and take for $\mathcal U$ all the tubes satisfying \textup{(B)}.
+	We assume $\mathcal W\ne0$.
+	In this section $D$ denotes an idempotent subalgebra.
+	We use subscripts on $H,h$ to distinguish the two stable categories.
+	For an idempotent $e\ne0$ which is a sum of primitive idempotents stable under the Nakayama permutation, put
+	\[
+		D=eAe,\qquad R(X)=Xe,\qquad F(V)=V\otimes_D eA,\qquad I'(V)=\Hom_D(Ae,V).
+	\]
+	Write $K(V)$ for the image of the canonical map $F(V)\to I'(V)$, and $W_j=e_jAe$ for $e_j$ outside $e$.
+	We use Proposition~\ref{f:corner} for these functors, with the identity functors if $e=1$.
+	Restriction $R$ will always be applied to ordinary modules and maps, unless its meaning on a stable subcategory has been specified.
+	For a tube $C$ denote by $N_n(C)$ the sum of one copy of each indecomposable of quasi-length $n$ in $C$.
+
+\subsection{Restriction to an idempotent subalgebra}
+	\begin{proposition}\label{np:restriction}
+		For any such $e$, the restriction of an object of $\mathcal U$ belongs, up to projectives, to the additive closure of the tubes satisfying \textup{(B)} in $\smod D$ and the representation-finite blocks of $D$.
+		The same is true of the restriction of an $A$-projective.
+	\end{proposition}
+	\begin{proof}
+		For a fixed $Y\in\mathcal U$ we first prove that
+		\begin{equation}\label{np:sqrt-bound}
+			h_A(M,Y)\le c_Y\sqrt{h_A(M,M)}
+		\end{equation}
+		for every $M$ and a constant $c_Y$ independent of $M$.
+		It suffices to treat an indecomposable $Y$.
+		Write $M=M'\oplus M''$ in the stable category, with $M'\in\mathcal N$ and $M''$ periodic.
+		By~\eqref{np:principal-form} and the Cauchy--Schwarz inequality,
+		\[
+			b_i(M)^2/r_i\le Q(M',M')
+				\le 2d(M',M')\le2h_A(M,M).
+		\]
+		Here $b_i(M'')=0$ by \textup{(B)}.
+		If $Y$ has quasi-length $l$, the mouth formula~\eqref{t:mouthsum} bounds $h_A(M',Y)=h_A(\Ser^{-1}Y,M')$ by $l$ times the general rank of $M'$ in the direction of $\Ser^{-1}Y$.
+
+		Only the periodic summands in the tubes of $Y$ and $\Ser^{-1}Y$ can contribute to $h_A(M'',Y)$.
+		Each contributes at most $2l$ by the finite paths in the two directions.
+		On any one ray let $v$ be the number of such summands counted with multiplicities.
+		For each pair at least one direction has a nonzero path modulo the infinite radical.
+		Counting also the identities we get $v(v+1)/2\le h_A(M,M)$.
+		There are only finitely many rays in the indicated tubes, proving~\eqref{np:sqrt-bound}.
+
+		For every $D$-module $V$, ordinary adjunction gives
+		\begin{equation}\label{np:adjunction-error}
+			0\le h_D(V,RY)-h_A(FV,Y)
+			\le \sum_{e_j\not\le e}[Y:S_j]h_D(V,W_j).
+		\end{equation}
+		Indeed factorizations through projectives at $e$ correspond to factorizations through $D$-projectives.
+		For each other projective $P_j$ choose a basis of the maps $P_j\to Y$.
+		For a fixed basis element the additional factorizations modulo the former ones are spanned by the image of $H_D(V,W_j)$ under postcomposition with its restriction.
+		This also proves~\eqref{np:adjunction-error} for arbitrary $Y$.
+		By Lemma~\ref{f:exterior}, Proposition~\ref{f:corner} and~\eqref{np:sqrt-bound} we get
+		\[
+			h_D(V,RY)\le c'_Y\sqrt{h_D(V,V)},
+		\]
+		since $h_A(FV,FV)=h_D(V,V)$.
+		Taking $V=\tau_D^n S$ for all simple $D$-modules $S$ shows that all translates of $RY$ have bounded socle multiplicities on removing projectives, hence bounded dimension by their injective envelopes.
+		By Lemma~\ref{f:tame} every indecomposable summand is periodic.
+		Indeed a nonperiodic summand would have infinitely many distinct translates of bounded dimension, none fixed by $\tau_D$.
+
+		Put $W_0=\bigoplus_{e_j\not\le e}W_j$.
+		In the representation-infinite blocks call the tubes containing summands of shifts of $W_0$ exceptional, including all positive and negative shifts.
+		By Proposition~\ref{f:corner-tubes} they satisfy \textup{(B)}.
+		This already proves the assertion for restrictions of projectives.
+		Let $V$ be an indecomposable summand of $RY$ in a nonexceptional periodic tube $C$.
+		This tube and all its shifts are orthogonal to $W_0$ in both directions.
+		Consequently $FV=KV=I'V$ up to the canonical isomorphisms.
+		The inclusion and projection for $V$ in $RY$ lift by adjunction to maps $FV\to Y\to I'V$ whose composite is this isomorphism.
+		Thus $Y\cong FV$ and $RY\cong V$.
+
+		For a nonexceptional periodic tube $C'$ every summand of $F N_n(C')$ is periodic, by $\tau_A F\cong I'\tau_D$ and the agreement of $F$ and $I'$ on the entire tube.
+		It follows that
+		\[
+			h_D(N_n(C'),V)=h_A(FN_n(C'),Y)
+		\]
+		is bounded independently of $n$.
+		Indeed there are $r_{C'}$ summands, each contributing at most $2l$.
+		For an exceptional tube $C'$ the same boundedness follows from \textup{(B)} for $C'$.
+		This proves $b_{C'}(V)=0$ for every periodic tube $C'$.
+		To see the assertion with the variables reversed, use the nonnegative remainder of Lemma~\ref{t:paths}, obtained by subtracting the two finite path dimensions from $h_D$.
+		The remainder at $(X,V)$ vanishes for every periodic $X$ by additivity from the mouths.
+		The same conclusion holds with $V$ replaced by $\Ser V$ since $\Ser$ permutes the tubes.
+		By duality the remainder at $(V,X)$ is zero, and the same holds at $(\tau^j V,X)$ for all $j$.
+		Summing over one period gives the quasi-length of $V$ times $b_C(X)$.
+		Hence $C$ satisfies \textup{(B)}, as required.
+	\end{proof}
+
+\subsection{Periodicity after deletion}
+	From now on let $O$ be the set of all simple $A$-modules in $\mathcal U$ and $e$ the sum of all the remaining primitive idempotents.
+	It is nonzero since a visible simple module exists.
+	If $O$ is empty we use the identity functors.
+
+	\begin{lemma}\label{np:corner-periods}
+		The module $RX$ is periodic up to projectives if and only if $X$ is periodic up to projectives.
+		All three functors $F,K,I'$ take periodic modules to periodic modules up to projectives.
+		Every block of $D$ contains the restriction of a visible simple $A$-module and has a nonperiodic indecomposable module.
+	\end{lemma}
+	\begin{proof}
+		We recall two closure properties.
+		For a tame self-injective algebra the periodic objects form a thick subcategory.
+		In fact periodicity is equivalent to boundedness of the dimensions of all the positive and negative syzygies without projective summands.
+		One implication follows from $\Omega^2=\tau\nu^{-1}$ and invariance of length under $\nu$.
+		For the other, bounded dimensions of all syzygies give bounded dimensions of all translates, so we can use Lemma~\ref{f:tame} as in the preceding proof.
+		In a triangle a bound for two terms gives a bound for the third by applying stable Hom to each simple module after all shifts.
+		This bounds the tops and hence the projective covers of representatives without projective summands.
+		Further, the additive closure of a union of tubes satisfying \textup{(B)} closed under shifts, together with any representation-finite blocks, is thick.
+		The third term of a triangle with the other two terms there is periodic.
+		A periodic summand outside the union is orthogonal to the other two terms and all their shifts by \textup{(B)} and the finite path formula, which contradicts the inclusion of that summand.
+
+		Put $\mathcal H_0=\thick_A(O)$ and $\mathcal G_0=\thick_D(W_0)$.
+		Then $\mathcal H_0\subseteq\mathcal U$.
+		For an ordinary representative in $\mathcal H_0$ its restriction belongs to $\mathcal G_0$ up to projectives.
+		Indeed $R$ is exact and sends projectives to sums of projectives and summands of $W_0$, so the property is preserved by short exact sequences and by taking syzygies and cosyzygies.
+		On the other hand the maps $F(W_j)\to P_j\to I'(W_j)$ become isomorphisms on restriction.
+		Their kernels and cokernels have all composition factors in $O$.
+		Both $F$ and $I'$ preserve projectives, and their failure of exactness on short exact sequences is given by modules annihilated by $e$, since $RF=RI'=1$ up to natural isomorphism.
+		Splitting each resulting sequence at its images shows that $F$ and $I'$ take $\mathcal G_0$ into $\mathcal H_0$.
+		For instance, for $F$ one has a right exact sequence and the kernel at its first term is annihilated by $e$.
+		This gives the two-out-of-three property for membership in $\mathcal H_0$, and applying it to projective covers and injective envelopes gives closure under both shifts.
+		The kernel of $F\to K$ is also annihilated by $e$, so $K$ takes $\mathcal G_0$ into $\mathcal H_0$.
+
+		The subcategory $\mathcal G_0$ contains each exceptional tube.
+		In fact $\nu_D$ permutes the summands of $W_0$, so $\mathcal G_0$ is stable under $\tau_D$.
+		The Auslander--Reiten triangles then give all the neighbors of every indecomposable already in it.
+		It also contains each representation-finite block meeting $W_0$ in the stable category.
+		For completeness, a finite block is generated in this way since the radical of the finite stable category is nilpotent.
+		Any nonzero stable map between distinct indecomposables therefore gives a chain of irreducible maps.
+		A nonprojective indecomposable maps nontrivially to a simple quotient, and simple modules in the same block are connected by a chain of nonzero extensions in either direction.
+		An extension gives a nonzero stable map to a suspension, which also covers the case of isolated vertices in the stable quiver.
+		If $e\ne1$ every block of $D$ meets $W_0$, for otherwise it would have zero products with the outside vertices in one direction and hence also in the other by Nakayama duality.
+		This would disconnect $A$.
+
+		All remaining periodic indecomposables of $D$ and their shifts are orthogonal to $W_0$ in both directions, by Proposition~\ref{f:corner-tubes}.
+		On these objects $F,K,I'$ agree and syzygies lift by $\Omega_A F\cong K\Omega_D$.
+		The three functors thus preserve periodicity on all periodic objects.
+		The counit $FRX\to X$ has kernel and cokernel annihilated by $e$.
+		Hence periodicity of $RX$ implies periodicity of $X$.
+		The converse for projectives and for chosen tube summands is Proposition~\ref{np:restriction}.
+		For any remaining periodic summand, all of its shifts are orthogonal to $O$ in both directions, and therefore belong to the image of $K$.
+		By $\Omega_A K\cong I'\Omega_D$ and $RI'\cong 1$, restriction takes their successive syzygies to the successive syzygies in the corner.
+		This gives the converse.
+
+		Suppose finally that one block of $D$ has no simple module coming from a visible simple module.
+		All its simple modules then come from $\mathcal W$, so the original simple modules have no extensions with $O$ in either direction.
+		They also have no extensions with the retained simple modules of any other block.
+		Indeed a short exact sequence between simples supported on $e$ has middle term supported on $e$, and a splitting on restriction is already a splitting over $A$.
+		This contradicts connectedness since some visible simple module exists.
+		Thus every block contains the restriction of a visible simple module, which is nonperiodic by the first assertion.
+	\end{proof}
+
+\subsection{The ranks of the tubes in the corner}
+	\begin{lemma}\label{np:ray-chain}
+		Suppose that $U_1,U_2,\ldots$ are pairwise nonisomorphic indecomposables in tubes satisfying \textup{(B)} and that in the sequence
+		\[
+			U_1\longrightarrow U_2\longrightarrow U_3\longrightarrow\cdots
+		\]
+		every finite composite is nonzero.
+		After omitting finitely many terms, the objects lie on the same ray with strictly increasing quasi-lengths.
+		For the reverse arrows one obtains the same assertion for a coray.
+	\end{lemma}
+	\begin{proof}
+		If $U$ belongs to such a tube and $V$ is periodic, the two infinite radicals in the Serre pairing of $H(U,V)$ and $H(V,\Ser U)$ are orthogonal complements.
+		Indeed the rank of the pairing on the infinite radicals is the nonnegative remainder of Lemma~\ref{t:paths}, which is zero by \textup{(B)}.
+		The dimensions of the two quotients by the infinite radicals add up to $h(U,V)$.
+		In particular any composite $U\to V\to Z$ of two morphisms in the infinite radical is zero, as one sees by postcomposing with arbitrary maps $Z\to\Ser U$.
+
+		There cannot be two disjoint finite segments with composites in the infinite radical.
+		Hence on a tail every finite composite has nonzero image modulo the infinite radical and all objects lie in one tube.
+		Write $l_j$ for the quasi-length of $U_j$ and $p_j$ for the radical degree of the map from $U_j$ to $U_{j+1}$.
+		The finite paths give
+		\[
+			p_j\ge |l_{j+1}-l_j|,\qquad
+			\sum_{j=m}^{n-1}p_j\le l_m+l_n-2 .
+		\]
+		The latter inequality follows since the radical degree of the composite is at least the sum on the left, while the longest path going first down and then up has length at most $l_m+l_n-2$.
+		For fixed $m$ the partial sums of the nonnegative integers $p_j-l_{j+1}+l_j$ are thus bounded.
+		Eventually $p_j=l_{j+1}-l_j>0$, which means that the leading path goes only up.
+		For the reversed sequence the same two inequalities give paths going only down in the direction of the arrows.
+	\end{proof}
+
+	\begin{lemma}\label{np:compressed-tubes}
+		There is a bijection $C\mapsto C^\circ$ between the tubes satisfying \textup{(B)} for $A$ and those for $D$.
+		If $z_C$ denotes the number of simple $A$-modules in $C$, then
+		\begin{equation}\label{np:compressed-rank}
+			r_{C^\circ}=r_C-z_C-z_{\Ser C}.
+		\end{equation}
+		Every object of a tube satisfying \textup{(B)} for $D$ is sent by $K$ into $\mathcal U$.
+		There is no simple $D$-module in these tubes.
+	\end{lemma}
+	\begin{proof}
+		We denote by $[a(Y),d(Y)]$ the interval of mouth positions of $Y$ in a tube, starting at the mouth from which $Y$ is reached by upward arrows and ending at the mouth reached from $Y$ by downward arrows.
+		It has length equal to the quasi-length, counting positions with multiplicities.
+		Fix a tube $C$ in $\mathcal U$.
+		For $Y\in C$ of quasi-length greater than those of the members of $O$ and $Z\in O$, the finite paths and their Serre duals give
+		\[
+			\begin{aligned}
+				h(Y,Z)>0\quad&\Longleftrightarrow\quad
+				d(Y)\in[a(Z),d(Z)]\ \text{ or }\
+				a(Y)\in[a(\Ser^{-1}Z),d(\Ser^{-1}Z)],\\
+				h(Z,Y)>0\quad&\Longleftrightarrow\quad
+				a(Y)\in[a(Z),d(Z)]\ \text{ or }\
+				d(Y)\in[a(\Ser Z),d(\Ser Z)].
+			\end{aligned}
+		\]
+		An interval in another tube is read as the empty set.
+		For instance the least quasi-length $t$ of a path going first down from $Y$ and then up to $Z$ must satisfy
+		$1\le t\le l(Z)$ and $t\equiv d(Y)-a(Z)+1\pmod {r_C}$ in the same tube.
+		This gives the first alternative, and the finite paths from $Z$ to $\Ser Y$ give the second.
+		There is no further term by \textup{(B)}.
+
+		By Proposition~\ref{f:corner}, membership of $Y$ in the image of $K$ is equivalent to the vanishing of both spaces for every $Z\in O$.
+		The permissible starting positions form the complement $E_C$ of the intervals of $Z$ and $\Ser^{-1}Z$ for all $Z\in O$.
+		By Proposition~\ref{t:mesh}, $E_C$ is the set of mouth objects having a nonzero map to some visible simple module.
+		Indeed the remainder vanishes throughout the omitted intervals, and every mouth not detected by a visible simple is an endpoint of one of these intervals.
+		The permissible ending positions form $\Ser E_{\Ser^{-1}C}$.
+		Since $\Ser^2=\tau\nu$ and $\nu$ permutes the simple modules, these two sets have the same cardinality
+		\[
+			g_C=r_C-z_C-z_{\Ser C}\ge1.
+		\]
+		Each permissible starting position and each permissible ending position occur together at arbitrarily large quasi-lengths.
+
+		On each permissible ray of $C$ take the sufficiently long objects in the image of $K$ in increasing order of quasi-length and join them by upward paths.
+		The corresponding objects in $\smod D$ lie in tubes satisfying \textup{(B)} by Proposition~\ref{np:restriction} and Lemma~\ref{np:corner-periods}.
+		Full faithfulness of $K$ preserves the nonvanishing of every finite composite.
+		Lemma~\ref{np:ray-chain} shows that eventually they lie on one ray in a tube of $D$.
+		The same holds for each permissible coray, using downward paths.
+		Since each permissible ray and coray have infinitely many common terms, we get one tube $C^\circ$ for all of them.
+		Distinct permissible rays cannot give the same ray.
+		Otherwise one could choose, alternately from their two images, a sequence with strictly increasing quasi-lengths on that ray.
+		Joining by upward paths and applying $K$ would contradict Lemma~\ref{np:ray-chain}.
+		The same argument applies to corays.
+
+		Write $r'=r_{C^\circ}$.
+		Choose $V_0\in C^\circ$ with $KV_0\in C$ and quasi-length greater than $2r'$ in $C^\circ$.
+		For any $V\in C^\circ$ of quasi-length greater than $l(V_0)+r'$, choose $V_2$ with $KV_2\in C$ and $l(V_2)>l(V)+r'$.
+		There is a nonzero composite
+		\[
+			V_0\longrightarrow V\longrightarrow V_2 .
+		\]
+		For each arrow go down by at most $r'-1$ steps until the starting position agrees with that of the target, and then go up.
+		By the mesh relations of Lemma~\ref{t:ordinary-mesh} the downward steps can be moved to the beginning, since their total number is less than $l(V_0)$.
+		This gives a nonzero path in the basis of finite paths.
+		Now $KV$ is periodic by Lemma~\ref{np:corner-periods}.
+		If $KV$ lay outside $C$, both maps after applying $K$ would belong to the infinite radical.
+		Their composite would be zero by the first paragraph of the proof of Lemma~\ref{np:ray-chain}.
+		Thus all sufficiently long objects of $C^\circ$ go back into $C$.
+		In particular two different tubes of $A$ cannot give the same tube of $D$.
+		On every ray of $C^\circ$, applying $K$ to a tail gives eventually one permissible ray of $C$.
+		These two assignments of rays are inverse, since both preserve the ray on a tail.
+		This proves~\eqref{np:compressed-rank}.
+
+		It remains to prove surjectivity on tubes.
+		Let $C'$ be any tube of $D$ satisfying \textup{(B)}.
+		If $C'$ is exceptional, it belongs to $\mathcal G_0$ and $KC'\subseteq\mathcal H_0\subseteq\mathcal U$ by the proof of Lemma~\ref{np:corner-periods}.
+		Otherwise $F=K=I'$ on $C'$ and all of its shifts.
+		We give the verification that $F$ takes the almost split sequences in $C'$ to almost split sequences.
+		For $V\in C'$ we have
+		\[
+			\Hom_k(\Tor_1^D(V,eA),k)
+				\cong\Ext_D^1(V,\Hom_k(eA,k))=0
+		\]
+		because the second argument is a sum of projectives and summands of $W_0$, up to the Nakayama permutation, and $C'$ and its shifts are orthogonal to $W_0$.
+		Thus the sequence ending at $V$ remains exact.
+		It remains nonsplit since restriction recovers the original sequence.
+		A nonretraction $X\to I'V$ restricts to a nonretraction.
+		Otherwise a section lifts by adjunction to $FV\to X$, whose composite with the given map is the canonical isomorphism $FV\to I'V$.
+		Factor the restriction through the almost split sequence ending at $V$ and apply the adjunction with $I'$.
+		The middle terms of the sequence, including any projectives, have $F\cong I'$ by the canonical map, so this gives the required factorization over $A$.
+		The first term is indecomposable, isomorphic to $\tau_A FV$.
+		This proves the assertion about almost split sequences.
+		The images therefore give the whole stable tube containing $FV$, since the neighbors in both directions are accounted for.
+
+		For each periodic $A$-module $P$ we now have
+		\[
+			h_A(FN_n(C'),P)=h_D(N_n(C'),RP)=O_P(1).
+		\]
+		The first equality follows from~\eqref{np:adjunction-error}, since $H_D(N_n(C'),W_j)=0$, and the bound follows from Lemma~\ref{np:corner-periods}.
+		So the image tube satisfies \textup{(B)}.
+		In both cases all the objects of $C'$ go into $\mathcal U$ under $K$.
+		Applying Lemma~\ref{np:ray-chain} to the image of a ray gives a tail on a ray of some $C$ in $\mathcal U$.
+		By the construction of $C^\circ$ this forces $C'=C^\circ$.
+		Finally $K$ takes each simple $D$-module to the corresponding retained simple $A$-module.
+		None of these belongs to $\mathcal U$, proving the last assertion.
+	\end{proof}
+
+\subsection{The directions and the restriction functors}
+	\begin{proposition}\label{np:deletion}
+		Let $D=eAe$ be obtained by deleting precisely the simple modules in $\mathcal U$.
+		Let $\mathcal U^\circ$ be the additive closure of all the tubes of $D$ satisfying \textup{(B)}, and put $\mathcal W^\circ=(\mathcal U^\circ)^\perp$.
+		Then the following assertions hold.
+		\begin{enumerate}
+			\item Each block of $D$ has nonperiodic modules and nonzero orthogonal subcategory, and has no simple module in $\mathcal U^\circ$.
+			\item The bijection $C\mapsto C^\circ$ induces a bijection on directions, and we may choose $C_i^\circ$ as the principal tube of the corresponding direction.
+			With $r_i^\circ=r_{C_i^\circ}$ we have
+			\begin{equation}\label{np:unchanged}
+				2s(D)-\sum_i r_i^\circ=2s(A)-\sum_i r_i .
+			\end{equation}
+			\item The categories $\mathcal W,\mathcal W^\circ$ are equivalent compatibly with syzygy and the Nakayama functor.
+			The restriction functors and their direct summands correspond, with $M_X$ corresponding to $M_{RX}$.
+			The correspondence preserves the ideal $\Phi$, the quotient by this ideal, the ranks at the completion points, and the shifts on these categories.
+			\item Visible simple modules and simple modules in the orthogonal subcategory correspond respectively to the simple modules of the same kinds for $D$.
+			The restrictions of the simple modules using just one principal mouth position are retained.
+			If there is a unit for $A$, every direction for $D$ admits a unit.
+			If each vertex of $w$ was in contact with $u$ as in Proposition~\ref{np:contacts}, each is in contact with the visible vertices of $D$.
+		\end{enumerate}
+		All sums for $D$ are taken over its blocks.
+	\end{proposition}
+	\begin{proof}
+		First let $V_n$ be the indecomposable of quasi-length $n$ on a fixed ray of $C^\circ$.
+		The proof of Lemma~\ref{np:compressed-tubes} shows that the $KV_n$ are eventually in strictly increasing order of quasi-length on the corresponding ray of $C$.
+		They exhaust all sufficiently long permissible members of this ray since each such member returns to the original ray and there are only finitely many members of bounded quasi-length.
+		There are $g_C$ permissible ending positions in each $r_C$ successive layers.
+		Hence
+		\[
+			l(KV_n)=n r_C/g_C+O(1).
+		\]
+		For a stable morphism $f$ of $D$ the rank on a ray has slope $\chi_{C^\circ}(f)/g_C$ by Lemma~\ref{t:rank}.
+		Indeed above the finitely many mesh defects the successive differences on the rays are permuted cyclically from one layer to the next, and the sum of these differences is the slope on the entire layer.
+		Full faithfulness of $K$ gives
+		\[
+			\frac{n}{g_C}\chi_{C^\circ}(f)+O_f(1)
+			=r_f(V_n)=r_{Kf}(KV_n)
+			=\frac{n}{g_C}\chi_C(Kf)+O_f(1).
+		\]
+		Further, $F\to K$ has kernel annihilated by $e$ and is surjective.
+		The kernel and its shifts are periodic.
+		On applying $H_A(N_n(C),-)$, the induced maps have kernels and cokernels of bounded dimension by \textup{(B)}.
+		Comparing the ranks of the two horizontal maps gives
+		\begin{equation}\label{np:slope-equality}
+			\chi_{C^\circ}(f)=\chi_C(Kf)=\chi_C(Ff).
+		\end{equation}
+		For an ordinary $A$-map $g$, both the kernel and the cokernel of the counit $FRX\to X$ are annihilated by $e$.
+		Using the two short exact sequences at its image gives in the same way
+		\[
+			\chi_C(g)=\chi_C(FRg)=\chi_{C^\circ}(Rg).
+		\]
+		This comparison on ordinary representatives also shows independence of the representative for the last number.
+		Thus equality of all rank functions for two tubes is equivalent to equality for the two corresponding tubes.
+		This gives the bijection on directions.
+
+		By~\eqref{np:compressed-rank} a homogeneous tube remains homogeneous, and the image of $C_i$ can be used as the principal tube even if its rank has become one.
+		A homogeneous tube and its Serre translate contain no simple modules.
+		Summing~\eqref{np:compressed-rank} over the principal tubes therefore gives
+		\[
+			\sum_i(r_i-r_i^\circ)=2|O|.
+		\]
+		Since $s(A)-s(D)=|O|$, this proves~\eqref{np:unchanged}.
+
+		For $V\in\mathcal W^\circ$ all shifts are orthogonal to $W_0$ in both directions.
+		Thus $FV\cong KV\cong I'V$ and adjunction induces natural isomorphisms
+		\begin{equation}\label{np:corner-adjunction}
+			H_A(FV,X)\cong H_D(V,RX).
+		\end{equation}
+		Indeed any extra projective factorization would factor on restriction through $W_0$, where the map from $V$ is stably zero.
+		The opposite inclusion of projective factorizations follows from induction.
+		By Proposition~\ref{np:restriction} and duality, $FV$ belongs to $\mathcal W$.
+		For $U\in\mathcal W$ we have $U\cong KRU$ since $U$ is orthogonal to $O$ in both directions.
+		By full faithfulness of $K$ and Lemma~\ref{np:compressed-tubes}, $RU\in\mathcal W^\circ$.
+		This proves the equivalence.
+		The minimal complete projective resolution of $U$ uses only the retained projectives, as every shift has top and socle at the retained vertices.
+		Restriction preserves these projectives, the exact sequences and minimality, since the radical maps between retained projectives restrict to radical maps.
+		Restricting comparison maps of the resolutions gives the compatibility with syzygy on the stable subcategories.
+		Compatibility with $\nu$ follows from Proposition~\ref{f:corner}.
+
+		By~\eqref{np:corner-adjunction} the equivalence on the orthogonal subcategories gives $M_X\leftrightarrow M_{RX}$.
+		All restriction functors on the corner side occur in this way since $RK\cong1$.
+		Natural transformations, representables and the ideal of maps factoring through representables correspond.
+
+		The restriction of a retained simple module is simple.
+		By Lemmas~\ref{np:corner-periods} and~\ref{np:compressed-tubes} the retained simple modules correspond according to visibility and membership in the orthogonal subcategory.
+		In particular each block of $D$ has a visible simple module $RS$ coming from a visible simple $A$-module $S$.
+		If the orthogonal subcategory in this block were zero, then $M_{RS}=0$, whence $M_S=0$ by \eqref{np:corner-adjunction}.
+		This contradicts \eqref{t:resideal} for $S$ on the $A$-side, since the identity of $S$ has positive rank in some direction.
+		This proves (1) before using any completion point for $D$.
+
+		The ranks in the quotient are preserved by passing to the fraction matrix algebras of finite sums, as in Proposition~\ref{t:additive}.
+		In particular the restriction of any ordinary map $g$ corresponds, under~\eqref{np:corner-adjunction}, to that of $Rg$.
+		The ranks of these natural transformations over the fraction fields are the respective general ranks by Theorem~\ref{t:order}.
+		Those ranks agree in corresponding directions by~\eqref{np:slope-equality} and the counit calculation.
+		Since the rank functions on morphisms distinguish the directions, the unique points over corresponding directions agree under the equivalence.
+		All shifts on the functors are given by changing the argument in the orthogonal subcategory, so they correspond as well.
+		By the rank comparison the total general rank of every retained simple module is unchanged.
+		In particular the simple modules of total general rank one retain their restrictions, and the number $z$ of simple modules in the orthogonal subcategory is unchanged.
+		By~\eqref{np:ordinary-count} and~\eqref{np:unchanged} the number $d_0$ of positions used twice is also unchanged.
+
+		If there is a unit, Proposition~\ref{np:no-unit} gives a unit in each direction of $A$.
+		Take its restriction by $R$ and remove summands in $\mathcal U^\circ$.
+		No nonzero summand in $\mathcal W^\circ$ can occur since the original restriction functor has no nonzero representable summand.
+		The general rank in the corresponding direction is one and all others are zero, so this gives a unit in the corner.
+		Finally the nonzero spaces $e_j A e_i$ with $j$ a vertex of $w$ and $S_i$ visible remain unchanged in the corner.
+		Proposition~\ref{np:contacts} now gives the last assertion.
+	\end{proof}
+
+	We emphasize that these constructions are made for one algebra at a time.
+	The comparison will use the restriction functors on each side and~\eqref{np:unchanged}.
+	No equivalence between the stable categories of the two idempotent subalgebras is required.

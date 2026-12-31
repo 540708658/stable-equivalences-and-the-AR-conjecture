@@ -1,0 +1,200 @@
+\section{Realization of restriction functors and matrix cokernels}\label{sec:realization}
+	The summands of a restriction need not have been given by objects of $\mathcal T$.
+	To use tameness one must realize the required matrix problems by actual modules with bounds on their dimensions.
+	We first give a criterion for realizing a summand, and then a separate construction which gives bounds uniform in the size of a matrix.
+
+\subsection{Approximation to a fixed order}
+	Fix a nonzero visible $G$, allowing a finite direct sum.
+	In this section we write
+	\[
+		M=M_G,\quad E=\End M,\quad F=\Phi(M,M),\quad B=B_G=E/F .
+	\]
+	Use $c,w$ from Theorem~\ref{t:order}.
+	A matrix in the quotient will be called invertible over the fraction fields if it is invertible at each $K_t$ in \eqref{t:ordermat}.
+	Here the individual ranks are taken at all the points, including different points of the same direction.
+
+	\begin{lemma}\label{t:realize}
+		The following statements hold.
+		\begin{enumerate}
+			\item For $D\ge1$ there is $m$ depending only on $G,D$ such that any matrix of natural transformations on copies of $M$ can be realized modulo $c^{D+1}$ by a matrix of actual maps $G\to T^m G$, using $M_{q_G^m}$ to compare the targets.
+			If $a\in\Mat_n(E)$ has image $v\in\Mat_n(B)$ invertible over the fraction fields with $w^D v^{-1}\in\Mat_n(B)$, a resulting actual map $h\colon G^n\to(T^mG)^n$ satisfies
+			\begin{equation}\label{t:exactkernel}
+				\big((M_{q_G^m})^{-1}\big)^{\oplus n} M_h=(1+r)a,
+				\qquad r\in\rad\Mat_n(E).
+			\end{equation}
+			Thus the restriction kernel is exactly $\ker a$.
+			The map $h$ is generically invertible, and the $\mathcal W$ part $W_h$ of its fiber has dimension $O_{G,D}(n)$.
+			\item Suppose $P\mid M_X$ with $X$ visible and $n_t(P)=n_t(M_Y)$ at every point for a visible $Y$ in the same list.
+			Then $P\cong M_Z$ for some visible $Z$.
+			For any prescribed $a\colon M_Y\to P$ invertible over the fraction fields one can choose $Z$ and a map $Y\to Z$ inducing $a$ up to the target isomorphism.
+			If $P$ is indecomposable so is $Z$.
+			\item If $P,P'\in\mathcal A$ and $a\colon P\to P'$ is invertible over the fraction fields, there is $R\in\mathcal W$ with a pointwise exact sequence
+			\begin{equation}\label{t:abstractfiber}
+				\cdots\longrightarrow P_R\longrightarrow P\xrightarrow{a}P'
+				\longrightarrow P_{\Sigma R}\longrightarrow\Sigma P\longrightarrow\cdots
+			\end{equation}
+			continued by shifts.
+			\item If $b(X)\le b(Y)$ coordinatewise for visible objects, $b(Y)-b(X)$ is the vector of some visible object.
+		\end{enumerate}
+	\end{lemma}
+	\begin{proof}
+		By Lemma~\ref{t:density} actual maps with normalized target at some fixed evaluation level $m$ map onto $E/c^{D+1}E$, since this quotient is discrete and finite dimensional.
+		The same $m$ works entry by entry, also for rectangular blocks between specified summands of $G$.
+		Take a lift $b'$ of $w^D v^{-1}$.
+		As $c F=0$, we have
+		\[
+			cb'a=c^{D+1}1_n,\qquad
+			c^{D+1}\Mat_n(E)\subseteq(\rad\Mat_n(E))a .
+		\]
+		The inclusion uses centrality and $c\in\rad E$.
+		This proves \eqref{t:exactkernel}.
+		The normalized map is invertible over all the fraction fields.
+		By Theorem~\ref{t:order} every direction of $G$ has at least one point, so $h$ is generically invertible.
+		Its fiber belongs to $\mathcal U\oplus\mathcal W$, and $P_{W_h}$ maps onto $\ker a$.
+		Represent the fiber by the kernel of the ordinary epimorphism obtained by adding a projective cover of the target to $h$.
+		With reduced representatives this gives
+		\begin{equation}\label{t:fibersize}
+			\dim_k W_h\le n\big(\dim_k G+\dim_k P_A(T^mG)\big),
+		\end{equation}
+		where $P_A(V)$ denotes the projective cover of $V$.
+
+		For part \textup{(2)} put $G=X\oplus Y$.
+		An $a$ as in the statement exists, since we can take isomorphisms on all the fraction spaces and multiply by a sufficiently high power of $w$ to enter the lattice before lifting.
+		Complete the given $a$ to a square matrix on $M$ by adding a map from $M_X$ to a complement of $P$ in $M$, also invertible over the fraction fields.
+		The ranks on these two complements agree point by point.
+		Apply part \textup{(1)} with a sufficiently large $D$, then project the resulting epimorphism from $P_{W_h}$ onto $\ker a$.
+		By Yoneda it gives a map $W_h\to Y$.
+		Take its right minimal part $i\colon R_0\to Y$ and complete it to a triangle
+		\[
+			R_0\xrightarrow{i}Y\longrightarrow Z\longrightarrow\Sigma R_0 .
+		\]
+		Thus $\Im a$ embeds in $M_Z$ and its quotient embeds in $P_{\Sigma R_0}$.
+
+		The subfunctor $\Im a$ is essential in $P$.
+		Otherwise for a disjoint nonzero subfunctor define a map which is the identity on this subfunctor and zero on $\Im a$.
+		Extend it to an endomorphism of $P$ by injectivity.
+		It kills $a$ and hence has zero image at every fraction field.
+		It belongs to the nilpotent ideal $\Phi$, contrary to its action on the nonzero subfunctor.
+		Now extend the embedding of $\Im a$ into $M_Z$ to a map $P\to M_Z$.
+		It is monic by essentiality and splits since $P$ is injective.
+		Its complement is injective and embeds in $P_{\Sigma R_0}$, so it is a finite representable $P_{R'}$.
+		If it were nonzero, $R'\to Z\to\Sigma R_0$ would be a section by Yoneda.
+		Then $i$ would kill a summand isomorphic to $\Omega R'$ of $R_0$, contradicting right minimality.
+		Thus $M_Z\cong P$ compatibly with $a$.
+		There is no $\mathcal W$ summand of $Z$ as $P$ has no nonzero representable summand.
+		A summand in $\mathcal U$ would split into $Y$ by orthogonality to $\Sigma R_0$.
+		This proves visibility, and each nonzero visible summand has nonzero restriction by \eqref{t:resideal}.
+		The assertion on indecomposability follows.
+		For fixed $G,D$ and matrices on summands of $M^n$ with a completion as in \textup{(1)}, the same proof bounds $\dim_k R_0$ by \eqref{t:fibersize} and $\dim_k Z$ by $\dim_k Y+\dim_k I_A(R_0)$, where $I_A(R_0)$ is its injective envelope.
+
+		For \textup{(3)} add an identity on a complementary summand to make the source an entire restriction $M_Y$ of a visible object.
+		The enlarged target is a summand of a visible restriction.
+		Its rank at each point is the rank of $M_Y$ there, since $P$ and $P'$ have the same rank at each point.
+		Apply \textup{(2)}.
+		The actual morphism so obtained is generically invertible by the rank comparison.
+		Restrict its fiber triangle to $\mathcal W$.
+		Only the $\mathcal W$ part of the fiber remains, and the identity terms and their shifts split off, giving \eqref{t:abstractfiber}.
+
+		For \textup{(4)}, interpolate a map from $X$ into an evaluation of $Y$ which is injective at one homogeneous mouth per direction.
+		It and all its shifts are generically injective by \eqref{t:kerneltest}.
+		The visible part of the cone has vector $b(Y)-b(X)$ by exactness in $\mathcal Q$.
+	\end{proof}
+
+\subsection{Obtaining a module from the fiber}
+	Let $L$ be a summand of $M$, and let $v$ be an endomorphism of $L^n$ in $\mathcal B$, invertible over the fraction fields.
+	Assume $w^D v^{-1}$ belongs to $\mathcal B(L^n,L^n)$.
+	Consider the left $B$-module
+	\begin{equation}\label{t:matrixcok}
+		C_v=\mathcal B(L^n,M)/\mathcal B(L^n,M)v .
+	\end{equation}
+	It is annihilated by $w^D$.
+
+	\begin{proposition}\label{t:matrix-test}
+		There is a positive integer $N$ depending only on the fixed data $G,c,g_0$, and an object $W\in\mathcal W$ with $\dim_k W=O_{G,D}(n)$, such that
+		\begin{equation}\label{t:matrix-real}
+			C_v\cong c^N H(W,G)
+		\end{equation}
+		as left $B$-modules.
+		If $C_v$ is nonzero and indecomposable, $W$ can be taken to be indecomposable.
+	\end{proposition}
+	\begin{proof}
+		Add the identity on the complementary summand of $M^n$.
+		This does not change $C_v$ and allows us to take $L=M$.
+		Lift $v$ to $a\in\Mat_n(E)$ and choose $h$ as in Lemma~\ref{t:realize}.
+		Write $a'=(1+r)a$ for the resulting restriction after using the evaluation isomorphisms.
+		Let $W_0$ be the $\mathcal W$ summand of the fiber of the fixed representative $g_0\colon G\to T^sG$ of $c$ in Theorem~\ref{t:order}.
+		The finite dimensional $E$-module $H(W_0,G)=M(W_0)$ is killed by $c^N$ for some $N\ge1$.
+		Follow $h$ by $N$ copies in succession of $g_0^{\oplus n}$ transported by evaluation squares to the successive targets.
+		The resulting map is
+		\[
+			g\colon G^n\longrightarrow Y=(T^{m+Ns}G)^n,\qquad
+			u=c^N a'
+		\]
+		on using the evaluation isomorphisms for its restriction.
+		Its $\mathcal W$ part $W$ of the fiber has the required bound by \eqref{t:fibersize} with $m+Ns$ in place of $m$.
+
+		Apply $\Nat(-,M)$ to the restricted triangle.
+		The $\mathcal U$ part of the fiber vanishes there.
+		By \eqref{t:yoneda} we obtain a short exact sequence of left $E$-modules
+		\begin{equation}\label{t:lastseq}
+			0\to E^{1\times n}/E^{1\times n}u\longrightarrow H(W,G)
+			\longrightarrow\Phi(M_{\Omega Y},M)\to0 .
+		\end{equation}
+		Indeed the last term before this description is the kernel of precomposition with $M_{\Omega g}$.
+		Modulo $\Phi$ such precomposition is injective by Corollary~\ref{t:mixedfiber} applied to $\Omega g$.
+		Conversely all of $\Phi(M_{\Omega Y},M)$ is killed by the last factor, by the choice of $\Omega c$ in Theorem~\ref{t:order}.
+		The shifted evaluation isomorphisms give the required comparison with that choice.
+
+		To compute $c^N H(W,G)$ it is important to lift the entire last term in \eqref{t:lastseq} to elements killed by $c^N$.
+		Use the triangle for the last factor $g_1$ alone, whose target is still $Y$.
+		Its $\mathcal W$ part of the fiber is isomorphic to $W_0^n$.
+		Indeed in the evaluation squares the vertical maps and their shifts induce isomorphisms after restriction to $\mathcal W$.
+		The long exact sequences therefore give isomorphic representable restrictions on the fibers, and we use Yoneda.
+		The sequence for $g_1$ has the same right hand term $\Phi(M_{\Omega Y},M)$.
+		There is a morphism from the triangle for $g$ to that for $g_1$ using the preceding factors on the source and the identity on the target.
+		Applying $\Nat(-,M)$ gives a map from $H(W_0^n,G)$ to $H(W,G)$ carrying the surjection onto the last term to the same surjection.
+		This supplies the required lifts.
+		It follows that
+		\[
+			c^N H(W,G)\cong
+			c^N E^{1\times n}/E^{1\times n} c^N a'
+			\cong B^{1\times n}/B^{1\times n}v .
+		\]
+		For the last isomorphism use $\ker(c^N\colon E\to E)=F$, since $w$ is regular in $B$, and that left multiplication of $a$ by a unit does not change the row module.
+		The left hand side is a $B$-module since $Fc=0$.
+		If the quotient is nonzero indecomposable, exactly one indecomposable summand of $W$, counted with multiplicities, contributes a nonzero image.
+		We may take that summand alone.
+	\end{proof}
+
+\subsection{The number of parameters}
+	We specify how we shall use Proposition~\ref{t:matrix-test}.
+	Let $D$ be fixed and consider a constructible family of matrices $v$ satisfying the hypothesis on $w^D v^{-1}$.
+	It suffices that their entries be constructible modulo $w^D$ in the relevant matrix lattice.
+	The cokernels are computed over the finite dimensional algebra $B/w^D B$ since the image in \eqref{t:matrixcok} contains the entire submodule multiplied by $w^D$.
+	One may calculate them in bases on finitely many strata by ordinary matrix elimination.
+
+	\begin{corollary}\label{t:parameters}
+		For fixed $G,D$ let $d_n$ bound the dimensions of the subsets of parameters giving any one isomorphism class of $C_v$.
+		Then the dimension of the parameter space is at most $d_n+O_{G,D}(n)$.
+		If all $C_v$ are nonzero indecomposable, the bound is $d_n+1$.
+	\end{corollary}
+	\begin{proof}
+		We give the constructibility argument to avoid any need for a uniform choice of the maps or of the indecomposable summand in Proposition~\ref{t:matrix-test}.
+		Choose a basis of $B/w^D B$ with actual representatives after fixed evaluations by Lemma~\ref{t:density}.
+		Include the representatives needed for $c^N$.
+		For a family of ordinary modules $V$ of a fixed dimension, compute the ordinary Hom spaces to $G$ and to these evaluation targets, and their subspaces of maps through projectives.
+		The latter are images of the composition spaces through the finite sum of indecomposable projectives.
+		By rank strata and nonzero minors one can take bases of these stable Hom spaces on finitely many constructible pieces.
+		Require that the denominator evaluation maps be invertible on these spaces, and form the operator giving $c^N$.
+		Require also that the chosen basis operators preserve its image and satisfy there the unit and multiplication table of $B/w^D B$.
+		These are constructible conditions.
+		On the modules furnished by Proposition~\ref{t:matrix-test} they hold and the resulting module is $C_v$.
+		Any other module passing the tests still gives at most one isomorphism class.
+
+		The existence of an invertible intertwining matrix is constructible by projection.
+		We thus have a constructible relation between the original parameter space and parameters for ordinary modules of dimensions bounded by a fixed multiple of $n$.
+		It covers the first space, and its fibers over the second have dimension at most $d_n$.
+		By tameness the latter ordinary modules up to isomorphism are covered by finitely many families of dimension at most a fixed multiple of $n$, by taking all dimension partitions into indecomposables.
+		In the indecomposable case of the corollary one may use only the families of indecomposable ordinary modules, of dimension at most one in parameter space.
+		The dimension inequality for the two projections proves both assertions.
+	\end{proof}

@@ -1,0 +1,869 @@
+\documentclass[UTF8,12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=16pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{navy}{HTML}{142F49}\definecolor{sea}{HTML}{006A63}\definecolor{mid}{HTML}{546979}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={稳定等价的提升、局部张量因子的消去与下降},bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}稳定 AR 猜想\quad\color{mid}局部张量因子的消去与下降}
+\fancyhead[R]{\small\color{sea}\rightmark}
+\fancyfoot[L]{\small\color{mid}研究札记\enspace / \enspace 2026 年 12 月 15 日}
+\fancyfoot[R]{\small\color{navy}\thepage\enspace / \enspace 38}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}\linespread{1.23}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\hd}[1]{\par\smallskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\pg}[3]{\clearpage\markright{#2}\pdfbookmark[1]{#3}{s#1}{\Large\bfseries\color{sea}\ifnum#1<10 0\fi#1}\quad{\LARGE\bfseries\color{navy}#3}\par\smallskip}
+\newcommand{\bt}[1]{\par\vfill{\color{sea!45}\hrule height .6pt}\smallskip{\small\color{mid}#1\par}}
+\newcommand{\B}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{sea!6}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\md}{\text{-}\mathrm{mod}}
+\newcommand{\sm}[1]{\underline{#1\md}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Q}{\mathbb Q}
+\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\add}{add}
+
+\DeclareMathOperator{\Filt}{Filt}\DeclareMathOperator{\Ann}{Ann}\DeclareMathOperator{\topm}{top}
+\DeclareMathOperator{\End}{End}\DeclareMathOperator{\domd}{domdim}\DeclareMathOperator{\gld}{gl.dim}
+\DeclareMathOperator{\fd}{findim}\DeclareMathOperator{\FD}{Findim}\DeclareMathOperator{\inj}{id}\DeclareMathOperator{\pd}{pd}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Ker}{ker}
+\newcommand{\E}{\mathcal E}\newcommand{\V}{\mathcal V}\newcommand{\PP}{\mathcal P}
+\newcommand{\U}{\mathcal U}\newcommand{\X}{\mathcal X}\newcommand{\Y}{\mathcal Y}
+\newcommand{\AR}{\mathsf{StAR}}\newcommand{\StM}{\mathsf{StAR}_{\mathrm{M,si}}}
+\newcommand{\dimk}{\dim_k}\newcommand{\rr}{\mathfrak r}\newcommand{\jj}{\mathfrak j}
+\newcommand{\sHom}{\underline{\Hom}}\newcommand{\sEnd}{\underline{\End}}
+\newcommand{\D}{D_k}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\fin}{\hfill$\square$}\newcommand{\st}[1]{\par{\bfseries\color{navy}#1}\quad}
+\newcommand{\imod}[1]{#1\text{-}\mathrm{inj}}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\begin{document}
+
+
+\newcommand{\Db}{\mathrm D^{\mathrm b}}
+\newcommand{\Kb}{\mathrm K^{\mathrm b}}
+\newcommand{\simM}{\sim_{\rm stM}}
+\newcommand{\simD}{\sim_{\rm der}}
+\newcommand{\simV}{\sim_{\nu}}
+\newcommand{\Perf}{\operatorname{perf}}
+\newcommand{\Tan}{\operatorname{T}}
+\newcommand{\thk}{\operatorname{thick}}
+\newcommand{\Proj}{\mathrm{proj}}
+\newcommand{\Frob}{\Delta}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\stp}{\text{-}\mathrm{Stp}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\Dt}{D_\ell}
+\newcommand{\Dx}{D_x}
+\newcommand{\Mod}{\text{-}\mathrm{Mod}}
+\newcommand{\cone}{\operatorname{Cone}}
+\newcommand{\HHom}{\operatorname{\mathcal Hom}}
+\pg{1}{主要结论}{张量后，稳定等价检测什么}
+设 $k$ 为任意特征的代数闭域，$R,S$ 为有限维 $k$-代数，模均为有限维左模。写 $R_L=R\otimes_k L$，特别取
+\[
+        \Dt=k[t]/(t^\ell),\quad \ell\ge2,\qquad R_\ell=R_{\Dt}.
+\]
+写 $\simM$ 表示存在 Morita 型稳定等价，$\simD$ 表示存在 $k$ 线性导出等价，$\simV$ 表示存在迭代几乎 $\nu$-稳定导出等价，定义及判据见第 3 页。
+
+\B{\textbf{定理 U}\quad 对任意 $R,S$ 及每个 $\ell\ge2$，
+\[
+                R_\ell\simM S_\ell
+                    \quad\Longleftrightarrow\quad R\simV S .
+\]
+更强地，若 $B$ 没有半单直因子，则从 $R_\ell$ 到 $B$ 的每个 Morita 型稳定等价都能提升。可取 $S'\simV R$，使 $B$ 与 $S'_\ell$ Morita 等价。去掉靶端的 Morita 等价，给定的稳定函子来自底代数上的标准迭代几乎 $\nu$-稳定导出等价与 $\Dt$ 的张量积。}
+
+\hd{两个直接推论}
+若 $R,S$ 自入射，右边等价于 $R\simD S$。若 $R$ 的 Frobenius 部分为零，则 $S$ 也有零 Frobenius 部分，且右边等价于 $R,S$ Morita 等价。
+
+若 $R_\ell\simM B$，则非投射单模数相等。事实上删去 $B$ 的半单直因子后，$B$ 也有截断变量，全部单模非投射，单模总数由导出等价保持。
+\bt{本篇把《AR-trunc》的自入射结论推广到任意底代数，不假设一般的 simple-image 命题。这里先讨论 Morita 型稳定等价。只假设加性的情形要另作论证。}
+
+\pg{2}{给定函子的检验}{加变量和忘变量之间的差别}
+设 $\Phi:\sm{R_\ell}\to\sm{S_\ell}$ 是给定的 Morita 型稳定等价。下划线表示模去经投射模分解的态射。定义
+\[
+ I_R:R\md\to R_\ell\md,\quad X\mapsto X\otimes_k k,
+ \qquad V_S:S_\ell\md\to S\md,\quad Y\mapsto {}_S Y ,
+\]
+其中 $\Dt$ 在 $k$ 上的作用为 $t=0$，$V_S$ 沿 $s\mapsto s\otimes1$ 限制。以 $q_R$ 表示 $R$ 的稳定商函子。$V_S$ 保持投射模，故可定义
+\[
+             T_\Phi=\underline V_S\,\Phi\, q_{R_\ell} I_R:
+                           R\md\longrightarrow\sm S.
+\]
+稳定对象的投射维数取无投射直和项代表计算，把零对象计作有限。
+
+\B{\textbf{定理 V}\quad 若 $R,S$ 连通，则恰有下列一种情形成立。
+
+\textbf{一。} 存在标准迭代几乎 $\nu$-稳定导出等价 $G:\Db(R\md)\to\Db(S\md)$，且 $T_\Phi\simeq\overline G q_R$，其中 $\overline G$ 是 $G$ 诱导的稳定函子。
+
+\textbf{二。} 对每个非零 $R$-模 $X$，都有 $\pd_S T_\Phi(X)=\infty$。此时 $R,S$ 的基本代数自己都含有 $\Dt$ 张量因子。}
+
+因此随便取一个非零投射模 $P$，仅检验 $T_\Phi(P)$ 是否有有限投射维数，即可判定 $T_\Phi$ 能否从 $\sm R$ 上定义。对不连通的代数，可在每块上检验，也可一次检验正则模 $R$。
+
+\hd{代数层面的消去}
+对任意有限维局部 $L$，包括非交换情形，$R_L\simD S_L$ 等价于 $R\simD S$。若 $L$ 还自入射，$\simV$ 也能消去。证明见第 6--14 页。
+\bt{定理 V 的第二种情形确实发生。交换两个截断变量就在正则模上产生障碍。只观察全部单模的像，可能看不到这一现象。}
+
+\pg{3}{记号与判据}{迭代几乎 \texorpdfstring{$\nu$}{ν}-稳定导出等价}
+对代数 $A$，令 $J_A=\rad A$，$\nu_A=\D A\otimes_A-$，$\D=\Hom_k(-,k)$。记 $\nu_A\stp$ 为所有满足 $\nu_A^j P$ 对 $j\ge0$ 均投射的有限投射模 $P$ 构成的满子范畴。Nakayama 函子把不可分解投射模与不可分解内射模一一对应。故满足条件的不可分解模恰在投射模的闭轨道中，并且投射内射。
+
+选幂等元 $e$ 使 $\add Ae=\nu_A\stp$。代数 $\Frob_A=eAe$ 称为 Frobenius 部分，允许为零。它自入射，因为 $\add \nu_A(Ae)=\add Ae$，乘 $e$ 后给出 $\add\D(eAe)=\add(eAe)$。
+
+\hd{约定}
+写 $\Db(A)=\Db(A\md)$，$\Perf A=\Kb(A\text{-}\Proj)$。用上链复形 $T$，微分 $d_T^i:T^i\to T^{i+1}$，$T[j]^i=T^{i+j}$，移位微分乘 $(-1)^j$。根基复形指各微分为模范畴中的根基箭，记 $T^\pm=\bigoplus_{i\ne0}T^i$。
+
+设 $F:\Db(A)\to\Db(B)$ 为导出等价，取根基投射复形 $T\simeq F^{-1}(B)$，$U\simeq F(A)$。当 $T^{>0}=0$、$U^{<0}=0$ 且
+\[
+ \add\nu_A T^\pm=\add T^\pm,\qquad
+ \add\nu_B U^\pm=\add U^\pm
+\]
+时称 $F$ 几乎 $\nu$-稳定。有限次复合这种等价及其逆即得迭代几乎 $\nu$-稳定导出等价。
+
+\B{\textbf{Hu 的判据}\quad $F$ 为迭代几乎 $\nu$-稳定，当且仅当 $T^\pm\in\nu_A\stp$ 且 $U^\pm\in\nu_B\stp$。对基本代数，等价地只看 $T$。每个不属于 $\nu_A\stp$ 的不可分解投射模在 $T^\pm$ 中不出现，在 $T^0$ 中重数为一。}
+\bt{使用 \href{https://arxiv.org/pdf/0811.0926\#page=6}{W. Hu，\textit{On iterated almost $\nu$-stable derived equivalences}，定理 1.1、3.6}。基本化与上述条件相容，后文消去证明可先在基本代数上进行。}
+
+\pg{4}{稳定函子}{从复形取出零次模}
+Morita 型稳定等价指由双模函子 $M\otimes_A-$ 在稳定范畴上诱导的等价，其中 $M$ 为 $B$-$A$-双模，$N$ 为反向双模，均左右投射，且 $N\otimes_B M\simeq A\oplus P$、$M\otimes_A N\simeq B\oplus Q$，$P,Q$ 为投射双模。标准导出等价由双边倾斜复形作导出张量得到。
+
+\hd{引理 1\quad 从复形取出稳定对象}
+考虑 $\Db(A)$ 中可由有界复形 $X^\bullet$ 代表，且 $i\ne0$ 时 $X^i$ 投射内射的对象。在这个满子范畴上，取 $q_A X^0$ 给出到 $\sm A$ 的加性函子，选取不同代表得到自然同构的函子。
+
+\textbf{证明。} 先对上述两个复形 $X,Y$ 比较
+\[
+ \Hom_{\Kb(A\md)}(X,Y)\longrightarrow \Hom_{\Db(A)}(X,Y).
+\]
+将源用逐项函子性的 bar 投射分解取总复形，得到普通 Hom 复形到导出 Hom 复形的箭。该箭的锥对任一变量的逐项分裂短正合列保持短正合，源为有界投射复形或靶为有界内射复形时锥正合。先切去正次子复形，再切去负次商复形，两个变量依次处理。锥的上同调归结到 $X^0,Y^0$ 两个模，此时在次数 $\le0$ 为零。故上式同构。
+
+于是每支导出箭由唯一的同伦类表示。零伦箭在零次是
+$d_Y^{-1}h^0+h^1d_X^0$，两项分别经 $Y^{-1}$ 和 $X^1$ 分解，均稳定为零。故取零次给出函子。不同代表间用同一对象的恒等箭作比较，即得自然性。\fin
+
+对第 3 页的迭代等价 $F$，每个 $F(X)$ 有零次外各项属于 $\nu_B\stp$ 的这种代表。用引理 1 就得到诱导的稳定等价 $\overline F:\sm A\to\sm B$，与复合及取逆相容。
+\bt{最后一段用 \href{https://arxiv.org/pdf/0811.0926\#page=12}{Hu，引理 4.3、定理 4.4}。取零次指取复形的零次模，并非取零次上同调。这个区别在忘掉变量后仍然重要。}
+
+\pg{5}{标准实现}{保持给定的稳定函子}
+\hd{引理 2}
+若 $F:\Db(A)\to\Db(B)$ 为 $k$ 线性迭代几乎 $\nu$-稳定导出等价，则存在同类的标准导出等价 $H$ 满足 $\overline H\simeq\overline F$。此外，标准的这种等价诱导 Morita 型稳定等价。
+
+\textbf{证明。} 由 Rickard 的导出 Morita 理论，对倾斜复形 $F(A)$ 可选标准等价 $H_0:\Db(A)\to\Db(B)$ 使 $H_0(A)\simeq F(A)$。令 $K=H_0^{-1}F$。因 $K(A)\simeq A$，对任意 $X\in\Db(A)$，由
+\[
+     \HH^i(X)\simeq\Hom_{\Db(A)}(A,X[i])
+\]
+作为向量空间的同构可知 $K$ 双向保持上同调的消失次数。因此 $K$ 限于模范畴为 Morita 自等价 $E$。在从 $A\md$ 到 $\Db(A)$ 的函子层面，$K$ 的限制自然同构于 $E$ 后接包含。
+
+取 $H=H_0\Db(E)$。它与 $F$ 限于模范畴自然同构，且 $H(A)\simeq F(A)$。对 $F^{-1}$ 与 $H^{-1}$ 应用第 3 页只看一边的判据，只需考察共同的 $F(A)$。因此 $H$ 是所需迭代等价。引理 1 在模范畴上的自然性给出 $\overline H\simeq\overline F$。
+
+对标准的迭代等价 $H$，Hu 定理 1.1 的证明取几乎 $\nu$-稳定等价 $G$，使 $HG$ 也几乎 $\nu$-稳定。构造 $G$ 时可对其倾斜复形取标准实现，使两者均标准。标准几乎 $\nu$-稳定等价的稳定函子为 Morita 型，故 $\overline{HG}\,\overline G^{-1}$ 也是。\fin
+\bt{见 \href{https://arxiv.org/pdf/0811.0926\#page=5}{Hu，定理 1.1 的证明}和 \href{https://ems.press/content/serial-article-files/38679?nt=1\#page=8}{Hu--Xi，第二篇，注 2.2 前后}。只需模范畴上自然同构。关于一般导出等价的非标准例，见 \href{https://arxiv.org/pdf/2608.09062}{Hu--Xi--Zhang，定理 1.3}。}
+
+\pg{6}{局部张量因子}{把投射复形降到剩余域}
+设 $L$ 为有限维局部 $k$-代数，$K=J_L$，$\epsilon:L\to k$ 为剩余映射，$K^m=0$。这里允许 $L$ 非交换。定义
+\[
+ \rho_R:R_L\to R,\quad r\otimes u\mapsto r\epsilon(u),
+ \qquad P_0=R\otimes_{R_L}P\quad(P\in\Perf R_L).
+\]
+$\rho_R$ 的核为 $R\otimes K$。若 $e_i$ 是 $R$ 的本原幂等元，则 $e_i\otimes1$ 的角环为两个局部代数的张量积，仍局部。因而可逐项选取 $P^i\simeq P_0^i\otimes L$，使其约化为恒等。此处尚未断言微分相同。
+
+\hd{引理 3\quad Hom 复形上的有限滤过}
+对 $P,Q\in\Perf R_L$，令 $\HHom(P,Q)^n=\bigoplus_i\Hom_{R_L}(P^i,Q^{i+n})$，微分为 $df=d_Q f-(-1)^n f d_P$。记 $F^a$ 为各项的像均落入 $(R\otimes K^a)Q^{i+n}$ 的子复形。则
+\[
+   F^a/F^{a+1}\simeq
+        \HHom_R(P_0,Q_0)\otimes_k(K^a/K^{a+1}).
+\]
+
+\textbf{证明。} 在第一个变量采用 $R e_i\otimes L$ 的直和分解，第二个变量用 $R e_j\otimes L$ 的直和分解。矩阵块
+\[
+   R e_i\otimes L\to R e_j\otimes L
+\]
+由 $e_i R e_j\otimes L$ 中的元素右乘给出，$F^a$ 要求系数落在 $K^a$。复合时只要某一微分系数在 $K$，与 $K^a$ 的乘积就在 $K^{a+1}$，与左右顺序无关。故商微分仅保留两个约化微分。\fin
+\bt{对自同态环计算乘法时，右乘产生 $L^{\op}$。引理 3 只用向量空间和微分，因而滤过商写成 $K^a/K^{a+1}$ 即可。}
+
+\pg{7}{消除高次系数}{预倾斜复形没有新的形变}
+称 $P\in\Perf A$ 为 presilting，若 $\Hom(P,P[j])=0$ 对所有 $j>0$ 成立。若又有 $\thk(P)=\Perf A$，称为 silting。再要求所有 $j<0$ 时也消失，即为倾斜复形。$\thk$ 表示容许移位、取锥及直和项的闭包。
+
+\hd{命题 4}
+若 $P\in\Perf R_L$ 为 presilting，则 $U=P_0$ 是 presilting，且 $P$ 逐项与微分一起同构于 $U\otimes L$。
+
+\textbf{第一步。} 若 $\HHom_R(U,U)$ 有正次上同调，取最高非零次数 $n>0$，取一个非边界闭元 $\bar f$。先把 $\bar f$ 任意提升为 $f\in\HHom(P,P)^n$。设 $df\in F^a$，初始为 $a=1$。$df$ 在 $F^a/F^{a+1}$ 中为 $n+1$ 次闭元，按引理 3 及 $n$ 的选择，该闭元为边界。故可取 $g\in(F^a)^n$，使 $d(f-g)\in F^{a+1}$。迭代至 $a=m$ 即得闭提升。闭提升不可能为边界，否则约化后 $\bar f$ 也是边界。这与 $P$ 为 presilting 矛盾。
+
+\textbf{第二步。} 在 $\HHom(U\otimes L,P)$ 中提升零次的 $1_U$。现在修正所需的上同调为 $\HH^1\HHom_R(U,U)=0$，同一过程给出复形箭
+\[
+               h:U\otimes L\longrightarrow P,\qquad h_0=1_U .
+\]
+每个 $h^i$ 模去幂零理想后为同构，故由 Nakayama 引理为满射。两端同维，故 $h^i$ 可逆。分次逆也与微分交换。\fin
+\bt{最高正次的选择只用到有界性。若 $P=0$，两步的结论立即成立。该证明没有把 $L$ 的根基当成中心理想。}
+
+\pg{8}{倾斜复形的还原}{从复形得到标准等价的分解}
+约化与张量 $L$ 在 silting 复形、倾斜复形的同构类上分别互逆。事实上，约化把正则模送到正则模，张量也是如此，故保持厚生成。对 $U,V\in\Perf R$ 有
+\[
+ \Hom_{\Perf R_L}(U\otimes L,(V\otimes L)[j])
+      \simeq\Hom_{\Perf R}(U,V[j])\otimes L .
+\]
+此式在 Hom 复形上即成立。故张量保持并反映各次消失，由命题 4 得断言。取 $U=V$、$j=0$ 并计入复合，可得
+\[
+       \End_{\Perf R_L}(U\otimes L)^{\op}
+                 \simeq\End_{\Perf R}(U)^{\op}\otimes L.
+\]
+
+\hd{命题 5}
+给定标准导出等价 $H:\Db(R_L)\to\Db(B)$，有代数 $S'$、标准导出等价 $G:\Db(R)\to\Db(S')$ 和代数同构 $J:S'_L\to B$ 使
+\[
+                     H\simeq J_*\,G_L .
+\]
+这里 $J_*$ 沿 $J^{-1}$ 限制作用，$G_L$ 用实现 $G$ 的双边复形张量 $L$ 定义。
+
+\textbf{证明。} 写 $H^{-1}(B)\simeq U\otimes L$，取 $S'=\End_{\Perf R}(U)^{\op}$。上式给出 $B\simeq S'_L$。用倾斜复形 $U$ 选 $G$，使 $G(U)\simeq S'$。双边倾斜复形与逆复形同时张量 $L$，仍互为导出张量逆，故 $G_L$ 为标准等价且 $G_L(U\otimes L)\simeq S'_L$。
+
+标准等价 $H G_L^{-1}$ 把正则模送到正则模。其双边复形只有零次上同调，用好截断可换成该双模。作为左模它同构于 $B$，右作用由全忠实性给出代数同构 $S'_L\to B$，即所求 $J$。\fin
+\bt{此处 $G_L$ 张量的是实现导出等价的复形。一般 Morita 型稳定等价的双模直接张量 $L$ 时，双模误差项未必仍为投射双模。}
+
+\pg{9}{Nakayama 条件}{何时能把迭代等价一同降下去}
+设 $L$ 还自入射。局部且自入射保证 $\D L\simeq L$ 作为左模。对每个 $R$-模 $X$，
+\[
+       \nu_{R_L}(X\otimes L)\simeq\nu_R X\otimes\D L
+                                    \simeq\nu_R X\otimes L .
+\]
+由第 6 页的本原幂等元说明，$X\otimes L$ 投射当且仅当 $X$ 投射。于是
+\[
+  \nu_{R_L}\stp=\add\{P\otimes L:P\in\nu_R\stp\},
+       \qquad \Frob_{R_L}=\Frob_R\otimes L
+\]
+可取同一幂等元 $e\otimes1$。不需要 $\D L$ 和 $L$ 双模同构。
+
+\hd{推论 6}
+命题 5 的 $H$ 为迭代几乎 $\nu$-稳定，当且仅当 $G$ 为迭代几乎 $\nu$-稳定。
+
+\textbf{证明。} 对 $G^{-1}(S')$ 和 $G(R)$ 取根基投射复形，它们逐项张量 $L$ 后仍为根基复形，因为 $J_R\otimes L\subset J_{R_L}$，$S'$ 端亦然。所得正是 $G_L^{-1}(S'_L)$ 和 $G_L(R_L)$。两边零次外各项属于相应 $\nu\stp$ 的条件由上面公式双向等价。因 $J_*$ 是 Morita 等价，用第 3 页的判据即得结论。\fin
+
+\hd{没有 Frobenius 部分时}
+若 $\Frob_R=0$ 且 $R\simV S$，相应的 $F^{-1}(S)$ 集中于零次，厚生成迫使它是投射生成元。可用第 5 页引理 2 换成标准等价，该等价即 Morita 等价。故 $\Frob_S=0$。
+\bt{对定理 U，只需 $L=\Dt$ 的情形。保留一般局部代数可以分清，哪些步骤依赖截断变量，哪些步骤来自局部性或自入射性。}
+
+\pg{10}{张量分解}{先在局部角环上作判断}
+以下第 10--14 页讨论代数同构。记 $\Tan U=J_U/J_U^2$。在局部代数间，代数同态 $a:U\to V$ 都把根基送入根基，记对应线性映射为 $\Tan a$。若 $\Tan a$ 满，则 $a$ 满。事实上逐层取乘积即覆盖全部 $J_V^i/J_V^{i+1}$，再用根基幂零。局部代数 $L\ne k$ 称为张量不可分解，若不能写作两个维数都大于一的代数的张量积。
+
+\hd{引理 7\quad Sakurai 的局部分解}
+设局部代数 $Q$ 有代数同态 $\sigma:Q\to B\otimes C$、$\rho:B\otimes C\to Q$，$\rho\sigma=1_Q$，其中 $B,C$ 也局部。记 $\iota_B,\pi_B$ 为包含与沿 $C$ 的剩余映射作的投影，$C$ 端同理。置
+\[
+         \beta=\rho\iota_B\pi_B\sigma,\qquad
+         \gamma=\rho\iota_C\pi_C\sigma .
+\]
+若 $Q$ 张量不可分解，则 $\Tan\beta$ 可逆或幂零。
+
+\textbf{证明。} 这是 Sakurai 命题 3.6 的推论。为说明用法，写 $X=\im\beta^N$，$N$ 足够大。沿 $\ker\beta^N$ 的投影 $p:Q\to X$ 是代数收缩，因为 $p=(\beta^N|_X)^{-1}\beta^N$。置 $q:Q\to Y=Q/(QJ_XQ)$。有
+\[
+  \Tan\beta+\Tan\gamma=1,\qquad \Tan X=\im(\Tan\beta)^N,
+       \qquad \Tan Y=\Tan Q/\Tan X .
+\]
+所以 $(p\rho\iota_B\otimes q\rho\iota_C)\sigma:Q\to X\otimes Y$ 在切空间上满。第一分量在 $\Tan X$ 可逆，第二分量在 $\ker(\Tan\beta)^N$ 到 $\Tan Y$ 可逆，交叉项为零。故此箭满射。
+\bt{原结果见 \href{https://arxiv.org/pdf/2609.38323\#page=4}{T. Sakurai，\textit{Tensor factorization of local algebras}，命题 3.6}。此处按根基商重新写出证明，下一页起处理多顶点情形。}
+
+\pg{11}{从一个顶点到所有顶点}{局部因子的线性项沿箭一致}
+\textbf{引理 7 续。} 选 $u_j\in\gamma(Q)$ 使 $q(u_j)$ 为 $Y$ 的基。它们与 $X$ 逐元素交换。令 $W=\sum_j Xu_j$，$I=QJ_XQ$。由 $Q=W+I$ 及 $WJ_XW\subseteq\sum_{i,j}J_X u_i u_j$，再把 $u_i u_j$ 写入 $W+I$，得 $I\subseteq W+I^2$。更一般地，在 $QJ_XQ$ 中代入 $Q=W+I^a$ 时，先得到 $I\subseteq WJ_XW+I^{a+1}$，再对各 $u_i u_j$ 代入同一表示，得 $Q=W+I^{a+1}$。故 $Q=W$。维数比较得 $Q\simeq X\otimes Y$，从而 $X=k$ 或 $X=Q$，引理得证。\fin
+
+\hd{多顶点情形}
+设有同一连通基本代数的两种分解
+\[
+                 A=C\otimes L=S\otimes L' ,
+\]
+其中 $L,L'$ 为张量不可分解的局部代数。重排并共轭后，$C,S$ 中的完备本原正交幂等元可取为相同的 $e_1,\ldots,e_n$。记 $q_C:A\to C$、$q_S:A\to S$ 为沿局部因子的剩余投影。沿 $C,S$ 第 $i$ 个顶点的剩余映射分别定义
+\[
+ \pi_i:A\to L,\quad \pi'_i:A\to L',\qquad
+ \rho_i=\pi_i|_{L'},\quad \eta_i=\pi'_i|_L .
+\]
+两个局部因子在各自分解中都与每个 $e_i$ 交换。
+
+\hd{引理 8}
+$\Tan\rho_i$、$\Tan\eta_i$ 分别与 $i$ 无关。
+
+\textbf{证明。} 取 $i\ne j$，设有 $v\in e_j J_S e_i$ 模 $J_S^2$ 非零。则 $v$ 模 $J_A^2$ 非零。按 $C\otimes L$ 写 $v$，在 $e_j(J_C/J_C^2)e_i$ 的一组基上至少一个 $L$-系数 $w$ 为单位，因为模 $J_L$ 后至少一个系数非零。
+\bt{连通性将只用来沿普通箭传播切空间上的等式。角环中的全部自环，仍须在每个顶点分别处理。}
+
+\pg{12}{两种可能}{两个局部因子怎样相遇}
+对 $u\in L'$，把 $uv=vu$ 模 $J_C^2\otimes L$ 后读出 $w$ 的系数，得到
+\[
+                         \rho_j(u)w=w\rho_i(u).
+\]
+局部代数 $L$ 的内自同构在 $J_L/J_L^2$ 上平凡，故 $\Tan\rho_j=\Tan\rho_i$。普通箭的无向图连通，沿每条边传播即可。交换两个分解得到 $\Tan\eta_i$ 的断言。\fin
+
+记 $\rho_*=\Tan\rho_i$、$\eta_*=\Tan\eta_i$。在角环
+$e_i A e_i=C_i\otimes L=S_i\otimes L'$ 中，$C_i=e_i C e_i$，$S_i=e_i S e_i$，均局部。对 $L'$ 用截面 $u\mapsto e_i u$、收缩 $\pi'_i$ 应用引理 7，取其中经 $L$ 的分量。于是 $\eta_*\rho_*$ 可逆或幂零。交换两边对 $\rho_*\eta_*$ 同理。若一个可逆，则另一个不幂零，故两个均可逆。否则两者均幂零。
+
+\hd{记下其余分量}
+设 $a=q_S|_C:C\to S$，$b=q_C|_S:S\to C$，$f=ba$，$g=ab$。令
+\[
+  K=q_C|_{L'}:L'\to C,\qquad
+  K_i:L'\to C_i,\ u\mapsto e_i K(u),\qquad j_i=\pi'_i|_{C_i}.
+\]
+设 $f_i=f|_{C_i}$。在角环的切空间上，通过两种直和分解的变换及逆变换取对角块，得到
+\[
+ \Tan f_i+(\Tan K_i)(\Tan j_i)=1_{\Tan C_i},\qquad
+ (\Tan j_i)(\Tan K_i)+\eta_*\rho_*=1_{\Tan L'} .
+\]
+第一式先把 $C_i$ 投到 $S_i,L'$，再返回 $C_i$。第二式先把 $L'$ 投到 $C_i,L$，再返回 $L'$。对于 $i\ne j$，非自环箭的空间在 $C\hookrightarrow A$ 和 $S\hookrightarrow A$ 下均同构到 $e_j(J_A/J_A^2)e_i$，故 $f,g$ 在这些空间上恒等。
+\bt{角环的根基平方可能小于 $e_iJ_A^2e_i$。上述两式使用的是角环自己的根基平方，向普通箭空间投影时才商去穿过其他顶点的路径。}
+
+\pg{13}{交换或消去}{从切空间分解构造代数同构}
+\hd{命题 9}
+在第 11 页的两种分解中，若 $\eta_*\rho_*$ 可逆，则 $L\simeq L'$ 且 $C\simeq S$。若 $\eta_*\rho_*$ 幂零，则有同一代数 $U$ 使
+\[
+                  C\simeq U\otimes L',\qquad S\simeq U\otimes L .
+\]
+两种结论中的底代数同构都可保持已匹配的顶点。
+
+\textbf{可逆情形。} $\rho_*,\eta_*$ 均为同构，故 $\rho_i,\eta_i$ 均满，给出 $L\simeq L'$。由 $1-XY$ 可逆当且仅当 $1-YX$ 可逆，第 12 页两式给出 $\Tan f_i$ 可逆。角环上的满射覆盖全部自环，非自环已知。于是 $f$ 在整个 $J_C/J_C^2$ 上满，且固定顶点。逐层取乘积得 $f$ 满。对 $g$ 同理，故 $a,b$ 均为同构。
+
+\textbf{幂零情形。} 取 $N$ 足够大，置 $U=f^N(C)$，$U'=g^N(S)$，$p=(f^N|_U)^{-1} f^N:C\to U$。由 $af=ga$、$bg=fb$，$a,b$ 在两稳定像间给出同构。由第 12 页，$(\Tan j_i)(\Tan K_i)$ 可逆，故
+\[
+       \Tan C_i=\ker\Tan j_i\oplus\im\Tan K_i.
+\]
+$\Tan f_i$ 在第一项上恒等，在第二项上通过 $\Tan K_i$ 对应于幂零箭 $\eta_*\rho_*$。因此 $\Tan U_i=\ker\Tan j_i$，其中 $U_i=e_i U e_i$。这里包含和收缩在切空间上仍分裂，故 $\Tan U_i$ 正是 $(\Tan f_i)^N$ 的像。
+
+因 $K(L')$ 与 $b(S)$ 逐元素交换，且 $U\subset b(S)$，下列两支都是代数同态
+\[
+ \begin{aligned}
+ U\otimes L'&\longrightarrow C,& u\otimes v&\longmapsto uK(v),\\
+ C&\longrightarrow U\otimes L',& c&\longmapsto (pb\otimes1)(c),\quad c\in S\otimes L'.
+ \end{aligned}
+\]
+\bt{在第二支箭中，先用 $C\hookrightarrow A=S\otimes L'$，再在第一因子上施以 $pb:S\to U$。下一页分别证明这两支箭满射。}
+
+\pg{14}{消去定理}{任意局部代数都能消去}
+\textbf{命题 9 续。} 在第 $i$ 个角环上，第一支箭在切空间上的像为 $\Tan U_i+\im\Tan K_i=\Tan C_i$。第二支箭在切空间上的两个分量是 $\Tan(pf)|_{\Tan C_i}$ 和 $\Tan j_i$。前者投影到 $\ker\Tan j_i$，后者把 $\im\Tan K_i$ 同构到 $\Tan L'$，故亦满。
+
+在非自环箭空间上，第一支由 $U\hookrightarrow C$ 给出满射，因为 $f^N$ 在非自环箭空间上恒等。第二支再投到 $U$ 等于 $pf$，在这些箭上也满。两支都固定顶点，故逐层满射。比较维数即得 $C\simeq U\otimes L'$。交换两边得 $S\simeq U'\otimes L\simeq U\otimes L$。\fin
+
+\hd{定理 W}
+对任意有限维局部 $L$，下列三行均可双向使用，第三行另要求 $L$ 自入射。
+\[
+ \begin{array}{rcl}
+      R_L\simeq S_L&\Longleftrightarrow&R\simeq S,\\
+      R_L\simD S_L&\Longleftrightarrow&R\simD S,\\
+      R_L\simV S_L&\Longleftrightarrow&R\simV S .
+ \end{array}
+\]
+\st{\underline{从右到左}} 同构直接张量。导出等价可换成标准实现，张量后仍为等价。第三行用引理 2 及推论 6。
+
+\st{\underline{从左到右}} 第一行先按连通块及基本代数处理。张量局部代数不改变顶点及非自环箭，故不改变块。将 $L$ 分解为张量不可分解的局部因子，逐次对两边同一因子用命题 9，两种情形均可消去。非基本情形中，原正则模各投射项的重数在张量后不变，命题 9 又保持顶点，故取对应生成元的自同态环即可。第二、三行选标准实现，用命题 5 得 $S_L\simeq S'_L$，用第一行消去，再分别用命题 5、推论 6。\fin
+\bt{当 $L=k$ 时无因子可消去，结论是恒等式。基本化后使用第一行也得到 Morita 等价的消去。}
+
+\pg{15}{提升给定等价}{在自入射部分使用截断变量}
+\hd{命题 10}
+设 $B$ 无半单直因子，$\Phi:\sm{R_\ell}\to\sm B$ 为 Morita 型稳定等价。则 $\Phi$ 提升为标准迭代几乎 $\nu$-稳定导出等价。
+
+\textbf{证明。} $R_\ell$ 没有半单直因子。由 Hu--Xi 的限制定理，$\Phi$ 在 Frobenius 部分间给出 Morita 型稳定等价
+\[
+       \Phi_1:\sm{(\Frob_R\otimes\Dt)}\longrightarrow\sm{\Frob_B}.
+\]
+这里用了第 9 页的幂等元计算。两端的 Frobenius 部分都是自入射代数，且无非零半单直因子。后一点也可直接看出，若 $P=R_\ell e_i$ 对应 Frobenius 部分中的孤立半单点，则 $\soc P=\topm P$ 且 $P$ 投射内射。$P$ 若非单，则从顶到底给出非零根基自同态，矛盾。若 $P$ 单，则是原代数的半单块，亦矛盾。$B$ 端同理。
+
+若 Frobenius 部分非零，对 $\Phi_1^{-1}$ 应用《AR-trunc》定理 P 及推论 15，再取逆，得 $\Phi_1$ 的导出提升。若一端为零，另一端的稳定范畴为零，因无半单直因子也为零，可直接用零范畴的恒等。由 Hu--Xi 推论 1.3，$\Phi$ 提升为迭代几乎 $\nu$-稳定导出等价。由引理 2 可取标准实现。\fin
+
+\hd{这里用到的截断变量结果}
+《AR-trunc》先证明 $\sm{(C\otimes\Dt)}$ 中每个 sms 都来自 $\Db(C)$ 中被 $\nu_C$ 置换的 simple-minded collection。对给定的 Morita 型等价，应用于其全部单模像，随后用保持单模的 Morita 型等价来自 Morita 等价这一结果。故命题 10 要求的确实是给定 $\Phi_1$ 的提升。
+\bt{限制与提升依据 \href{https://ems.press/content/serial-article-files/38679?nt=1\#page=4}{Hu--Xi，\textit{Derived equivalences and stable equivalences of Morita type, II}，推论 1.3、§§3--4}。代数闭域保证半单商可分。}
+
+\pg{16}{定理 U}{底代数的等价关系}
+\textbf{定理 U 的证明。} 先证明从稳定等价到导出等价，再证逆向。
+
+\st{\underline{$R_\ell\simM S_\ell\Rightarrow R\simV S$}}
+对任一给定的等价，用命题 10 得到标准提升 $H$。由命题 5、推论 6，
+\[
+      H\simeq J_* G_{\Dt},\quad G:\Db(R)\xrightarrow{\sim}\Db(S'),
+      \qquad J:S'_\ell\xrightarrow{\sim} S_\ell ,
+\]
+其中 $G$ 迭代几乎 $\nu$-稳定。由定理 W，$S'\simeq S$。对一般靶 $B$ 也可得到同一分解，取 $J:S'_\ell\to B$ 即可，无须消去。
+
+\st{\underline{$R\simV S\Rightarrow R_\ell\simM S_\ell$}}
+取标准的迭代几乎 $\nu$-稳定导出等价，张量 $\Dt$ 后按推论 6 保持该条件。再由引理 2 取稳定函子。\fin
+
+\hd{单模计数}
+若 $B$ 含有半单直因子 $B_0$，可先删去它。确切地，设 $B=B_1\times B_0$，把双模 $M,N$ 限制到 $B_1$。原先经 $B_0$ 张量的部分是投射双模，因为 $B_0$ 可分而双模逐侧投射。$R_\ell$ 作为自身双模没有投射直和项，否则有可分块。故由 Krull--Schmidt 性，删去的部分来自投射误差项。另一方向直接取 $B_1$ 的角。删去后仍为 Morita 型稳定等价。
+
+由分解，$B_1$ 的单模均非投射，因为限制到 $\Dt$ 后，投射模自由，单模是被 $t$ 杀掉的非零模。$B_1$ 与 $R_\ell$ 导出等价，故其导出范畴的 Grothendieck 群秩相同，等于单模总数。$B_0$ 对非投射单模数无贡献。
+\bt{已有文献中任意稳定等价的张量保持问题需要格外小心。参看 \href{https://arxiv.org/pdf/1409.1821\#page=2}{Liu--Zhou--Zimmermann，问题 1.4 及第 2 节}。定理 U 给出固定截断因子时的存在性等价。}
+
+\pg{17}{不同截断长度}{用两个不同的变量检验}
+\hd{推论 11}
+设 $R,S$ 连通且基本，$m,\ell\ge2$，$m\ne\ell$。则
+\[
+ \begin{split}
+ R_m\simM S_\ell\quad\Longleftrightarrow\quad
+   &\text{存在 $R_0,S_0$ 使得 } R_0\simV S_0,\\[-2pt]
+   & R\simeq R_0\otimes D_\ell,\qquad S\simeq S_0\otimes D_m .
+ \end{split}
+\]
+
+\textbf{证明。} 先证必要性，再证充分性。
+
+\st{\underline{必要性}} 用第 16 页分解得到 $R'\simV R$ 及
+$R'\otimes D_m\simeq S\otimes D_\ell$。两个局部因子的切空间均一维，故均张量不可分解。维数不同排除同构，由命题 9，
+\[
+               R'\simeq S_0\otimes D_\ell,\qquad S\simeq S_0\otimes D_m .
+\]
+对 $R'\simV R$ 的标准实现应用命题 5 与推论 6，得到 $R\simeq R_0\otimes D_\ell$ 且 $R_0\simV S_0$。
+
+\st{\underline{充分性}} 将 $R_0\simV S_0$ 张量 $D_\ell\otimes D_m$，对调两个因子的次序，再取诱导的稳定等价。\fin
+
+\hd{一个更一般的消去式}
+若 $L$ 是任意有限维局部自入射代数，则定理 U 和 W 给出
+\[
+ (R\otimes L)\otimes\Dt\simM(S\otimes L)\otimes\Dt
+           \quad\Longleftrightarrow\quad R\simV S .
+\]
+因此在特征 $p$ 下，$L$ 可取任意有限 $p$ 群的群代数。相应的总群可含非交换直因子，只需另有一个非平凡循环 $p$ 群直因子来提供 $\Dt$。
+\bt{若 $L$ 单独出现且不含截断因子，定理 W 只处理导出等价。命题 10 对这种 $L$ 还需要自入射部分的相应提升结果。}
+
+\pg{18}{给定函子的限制}{把问题归结到一个代数同态}
+回到定理 V。先设 $R,S$ 连通基本。采用第 16 页分解，记
+\[
+        A=S\otimes\Dt=S'\otimes D_\ell^{(z)},\qquad
+        z=J(1\otimes t).
+\]
+$D_\ell^{(z)}$ 表示用 $z$ 作变量的截断代数，$S'$ 已沿 $J$ 嵌入 $A$。在左边的分解中保留变量 $t$。令
+\[
+  \pi:A\to A/(z)=S',\qquad \alpha=\pi|_S:S\to S'.
+\]
+$\alpha^*$ 表示沿 $\alpha$ 限制作用，从 $S'$-模到 $S$-模。对于任意 $X\in\Db(R)$ 有自然同构
+\[
+                       V_S H I_R(X)\simeq \alpha^* G(X).
+\]
+事实上若 $P$ 是实现 $G$ 的双边复形，则
+\[
+ (P\otimes\Dt)\otimes_{R_\ell}^{\mathbf L}(X\otimes k)
+      \simeq (P\otimes_R^{\mathbf L} X)\otimes k .
+\]
+可在 $X$ 和 $k$ 处分别取有界上方的投射分解后取总复形证明。施以 $J_*$ 后 $z$ 作用为零，故限制到 $S$ 正是沿 $\alpha$ 的限制。
+
+\hd{如何返回稳定范畴}
+对 $X\in R\md$，取 $H I_R X$ 的第 4 页代表。$V_S$ 把投射模送到投射模，把内射模送到内射模，后一项由 $\D A$ 作为左 $S$-模是 $\D S$ 的若干份直和可知。因此 $\alpha^* G(X)$ 有零次外各项投射内射的代表。由引理 1，在这类代表上取零次模再取稳定类，恰是 $T_\Phi(X)$，对态射也自然。
+\bt{导出层面的 $I_R$ 和 $V_S$ 逐项作用，二者都正合。$I_R$ 通常不保持投射模，所以不能一开始就在底代数的稳定范畴上定义 $T_\Phi$。}
+
+\pg{19}{线性项检验}{何时旧变量可以替换为新变量}
+把 $z$ 在旧变量中展开
+\[
+          z=c_0+c_1t+\cdots+c_{\ell-1}t^{\ell-1},
+                 \qquad c_j\in Z(S).
+\]
+中心系数来自 $z$ 与 $S$ 逐元素交换。$c_0^\ell=0$。连通性保证 $Z(S)$ 局部，其中非单位幂零并属于 $J_S$。
+
+\hd{第一种情形\quad $c_1$ 是单位}
+固定 $S$，把 $t$ 送到 $z$，给出 $A$ 的代数自同态。模 $J_S A$ 后，截断变量代换的线性系数可逆，故该自同态模 $J_S A$ 可逆。对有限左 $S$-模 $A$ 用 Nakayama 引理得到自同构。特别地 $\alpha:S\to A/(z)$ 是同构。用第 18 页与引理 1 得
+\[
+                 T_\Phi\simeq\overline{\alpha^*G}\,q_R .
+\]
+这里 $\alpha^*G$ 仍是标准迭代几乎 $\nu$-稳定等价。
+
+\hd{第二种情形\quad $c_1$ 不是单位}
+此时 $c_0\equiv z\bmod J_A^2$。固定 $S'$，送 $z$ 到 $c_0$，也是 $A$ 的代数自同态，因为 $c_0$ 中心且 $c_0^\ell=0$。它固定 $S'$，在 $J_A/J_A^2$ 上恒等，故逐层满而为自同构。于是
+\[
+   \Dx=k[x]/(x^\ell)\hookrightarrow S,\qquad x\longmapsto c_0
+\]
+使 $A$ 为自由 $\Dx$-模，$S$ 作为 $A$ 的 $\Dx$-直和项也是自由模。
+
+在命题 9 中取 $C=S$、第二个底代数为 $S'$、$L=k[t]/(t^\ell)$、$L'=D_\ell^{(z)}$。由于 $c_1\in J_S$，有 $\rho_*=0$，故 $S,S'$ 都含 $\Dt$ 张量因子。由 $S'\simV R$ 及命题 5，$R$ 也含同样的因子。
+\bt{在第二种情形，仅从 $S$ 含有新的截断因子还看不出 $T_\Phi$ 的行为。要排除有限投射维数，需考察 $x$ 沿 $\alpha$ 在复形上的具体作用。}
+
+\pg{20}{两个幂零算子}{投射维数障碍的复形形式}
+在第二种情形中，记
+\[
+       a=\pi(t),\qquad w=-\pi\Big(\sum_{j=1}^{\ell-1}c_j t^{j-1}\Big)\in S' .
+\]
+则 $a^\ell=0$，且 $w$ 幂零，因为括号内各项均属 $J_A$。两者均为中心元，故在 $S'$-模复形 $N$ 上给出交换的上链自映射。由 $\pi(z)=0$，
+\[
+                           \alpha(c_0)=a w .
+\]
+
+\hd{引理 12}
+设 $N$ 是有限维向量空间的有界复形，$a,w:N\to N$ 是交换的幂零上链自映射且 $a^\ell=0$。用 $x=aw$ 使 $N$ 成为 $\Dx$-模复形。令
+\[
+ \begin{aligned}
+     b_j(N)&=\dimk\HH^{-j}(k\otimes_{\Dx}^{\mathbf L}N),\\
+     u(N,w)&=\sum_i\dimk\operatorname{coker}
+                (\HH^i(w):\HH^i(N)\to\HH^i(N)).
+ \end{aligned}
+\]
+若 $j$ 足够大，则
+\[
+            b_j(N)+b_{j-1}(N)\ \ge\ 2u(N,w).
+\]
+特别地，若 $N$ 有非零上同调，则作为 $\Dx$-复形不完美。若 $N$ 在导出范畴可由零次外均为自由模的有界复形 $Y$ 表示，则 $Y^0$ 中长度小于 $\ell$ 的 Jordan 块数至少为 $u(N,w)$。
+
+\hd{取乘 $w$ 的锥}
+令 $K=\cone(w:N\to N)$，$K^i=N^i\oplus N^{i+1}$，
+\[
+  d_K(v,y)=(d_Nv+w y,-d_Ny),\qquad
+  h^i:K^i\to K^{i-1},\quad (v,y)\mapsto(0,v).
+\]
+逐项对角作用的 $a,w$ 都与 $h$ 交换，且 $d_Kh+hd_K=w$。这给出了一个特定的零伦。
+\bt{若 $w$ 在非零的有限维上同调上幂零，则其余核非零。因此仅需从两个算子在复形上的作用推出上面的数量不等式。}
+
+\pg{21}{周期分解}{在映射锥上同时消去两个微分}
+取 $k$ 作为右 $\Dx$-模的投射分解 $F$。在 $p\le0$ 置 $F^p=\Dx$，其余为零。对 $p<0$，微分为乘 $x^{r_p}$，其中 $r_p=1$ 若 $p$ 奇，$r_p=\ell-1$ 若 $p$ 偶。因两种幂次的核分别是另一个幂次的像，这确实是分解。
+
+$F\otimes_{\Dx} K$ 的总次数 $n$ 第 $p$ 列为 $K^{n-p}$。记原总微分为 $D_0+\delta$，第 $p$ 列内 $D_0=(-1)^p d_K$，从第 $p$ 列到第 $p+1$ 列的分量为 $\delta_p=a^{r_p}w^{r_p}$，规定 $\delta_0=0$。定义零次线性箭 $H$，从第 $p$ 列到第 $p+1$ 列取
+\[
+ H_p:K^{n-p}\to K^{n-p-1},\qquad
+ H_p=(-1)^p a^{r_p} w^{r_p-1}h\quad(p<0),\qquad H_0=0.
+\]
+
+\hd{核对共轭公式}
+从第 $p$ 列到第 $p+1$ 列，$p<0$，有
+\[
+ \begin{aligned}
+ (D_0 H-H D_0)_p
+     &=-a^{r_p}w^{r_p-1}(d_Kh+hd_K)\\
+     &=-a^{r_p}w^{r_p}=-\delta_p .
+ \end{aligned}
+\]
+跨两列的 $\delta_{p+1}H_p$ 和 $H_{p+1}H_p$ 都含 $a^{r_p+r_{p+1}}=a^\ell=0$，到达末列后也为零。因此
+\[
+        (D_0+\delta)(1+H)=(1+H)D_0,\qquad (1+H)^{-1}=1-H .
+\]
+故总复形同构于各列只带内部微分的直和。由于 $K$ 有界，每个总次数只有有限个非零列，不涉及无限乘积与直和的交换。
+\bt{要给出零伦的是 $w$。若直接改用 $a$ 的锥，跨两列的式子一般不能保留完整的 $a^\ell$。上述等式在特征二下也成立。}
+
+\pg{22}{数量下界}{由上同调估计非投射块数}
+\textbf{引理 12 续。} 当 $j$ 足够大时，第 21 页的直和分解给出
+\[
+  b_j(K)=\sum_i\dimk\HH^i(K)=2u(N,w).
+\]
+第二个等号由锥三角的上同调长正合列得到，$\HH^i(K)$ 是 $\HH^i(w)$ 的余核与 $\HH^{i+1}(w)$ 的核的扩张。在有限维向量空间的自映射上，核和余核同维。
+
+对同一三角施 $k\otimes_{\Dx}^{\mathbf L}-$，得到
+$b_j(K)\le b_j(N)+b_{j-1}(N)$。若 $N$ 有非零上同调，右边在全部充分大的 $j$ 都为正，故 $N$ 不完美。
+
+如有上述代表 $Y$，先去掉正次子复形，再去掉负次商复形。二者均为有界自由复形，与 $k$ 作导出张量后只在有限多个次数有上同调。于是 $j$ 足够大时
+\[
+                  b_j(N)=\dimk\Tor_j^{\Dx}(k,Y^0).
+\]
+一个 Jordan 块 $\Dx/(x^b)$ 在 $1\le b<\ell$ 时对每个正次 Tor 的贡献都是一，$b=\ell$ 时是零。代入上式即得块数下界。\fin
+
+\hd{定理 V 的证明}
+若 $c_1$ 是单位，第 19 页已得到第一种情形。否则对非零 $R$-模 $X$ 取 $N=G(X)$ 的任一有界 $S'$-模代表。因 $G$ 是等价，$N$ 有非零上同调。按第 18--20 页，$\alpha^*N$ 再限制到 $\Dx$ 后正是引理 12 的复形。
+
+因 $S$ 在 $\Dx$ 上自由，第 18 页的零次外投射内射代表限制后满足引理 12 的要求。故 $T_\Phi(X)$ 限制到 $\Dx$ 有非投射项，而有限投射维数的 $S$-模限制后在自入射代数 $\Dx$ 上必投射。矛盾说明 $\pd_S T_\Phi(X)=\infty$。\fin
+\bt{两种情形互斥，因为第一种把每个投射模送到稳定零对象。所用的非投射 Jordan 块数在改变稳定代表时不变，所增加的投射模限制后只增加自由块。}
+
+\pg{23}{正则模检验}{逐块使用定理 V}
+对第 2 页的 $T_\Phi$，允许 $R,S$ 有多个连通块，或不是基本代数。则下列条件等价。
+\[
+ \begin{array}{ll}
+ (1)&T_\Phi\text{ 经 }q_R\text{ 分解为一个加性函子},\\
+ (2)&T_\Phi(R)=0,\\
+ (3)&\pd_S T_\Phi(R)<\infty,\\
+ (4)&T_\Phi\simeq\overline G q_R
+   \text{，其中 $G$ 是标准迭代几乎 $\nu$-稳定导出等价}.
+ \end{array}
+\]
+按 $(1)\Rightarrow(2)\Rightarrow(3)\Rightarrow(4)\Rightarrow(1)$ 证明。
+
+\st{\underline{$(1)\Rightarrow(2)\Rightarrow(3)$}} 投射模在稳定商中为零，零对象具有有限投射维数。
+
+\st{\underline{$(3)\Rightarrow(4)$}} 可以先基本化。取基本幂等元 $e\in R$，则 $e\otimes1$ 在 $R_\ell$ 中给出相应基本化，且 $e(I_RX)=I_{eRe}(eX)$。限制函子与取基本幂等元也交换。基本化保持投射维数，正则模成为投射生成元，足以检验各个非零投射直和项。故定理 V 的连通结论同样适用于非基本代数。
+
+对多个块，按第 16 页中的 $G$ 与 $J$ 匹配。具体地，分解 $G^{-1}(S')$ 在各源块上的投射复形，彼此在每个次数都无 Hom，其自同态环逐块分解。每个源块对应的自同态环不可再分，否则厚生成将把该源块的完美范畴正交分解，从而正则模也正交分解，与块连通矛盾。$J$ 也置换连通块。于是 $T_\Phi$ 逐块作用。由定理 V，各块都在第一种情形，取直积即得 $G$。
+
+\st{\underline{$(4)\Rightarrow(1)$}} 直接取 $\overline G$。\fin
+\bt{当某些块落入第二种情形时，$T_\Phi(X)$ 有有限投射维数必然要求 $X$ 在这些源块上的分量为零。这里没有要求第一种情形保留模的具体投射维数。}
+
+\pg{24}{给定函子的方向}{交换两个变量的反例}
+取 $R=S=k[x]/(x^\ell)$，$A=R_\ell$。代数自同构 $J:A\to A$ 交换 $x,t$。令 $\Phi$ 为 $J_*$ 的稳定函子，$J_*$ 沿 $J^{-1}$ 限制作用。任意 $R$-模 $X$ 经 $I_R$ 后 $t=0$，作用交换后 $x=0$。故
+\[
+                    T_\Phi(X)\simeq q_R(k^{\dimk X}).
+\]
+特别地唯一的单模仍被送到自己，但 $T_\Phi(R)$ 是 $\ell$ 份单模，投射维数无穷。第 22 页的不等式在此取等号，因为 $w=0$ 且 $G$ 可取恒等。
+
+\hd{正向与反向也可能不同}
+设 $\operatorname{char}k=p>0$，$\ell=p^a$，$a\ge1$。在同一 $A$ 中定义
+\[
+                  J(x)=t,\qquad J(t)=x+t.
+\]
+$x,t$ 交换使 $(x+t)^\ell=x^\ell+t^\ell=0$，且 $J^{-1}(x)=t-x$、$J^{-1}(t)=x$。正向 $z=x+t$ 的线性项为一，故 $T_\Phi$ 经稳定范畴分解。反向的变量是 $x$，故 $T_{\Phi^{-1}}$ 对每个非零模给出无限投射维数。这里 $\Phi^{-1}$ 是原稳定等价的逆，限制与膨胀之间没有互逆关系。
+
+\hd{两个情形下的进一步区别}
+若连通的 $S$ 没有 $\Dt$ 张量因子，则任意这样的 $\Phi$ 都在第一种情形，由定理 V 对反向亦然。若存在一个 $\Phi$ 且 $S$ 有此因子，可先由定理 U 取一个底等价的张量实现，再在靶端交换两个变量，就得到第二种情形。原来的张量实现则在第一种情形。
+\bt{两种取法得出同样的底代数等价关系，但不一定给出同一个 $T_\Phi$。下一页研究只要求单模像吻合时能得到什么。}
+
+\pg{25}{只看单模像}{把变量选择放在源端}
+\hd{命题 13}
+对于任意 $\Phi:\sm{R_\ell}\to\sm{S_\ell}$ 的 Morita 型稳定等价，存在标准迭代几乎 $\nu$-稳定导出等价 $G:\Db(R)\to\Db(S)$，使得对每个单模 $U\in R\md$ 有
+\[
+             \Phi(q_{R_\ell} I_R U)\simeq
+                    \overline{G_{\Dt}}(q_{R_\ell} I_R U),\qquad
+             T_\Phi(U)\simeq\overline G(q_R U).
+\]
+无需假设 $T_\Phi(R)=0$，这里仅断言在所列对象上的同构。
+
+\textbf{证明。} 对 $\Phi^{-1}$ 取第 16 页的分解，再取逆。这样得到代数 $R'$、标准迭代几乎 $\nu$-稳定导出等价 $E:\Db(R')\to\Db(S)$ 和同构 $J:R_\ell\to R'_\ell$，使
+\[
+                       \Phi\simeq \overline{E_{\Dt}}\ \underline{J_*}.
+\]
+定理 W 第一行的证明保持了匹配的顶点，所以有代数同构 $j:R\to R'$，其在单模标号上的置换与 $J$ 相同。于是
+$J_* I_R U\simeq I_{R'} j_*U$。可取 $G=E\Db(j_*)$，得第一个同构。
+
+对 $G_{\Dt}$ 用第 18 页的计算，变量不变，故
+$\underline V_S\,\overline{G_{\Dt}} q_{R_\ell} I_R\simeq\overline G q_R$。应用到上述单模即得第二个同构。\fin
+
+\hd{与第 23 页的关系}
+第 23 页要求一个自然同构在全部模及模同态上成立。这里通过改变源端的坐标，保证全部单模的像可以由同一个底等价给出。第 24 页第一个例子的底等价可取恒等，而整个 $T_\Phi$ 仍不能下降。
+\bt{也可不预先匹配单模标号，只取所有单模像的无序族。保留标号的关键是命题 9 中两个新底代数的同构都匹配原来的本原幂等元。}
+
+\pg{26}{底等价的提升判据}{用单模像检验一个给定等价}
+设 $R,S$ 均无非零半单直因子。给定 Morita 型稳定等价 $F:\sm R\to\sm S$。对 $R$ 的一组全体单模代表 $U_i$，保留稳定像中的零对象与重数。以下无序族按同构类比较。
+
+\hd{定理 X}
+固定任意 $\ell\ge2$。下列三条等价。
+\begin{enumerate}
+\item $F$ 提升为迭代几乎 $\nu$-稳定导出等价。
+\item 存在 Morita 型稳定等价 $\Phi:\sm{R_\ell}\to\sm{S_\ell}$ 使 $T_\Phi\simeq Fq_R$。
+\item 存在这样的 $\Phi$，仅要求
+\[
+             \{T_\Phi(U_i)\}_i=\{F(q_R U_i)\}_i .
+\]
+\end{enumerate}
+按 $(1)\Rightarrow(2)\Rightarrow(3)\Rightarrow(1)$ 证明。
+
+\st{\underline{$(1)\Rightarrow(2)$}} 用引理 2 取标准提升 $G$，令 $\Phi=\overline{G_{\Dt}}$。第 18 页的计算中 $\alpha$ 是恒等，得到所需自然同构。
+
+\st{\underline{$(2)\Rightarrow(3)$}} 限于单模。
+
+\st{\underline{$(3)\Rightarrow(1)$}} 对 $\Phi$ 用命题 13 得 $G$，故 $\overline G$ 与 $F$ 的全体单模像一致。于是 $\overline G^{-1} F$ 和其逆都在稳定范畴把非投射单模送到非投射单模。若有投射单模，零对象也对应同端投射单模。由保持单模的 Morita 型稳定等价的判据，$\overline G^{-1}F$ 来自 Morita 自等价 $E$。故 $G\Db(E)$ 提升 $F$。\fin
+\bt{可用 \href{https://ems.press/content/serial-article-files/38679?nt=1\#page=4}{Hu--Xi，定理 1.2 后的说明及命题 3.5}，取两个幂等元均为零。第 (3) 条允许换一个张量等价来实现第 (2) 条，由第 24 页可见换等价有时不可省。}
+
+\pg{27}{自入射代数}{不指定双模的提升判据}
+设 $R,S$ 均自入射且无半单直因子，$F:\sm R\to\sm S$ 为 Morita 型稳定等价，$\X=\{F(U_i)\}_i$ 为其全部单模像。此时定理 X 第 (1) 条等价于导出提升，因为自入射时代数间的导出等价自动满足第 3 页的判据。
+
+\hd{推论 14}
+固定 $\ell\ge2$。下列条件等价。
+\begin{enumerate}
+\item $F$ 可提升。
+\item 存在 $\sm{S_\ell}$ 中的 sms $\Y$ 使 $\{\underline V_S Y:Y\in\Y\}=\X$，按无序族比较并保留重数。
+\item 存在任意加性等价 $\Psi:\sm{R_\ell}\to\sm{S_\ell}$，使 $\{\underline V_S\Psi(I_R U_i)\}_i=\X$。
+\end{enumerate}
+按 $(1)\Rightarrow(3)\Rightarrow(2)\Rightarrow(1)$ 证明。
+
+\st{\underline{$(1)\Rightarrow(3)$}} 定理 X 给出满足条件的 Morita 型稳定等价。
+
+\st{\underline{$(3)\Rightarrow(2)$}} 《AR-trunc》推论 14 的极小弱核论证保证加性等价把单模送到 sms。取 $\Y$ 为这族像。
+
+\st{\underline{$(2)\Rightarrow(1)$}} 《AR-trunc》定理 P 和命题 13 给出自入射 $R'$ 与标准导出等价 $G:\Db(R')\to\Db(S)$，其张量等价在稳定范畴的单模像为 $\Y$。$R'$ 无半单直因子，因为若有，则在限制回 $S$ 后会出现零稳定像。第 18 页给出 $\overline G$ 的单模像正是 $\X$。比较 $\overline G^{-1}F$，如第 26 页得到 Morita 等价，故 $F$ 可提升。\fin
+\bt{此处完全没有要求先找到 $\Y$ 的双模实现。若给出具体的候选模，可用《AR-test》的有限判据及同目录的 \texttt{sms\_test.py} 检验其是否为 sms。}
+
+\pg{28}{还原单模的导出像}{从拉长复形读出一个单模}
+对 $G:\Db(R)\to\Db(S)$ 的标准迭代几乎 $\nu$-稳定等价，设 $S$ 无半单直因子。令 $U$ 是 $R$ 的单模。以下引理将在比较两种实现时使用。
+
+\hd{引理 15}
+若 $\overline{G_{\Dt}}(I_R U)$ 是 $S_\ell$ 的一个单模 $I_S W$ 的稳定类，则 $G(U)\simeq W$ 在 $\Db(S)$ 中成立，包括 $W$ 在底代数上投射的情形。
+
+\textbf{证明。} 取 $G(U)$ 的有界根基代表 $P$，零次外各项属于 $\nu_S\stp$。定义分次 $S_\ell$-模 $\E(P)$。把 $P^{2j}$ 放在内部次数 $\ell j$，把 $P^{2j+1}$ 依次放在内部次数 $\ell j+1,\ldots,\ell j+\ell-1$。乘 $t$ 在各组内部取恒等，在相邻组之间取 $d_P$，因两个连续微分复合为零，$t^\ell=0$。
+
+《AR-trunc》第 14--17 页的接合构造给 $G(U)\otimes_k k$ 一个有界代表，零次为 $\E(P)$，其余各项为 $P^i\otimes\Dt$（$i\ne0$）的直和。该构造只在 $\Dt$ 上用单模的投射分解和内射余分解，底代数不必自入射。这里其余各项都是投射内射模，由引理 1，
+\[
+                     q_{S_\ell}\E(P)\simeq q_{S_\ell} I_S W .
+\]
+
+$P$ 在复形范畴不可分解。事实上引理 1 的 Hom 比较给 $\End_{\Kb}(P)=k$，而根基复形没有非零可缩直和项。拉长保持不可分解性，因为保次同态在每一组内由同一支模箭给出，组间的相容条件恰是上链箭条件。故 $\E(P)$ 分次不可分解。
+\bt{一般底代数上这里用的是接合所得的有界复形，不能直接用自入射代数的奇异商等价。相同的链级构造使两种场合都能取出零次模。}
+
+\pg{29}{倾斜复形的唯一性}{一族稳定像确定一个倾斜复形}
+\textbf{引理 15 续。} 因 $I_S W$ 非投射，它是 $\E(P)$ 忘次后的直和项。把相应的分裂箭 $I_S W\to\E(P)\to I_S W$ 分解为齐次分量，次数为零的复合之和为恒等，至少有一项可逆。故调整 $I_S W$ 的内部次数后，它是分次直和项，只能是整个 $\E(P)$。于是 $P$ 仅有一项，为单模 $W$。若该项在非零次，$W$ 投射内射且单，给出半单直因子，矛盾。故 $P=W[0]$。\fin
+
+\hd{定理 Y}
+设 $S$ 基本且无半单直因子。考虑下列两类同构类。
+\begin{enumerate}
+\item $\Perf S$ 中基本倾斜复形 $P$，满足相应导出等价为迭代几乎 $\nu$-稳定，即第 3 页针对 $P$ 的单边重数判据。
+\item $\sm{S_\ell}$ 中由某个 $B$ 到 $S_\ell$ 的 Morita 型稳定等价给出的全体单模像，$B$ 取基本且无半单直因子，忽略标号。
+\end{enumerate}
+将 $P$ 写成 $G(R)$，$R=\End(P)^{\op}$，其中 $G:\Db(R)\to\Db(S)$ 为标准等价。取 $\overline{G_{\Dt}}$ 的全部单模像，给出 (1) 到 (2) 的双射。
+
+\textbf{证明。} 两个实现 $G$ 若在正则模上的像相同，差为把正则模送到正则模的标准等价，即 Morita 等价。故映射良定义。对任一给定的 (2)，在其逆等价上用定理 U 的分解，如第 25 页把变量选择放在源端，即得满射。
+
+若 $G_1,G_2$ 给出同一族，令 $E=G_2^{-1}G_1$。其张量等价在稳定范畴保持单模。两个底代数与 $S$ 导出等价，都无半单块。由引理 15，$E$ 在导出范畴把单模逐个送到单模。按长度归纳，$E,E^{-1}$ 都保持模范畴，故为心上的 Morita 等价。底代数基本，$E$ 匹配正则模，故两个倾斜复形同构。\fin
+\bt{无半单块的性质由导出等价保持。若有半单块，则其基本块为 $k$，而 $\Perf k$ 的基本倾斜复形只有 $k$ 的移位。用第 23 页的分块论证，另一端也有半单块。}
+
+\pg{30}{特征与截断长度}{把线性项检验提升为理想等式}
+令 $q=1$ 若 $\operatorname{char} k=0$，若特征为 $p>0$，令 $q$ 是整除 $\ell$ 的最大 $p$ 幂。写 $\ell=qm$，则 $m$ 在 $k$ 中可逆。保留第 18--19 页的连通基本代数记号。
+
+\hd{命题 16}
+若 $c_1$ 为单位，则存在 $s\in Z(S)$ 满足
+\[
+          s^q=0,\qquad (z)=(t-s),\qquad (z^q)=(t^q).
+\]
+反之，任意这样的 $s$ 都给出变量代换 $t\mapsto t-s$。若 $c_1$ 非单位，则
+\[
+           (z^q)=(c_0^q)\quad\text{且}\quad
+                  S\simeq U\otimes k[c_0],\quad k[c_0]\simeq\Dt .
+\]
+
+\textbf{第一种情形。} 对第 19 页的同构 $\alpha:S\to A/(z)$，取 $s=\alpha^{-1}\pi(t)$。于是 $s$ 中心，$s^\ell=0$。映射 $\pi$ 相当于在 $t=s$ 处取值，故 $\ker\pi=(t-s)$。写 $z=(t-s)v$，可直接在中心上对多项式 $z(t)-z(s)$ 提取因子。$v$ 的常数项模 $J_S$ 等于 $c_1$ 的像，故 $v$ 可逆。
+
+由 $(t-s)^\ell=0$ 及 $(t-s)^\ell=(t^q-s^q)^m$，读出 $t^{q(m-1)}$ 的系数 $-m s^q=0$，得 $s^q=0$。故 $(z^q)=(t^q)$。反之任取中心 $s$ 满足 $s^q=0$，变量平移及反向平移均保持 $\ell$ 次幂关系，给出互逆自同构。
+
+\textbf{第二种情形。} 第 13 页的乘法同构 $U\otimes L'\to S$ 将局部变量 $z$ 送到 $K(z)=c_0$，故得到所列 $S$ 的分解。下一页计算理想。
+\bt{当 $q=1$，第一种情形只能给出原理想 $(t)$。非平凡平移要求中心内有非零的 $q$ 次幂为零的元素。}
+
+\pg{31}{反向判定}{当截断长度不是特征幂}
+\textbf{命题 16 续。} 记 $b=c_0^q$、$y=t^q$。因系数中心，
+\[
+             z^q=b+\sum_{i=1}^{m-1}c_i^q y^i,\qquad (z^q)^m=0 .
+\]
+$S$ 在 $k[b]\simeq k[u]/(u^m)$ 上自由，因而 $b^{m-1}$ 在 $S$ 中的零化子为 $bS$。从 $i=1$ 到 $m-1$ 归纳，若 $c_j^q\in bS$ 对 $1\le j<i$ 成立，读出 $(z^q)^m$ 中 $y^i$ 的系数。除 $m b^{m-1}c_i^q$ 外，每个乘积都有 $m$ 个 $b$ 因子，故均为零。得 $c_i^q\in bS$。因此 $z^q=b(1+t v)$ 对某个 $v\in A$ 成立，故 $(z^q)=(b)$。$m=1$ 时二者同为零。\fin
+
+\hd{推论 17\quad 正反方向一致的范围}
+若 $q<\ell$，则
+\[
+ \begin{aligned}
+   T_\Phi\text{ 经 }q_R\text{ 分解}
+      &\ \Longleftrightarrow\ (z^q)=(t^q)\\
+      &\ \Longleftrightarrow\ T_{\Phi^{-1}}\text{ 经 }q_S\text{ 分解}.
+ \end{aligned}
+\]
+第一个双向判断来自命题 16 和定理 V。第二种情形中的 $c_0^q$ 在 $S$ 中非零，故 $(c_0^q)\ne(t^q)$。反向判断要考虑导出等价的逆。第 16 页的 $G_{\Dt}$ 与乘 $t$ 自然交换，$J_*$ 把乘 $t$ 送到乘 $z$。因此 $H$ 诱导的中心同构把源端 $(t^q)$ 送到 $(z^q)$。其逆诱导逆同构，应用第一个判断即得第二个判断。
+
+\hd{中心同构的具体含义}
+对实现标准等价的双边复形 $P$ 与逆 $P'$，将正则双模的自映射 $u$ 送到 $1_P\otimes^{\mathbf L}u\otimes^{\mathbf L}1_{P'}$。两端正则双模的零次导出自同态环即相应的代数中心。理想等式也可按下一页末的解释在稳定范畴检验。
+\bt{此处说中心同构匹配幂次理想，意为中心内的对应生成元相差中心单位。第 30 页有中心单位 $v$。第二种情形以模 $(t)$ 的非零像已可排除匹配，不需对 $v$ 另加条件。}
+
+\pg{32}{精确块数}{从锥的维数得到等式}
+\hd{推论 18}
+仍设 $q<\ell$，且 $T_\Phi$ 处于定理 V 的第二种情形。令 $N=G(X)$，$x$ 在 $N$ 上通过 $\pi(c_0)$ 作用。把 $T_\Phi(X)$ 限制到第 19 页的 $\Dx$ 后，长度小于 $\ell$ 的 Jordan 块总数恰为
+\[
+       \sum_i\dimk\operatorname{coker}
+        \big(\HH^i(x):\HH^i(N)\to\HH^i(N)\big).
+\]
+特别地，若特征不整除 $\ell$，该数为 $\sum_i\dimk\HH^i(N)$。
+
+\textbf{证明。} 由命题 16，$x^q=0$ 在 $N$ 上逐项成立。故第 21 页的 $F\otimes_{\Dx}N$ 中，所有横向的 $x^{\ell-1}$ 已为零，复形分成若干对相邻列。每对是同一锥 $\cone(x:N\to N)$ 的平移，相邻两对的平移量差二。因此在充分低的任一总次数，得到该锥在某一奇偶类的上同调维数和。
+
+对固定的 $i$，$\HH^i(x)$ 的余核与核各出现一次，在锥的相邻两个次数，维数相同。故无论取哪一奇偶类，维数和均为所列公式。按第 22 页解释为块数即可。若 $q=1$ 则 $x=0$，得最后一式。\fin
+
+\hd{可直接在稳定范畴检验的条件}
+中心元 $y$ 在 $\sm A$ 上给出自然自映射 $\mu_y$，其 $M$ 分量为乘 $y$ 的稳定类。$\Phi$ 通过共轭把源端 $\mu_{t^q}$ 送到靶端 $\mu_{z^q}$，因为第 4 页的零次函子把复形上的中心乘法送到零次模上的同一乘法。
+
+在 $I_S S$ 上，$\mu_{z^q}$ 为零当且仅当 $c_0^q=0$。事实上从被 $t$ 杀掉的模到投射模的像落在 $t^{\ell-1}$ 倍中，再到被 $t$ 杀掉的模为零。因此此处稳定 Hom 等于普通 Hom。结合第 31 页，检验这个分量是否为零也足够。
+\bt{当 $q=\ell$ 时，$\mu_{t^q}$ 恒零。此时仍可使用第 23 页的正则模检验及第 22 页的块数下界。}
+
+\pg{33}{稳定自等价群}{由稳定函子恢复底代数上的标准等价}
+设 $R$ 连通、基本、非半单，$A=R_\ell$。记 $\mathcal G_\nu(R)$ 为标准迭代几乎 $\nu$-稳定导出自等价按自然同构取类的群。这里标准等价按三角函子比较。记 $\mathcal M(A)$ 为 Morita 型稳定自等价按稳定函子的自然同构取类的群。乘法用复合，右边先作用。
+
+记 $\mathcal Z_A=\End(\Id_{\sm A})$，$\mathfrak t=(\mu_t)$ 为其中的主理想。令 $\mathcal M(A)_{\mathfrak t}$ 为共轭保持此理想的子群。$\mathcal K$ 为下列自同构诱导的稳定函子所成的子群
+\[
+   \sigma:A\to A,\qquad
+       \sigma((t))=(t),\qquad
+       \sigma\bmod(t)\text{ 是 $R$ 上的内自同构}.
+\]
+自同构一律按 $\sigma_*$ 作用。
+
+\B{\textbf{定理 Z}\quad 有分裂短正合列
+\[
+ 1\longrightarrow \mathcal K\longrightarrow
+  \mathcal M(A)_{\mathfrak t}\xrightarrow{\ \mathrm{res}\ }
+  \mathcal G_\nu(R)\longrightarrow1,\qquad
+             G\longmapsto\overline{G_{\Dt}}
+\]
+为其截面。尤其对任何 $\ell\ge2$，这个截面是单射。如果 $\ell$ 在 $k$ 中可逆且 $R$ 不含 $\Dt$ 张量因子，则 $\mathcal M(A)_{\mathfrak t}=\mathcal M(A)$。}
+
+\hd{先说明标准张量实现的唯一性}
+若两个双边倾斜复形给出同构的导出等价，把一个与另一个的逆相乘。所得标准等价把正则模送到自身，故双边复形由一个代数自同构给出。模范畴上自然同构于恒等迫使自同构为内自同构，故双模同构于正则双模。因此截面的定义与标准实现的选择无关，且保持复合。
+\bt{这里的群按函子取同构类。若改成按双模模去双模投射项取类，两个定义可能有不同的核，本页不作这种替换。}
+
+\pg{34}{稳定中心的判据}{先在导出层面保留零截面}
+取标准提升 $H$，写作 $J_*G_{\Dt}$，见第 16 页。用定理 W 将中间底代数和 $R$ 识别，故可设 $J$ 为 $A$ 的自同构。记 $z=J(t)$。稳定函子把 $\mu_t$ 共轭为 $\mu_z$。
+
+\hd{第一步\quad 恢复变量理想}
+$\Phi\in\mathcal M(A)_{\mathfrak t}$ 当且仅当 $(z)=(t)$ 在 $A$ 中成立。事实上若稳定中心内主理想相同，在 $I_R R$ 上求值，由第 32 页知 $z\bmod t=0$。又两理想维数相同，故相等。反之，若 $(z)=(t)$，则在 $z$ 的展开中 $c_0=0$，且 $c_1$ 必为单位，否则模 $J_R A$ 后不能生成 $(t)$。故 $z=t v$，$v$ 为中心单位，两个稳定中心理想相同。
+
+\hd{第二步\quad 在模上为零的变量}
+当 $(z)=(t)$ 时，$J$ 诱导自同构 $j$ 于 $R=A/(t)$。存在导出函子的自然同构
+\[
+                  H I_R\simeq I_R H_0,\qquad H_0=j_*G .
+\]
+这是第 18 页忘变量前的公式，因而对全部导出对象成立。具有这种图表的两个提升相乘，底端函子也相乘，取逆同理。
+
+\hd{第三步\quad 消去选择}
+设 $\overline H$ 稳定自然同构于恒等。对任一单模 $U$，$H I_R U\simeq I_R H_0 U$，故由引理 1，
+\[
+         \overline{(H_0)_{\Dt}}(I_R U)\simeq I_R U
+                        \quad\text{在 }\sm A\text{ 中}.
+\]
+引理 15 得 $H_0 U\simeq U$。于是 $H_0$ 是标准 Morita 等价。事实上它和逆保持模范畴，双边倾斜复形只余零次上同调。
+\bt{在上式中，$H$ 与 $(H_0)_{\Dt}$ 只需在 $I_R$ 的像上自然同构。即使二者的稳定函子在其他对象上不同，第三步仍可继续。}
+
+\pg{35}{分裂短正合列}{核恰由同余自同构给出}
+\textbf{第三步续。} 现在对任意 $X\in R\md$ 有稳定自然同构
+\[
+             q_A I_R H_0 X\simeq q_A I_R X .
+\]
+因为 $q_A I_R:R\md\to\sm A$ 全忠实，第 32 页的论证把它还原为模范畴中 $H_0\simeq\Id$ 的自然同构。作为标准 Morita 等价，$H_0$ 也在导出范畴中自然同构于恒等。
+
+若 $H,H'$ 提升同一个 $\Phi\in\mathcal M(A)_{\mathfrak t}$，对 $(H')^{-1}H$ 和底端 $(H'_0)^{-1}H_0$ 用以上论证，得到 $H_0\simeq H'_0$。于是 $\mathrm{res}(\Phi)=[H_0]$ 良定义，并由第二步保持复合。取 $G_{\Dt}$ 时底端就是 $G$，故 $\mathrm{res}$ 为满且有第 33 页的截面。
+
+\hd{第四步\quad 确定核}
+若 $\mathrm{res}(\Phi)=1$，由 $j_*G\simeq\Id$ 得 $G\simeq(j^{-1})_*$。第 33 页底部的唯一性说明张量后仍同构，故
+\[
+            H\simeq \big(J\circ(j^{-1}\otimes1)\big)_* .
+\]
+右边的自同构模 $t$ 为恒等。反之，任何定义 $\mathcal K$ 的自同构在底端给出内自同构，故落在核中。
+
+若 $\ell$ 在 $k$ 中可逆，$q=1$。若 $R$ 不含 $\Dt$ 张量因子，命题 16 仅余 $(z)=(t)$ 的情形，故稳定子就是全群。定理 Z 得证。\fin
+
+\hd{附带结论}
+在上述 $R$ 无半单块的范围内，若标准迭代几乎 $\nu$-稳定自等价在 $\sm{R_\ell}$ 上诱导恒等，则该自等价已是 Morita 等价，且去掉内自同构后，能由模 $t$ 为恒等的代数自同构给出。
+\bt{第三步使用 $R$ 无半单直因子，以排除把投射内射单模移出零次。若 $R=k$，非零的偶数移位在 $\sm{\Dt}$ 中可诱导恒等，单射不能原样沿用。}
+
+\pg{36}{稳定子以外}{有多少种零截面}
+设 $A=C\otimes D_\ell^{\otimes n}$，$C$ 连通基本且不含 $\Dt$ 张量因子，$n\ge1$。记原来的变量为 $t_1,\ldots,t_n$，$R_i$ 为去掉第 $i$ 个因子所得的代数。称 $z$ 为一个截断变量，如果存在分解 $A=C'\otimes D_\ell^{(z)}$，不预先固定 $C'$。
+
+\hd{命题 19}
+每个截断变量的理想都可写为
+\[
+                   (z)=(t_i-s),\qquad s\in Z(R_i),\quad s^q=0 .
+\]
+反向全部可取。若 $q<\ell$，则 $i$ 和 $s$ 均唯一。若 $q=\ell$，固定 $i$ 后 $s$ 唯一。此处第一条的唯一性意指不存在另一对 $(j,s')$ 表示同一个理想。
+
+\textbf{证明。} 对任一 $t_i$ 应用第 19 页。若展开中的一次项为单位，即由命题 16 得到所求表达式。若所有一次项都非单位，则模 $t_n$ 后，$z$ 的剩余类由命题 16 是 $R_n$ 中的一个截断变量。其在其余每个变量的一次项仍为非单位，因为相应的幂零系数经过投影依然幂零。反复去掉变量，在 $C$ 中得到截断变量，矛盾。
+
+反向用变量平移。固定 $i$ 时，$s$ 就是商去理想后 $t_i$ 在 $R_i$ 中的唯一值。若 $q<\ell$，各理想的 $q$ 次幂为 $(t_i^q)$。它们两两不同，可用模 $t_j$ 的投影区分。若 $q=\ell$，例如 $(t_1-t_2)$ 有两种写法。\fin
+
+\hd{稳定范畴上的作用}
+将 $(z)$ 送到 $\mathcal Z_A$ 中的 $(\mu_z)$ 是单射。若两个稳定中心理想相同，在第一个变量的底正则模上求值，如第 34 页得第二个变量属于第一个理想，再比较维数即可。理想相同则生成元相差中心单位，故映射也良定义。
+\bt{本页的 $n$ 可取为反复剥去 $\Dt$ 直至不能继续得到的个数。定理 W 保证每次剥去后所得代数的同构类唯一。}
+
+\pg{37}{置换与坐标平移}{由稳定自等价作用在截断变量上}
+\textbf{命题 19 的应用。} $\mathcal M(A)$ 在上述稳定中心理想集合上传递作用。事实上从任一变量分解出发，按第 34 页，标准提升把该变量送到另一个变量。反向用变量置换和第 30 页的平移，即可从 $t_1$ 得到任一理想。故此集合也是稳定子 $\mathcal M(A)_{\mathfrak t_1}$ 的陪集空间，其中 $\mathfrak t_i=(\mu_{t_i})$。
+
+若 $q<\ell$，得到集合的显式分解
+\[
+   \mathcal M(A)/\mathcal M(A)_{\mathfrak t_1}
+       \ \simeq\ \coprod_{i=1}^n\{s\in Z(R_i):s^q=0\}.
+\]
+这里左边仅为陪集集合。按 $q$ 次幂将右边分成 $n$ 类，因 $\mathfrak t_i^q$ 在 $i$ 不同时不同，稳定自等价群作用给出满同态到对称群 $\mathfrak S_n$。该同态以变量置换为截面，$n=1$ 时取平凡群。若 $q=1$，则稳定子的指数正好是 $n$。
+
+\hd{半单底代数的边界}
+若 $A=\Dt$，上述集合中只有一个变量理想，因而稳定中心里的映射仍是单射，即使 $\mu_t$ 本身可能为零。这里不用定理 Z 的导出群截面。若 $n>1$，区分 $\mathfrak t_i^q$ 与 $\mathfrak t_j^q$ 时，在 $A/(t_i)$ 上求值即可。前者全零，后者含非零的乘 $t_j^q$ 箭。
+
+\hd{对原问题的范围}
+以上结论共同处理含一个截断张量因子的代数。定理 X 与推论 14 把给定等价的提升转为存在具有指定限制的单模像族。一般底代数上要证明稳定 AR 猜想，还需处理不能事先加入此因子的情形。仅把原有等价的双模与 $\Dt$ 张量，不能保证得到所需的稳定等价。
+\bt{第 30--37 页用到了两种不同的中心。$Z(A)$ 是代数中心，$\mathcal Z_A$ 是稳定范畴上恒等函子的自同态环。只在显式列出的变量理想上使用二者的比较。}
+
+\pg{38}{复核方法}{用有限矩阵检验符号和边界}
+\hd{运行}
+将 \texttt{check\_descent.py} 和 \texttt{sms\_test.py} 放在同一目录，用 Python 3.10 或更新版本执行
+\begin{verbatim}
+    python check_descent.py
+\end{verbatim}
+只用标准库。程序共享有限域和有理数上的消元运算，不调用 sms 的判定过程。
+
+\hd{映射锥和周期分解}
+对特征 $0,2,3,5$ 和 $2\le\ell\le6$，取
+$k[a,w]/(a^\ell,w^r)$ 上四种有界自由复形，包括 $a^u,w^v$ 的 Koszul 复形，$r$ 取集合 $\{2,\ell,\ell+1\}$ 中的值。程序分别生成 $N$、$\cone(w)$ 的全部微分和作用矩阵。
+
+在每个算例中，程序沿周期分解的两个奇偶次数独立生成总微分。它直接检验第 21 页共轭等式、共轭矩阵可逆性、总微分平方为零，以及第 22 页用到的两个秩等式和块数下界。当 $x^{\ell-1}$ 逐项为零时，另检验第 32 页的精确公式。
+
+共计算 224 个复形、448 个共轭等式。下界有 188 例严格。满足额外逐项消失条件的 64 例全部符合精确块数公式。
+
+\hd{变量代换}
+程序在三个素域上枚举保留两个 $\ell$ 次幂关系的可逆二阶线性代换。对 706 个代换，用新商模上旧变量的矩阵秩检验正向判别。其中 148 个代换正反向结果不同，均满足 $q=\ell$。另对 616 组参数用二项式系数检验 $t\mapsto t-u$ 在 $k[u]/(u^r)$ 上成立当且仅当 $r\le q$。
+\bt{这些计算用于检查符号、截断次数和小例子。各定理的证明不依赖于有限枚举的规模。}
+
+
+\end{document}

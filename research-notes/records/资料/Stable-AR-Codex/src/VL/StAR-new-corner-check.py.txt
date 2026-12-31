@@ -1,0 +1,318 @@
+"""Direct finite-field checks for the cyclically layered Frobenius examples.
+
+Pure Python 3.10+. A basis index has a row (target) and column (source).
+Products use matrix order. All ranks and kernels are computed over F_p.
+"""
+from collections import defaultdict
+from itertools import product
+
+p = 101
+
+
+def add(x, y, c=1):
+    for i, t in y.items():
+        v = (x.get(i, 0) + c*t) % p
+        if v:
+            x[i] = v
+        else:
+            x.pop(i, None)
+    return x
+
+
+def lin(x, f):
+    y = {}
+    for i, t in x.items():
+        add(y, f(i), t)
+    return y
+
+
+class Span:
+    def __init__(self):
+        self.pivots = {}
+
+    def insert(self, x, y=None):
+        x, y = x.copy(), {} if y is None else y.copy()
+        while x:
+            i = min(x)
+            if i not in self.pivots:
+                u = pow(x[i], -1, p)
+                self.pivots[i] = add({}, x, u), add({}, y, u)
+                return None
+            a, b = self.pivots[i]
+            c = -x[i]
+            add(x, a, c)
+            add(y, b, c)
+        return y
+
+    def rank(self):
+        return len(self.pivots)
+
+
+def rank(cols):
+    s = Span()
+    for v in cols:
+        s.insert(v)
+    return s.rank()
+
+
+def kernel(cols):
+    s = Span()
+    for i, x in enumerate(cols):
+        z = s.insert(x, {i: 1})
+        if z is not None:
+            yield z
+
+
+def unit(i):
+    return {i: 1}
+
+class Layered:
+    def __init__(self, lengths, d, compressed=False):
+        self.lengths, self.d = lengths, d
+        n = len(lengths)
+        assert min(lengths) >= 2 and (not compressed or (d == 2 and 2 <= n < p))
+        self.old = list(range(d, d+n))
+        self.new = list(range(d))
+        self.vertices = self.new + self.old
+        self.basis, self.row, self.col = [], [], []
+        self.ids, self.soc, self.index = {}, {}, {}
+
+        def basis(r, c, v):
+            i = len(self.basis)
+            self.basis.append(v)
+            self.row.append(r)
+            self.col.append(c)
+            return i
+
+        def atom(r, c, a, l):
+            i = basis(r, c, {(a, l): 1})
+            self.index[r, c, a, l] = i
+            return i
+
+        for a, L in enumerate(lengths):
+            v = d+a
+            for l in range(L):
+                atom(v, v, a, l)
+            self.ids[v] = self.index[v, v, a, 0]
+            self.soc[v] = self.index[v, v, a, L-1]
+            for g in self.new:
+                for l in range(L-1):
+                    atom(v, g, a, l)
+                    atom(g, v, a, l+1)
+
+        for g in self.new:
+            self.ids[g] = basis(g, g, {(a, 0): 1 for a in range(n)})
+            self.soc[g] = basis(g, g, {(0, lengths[0]-1): 1})
+        for r, c in product(self.new, repeat=2):
+            for a, L in enumerate(lengths):
+                for l in range(1, L-1):
+                    atom(r, c, a, l)
+                if r != c and not compressed:
+                    atom(r, c, a, 0 if r > c else L-1)
+
+        if compressed:
+            a0 = basis(1, 0, {(a, 0): 1 for a in range(n)})
+            a1 = basis(1, 0, {(a, 0): a for a in range(n) if a})
+            b0 = basis(0, 1, {(0, lengths[0]-1): 1})
+            b1 = basis(0, 1, {(1, lengths[1]-1): 1, (0, lengths[0]-1): p-1})
+
+        def project(r, c, x):
+            z = {}
+            if r < d and c < d:
+                if r == c:
+                    u = x.get((0, 0), 0)
+                    assert all(x.get((a, 0), 0) == u for a in range(n))
+                    add(z, unit(self.ids[r]), u)
+                if compressed and r > c:
+                    u = x.get((0, 0), 0)
+                    v = x.get((1, 0), 0) - u
+                    assert all(x.get((a, 0), 0) == (u+a*v) % p for a in range(n))
+                    add(z, unit(a0), u)
+                    add(z, unit(a1), v)
+
+            for (a, l), t in x.items():
+                if (r, c, a, l) in self.index:
+                    add(z, unit(self.index[r, c, a, l]), t)
+                elif l == lengths[a]-1 and r == c:
+                    add(z, unit(self.soc[r]), t)
+                elif compressed and r < c < d and l == lengths[a]-1:
+                    add(z, unit(b0), t)
+                    add(z, unit(b1), a*t)
+                else:
+                    assert (l == 0 and c <= r < d) or (l == lengths[a]-1 and r > c)
+            return z
+
+        self.table = {}
+        self.all = list(range(len(self.basis)))
+        for i, j in product(self.all, repeat=2):
+            if self.col[i] != self.row[j]:
+                continue
+            x = {}
+            for (a, l), t in self.basis[i].items():
+                for (b, m), u in self.basis[j].items():
+                    if a == b and l+m < lengths[a]:
+                        add(x, unit((a, l+m)), t*u)
+            v = project(self.row[i], self.col[j], x)
+            if v:
+                self.table[i, j] = v
+
+    def mul(self, i, j):
+        return self.table.get((i, j), {})
+
+    def check(self):
+        for i in self.all:
+            assert self.mul(self.ids[self.row[i]], i) == unit(i)
+            assert self.mul(i, self.ids[self.col[i]]) == unit(i)
+        for j in self.all:
+            left = [i for i in self.all if self.col[i] == self.row[j]]
+            right = [i for i in self.all if self.row[i] == self.col[j]]
+            for i, k in product(left, right):
+                assert lin(self.mul(i, j), lambda a: self.mul(a, k)) == lin(
+                    self.mul(j, k), lambda a: self.mul(i, a))
+
+        def trace(z):
+            return sum(z.get(i, 0) for i in self.soc.values()) % p
+
+        gram = defaultdict(dict)
+        for (i, j), x in self.table.items():
+            t = trace(x)
+            assert t == trace(self.mul(j, i))
+            if t:
+                gram[i][j] = t
+        assert rank(gram.values()) == len(self.basis)
+
+    def act(self, a, x):
+        # Ambient coordinates are pairs (copy of a projective, basis element).
+        z = {}
+        for (j, b), t in x.items():
+            for c, u in self.mul(a, b).items():
+                add(z, unit((j, c)), t*u)
+        return z
+
+    def row_of(self, x):
+        rows = {self.row[i] for _, i in x}
+        assert len(rows) == 1
+        return rows.pop()
+
+    def resolution(self, vertex, depth, corner):
+        # For full S, start with rad P_i. For the corner R, start with W_i.
+        vs = self.new if corner else self.vertices
+        ring = [a for a in self.all if self.row[a] in vs and self.col[a] in vs]
+        radical = [a for a in ring if a not in self.ids.values()]
+        m = [unit((0, b)) for b in self.all if self.col[b] == vertex
+             and self.row[b] in vs and b != self.ids[vertex]]
+        terms, maps = [], []
+        for step in range(depth+1):
+            span = Span()
+            for x in m:
+                for a in radical:
+                    if self.col[a] == self.row_of(x):
+                        span.insert(self.act(a, x))
+            gens = [x for x in m if span.insert(x) is None]
+            covers = [self.row_of(x) for x in gens]
+            terms.append(covers)
+            maps.append(gens)
+            if step == depth:
+                break
+            coords = [(i, b) for i, v in enumerate(covers)
+                      for b in ring if self.col[b] == v]
+            vals = [self.act(b, gens[i]) for i, b in coords]
+            assert rank(vals) == len(m)
+            m = [{coords[j]: t for j, t in y.items()} for y in kernel(vals)]
+        return terms, maps
+
+    def w_basis(self, i):
+        return [a for a in self.all if self.row[a] < self.d and self.col[a] == i]
+
+    def ext_corner(self, data, target, depth):
+        # Apply Hom_R(-,W_target) to a projective resolution.
+        terms, maps = data
+        assert len(terms) >= depth+2
+        dims, ranks = [], [0]
+        for l in range(depth+1):
+            cols = []
+            for j, v in enumerate(terms[l]):
+                for b in self.w_basis(target):
+                    if self.row[b] != v:
+                        continue
+                    col = {}
+                    for i, x in enumerate(maps[l+1]):
+                        for (k, a), t in x.items():
+                            if k == j:
+                                for z, s in self.mul(a, b).items():
+                                    add(col, unit((i, z)), s*t)
+                    cols.append(col)
+            dims.append(len(cols))
+            ranks.append(rank(cols))
+        return [dims[j]-ranks[j]-ranks[j+1] for j in range(depth+1)]
+
+    def check_stable(self, data, target, ordinary):
+        # Write homomorphisms by their values on the chosen top generators.
+        terms, maps = data
+        r = [a for a in self.all if self.row[a] < self.d and self.col[a] < self.d]
+        coords = [(j, b) for j, v in enumerate(terms[0]) for b in r if self.row[b] == v]
+        cols = []
+        for j, b in coords:
+            col = {}
+            for i, x in enumerate(maps[1]):
+                for (k, a), t in x.items():
+                    if k == j:
+                        for z, s in self.mul(a, b).items():
+                            add(col, unit((i, z)), t*s)
+            cols.append(col)
+        factors = Span()
+        for f in kernel(cols):
+            for y in self.w_basis(target):
+                g = {}
+                for u, t in f.items():
+                    j, b = coords[u]
+                    for z, s in self.mul(b, y).items():
+                        add(g, unit((j, z)), t*s)
+                factors.insert(g)
+        return ordinary-factors.rank()
+
+
+def check_case(lengths, d, compressed=False):
+    A = Layered(lengths, d, compressed)
+    A.check()
+    n = len(lengths)
+    first, mixed, stable = [], [], []
+    r = 2 if compressed else n
+    for i in A.old:
+        terms, _ = A.resolution(i, d, False)
+        assert terms[0] == [0]
+        for term in terms[:d]:
+            assert all(a in A.new for a in term)
+        first.append([terms[d].count(j) for j in A.old])
+        data = A.resolution(i, d, True)
+        row, h = [], []
+        for j in A.old:
+            dims = A.ext_corner(data, j, d-1)
+            assert dims[0] == (lengths[i-d]-1 if i == j else 0)
+            assert all(t == 0 for t in dims[1:-1])
+            row.append(dims[-1])
+            h.append(A.check_stable(data, j, dims[0]))
+        mixed.append(row)
+        stable.append(h)
+    assert first == mixed
+    assert stable == [[int(i == j) for j in A.old] for i in A.old]
+    if not compressed:
+        z = ((n-1)**d-(-1)**d)//n
+        expected = [[z+((-1)**d if i == j else 0) for j in A.old] for i in A.old]
+        assert first == expected, (first, expected)
+    for a in A.new:
+        top = A.resolution(a, 0, False)[0][0]
+        expected = [a+1]*r if a+1 < d else A.old
+        assert sorted(top) == expected
+    print('lengths', lengths, 'd', d, 'r', r, 'dimension', len(A.all),
+          'Ext^(d+1)_S = Ext^(d-1)_R', first, 'OK')
+
+
+if __name__ == '__main__':
+    for parameters in [
+        ([2], 2), ([3], 3), ([2, 2], 2), ([2, 3], 3), ([3, 4], 4),
+        ([2, 2, 2], 3), ([2, 3, 4], 2), ([2, 3, 4], 3),
+        ([2, 2, 2], 2, True), ([2, 3, 4], 2, True),
+        ([2, 3, 4, 5], 2, True),
+    ]:
+        check_case(*parameters)

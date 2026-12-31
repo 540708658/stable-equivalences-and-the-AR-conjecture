@@ -1,0 +1,287 @@
+"""Independent Bass tests on glued cyclic Nakayama algebras.
+
+Standard Python, no external packages. Indices in the code start at 0.
+A word is written in traversal order. A product table entry (p, q)
+means first p and then q, so a left action is by the second argument.
+"""
+from collections import defaultdict
+from itertools import product
+
+
+def plus(x, y, c, p):
+    for a, b in y.items():
+        v = (x.get(a, 0) + c*b) % p
+        if v:
+            x[a] = v
+        else:
+            x.pop(a, None)
+    return x
+
+
+def lin(f, x, p):
+    z = {}
+    for i, c in x.items():
+        plus(z, f(i), c, p)
+    return z
+
+
+class Span:
+    """Sparse column elimination, recording the operations in a second vector."""
+    def __init__(self, p):
+        self.p, self.cols = p, {}
+
+    def reduce(self, x, y):
+        while x and (i := min(x)) in self.cols:
+            b, h = self.cols[i]
+            c = -x[i]
+            plus(x, b, c, self.p)
+            plus(y, h, c, self.p)
+        return x, y
+
+    def insert(self, x, y):
+        self.reduce(x, y)
+        if not x:
+            return False
+        i = min(x)
+        c = pow(x[i], -1, self.p)
+        self.cols[i] = (plus({}, x, c, self.p), plus({}, y, c, self.p))
+        return True
+
+
+def kernel(keys, f, p):
+    span = Span(p)
+    for k in keys:
+        y = {k: 1}
+        if not span.insert(f(k), y):
+            yield y
+
+
+def paths(n=3, length=2, chains=((0, 1, 1),), extras=()):
+    """A=B=oriented n-cycle truncated at 'length', P=A plus extras.
+    A chain (i,j,h) adds B_j -> h vertices -> A_i.
+    An extra (i,j) adds an independent B_j -> A_i arrow.
+    """
+    vertices = list(range(2*n))
+    arrows = {}
+    for i in range(n):
+        for family, offset in [('a', 0), ('b', n)]:
+            arrows[family, i] = (offset+i, offset+(i+1) % n)
+        arrows['y', i] = (n+i, i)
+    for i, j, h in [*chains, *((i, j, 0) for i, j in extras)]:
+        nodes = [n+j, *range(len(vertices), len(vertices)+h), i]
+        vertices.extend(nodes[1:-1])
+        for a, b in zip(nodes, nodes[1:]):
+            arrows['z', len(arrows)] = (a, b)
+
+    def normalize(word):
+        # Crossings y commute with cyclic arrows. Other crossings are free.
+        w = list(word)
+        for k in range(len(w)-1):
+            if w[k][0] == 'y' and w[k+1][0] == 'a':
+                i = w[k][1]
+                w[k:k+2] = [('b', i), ('y', (i+1) % n)]
+        for group in ('a', 'b'):
+            if sum(t == group for t, j in w) >= length:
+                return None
+        return tuple(w)
+
+    basis = [(v, v, ()) for v in vertices]
+    index = {b: k for k, b in enumerate(basis)}
+    for start, end, word in basis:
+        for a, (s, t) in arrows.items():
+            if end != s:
+                continue
+            w = normalize(word+(a,))
+            if w is not None and (start, t, w) not in index:
+                index[start, t, w] = len(basis)
+                basis.append((start, t, w))
+    table = {}
+    for u, (s, t, w) in enumerate(basis):
+        for v, (x, y, z) in enumerate(basis):
+            if t == x and (wz := normalize(w+z)) is not None:
+                table[u, v] = index[s, y, wz]
+    for a, b, c in product(range(len(basis)), repeat=3):
+        assert table.get((table.get((a, b)), c)) == table.get((a, table.get((b, c))))
+    return vertices, [(s, t, len(w)) for s, t, w in basis], table
+
+
+class Ring:
+    def __init__(self, data, opposite=False):
+        self.V, basis, table = data
+        self.b = [(t, s, l) if opposite else (s, t, l) for s, t, l in basis]
+        self.tab = {(v, u) if opposite else (u, v): w for (u, v), w in table.items()}
+        self.start, self.end, self.arrows = (defaultdict(list) for _ in range(3))
+        for i, (s, t, l) in enumerate(self.b):
+            self.start[s].append(i)
+            self.end[t].append(i)
+            if l == 1:
+                self.arrows[s].append(i)
+        self.relations = {i: self.second(i) for i in self.V}
+
+    def second(self, i):
+        # A basis of the kernel of the first map, using all paths after each arrow.
+        first, rels = {}, []
+        for a in self.arrows[i]:
+            for b in self.start[self.b[a][1]]:
+                ab = self.tab.get((a, b))
+                if ab is None:
+                    rels.append([(a, b, 1)])
+                elif ab in first:
+                    c, d = first[ab]
+                    rels.append([(a, b, 1), (c, d, -1)])
+                else:
+                    first[ab] = (a, b)
+        assert len(first) == len(self.start[i])-1
+        return rels
+
+    def act(self, a, x):
+        z = self.tab.get((x, a))
+        return {} if z is None else {z: 1}
+
+    def ext(self, i, parts, act, p, group=None):
+        # Ext^0, Ext^1 from S_i to the supplied representation. When group
+        # is given it records the commuting right idempotents of the target.
+        keys = [(a, x) for a in self.arrows[i] for x in parts[self.b[a][1]]]
+        constraints = defaultdict(list)
+        for k, rel in enumerate(self.relations[i]):
+            for a, b, c in rel:
+                constraints[a].append((k, b, c))
+
+        def deriv(key):
+            a, x = key
+            out = {}
+            for k, b, c in constraints[a]:
+                plus(out, {(k, y): v for y, v in act(b, x).items()}, c, p)
+            return out
+
+        span = Span(p)
+        for x in parts[i]:
+            v = {(a, y): c for a in self.arrows[i] for y, c in act(a, x).items()}
+            assert not lin(deriv, v, p)
+            span.insert(v, {})
+        hom = len(parts[i])-len(span.cols)
+        lifts, indices = [], defaultdict(list)
+        for v in kernel(keys, deriv, p):
+            j = len(lifts)
+            if span.insert(v.copy(), {j: 1}):
+                lifts.append(v)
+                if group is not None:
+                    labels = {group(x) for a, x in v}
+                    assert len(labels) == 1
+                    indices[labels.pop()].append(j)
+        if group is None:
+            return hom, len(lifts)
+
+        def right(a, j):
+            def mult(key):
+                b, x = key
+                y = self.tab.get((a, x))
+                return {} if y is None else {(b, y): 1}
+            x, y = span.reduce(lin(mult, lifts[j], p), {})
+            assert not x
+            return plus({}, y, -1, p)
+        return hom, len(lifts), indices, right
+
+
+def audit(data, p, opposite):
+    R, op = Ring(data, opposite), Ring(data, not opposite)
+    assert all(R.arrows[i] for i in R.V)
+    h, e, modules = [], [], []
+    for i in R.V:
+        d, f, parts, action = R.ext(i, R.end, R.act, p, lambda x: R.b[x][0])
+        h.append(d)
+        e.append(f)
+        modules.append((parts, action))
+    # The quotient of I^0 by R embeds into I^1. Equality of their
+    # dimensions tests id R <= 1 without a triangular-algebra criterion.
+    assert sum((h[i]-e[i])*len(R.end[i]) for i in R.V) == len(R.b)
+    assert all(bool(h[i]) != bool(e[i]) for i in R.V)
+    S, T = [i for i in R.V if h[i]], [i for i in R.V if e[i]]
+    assert all(R.b[a][1] in S for i in S for a in R.arrows[i])
+    # Ext^1_R(D E_i,S_j) = Ext^1_{R^op}(D S_j,E_i).
+    failures = {}
+    for i in T:
+        parts, action = modules[i]
+        for j in T:
+            _, dim = op.ext(j, parts, action, p)
+            if dim:
+                failures[i, j] = dim
+    return h, e, failures
+
+
+def predicted(n=3, length=2, chains=((0, 1, 1),), extras=(), opposite=False):
+    """Formula for the second Ext with semisimple H. No path table is used."""
+    assert all(h == 1 for i, j, h in chains)
+    rev = lambda v: (-v) % n
+    pairs = [(i, j) for i, j, h in chains]
+    if opposite:
+        pairs = [(rev(j), rev(i)) for i, j in pairs]
+        extras = [(rev(j), rev(i)) for i, j in extras]
+    C = lambda a, b: sum((b + k - a) % n == 0 for k in range(length))
+    soc = lambda y, i: int((i + length - 1) % n == y)
+    def hom(y, i):
+        return soc(y, i) + sum(C(x, i) for x, z in extras if z == y)
+    failures = {}
+    for j, (_, sj) in enumerate(pairs):
+        d = [C(si, sj) - int(i == j) for i, (_, si) in enumerate(pairs)]
+        for y in range(n):
+            a = [hom(y, ri) + int(y == si) for ri, si in pairs]
+            value = sum(t*u for t, u in zip(a, d)) + hom(y, sj) - soc(y, sj)
+            value += sum(hom(y, x)*C(z, sj) for x, z in extras)
+            if value:
+                failures[(rev(y) if opposite else n+y, 2*n+j)] = value
+        for l, (rl, _) in enumerate(pairs):
+            a = [C(rl, ri) - int(i == l) for i, (ri, _) in enumerate(pairs)]
+            value = sum(t*u for t, u in zip(a, d)) + C(rl, sj)
+            value += sum(C(rl, x)*C(z, sj) for x, z in extras)
+            if value:
+                failures[(2*n+l, 2*n+j)] = value
+    return failures
+
+
+def sweep():
+    from random import Random
+    rng = Random(16122026)
+    for case in range(100):
+        n = rng.randrange(2, 6)
+        pair = lambda: (rng.randrange(n), rng.randrange(n))
+        opt = dict(n=n, length=rng.randrange(2, 5),
+                   chains=[(*pair(), 1) for i in range(rng.randrange(1, 4))],
+                   extras=[pair() for i in range(rng.randrange(3))])
+        data = paths(**opt)
+        for flag in (False, True):
+            got = audit(data, (2, 3, 5, 101)[case % 4], flag)[2]
+            need = predicted(**opt, opposite=flag)
+            assert got == need, (case, opt, flag, got, need)
+    print("Both sides of 100 seeded cases agree with the numerical formula.")
+
+
+def main():
+    cases = [
+        ('seven', {}, (True, True)),
+        ('nonzero corner', dict(chains=[(0, 0, 1)]), (False, False)),
+        ('H has an arrow', dict(chains=[(0, 1, 2)]), (False, False)),
+        ('duplicate', dict(chains=[(0, 1, 1)]*2), (False, False)),
+        ('extra meets N', dict(extras=[(2, 1)]), (False, False)),
+        ('extra meets M', dict(extras=[(0, 0)]), (True, False)),
+        ('two orthogonal', dict(n=6, chains=[(0, 1, 1), (3, 4, 1)]), (True, True)),
+    ]
+    for label, args, expected in cases:
+        data = paths(**args)
+        results = []
+        for p in (2, 3, 101):
+            results.append([audit(data, p, flag) for flag in (False, True)])
+        assert results[0] == results[1] == results[2]
+        checks = tuple(not f for h, e, f in results[0])
+        if expected is not None:
+            assert checks == expected, (label, checks)
+        print(label, 'dim', len(data[1]), 'left and right (*)', checks)
+        for side, (h, e, fail) in zip(('L', 'R'), results[0]):
+            print(' ', side, 'socle', h, 'Ext1', e, 'violations', fail)
+
+
+if __name__ == '__main__':
+    import sys
+    main()
+    if '--sweep' in sys.argv:
+        sweep()

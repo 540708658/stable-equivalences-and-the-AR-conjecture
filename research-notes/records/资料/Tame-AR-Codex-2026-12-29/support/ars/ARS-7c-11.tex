@@ -1,0 +1,255 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=23pt,headsep=8pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,fancyhdr,booktabs,tabularx,hyperref}
+\definecolor{ink}{HTML}{1C3150}
+\definecolor{accent}{HTML}{00695D}
+\definecolor{note}{HTML}{4A5F73}
+\definecolor{rulecolor}{HTML}{A5B9C0}
+\hypersetup{hidelinks,pdftitle={加性提升、三角结构与对称性}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{note}ARS \enspace/\enspace OPEN PROBLEMS (7) \& (11)}
+\fancyhead[R]{\small\sffamily\color{note}自入射代数\quad 左模约定}
+\fancyfoot[L]{\small\color{note}内部研究笔记\quad $\cdot$\quad 2026 年 12 月 26 日\quad $\cdot$\quad 引用见第 6 页}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\quad/\quad 6}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\color{accent}\bfseries #1\quad\color{ink}\fontsize{18.5}{23}\selectfont #2\par}\vspace{2pt}{\color{note}#3\par}\smallskip}
+\newcommand{\sect}[1]{\par\addvspace{5pt}{\color{accent}\bfseries\sffamily #1}\par\nopagebreak}
+\newcommand{\bottom}[1]{\par\vfill{\small\color{note}\hrule height .4pt \vspace{5pt}#1\par}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\tp}{\operatorname{top}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\LL}{\operatorname{LL}}
+\newcommand{\md}{\operatorname{mod}}
+\newcommand{\smd}{\underline{\operatorname{mod}}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\rc}[1]{\mbox{\normalfont\sffamily\small\color{ink}[#1]}}
+\newcommand{\worktitle}[1]{\textit{#1}}
+\newcommand{\entry}[4]{%
+\par\noindent\begin{minipage}{\linewidth}
+\hangindent=9.4mm\hangafter=1\raggedright
+\makebox[9.4mm][l]{\sffamily\color{accent}\bfseries[#1]}%
+\textbf{\color{ink}#2.} \emph{#3.} #4%
+\end{minipage}\par}
+\newcommand{\bdot}{\enspace{\color{accent}$\cdot$}\enspace}
+\newcommand{\refbegin}{\fontsize{10.45}{13.35}\selectfont\setlength{\parskip}{3.5pt}\setlength{\parindent}{0pt}\raggedbottom}
+\begin{document}
+\fontsize{11.3}{15.9}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+
+
+\newcommand{\Modl}[1]{#1\text{-}\mathrm{mod}}
+\newcommand{\St}[1]{\underline{#1\text{-}\mathrm{mod}}}
+\newcommand{\shom}{\underline{\Hom}}
+\newcommand{\send}{\underline{\End}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Amod}{\Modl A}
+\newcommand{\Bmod}{\Modl B}
+\newcommand{\As}{\St A}
+\newcommand{\Bs}{\St B}
+\newcommand{\res}[1]{{\color{ink}\bfseries #1}\enspace}
+\newcommand{\eqn}[1]{\tag{\textcolor{note}{#1}}}
+\heading{01}{加性提升、三角结构与对称性}{由 ARS 第 (11) 题的反例得到第 (7c) 题的反例。用到两份项目工作稿，编号承接十一题综述。}
+
+\sect{固定方向，允许另选等价}
+沿用工作稿~\rc{35}、\rc{36} 的约定。$k$ 为代数闭域，代数均为有限维 $k$-代数，模均为有限生成左模，路径从右向左相乘。$\Bs$ 是 $\Bmod$ 模去经投射模分解的态射所得的稳定范畴。本文把待提升的方向固定为 $B\longrightarrow A$。
+
+假设 $\Bs\simeq\As$。ARS~\rc{1} 第 (7a) 题指定了稳定等价。第 (7c) 题只问是否存在某个加性函子
+\[
+ F:\Bmod\longrightarrow\Amod,\qquad F(B\text{-}\proj)\subseteq A\text{-}\proj,
+ \qquad G=\underline F:\Bs\xrightarrow{\sim}\As .
+\]
+这里允许 $F$ 不正合，甚至不要求 $F$ 为 $k$-线性。$\underline F$ 在对象上取 $FX$，在稳定态射上取 $\underline f\mapsto\underline{Ff}$。
+
+\sect{命题 A　向对称代数的加性提升}
+设 $A,B$ 自入射，$B$ 的每个不可分投射模的 Loewy 长度至少为三。若存在上述 $F$，则
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}
+\item $G$ 有自然同构 $G\Omega_B\simeq\Omega_A G$，且可配成三角等价。
+\item 若 $A$ 对称且 $B$ 基本，则 $B$ 对称。
+\end{enumerate}
+第一条使用稳定范畴中的弱核和投射盖。第二条把 $A$ 的对称化形式沿 $F$ 在投射模上的作用拉回。第 2--3 页证明第一条，第 4--5 页证明第二条。
+
+\sect{推论 B　特征二的连通反例}
+取 $\operatorname{char} k=2$，令 $A=\Pi(D_4)$，$B=\Pi^*(D_4)$。工作稿~\rc{35} 定理 6.1 给出两者的 $k$-线性稳定等价。它们都是连通基本自入射代数。每个顶点的底由非零四步路径生成，所有五步路径为零，故每个不可分投射模的 Loewy 长度都是五。$A$ 对称，$B$ 弱对称但不对称。故
+\[
+ \boxed{\ \text{没有保投射的加性函子 }\Bmod\longrightarrow\Amod
+               \text{ 诱导任何稳定等价。}\ }
+\]
+工作稿~\rc{36} 定理 1.2 进一步给出三角等价。取准逆即可得到 $B$ 到 $A$ 的三角等价。因此即使已知两侧三角等价，(7c) 在上述方向仍为否。
+
+\sect{为什么 (11) 的反例还需要一步证明}
+Liu~\rc{6} 处理 Morita 型稳定等价。排除正合提升以后，仍可能存在加性提升。这里要证明的额外事实是，只要存在加性提升，目标端的投射迹在源端每个不可分投射模的底上都必须非零。$B$ 的中心顶点恰有一个非零底元素是交换子之和，任何迹都在那里取零。
+
+\bottom{\textbf{依赖与范围。} 反例的存在性只用~\rc{35}，无需 Ohnuki 定理 2 的一般逆向。命题 A 与迹的论证为本次推导，未核实首创性。这里不对 $A\to B$ 的加性提升下结论。}
+\newpage
+\heading{02}{从加性提升构造合冲比较映射}{本页和下页只假设 $A,B$ 自入射，$F$ 加性、保投射，且 $G=\underline F$ 是等价。第 3 页证明可逆性时再用 Loewy 长度假设。}
+
+\sect{比较映射的定义与自然性}
+对 $X\in\Bmod$ 和 $Y\in\Amod$ 分别选投射盖，写成短正合列
+\[
+ 0\to\Omega_B X\xrightarrow{j_X}P_X\xrightarrow{p_X}X\to0,\qquad
+ 0\to\Omega_A Y\xrightarrow{j'_Y}Q_Y\xrightarrow{q_Y}Y\to0.
+\]
+取 $Y=FX$。因 $FP_X$ 投射，可选 $b_X:FP_X\to Q_Y$ 使 $q_Y b_X=F p_X$。于是 $q_Y b_X F j_X=0$，存在唯一的
+\[
+ v_X:F\Omega_B X\longrightarrow\Omega_A FX,\qquad
+ j'_Yv_X=b_XF j_X . \eqn{1}
+\]
+记 $\delta_X=\underline{v_X}$。改选 $b_X$ 只会使 $v_X$ 相差一个经 $FP_X$ 分解的映射。
+
+给定 $f:X\to X'$，取投射盖之间的提升 $\widetilde f:P_X\to P_{X'}$ 和 $\widetilde{Ff}:Q_{FX}\to Q_{FX'}$。差
+$b_{X'}F\widetilde f-\widetilde{Ff}\,b_X$ 经 $j'_{FX'}$ 分解。右乘 $Fj_X$，再消去单射 $j'_{FX'}$，可见 $v_{X'}F(\Omega_B f)-(\Omega_A Ff)v_X$ 经 $FP_X$ 分解。故 $\delta:G\Omega_B\to\Omega_A G$ 自然。
+
+\sect{用真实短正合列比较两个稳定三角}
+取任意短正合列 $0\to U\xrightarrow{i}V\xrightarrow{p}X\to0$，选 $\ell:P_X\to V$ 使 $p\ell=p_X$，并定义 $h:\Omega_B X\to U$ 使 $ih=\ell j_X$。在目标侧构造
+\[
+ K=\ker\big((Fp,q_Y):FV\oplus Q_Y\longrightarrow Y\big).
+\]
+记 $k_0:K\to FV$ 为第一投影，$c:FU\to K$ 为 $(Fi,0)$，$\partial:\Omega_A Y\to K$ 为 $(0,j'_Y)$。在模范畴中，
+\[
+ cFh-\partial v_X=(F\ell,-b_X)Fj_X .
+\]
+右侧的 $(F\ell,-b_X)$ 确实取值于 $K$，因为 $Fp\,F\ell=q_Yb_X$。右侧经投射模 $FP_X$ 分解。于是稳定范畴中有交换图
+\[
+\begin{array}{ccccccccc}
+ G\Omega_B V&\longrightarrow&G\Omega_B X&\xrightarrow{Gh}&GU&\xrightarrow{Gi}&GV&\xrightarrow{Gp}&GX\\
+ {\scriptstyle\delta_V}\downarrow&&{\scriptstyle\delta_X}\downarrow&&{\scriptstyle \underline c}\downarrow&&\Vert&&\Vert\\
+ \Omega_A FV&\longrightarrow&\Omega_A FX&\xrightarrow{\underline\partial}&K&\xrightarrow{\underline{k_0}}&FV&\xrightarrow{\underline{Fp}}&FX .
+\end{array} \eqn{2}
+\]
+上排前一箭为 $G(\Omega_B p)$，下排为 $\Omega_A(Fp)$。两排对任一对象 $Z\in\As$ 施加 $\shom_A(Z,-)$ 后均正合。上排来自源端的稳定三角及范畴等价，下排来自定义 $K$ 的短正合列，稳定范畴中 $Q_Y$ 为零。两排的连接映射使用同一符号约定。
+
+\bottom{\textbf{正合性核查。} 等式 (1) 只用了 $F(p_Xj_X)=0$。图 (2) 没有假设 $Fp$ 是满射，也没有假设 $Fi$ 是 $Fp$ 的核。用 $q_Y$ 补成满射是论证的关键。}
+\newpage
+\heading{03}{比较映射为何可逆}{以下在稳定范畴中计算，省略 $c,k_0,\partial$ 上的下划线。对不可分非投射模 $X$，只需找到一个到 $X$ 的非零稳定态射，且该态射没有右逆。}
+
+\sect{第一步　为 $X$ 选择合适的满射}
+设 $X$ 是不可分非投射 $B$-模。取满射 $p:V\to X$，要求 $\underline p$ 非零且没有右逆。
+
+若 $X$ 非单，取单子模嵌入 $m:T\to X$。任意不可分投射模 $P$ 到 $X$ 的映射都杀掉 $\soc P$。否则因 $\soc P$ 是本质单子模，该映射为单射，又因 $P$ 内射而分裂，矛盾。故 $\underline m\ne0$。$T,X$ 是不同构的非投射不可分模，故 $\underline m$ 没有右逆。取 $p=(m,p_X):T\oplus P_X\to X$ 即可。
+
+若 $X$ 是单模，从 $P_X$ 取长度二的商模 $V$，令 $p:V\to X$ 为顶投影。Loewy 长度假设保证 $V$ 非投射。$V$ 到任一不可分投射模的映射均落在根中，否则为分裂满射。故 $p$ 不经投射模分解，$\underline p$ 也没有右逆。
+
+\sect{第二步　用弱核给 $\delta_X$ 构造左逆}
+取 $U=\ker p$，沿用图 (2)。因为 $\underline p$ 没有右逆，连接映射 $\underline h$ 非零。又因为 $\underline h\,\Omega_B\underline p=0$ 而 $\Omega_B\underline p\ne0$，所以 $\underline h$ 没有左逆。记
+\[
+ H=Gh,\quad I=Gi,\quad D=G\Omega_B X,\quad D'=\Omega_A FX.
+\]
+则 $H:D\to GU$ 非零且没有左逆。由 $(Gp)k_0=0$ 和上排正合性，可取 $d:K\to GU$ 使 $I\,d=k_0$。由 $I(dc-1_{GU})=0$ 及 $I\,d\partial=0$，又可取
+\[
+ t:GU\to D,\qquad s:D'\to D,\qquad dc-1_{GU}=Ht,\qquad d\partial=Hs.
+\]
+代入 $cH=\partial\delta_X$ 得
+\[
+                 H(1_D+tH-s\delta_X)=0 .\eqn{3}
+\]
+$D$ 的稳定自同态环是局部环，因为 $G$ 和 $\Omega_B$ 都是等价。$H\ne0$，故括号中的元素不可逆。$H$ 无左逆，故 $tH$ 也不可逆。两者均在根中，所以 $s\delta_X$ 可逆。于是 $\delta_X$ 是分裂单射。$D'$ 也不可分且 $D\ne0$，故 $\delta_X$ 可逆。
+
+\sect{第三步　任意短正合列的稳定三角}
+按直和分解，$\delta$ 在所有对象上可逆。回到任意图 (2)，施加 $\shom_A(Z,-)$ 后，其余四个竖箭都是同构。五引理及 Yoneda 引理给出 $\underline c$ 可逆。因此 $G$ 配上 $\delta$ 保持每个短正合列给出的稳定三角。自入射代数的稳定三角均同构于此类三角~\rc{37}，命题 A 的第一条得证。
+
+\bottom{\textbf{适用范围。} 一般的三角等价未必给出这样的模函子。命题 A 的第一条用到了现成的加性提升 $F$，并不解决 Ohnuki~\rc{38} 对任意交换合冲函子的稳定等价提出的逆向问题。}
+\newpage
+\heading{04}{对称代数的投射迹检测稳定态射}{设 $A$ 对称，固定一个 $k$-线性形式 $\lambda:A\to k$，满足 $\lambda(ab)=\lambda(ba)$，且配对 $(a,b)\mapsto\lambda(ab)$ 非退化。以下直接证明所需的稳定迹配对。}
+
+\sect{投射模上的迹}
+对有限生成自由左模 $A^n$，把自同态写成右乘矩阵，令 $\tr_{A^n}$ 为对角元的 $\lambda$ 值之和。对投射模 $Q$，选 $a:Q\to A^n$、$b:A^n\to Q$ 满足 $ba=1_Q$，置
+\[
+ \tr_Q:\End_A(Q)\to k,\qquad x\longmapsto\tr_{A^n}(a x b).
+\]
+由矩形矩阵乘积的迹交换律，换用 $a',b'$ 时，$\tr_{A^n}(a x b'a'b)=\tr_{A^{n'}}(a'b a x b')$。故定义与选择无关，且对投射模 $Q,R$ 间的 $u:Q\to R$、$v:R\to Q$ 有
+$\tr_Q(vu)=\tr_R(uv)$。
+
+对任意 $A$-模 $Y$，下列配对完美，
+\[
+ \Hom_A(Q,Y)\times\Hom_A(Y,Q)\to k,\qquad (f,g)\longmapsto\tr_Q(gf).
+\]
+当 $Q=A$ 时，这就是 $Y$ 与 $\Hom_A(Y,A)$ 的配对 $(y,g)\mapsto\lambda(g(y))$。由对称化形式给出的 $A\simeq\Hom_k(A,k)$，后者正好识别为 $Y$ 的线性对偶。自由模情形取直和，投射模情形取对应直和项。
+
+\sect{稳定范畴上的配对}
+取 $0\to L\xrightarrow{j} Q\xrightarrow{q}Y\to0$，$Q$ 为投射盖，$L=\Omega_A Y$。我们证明
+\[
+ \send_A(Y)\times\shom_A(Y,L)\to k,\qquad
+ (\underline u,\underline r)\longmapsto\tr_Q(jr u q) \eqn{4}
+\]
+是完美配对。若 $u=u_2u_1$ 经投射模 $R$ 分解，则 $\tr_Q(jr u q)=\tr_R(u_1qjr u_2)=0$。若 $r=r_2r_1$ 经 $R$ 分解，则 $\tr_Q(jr u q)=\tr_R(r_1u qj r_2)=0$。两式都用到 $qj=0$，所以 (4) 良定义。
+
+\res{右核为零。} 取满射 $e:R\to L$，$R$ 投射。映射
+$\Hom_A(Q,Y)\to\Hom_A(R,Y)$，$f\mapsto fje$ 的核是所有 $u q$。在上述完美配对下，对偶映射为 $g\mapsto je g$，其中 $g:Y\to R$。事实上 $\tr_R(gfje)=\tr_Q(jegf)$。若 $\tr_Q(jr u q)$ 对所有 $u$ 都为零，则 $jr$ 属于该对偶映射的像，故 $jr=je g$。这给出 $r=e g$。
+
+\res{左核为零。} 取单射 $m:Y\to R'$，其中 $R'$ 投射，存在性来自自入射性。映射 $\Hom_A(Y,Q)\to\Hom_A(Y,R')$，$g\mapsto m q g$ 的核为所有 $jr$。对偶映射为 $f\mapsto f m q$，其中 $f:R'\to Y$。这用到 $\tr_{R'}(mqgf)=\tr_Q(gfmq)$。若对所有 $r$ 取迹都为零，则 $u q=f m q$，从而 $u=fm$。两边均有限维，故 (4) 完美。
+
+\bottom{\textbf{要用的特例。} 若 $\send_A(Y)=k\,\underline{1_Y}$，则 $\shom_A(Y,\Omega_A Y)$ 为一维，且每个非零的稳定类 $\underline r$ 都满足 $\tr_Q(jr q)\ne0$。允许 $Y$ 含投射直和项。}
+\newpage
+\heading{05}{把目标代数的迹拉回到源代数}{证明命题 A 的第二条。设 $B$ 基本，$A$ 对称。记 $e_1,\ldots,e_n$ 为 $B$ 的一组完整的本原正交幂等元，$P_i=Be_i$，$S_i=\tp P_i$。}
+
+\sect{第一步　每条投射模底上的稳定类}
+固定 $i$，记 $S=S_i$，取 $P_S=P_i$，$Y=FS$。因 $G$ 是等价，$\send_A(Y)$ 同构于 $\send_B(S)$，所以是除环。有限维除 $k$-代数在代数闭域上只能是 $k$，故 $\send_A(Y)=k\,\underline{1_Y}$。这里无需假设 $G$ 为 $k$-线性。
+
+由 (4) 知 $\shom_A(Y,\Omega_A Y)\ne0$。通过 $\delta_S$ 及 $G$ 的全忠实性，取 $a:S\to\Omega_B S$ 使 $\delta_S G(\underline a)\ne0$。于是 $j_S a:S\to P_i$ 是单射。不可分投射内射模 $P_i$ 有单底，故 $\soc P_i\simeq S_i$。令
+\[
+                 x_i=j_S a p_S:P_i\longrightarrow P_i .
+\]
+这是像等于 $\soc P_i$ 的非零自同态。由第 4 页末的特例及 (1)，有
+\[
+ \begin{aligned}
+ \tr_{FP_i}(F x_i)
+   &=\tr_{FP_i}(Fj_S\,Fa\,q_Y b_S)\\
+   &=\tr_{Q_Y}(b_S Fj_S\,Fa\,q_Y)\\
+   &=\tr_{Q_Y}(j'_Y v_S\,Fa\,q_Y)\ne0 .
+ \end{aligned}\eqn{5}
+\]
+第二行只在两个投射模 $FP_i,Q_Y$ 之间循环取迹。第三行非零用的是 $\underline{v_SFa}=\delta_S G(\underline a)\ne0$。
+
+\sect{第二步　构造对称化形式}
+对 $z\in B$ 令 $\rho_z:{}_B B\to {}_B B$ 为右乘 $z$，定义
+\[
+ T:B\to k,\qquad T(z)=\tr_{F({}_B B)}(F\rho_z).
+\]
+由 $F$ 加性及迹的循环律，$T$ 加性且 $T(z z')=T(z' z)$。把 $x_i$ 在 $B=\bigoplus_j P_j$ 的其余直和项上补零，得到某个 $\rho_{w_i}$，其中 $0\ne w_i=x_i(e_i)\in\soc P_i$。设 $\iota_i:P_i\to B$ 和 $\pi_i:B\to P_i$ 为直和嵌入及投影。由 $\rho_{w_i}=\iota_i x_i\pi_i$ 和 $\pi_i\iota_i=1_{P_i}$，循环取迹及 (5) 给出 $T(w_i)=\tr_{FP_i}(F x_i)\ne0$。
+
+若 $F$ 仅加性，$T$ 未必 $k$-线性。但 $T$ 消掉交换子子空间 $[B,B]$，因为 $\alpha[z,z']=[\alpha z,z']$。故每个 $w_i$ 在 $B/[B,B]$ 中均非零。$k$ 无限，有限个真超平面不能覆盖对偶空间，因而可选一个 $k$-线性形式 $\mu:B\to k$ 消掉 $[B,B]$ 且对每个 $i$ 都满足 $\mu(w_i)\ne0$。
+
+$B$ 基本且 $\soc P_i\simeq S_i$，故 $\soc({}_B B)=\bigoplus_i k w_i$ 的单直和项两两不同构。每个非零左理想都包含其中一条底线。因此 $\ker\mu$ 不含非零左理想，$(x,y)\mapsto\mu(xy)$ 非退化且对称。命题 A 得证。
+
+\bottom{\textbf{方向性。} $T$ 是沿 $F$ 从目标代数 $A$ 拉回的迹。只有稳定范畴上的准逆时，不能交换 $A,B$ 重做证明。}
+\newpage
+\heading{06}{在中心顶点直接看见矛盾}{沿用工作稿的字母。$A=\Pi(D_4)$，$B=\Pi^*(D_4)$，$\operatorname{char}k=2$。用 (5) 就可以检验反例。}
+\sect{只需要一个交换子关系}
+记 $0$ 为中心顶点，$i=1,2,3$ 为叶顶点。令 $a_i:i\to0$，$b_i:0\to i$，$t_i=a_i b_i$。两代数都满足 $b_i a_i=0$。在 $A$ 中 $t_1+t_2+t_3=0$，在 $B$ 中则有
+\[
+ 0\ne w=t_2t_1=t_1+t_2+t_3=\sum_{i=1}^3 [a_i,b_i],
+ \qquad \soc(Be_0)=k w .
+\]
+关系和底的计算见~\rc{35} 第 6 节及~\rc{39}。在 $P_0=Be_0$ 上右乘 $w$ 的像为单底，故该映射写成 $j_{S_0} a p_{S_0}$。其中 $a:S_0\to\rad P_0$ 非零，且不经投射模分解。若它经投射模分解，则某个不可分投射直和项到 $\rad P_0$ 的映射在底上非零，故分裂单射到 $P_0$，与像包含在 $\rad P_0$ 中矛盾。
+
+于是若存在 $F:\Bmod\to\Amod$ 诱导稳定等价，由 (5) 得 $T(w)\ne0$。另一方面 $w$ 是交换子之和，故 $T(w)=0$。这里没有限制 $G$ 在四个单模上的作用。
+
+\sect{长度二假设的边界}
+令 $B_0$ 为定向二圈的根平方零代数，$A_0=k[t]/(t^2)\times k[t]/(t^2)$。$A_0$ 对称而 $B_0$ 非弱对称。两侧稳定范畴都等价于有两个单对象的分裂半单范畴。把 $\Modl{B_0}$ 投影到稳定范畴，再经等价送入 $A_0$ 的半单模全子范畴，即得保投射的加性提升，它把所有投射模送到零。这说明命题 A 不能直接去掉源端的长度限制。
+
+\sect{参考文献与项目工作稿}
+{\fontsize{10.3}{13.4}\selectfont
+\entry{1}{M. Auslander, I. Reiten and S. O. Smalø}{Representation Theory of Artin Algebras}{Cambridge University Press, 1995. Ch.~II, \S1 and Open problems, pp.~411--412.}
+\vfill
+\entry{6}{Yuming Liu}{Summands of stable equivalences of Morita type}{Comm. Algebra 36 (2008), 3778--3782. Cor.~2.4.}
+\vfill
+\entry{35}{项目工作稿}{Stable equivalence and symmetry of self-injective algebras}{2026 年 11 月 24 日版，命题 4.2、定理 5.2、推论 5.3、定理 6.1。}
+\vfill
+\entry{36}{项目工作稿}{Syzygies, stable equivalences and a socle deformation of the preprojective algebra of type $D_4$}{2026 年 12 月 26 日版，定理 1.2、5.1、6.3 及推论 6.4。}
+\vfill
+\entry{37}{D. Happel}{Triangulated Categories in the Representation Theory of Finite Dimensional Algebras}{London Math. Soc. Lecture Note Ser. 119. Cambridge University Press, 1988. Ch.~I, \S2.}
+\vfill
+\entry{38}{Y. Ohnuki}{Stable equivalences related with syzygy functors}{Proceedings of the 38th Symposium on Ring Theory and Representation Theory (2005), 40--44. Thm.~2.}
+\vfill
+\entry{39}{J. Białkowski}{Socle deformed preprojective algebras of generalized Dynkin type}{Colloq. Math. 156 (2019), 165--197. Thm.~6.1 and Lemmas 6.2--6.3.}
+}
+\bottom{\textbf{使用说明。} [35]、[36] 为内部稿，引用的是其中写出的结果。本文不重复验证稳定等价的完整构造。}
+\end{document}

@@ -1,0 +1,317 @@
+\section{The periods of the simple modules}\label{per:simple-section}
+	Throughout this section, $A$ is a basic connected representation-infinite tame self-injective algebra.
+	Suppose that every indecomposable object of $\smod A$ is $\tau$-periodic.
+	We fix a nonempty maximal compatible family $\mathcal U$ of stable tubes closed under suspension and assume that its orthogonal subcategory $\mathcal W$ is nonzero.
+	We use the notation of Theorem~\ref{t:form}.
+
+	We shall also consider other basic connected self-injective algebras together with an additive equivalence from their stable module category to $\smod A$.
+	We call such a choice a realization and refer to the images of the simple modules as the simple modules of this realization.
+	When we use a projective cover, a submodule or an extension of these simple modules, we take it in the corresponding module category.
+	Proposition~\ref{f:stable}, Lemma~\ref{f:type} and Proposition~\ref{t:additive} allow us to use the same hypotheses for each realization.
+
+	\begin{theorem}\label{per:periodic-simples}
+		For every realization, each simple module $S$ satisfies $\tau^2S\cong S$ and lies at the mouth of a stable tube of rank two.
+		For each stable tube $C$ of rank two, at most one simple module of the given realization lies in $C\cup\Ser C$.
+	\end{theorem}
+
+	We first determine the possible ranks of the tubes in $\mathcal U$.
+	For visible simple modules we then pass from the action of $\tau^2$ on the restrictions to its action on the modules themselves.
+	Finally, certain quotients of the indecomposable projective modules will give the assertion for the simple modules in $\mathcal W$.
+
+\subsection{The symmetric form in the periodic case}
+	\begin{lemma}\label{per:directions}
+		For every direction $i$ of $\mathcal U$, we have $k_i=0$.
+		One of the following two cases occurs.
+		\begin{enumerate}
+			\item The set $E_i$ consists of two points and all the tubes in direction $i$ are homogeneous.
+			\item The set $E_i$ consists of one point and precisely two tubes in direction $i$ have rank two.
+				The other tubes in this direction are homogeneous.
+		\end{enumerate}
+		Every indecomposable summand of a visible restriction has total rank two or belongs to a pair of summands of rank one.
+	\end{lemma}
+
+	\begin{proof}
+		Let $Y$ be the direct sum of the visible simple modules.
+		For each $i$, choose a tube $C$ in direction $i$.
+		Proposition~\ref{t:mesh} gives $b_C(S)>0$ for some simple module $S$.
+		The simple modules in $\mathcal W$ and those in the selected tubes have $b_C$ equal to zero, by orthogonality and compatibility, respectively.
+		Thus $b_i(Y)>0$ for every $i$.
+		By Proposition~\ref{t:paired}, no unpaired summand occurs in $M_Y$.
+
+		Take a positive integer $n$ divisible by two, by all the ranks of the nonhomogeneous selected tubes and by the period of $Y$.
+		For any visible object $X$, Theorem~\ref{t:form} gives
+		\[
+			0=\frac{\epsilon(X,Y)-\epsilon(X,\tau^nY)}{n}
+			=\frac1n\sum_{a=0}^{n-1}Q(X,\tau^aY)
+			=\sum_i k_i b_i(X)b_i(Y).
+		\]
+		On each orbit of directions under $\Sigma$, the numbers $k_i$ are equal.
+		By Corollary~\ref{t:one-orbit}, we can choose a visible $X$ with positive ranks precisely on this orbit.
+		Hence the common value of $k_i$ on the orbit is zero.
+
+		Now $E_i\ne\varnothing$ and
+		\[
+			|E_i|+\sum_{C\in\mathcal U_i}(1-1/r_C)=2.
+		\]
+		Each nonzero summand lies in $[1/2,1)$.
+		This proves the two assertions concerning the directions.
+
+		For any visible object $Z$, let $Z_*$ be the direct sum of one representative of each isomorphism class in its $\tau$-orbit.
+		Since $\tau Z_*\cong Z_*$, we have $Q(Z_*,Z_*)=0$.
+		As all $k_i$ vanish, the expression for $Q(Z_*,Z_*)$ in Theorem~\ref{t:form} is a sum of squares.
+		An unpaired summand of $M_Z$ would contribute the square of a positive integer to this sum.
+		This proves the last assertion.
+	\end{proof}
+
+	For each direction in case (2) of Lemma~\ref{per:directions}, order the two mouths of each of its two nonhomogeneous tubes.
+	Let $u_i(X)$ and $u'_i(X)$ be the two differences of the entries of the corresponding vectors $v_C(X)$.
+	Both differences are congruent to $b_i(X)$ modulo two.
+	For a visible object $X$, let $\alpha(X)$ be the integral vector with coordinates
+	\[
+		x_i(X)=\frac{u_i(X)+u'_i(X)}2,\qquad
+		y_i(X)=\frac{u_i(X)-u'_i(X)}2
+	\]
+	for these directions, together with the coordinates $\ell_a(X)=m_P(X)-m_{P'}(X)$ for all pairs $a=\{P,P'\}$ of summands of rank one, in a fixed order within each pair.
+	Only finitely many coordinates are nonzero for each $X$.
+	In a tube of rank two, the inner product of the two vectors obtained by subtracting their means is half the product of the corresponding differences.
+	Moreover, $\tau$ interchanges the mouths in such a tube and the two members of each pair.
+	Hence Theorem~\ref{t:form} gives
+	\begin{equation}\label{per:alpha}
+		Q(X,Y)=(\alpha(X),\alpha(Y)),\qquad
+		\alpha(\tau X)=-\alpha(X).
+	\end{equation}
+	For two distinct visible simple modules $S$ and $T$ of one realization, it follows from Proposition~\ref{t:epsilon} that
+	\begin{equation}\label{per:simple-alpha}
+		\begin{aligned}
+			d(S,S)&=1,\qquad d(S,\tau S)=0,\qquad \|\alpha(S)\|^2=2,\\
+			(\alpha(S),\alpha(T))&=-d(T,\tau S)-d(S,\tau T)\leq 0.
+		\end{aligned}
+	\end{equation}
+	In particular, exactly two coordinates of $\alpha(S)$ are nonzero and both are equal to $1$ or $-1$.
+	This assertion concerns the differences of multiplicities.
+	The multiplicities themselves can be larger.
+
+\subsection{The square of the translation on visible modules}
+	We next prove the following assertion for a visible indecomposable object.
+	The argument is needed because an isomorphism between two restrictions does not by itself give an isomorphism in the stable category.
+
+	\begin{proposition}\label{per:visible-period}
+		Let $X$ be a visible indecomposable object such that
+		\[
+			d(X,X)=1,\qquad d(X,\tau X)=0.
+		\]
+		Then $\tau^2X\cong X$.
+	\end{proposition}
+
+	\begin{proof}
+		Put $\sigma=\tau^2$ and let $G$ be the direct sum of the members of the $\tau$-orbit of $X$, taken once each.
+		Choose an isomorphism $\sigma G\longrightarrow G$ which maps each translated summand onto the corresponding summand of $G$.
+		Omit the directions $i$ for which $n_i=b_i(G)=0$.
+		By Lemma~\ref{t:density} and Theorem~\ref{t:order} we have the filtered algebra
+		\[
+			A_*=\bigcup_{m\geq 0}D(G,T^mG)\ \subseteq\ \mathcal B(M_G,M_G),
+			\qquad A_0=D(G,G),
+		\]
+		where $T$ is given by successive evaluations at the chosen homogeneous mouths.
+		We use the matrix realization of Proposition~\ref{t:polynomial},
+		\[
+			A_*\subseteq\prod_i\Mat_{n_i}(k[\xi_i])
+			\subseteq\prod_i\Mat_{n_i}(k(\xi_i))
+		\]
+		with blocks corresponding to the summands of $G$.
+		In this proof the $\xi_i$ in the matrix rings denote parameters on the lines of the normalization.
+
+		Each chosen homogeneous mouth is fixed by $\sigma$ up to isomorphism.
+		Applying $\sigma$ to a minimal evaluation and using the uniqueness of a minimal approximation, we obtain an isomorphism of the corresponding evaluation triangles.
+		Iterating this construction, we can take the evaluation map $q_G^m$ to itself under the chosen isomorphisms of the end terms.
+		On restriction to $\mathcal W$ the image of $q_G^m$ is invertible, so the induced action on $A_*$ is independent of the choices at the targets.
+		This gives an automorphism of $A_*$ preserving each term of the filtration.
+		The same argument gives compatibility with restriction to each selected tube other than the base tubes, since the evaluations induce isomorphisms on these restrictions by Lemma~\ref{t:tubedense}.
+
+		By Lemma~\ref{per:directions} all the summands of $M_G$ satisfy the hypotheses of Proposition~\ref{np:translation-square}.
+		Consequently the action of $\sigma$ on $\mathcal B(M_G,M_G)$ is inner.
+		Since the image of $A_*$ is dense and composition is continuous, the center of $A_*$ maps into the center of $\mathcal B(M_G,M_G)$.
+		The inclusion of $A_*$ in this last algebra is injective.
+		It follows that $\sigma$ fixes the center of $A_*$ pointwise.
+		Inverting the regular central elements, we see that the induced automorphism of the product of the rational matrix algebras fixes $\prod_i k(\xi_i)$ pointwise.
+		It is therefore given by conjugation by a tuple
+		\[
+			H=(H_i)_i,\qquad H_i\in\GL_{n_i}(k(\xi_i)).
+		\]
+		Indeed, for a full matrix algebra over a field, the images of a system of matrix units give a new basis by applying the first column to a nonzero vector in the image of the first diagonal idempotent.
+		If $p_X$ denotes the projection onto $X$ in $G$, then $Hp_XH^{-1}=p_{\sigma X}$.
+
+		We recall the local conditions for a rational matrix to belong to $A_0$.
+		At the finite points of the lines we take the orders given by Theorem~\ref{t:order}.
+		The conditions at the points belonging to $\mathcal W$ are imposed simultaneously by $\mathcal B(M_G,M_G)$.
+		At infinity on each line we take the full matrix ring over the power series ring in the basis used to measure the pole order.
+		The intersection of these conditions is precisely $A_0$.
+		In fact, the finite conditions first imply that the matrix entries are polynomials in the chosen affine bases.
+		The quotient of the product of the polynomial matrix rings by $A_*$ is finite dimensional.
+		It is the direct sum of its primary parts for the central polynomial parameter, so membership in $A_*$ can be checked in all the finite completions.
+		Lemma~\ref{t:poles} now gives the assertion at infinity.
+		More explicitly, the parameter $\xi_i$ has a simple pole in the transversal parameter at the base mouth, by Proposition~\ref{t:polynomial}.
+		Thus the completions for these two parameters at infinity and at the base mouth, respectively, are isomorphic.
+		The two matrix realizations over this local field differ by a change of basis, by the matrix unit argument above.
+		The lattice at infinity is taken in the transversal basis.
+		The same criterion holds for every block.
+
+		We show that at each point $t$ on line $i$ we can write
+		\begin{equation}\label{per:local-H}
+			H_i=c_tV_t,\qquad c_t\in k((u_t))^\times,
+		\end{equation}
+		where $u_t$ is a local parameter and $V_t$ is a local unit.
+		At the points belonging to $\mathcal W$ we require that the $V_t$ together form a unit of $\mathcal B(M_G,M_G)$.
+
+		At the latter points take the unit implementing $\sigma$ given by Proposition~\ref{np:translation-square}.
+		Its conjugation and that by $H$ agree on $A_*$.
+		The image of $A_*$ spans the full matrix algebra on passing to the fraction field of each branch.
+		Thus the two matrices differ on each branch by a scalar, as required.
+
+		At a finite point belonging to a selected tube $C$, $\sigma$ fixes every mouth of $C$ since $r_C\leq 2$.
+		By \eqref{t:value} the corresponding factor in the completion is $B_C(G)$.
+		The automorphism under consideration acts there by transport of the restriction to $C$, since this holds on the dense image of $A_*$ by the compatibility of the evaluations.
+		In detail, precomposition with $\sigma^{-1}$ and the isomorphism $\sigma G\to G$ act continuously on endomorphisms of that restriction, as the action on every finite segment is determined on another finite segment.
+		Conjugation by $H_i$ is continuous in the fraction field and the two actions agree there by density.
+		By Lemma~\ref{t:tubemodel} the restriction to $C$ is a direct sum of indecomposable injectives for the cyclic quiver, with multiplicities given by the mouth values.
+		An indecomposable injective is determined by its simple socle.
+		Hence the induced automorphism of the local order preserves the isomorphism class of each of these summands.
+		After conjugating by a unit of the order we may assume that each of the primitive diagonal idempotents is fixed.
+		Indeed, choose isomorphisms between the corresponding summands in the two decompositions and take their direct sum.
+		The resulting conjugating matrix over $k((u_t))$ is diagonal.
+		Between any two positions the lattice of entries is of the form $u_t^a k[[u_t]]$ in the local bases.
+		As conjugation preserves this lattice, the two diagonal entries have the same valuation.
+		Dividing by a common power of $u_t$ gives a diagonal unit of the order.
+		This proves \eqref{per:local-H} at $C$.
+
+		At infinity write $H_i$ in the basis defining the filtration and take its elementary divisors.
+		If the valuations of these divisors are unequal, conjugation by the diagonal matrix of elementary divisors increases the pole order of some matrix unit.
+		The changes of basis on either side are integral and invertible.
+		We can prescribe the leading coefficient of an element of $A_*$ of any sufficiently large pole order $m$ in direction $i$ and take its other components to be zero, by Lemma~\ref{t:poles}.
+		Choose the coefficient so that after the first change of basis its leading term is the matrix unit just chosen.
+		Conjugation by $H_i$ then gives a pole of order greater than $m$, contrary to preservation of the filtration.
+		This proves \eqref{per:local-H} also at infinity.
+
+		The determinant of a local unit has valuation zero.
+		Since the divisor of $\det H_i$ has degree zero, we obtain
+		\[
+			n_i\sum_{t\text{ on line }i}\operatorname{ord}_t(c_t)=0.
+		\]
+		Only finitely many terms are nonzero.
+		Multiplying $H_i$ by a rational scalar with the opposite divisor, we may therefore assume that every $c_t$ has valuation zero.
+		Such a rational scalar is obtained by multiplying powers of the linear factors for the finite points.
+		At the selected points and at infinity the resulting $H_i$ is a local unit.
+		Let $E$ be the disjoint union of the $E_i$ for the directions under consideration.
+		By Theorem~\ref{t:lattices}, in the bases of that theorem the local lattices at $E$ contain all matrices of positive order.
+		Thus multiplication on the individual branches by units with constant term one preserves these lattices in both directions.
+		We have obtained
+		\begin{equation}\label{per:remaining-scalars}
+			H|_E=\mu V,\qquad \mu\in(k^\times)^E,\quad
+			V\in \mathcal B(M_G,M_G)^\times.
+		\end{equation}
+		The scalars at different branches may be different, even at branches over the same point of the center.
+
+		For $\lambda\in(k^\times)^E$, let $L_\lambda$ denote the space of rational endomorphisms of the $X$-block satisfying all the conditions for membership in $D(X,X)$, with the condition at $E$ replaced by membership in $\lambda \mathcal B(M_X,M_X)$.
+		Here and below, a scalar at a branch where the block is zero has no effect.
+		We claim that
+		\begin{equation}\label{per:scalar-lattice}
+			L_1=k\id_X,\qquad L_\lambda L_\eta\subseteq L_{\lambda\eta},
+			\qquad \dim_k L_\lambda\geq 1 .
+		\end{equation}
+		The first equality follows from $d(X,X)=1$, and the inclusion follows from multiplication of rational matrices.
+
+		For the dimension estimate, allow a pole of order at most $m$ at infinity on each line.
+		In the affine bases, all the finite conditions are conditions on polynomial matrices modulo fixed powers of finitely many linear factors.
+		Indeed, the unmodified lattice has finite codimension and contains a common nonzero polynomial ideal in the full polynomial matrix lattice.
+		On the full local matrix lattices, multiplication by $\lambda$ is invertible and preserves this ideal branch by branch.
+		In particular one can use the same powers for every $\lambda$ and the codimension of the simultaneous conditions is unchanged.
+		By polynomial interpolation there is a fixed degree bound for representatives of all the resulting truncated matrices.
+		Changing to the bases at infinity increases the pole order by a bounded amount.
+		For $m$ sufficiently large the space before imposing the finite conditions thus maps onto the entire product of the required finite quotients, independently of $\lambda$.
+		The dimensions after imposing the conditions coincide for every $\lambda$.
+		For $\lambda=1$ the dimension, by \eqref{t:filter}, is
+		\[
+			d(X,T^m X)=m\sum_i b_i(X)^2+\epsilon(X,X)=m\sum_i b_i(X)^2+1
+		\]
+		for all sufficiently large $m$.
+		Restoring the condition of regularity at infinity imposes at most $m\sum_i b_i(X)^2$ linear conditions.
+		This proves \eqref{per:scalar-lattice}.
+
+		All the $L_\lambda$ are kernels of systems of linear equations in the same finite dimensional space, with coefficients regular in $\lambda$ on the torus.
+		To see the finite dimensionality, omit the conditions at the exceptional finite points but retain integrality of the entries in the affine bases and the bounds at infinity.
+		These bounds give a common degree bound on the polynomial entries.
+		As $\dim_k L_1=1$, a nonvanishing minor and \eqref{per:scalar-lattice} give a solution $a_\lambda\in L_\lambda$ depending regularly on $\lambda$ in a neighborhood of $1$, with $a_1=\id_X$.
+		We may take the neighborhood invariant under inversion.
+		Both products $a_\lambda a_{\lambda^{-1}}$ and $a_{\lambda^{-1}}a_\lambda$ belong to $L_1$ and are nonzero after shrinking the neighborhood.
+		Consequently
+		\[
+			\{\lambda\in(k^\times)^E\mid
+				\text{some }a\in L_\lambda\text{ is invertible with }a^{-1}\in L_{\lambda^{-1}}\}
+		\]
+		is a subgroup containing a nonempty open subset.
+		The torus is irreducible, so this subset meets each of its translates.
+		Hence the subgroup is the whole torus.
+
+		Choose such an $a$ for $\lambda=\mu^{-1}$ in \eqref{per:remaining-scalars}.
+		The product of the block $p_{\sigma X}Hp_X$ with $a$ on the right satisfies all the local conditions from $X$ to $\sigma X$, and the inverse satisfies the reverse conditions.
+		Indeed, $V$ carries the $X$-projection to the $\sigma X$-projection, and the two scalar factors cancel at $E$.
+		By the local criterion this gives an isomorphism in $D$.
+		Since $X$ and $\sigma X$ are indecomposable with positive rank in some direction, the ideal $I$ is contained in the radical of each of their endomorphism rings.
+		The isomorphism therefore lifts to the stable category.
+	\end{proof}
+
+\subsection{The simple modules of all realizations}
+	\Needspace{4\baselineskip}\phantomsection\label{proof:per:periodic-simples}
+	\begin{proof}[Proof of Theorem~\ref{per:periodic-simples}]
+		For a visible simple module the assertion about $\tau^2$ follows from \eqref{per:simple-alpha} and Proposition~\ref{per:visible-period}.
+		For a simple module in a selected tube it follows from Lemma~\ref{per:directions}.
+
+		For the simple modules in $\mathcal W$ we apply Propositions~\ref{np:contact-period} and~\ref{np:contacts}.
+		Indeed, Lemma~\ref{per:directions} excludes unpaired summands in every visible restriction.
+		The equivalence at each stage of Proposition~\ref{np:contacts} preserves periodicity and carries $\mathcal U$ to a maximal compatible family with nonzero orthogonal subcategory, so Lemma~\ref{per:directions} applies at every stage.
+		The subquotients of the radicals of the modules $L_i$ of Proposition~\ref{np:contact-period} thus have period dividing two at each realization.
+		Every original simple module in $\mathcal W$ occurs among those subquotients at the first stage at which its vertex is in contact with the complementary vertices.
+		Up to that stage it has undergone only suspensions.
+		This gives $\tau^2S\cong S$ for every original simple module in $\mathcal W$ as well.
+
+		The rank of the tube of a simple module now divides two.
+		By Proposition~\ref{t:mesh} its quasi-length is strictly smaller than the rank.
+		It follows that the rank is two and the quasi-length is one.
+		The same proposition gives $z_C+z_{\Ser C}\leq r_C-1$, proving the last assertion.
+	\end{proof}
+
+\subsection{Keeping a subset of the directions}
+	Later we shall use all tubes in just one orbit of directions under suspension.
+	Maximality was used in the proof of Lemma~\ref{per:directions} when applying Proposition~\ref{t:paired}.
+	We therefore explain why the conclusions of the lemma remain valid when some directions are omitted.
+
+	\begin{lemma}\label{per:smaller}
+		Let $\mathcal U_0$ be the family obtained from $\mathcal U$ by keeping a nonempty union of orbits of directions under suspension, with all the tubes in each of these directions.
+		The points of the normalization belonging to the orthogonal subcategory on each retained line are the same for the two families.
+		Lemma~\ref{per:directions} and \eqref{per:alpha} hold for $\mathcal U_0$ and its orthogonal subcategory $\mathcal W_0$.
+	\end{lemma}
+
+	\begin{proof}
+		By Corollary~\ref{t:one-orbit}, there is a visible object $X$ for $\mathcal U$ with positive rank in every retained direction and rank zero in every omitted direction.
+		Each indecomposable summand of $X$ has positive rank in a retained direction and hence is visible for $\mathcal U_0$ as well.
+		In each omitted tube all the mouth values of $X$ vanish, since their sum is zero.
+		Choose the same reference homogeneous tubes in the retained directions for both constructions.
+		They can be chosen in the intersection of the finitely many open sets required for $X$.
+		The extra evaluations for $\mathcal U$ have zero source and the evaluations in the retained directions preserve the vanishing at the omitted mouths.
+		Consequently the successive evaluation maps for $X$ agree in the two constructions.
+		The quotients by maps of general rank zero agree on their terms, since all morphisms under consideration have rank zero in every omitted direction.
+		This gives the same filtered algebra $A_*(X,X)$.
+
+		Take the same central parameter and the same normalization of this order.
+		In each completion the homomorphisms to the retained tube factors are given by exactly the same evaluations.
+		The omitted tubes contribute no factor.
+		By \eqref{t:value} in the proof of Theorem~\ref{t:order}, the joint kernel of projection to the tube factors gives the completed factor for $\mathcal W$ in one construction and for $\mathcal W_0$ in the other.
+		As $X$ has positive rank on every retained line, every branch there occurs.
+		This proves the assertion about the points.
+		The comparison uses only the order for this particular $X$.
+
+		Since the tubes in each retained direction are unchanged, the coefficient $k_i$ is still zero.
+		For a visible object of the smaller family, sum its entire $\tau$-orbit as in the last paragraph of the proof of Lemma~\ref{per:directions}.
+		The sum of squares is again zero and excludes every unpaired summand.
+		The construction of \eqref{per:alpha} thus applies to the smaller family.
+	\end{proof}

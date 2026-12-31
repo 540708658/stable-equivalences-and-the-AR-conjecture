@@ -1,0 +1,598 @@
+\IfFileExists{C:/Windows/Fonts/simsun.ttc}{\PassOptionsToClass{fontset=windows}{ctexart}}{\PassOptionsToClass{fontset=fandol}{ctexart}}
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+\usepackage[left=22.5mm,right=22.5mm,top=23.7mm,bottom=22.5mm,headsep=7mm,headheight=17pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,booktabs,tabularx,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{17304A}\definecolor{teal}{HTML}{00675C}\definecolor{rulegray}{HTML}{C1D1D9}
+\hypersetup{colorlinks=true,bookmarksopen=true,bookmarksopenlevel=0,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={稳定等价的 AR 猜想与 Gorenstein 对称猜想}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}稳定等价的 AR 猜想与同调猜想}\fancyhead[R]{\small\color{teal}主文\quad 稳定等价与自内射维数}
+\fancyfoot[C]{\small\color{ink}\thepage}\renewcommand{\headrulewidth}{.4pt}
+\linespread{1.55}\setlength{\parindent}{0pt}\setlength{\parskip}{.72em}\setlength{\emergencystretch}{2em}\raggedbottom
+\setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=2em,topsep=.25em,itemsep=.25em,parsep=0pt}
+\newcommand{\sect}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\bfseries\color{teal}#1}\hspace{.72em}{\LARGE\bfseries\color{ink}#2}\par\vspace{.3em}}
+\newcommand{\hd}[1]{\par\smallskip{\bfseries\color{ink}#1}\quad}
+\newcommand{\bt}[1]{\par\vfill{\color{rulegray}\hrule height .6pt}\vspace{.45em}{\small #1\par}}
+\newcommand{\qedm}{\hfill$\square$}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\md}{\mbox{-}\mathrm{mod}}
+\newcommand{\pr}{\mbox{-}\mathrm{proj}}
+\newcommand{\smd}[1]{\underline{#1\md}}
+\newcommand{\stgr}[1]{\underline{#1\mbox{-}\mathrm{grmod}}}
+\newcommand{\X}{\mathcal X}\newcommand{\Y}{\mathcal Y}\newcommand{\C}{\mathcal C}
+\newcommand{\U}{\mathcal U}\newcommand{\W}{\mathcal W}
+\newcommand{\HR}{\mathcal H}\newcommand{\TA}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\FF}{\mathbb F}
+\newcommand{\Db}{\mathrm D^b}\newcommand{\Kb}{\mathrm K^b}
+\DeclareMathOperator{\Ext}{Ext}\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\pd}{pd}\DeclareMathOperator{\idim}{id}
+\DeclareMathOperator{\domdim}{domdim}\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Tor}{Tor}\DeclareMathOperator{\add}{add}\DeclareMathOperator{\Filt}{Filt}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\thick}{thick}\DeclareMathOperator{\per}{per}
+\newcommand{\ST}{\mathsf{StAR}}\newcommand{\GSC}{\mathsf{GSC}}
+\newcommand{\cx}[1]{\textup{#1}}
+\newcommand{\arrowp}[2]{\underline{\textup{(#1)}\Rightarrow\textup{(#2)}}}
+\newcommand{\Gr}{\mathrm G}
+\newcommand{\Ga}{\mathsf G}
+\newcommand{\Rf}{\mathsf P}
+\newcommand{\Gfam}{\mathfrak G}
+\newcommand{\Tf}{\mathsf T}
+\newcommand{\ud}{\underline{\End}}
+\newcommand{\rh}{\mathbf R\!\Hom}
+\newcommand{\stpart}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\DX}{\mathcal D}
+\newcommand{\scrF}{\mathscr F}
+\newcommand{\Cat}{\mathcal C}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\Gsym}{\operatorname{Sym}}
+\newcommand{\resAR}{\mathsf{StAR}_{\rm res}}
+\newcommand{\perpAR}{\mathsf{StAR}_{\perp}}
+\newcommand{\ufhom}{\underline{\Hom}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\ftpart}[2]{\newpage\sect{F#1}{#2}}
+
+\newcommand{\GP}{\operatorname{Gproj}}
+\newcommand{\okX}{\mathcal R}
+\newcommand{\Cond}{\mathsf{Exist}}
+\newcommand{\minAR}{\mathsf{StAR}_{\rm min}}
+\newcommand{\graAR}{\mathsf{StAR}_{\rm Gp}}
+\newcommand{\rtpart}[2]{\newpage\sect{R#1}{#2}}
+\newcommand{\Syz}{\mathcal S}
+\newcommand{\fC}{\mathcal H}
+\newcommand{\ffinj}{\mathcal I_{\rm f}}
+\newcommand{\lvl}{\mathsf L}
+\newcommand{\tocjump}[2]{\hyperlink{sec#1.1}{#2}}
+\newcommand{\gotop}{\hyperlink{introBN.0}{\small\color{teal}稳定等价的 AR 猜想与同调猜想}}
+\fancyhead[L]{\gotop}
+\begin{document}
+\fontsize{12pt}{16pt}\selectfont
+\newpage
+\pagenumbering{arabic}\renewcommand{\thepage}{BN\arabic{page}}
+\fancyhead[R]{\small\color{teal}极小内射分解中的两侧计数}
+\pdfbookmark[0]{左右极小内射分解中的直和项种数}{introBN}
+\newcommand{\bnpart}[2]{\newpage\sect{BN#1}{#2}}
+\newcommand{\bnD}{\mathcal D}
+\newcommand{\bnU}{\mathcal U}
+\newcommand{\bnV}{\mathcal V}
+\newcommand{\bnX}{\mathcal X}
+\newcommand{\bnY}{\mathcal Y}
+\newcommand{\bnS}{\mathbb S}
+\newcommand{\bnZ}{\mathsf Z}
+\newcommand{\bnA}{\mathsf A}
+\newcommand{\bnB}{\mathsf B}
+\newcommand{\bnC}{\mathsf C}
+\newcommand{\bnM}{\mathsf M}
+\newcommand{\bnF}{\mathsf F}
+\newcommand{\bnH}{\mathsf H}
+\newcommand{\bnT}{\mathsf T}
+\newcommand{\bnE}{\mathsf E}
+\newcommand{\bnG}{\mathsf G}
+\newcommand{\bnL}{\mathsf L}
+\newcommand{\bnW}{\mathsf W}
+\newcommand{\bnK}{\mathfrak K}
+\newcommand{\bnQ}{\mathfrak Q}
+\newcommand{\bnsg}{\mathrm D_{\rm sg}}
+\newcommand{\bnsoc}{\operatorname{soc}}
+\newcommand{\bntop}{\operatorname{top}}
+\newcommand{\bngl}{\operatorname{gl.dim}}
+\newcommand{\bnLT}{\otimes^{\mathbf L}}
+\newcommand{\bnSM}{\sim_{\rm M}}
+\newcommand{\bnDA}{\mathfrak D}
+\begin{center}
+ {\LARGE\bfseries\color{ink}左右极小内射分解中的直和项种数}\\[6pt]
+ {\large\color{teal}1-Gorenstein 代数上的同调等式与稳定等价的 AR 猜想}\\[4pt]
+ {\small 研究稿\quad 2026 年 12 月 16 日}
+\end{center}
+固定代数闭域 $k$。取有限维基本代数 $\Lambda$，左右自内射维数至多一，两侧均无投射单模。对 $R=\Lambda,\Lambda^\op$ 均取有限生成左模，写极小内射分解
+\[
+               0\to R\to I^0_R\to I^1_R\to0 .
+\]
+$S_R,T_R$ 分别为 $I^0_R,I^1_R$ 的底，删去重复项。记 $b_j(R)$ 为 $I^j_R$ 中不可分解直和项的\textbf{种数}，不计重数。设 $D=\Hom_k(-,k)$，$n(R),s(R)$ 分别数全部、非投射单模的同构类。
+
+\hd{只检验一次扩张}
+两侧都要求
+\[
+       \boxed{\qquad
+       \Ext_R^1\big(S_R\oplus D\Ext_R^1(T_R,R),\,T_R\big)=0 .
+                 \qquad}                                               \tag{BN1}
+\]
+这个条件只涉及同一个代数及其对立代数。令 $\bnDA_k$ 为任意两个有限维代数间的 Morita 型稳定等价所能产生的非投射单模种数差的集合。
+
+\hd{定理一}
+在上述范围内，
+\[
+ \boxed{\begin{aligned}
+   \bnDA_k
+     &=\{b_0(\Lambda)-b_0(\Lambda^\op)\}\\
+     &=\{b_1(\Lambda^\op)-b_1(\Lambda)\}.
+ \end{aligned}}                                                         \tag{BN2}
+\]
+因此 Morita 型稳定等价的 AR 猜想恰好等价于这些代数都有
+\[
+             b_0(\Lambda)=b_0(\Lambda^\op).
+\]
+可再要求 $\Lambda$ 连通，两侧自内射维数均为一，无非零投射内射模，每个单模的投射维数和内射维数均无限。
+\bt{这是普通极小内射分解上的同调判据。两个自内射维数在此已相等。尚未把它等同于所有代数上的 Gorenstein 对称猜想。}
+\bnpart{2}{两种读法与一般形式}
+\hd{最短证明}
+先只看第 BN1 页最后一句的范围。在此每个单模恰好是左正则模的底因子，或者其对偶是右正则模的底因子，见第 BN8--BN11 页。若在条件中直接要求这一划分，只读第 BN3--BN7 页即可。所有计数差在这个更小范围内仍能实现。其代数均为
+\[
+              \begin{pmatrix} A&P\\0&B\end{pmatrix},\qquad
+       A,B\text{ 自入射},\quad P\otimes_B-:\smd B\longrightarrow\smd A .
+\]
+此时 (BN1) 直接检验两个伴随的余单位。没有用到给定的加性等价能否提升为双模。
+
+\hd{一般形式}
+允许投射单模时记 $c(R)$ 为其种数，设
+\[
+       a(R)=b_0(R)-c(R),\qquad b(R)=b_1(R)+c(R).
+\]
+允许在任一侧将 (BN1) 放宽为
+\[
+       \Ext^1_R(S_R,T_R)=0,\qquad
+       \Ext^2_R(D\Ext^1_R(T_R,R),T_R)=0 .                              \tag{BN3}
+\]
+\hd{定理二}
+只假设两侧自内射维数至多一，且在两侧都取 (BN3)，则
+\[
+ \boxed{\quad \bnDA_k=\{a(\Lambda)-a(\Lambda^\op)\}
+                       =\{b(\Lambda^\op)-b(\Lambda)\} .\quad}
+\]
+每个这样的 $\Lambda$ 去掉自入射直积因子后可写成
+\[
+             \begin{pmatrix}
+                A&M&P\oplus(M\otimes_H N)\\
+                0&H&N\\0&0&B
+             \end{pmatrix}.                                           \tag{BN4}
+\]
+$A,B$ 自入射，$H$ 遗传，$M,N$ 为投射双模。$P$ 在两侧分别投射，删去两端半单块后给出 Morita 型稳定等价。任一块可空。乘法和反向构造见第 BN14--BN17 页。
+\bt{从第一个角到第三个角应当先模掉经过中间点的乘积。这个商给出 $P$，整个角则多了一项投射双模。}
+\bnpart{3}{从单模的划分读出三角矩阵}
+\hd{先假设两侧的底互补}
+取第 BN1 页的一份输入。暂设左侧每个单模在 $S_\Lambda, D S_{\Lambda^\op}$ 中出现且只出现一次。令 $e,f$ 为这两组点的幂等元，$e+f=1$。在自内射维数至多一时，每个单模恰出现于同侧 $S_R,T_R$ 之一。因为若它嵌入投射模，则由移维得到 $\Ext^1_R(-,R)$ 在它上面为零。非零模不能同时与 $R$ 在零次、一次正交，见第 BN8 页。
+
+对左模用箭 $i\to j$ 表示 $\Ext^1(L_i,L_j)\ne0$。由 $\Ext^1_\Lambda(S_\Lambda,T_\Lambda)=0$，没有从 $e$ 到 $f$ 的箭。因此 $f\Lambda e=0$，可按根基滤过逐层看出。写
+\[
+          \Lambda=\begin{pmatrix}A&P\\0&B\end{pmatrix},
+          \qquad A=e\Lambda e,\ B=f\Lambda f,\ P=e\Lambda f.
+\]
+记 $I X=(X,0)$、$W Y=(0,Y)$。$I$ 正合保投射，故
+\[
+    \Ext^1_A(X,A\oplus P)\simeq\Ext^1_\Lambda(I X,\Lambda)=0.
+\]
+末项先对 $A$ 单模成立，再按长度归纳。故 $A$ 自入射，$P$ 左内射即左投射。在对立代数上得 $B$ 自入射且 $P$ 右投射。两角没有半单块，因为 $A$ 的投射单模仍为 $\Lambda$ 的投射单模，对 $B^\op$ 亦同。
+
+\hd{两侧都生成}
+$F=P\otimes_B-$ 对每个 $B$ 单模 $Y$ 非零。否则 $WY=\Lambda f\otimes_B Y$，由正合诱导有 $\Ext^1_\Lambda(WY,\Lambda)=\Ext^1_B(Y,B)=0$，矛盾。故 $P_B$ 含每个不可分解投射模。由对立侧知 $\,{}_A P$ 也是生成元。
+\bt{以上只用 (BN1) 的第一部分。第二部分将精确检验 $F$ 是否在稳定范畴上给出等价。}
+\bnpart{4}{一次 Ext 给出一个余单位的核}
+\hd{第 1 步\quad 左伴随}
+记 $L$ 为 $F$ 的左伴随，$G$ 为右伴随。分别以
+\[
+          P^\ell=\Hom_{B^\op}(P,B),\qquad P^r=\Hom_A(P,A)
+\]
+张量给出。两者在两侧分别投射，因为 $A,B$ 自入射且 $P$ 在两侧分别投射。因此 $L,F,G$ 正合保投射。$F$ 忠实，故余单位 $\epsilon:LF\to1$ 逐模满。记 $K(Y)=\ker\epsilon_Y$。
+
+令 $JY=(FY,Y,1)=\Lambda f\otimes_B Y$。对任意 $B$-模 $Y$ 有
+\[
+         0\longrightarrow I F Y\longrightarrow JY
+                            \longrightarrow W Y\longrightarrow0 .
+\]
+把 $J B$ 作靶。$\Ext^1_\Lambda(JY,J B)=\Ext^1_B(Y,B)=0$。又 $\Hom_\Lambda(WY,J B)=0$，因为 $F$ 忠实。于是有正合列
+\[
+  0\to\Hom_B(Y,B)\longrightarrow\Hom_A(FY,P)
+             \longrightarrow\Ext^1_\Lambda(WY,\Lambda f)\to0.
+\]
+经伴随，中间模为 $\Hom_B(LF Y,B)$，首箭为前合成 $\epsilon_Y$。记 $\nu_B=D\Hom_B(-,B)$，它是自等价。故
+\[
+       fD\Ext^1_\Lambda(WY,\Lambda)\simeq\nu_B K(Y).                    \tag{BN5}
+\]
+
+\hd{第 2 步\quad 再测一次}
+取 $f$ 分量正合保投射，右伴随是 $W$。对任意 $B$-模 $V$ 和 $j\ge1$ 有
+\[
+   \boxed{\quad
+   \Ext^j_\Lambda(D\Ext^1_\Lambda(WY,\Lambda),WV)
+       \simeq \Ext^j_B(\nu_B K(Y),V).
+   \quad}                                                             \tag{BN6}
+\]
+在 $Y,V$ 跑遍单模时，右边对 $j=1$ 或 $j=2$ 全为零都等价于每个 $K(Y)$ 投射。因 $B$ 自入射，有限投射维数就是投射。
+\bt{特别地，在互补划分下 (BN1) 和 (BN3) 已经等价。两者都不要求先算任一稳定态射空间。}
+\bnpart{5}{逐个单模的投射性足以控制双模}
+\hd{第 3 步\quad 投射双模的判据}
+设 $\,{}_C U_D$ 是有限维双模，$U_D$ 投射，且对每个左 $D$ 单模 $Y$，$U\otimes_D Y$ 为左 $C$-投射模。则 $U$ 为投射双模。
+
+取 $C\otimes_k D^\op$ 上的投射覆盖 $Q\to U$，核为 $K$。此列在右 $D$ 上分裂，故模去右根基后仍正合。又因 $k$ 代数闭，
+\[
+          K\subseteq(\rad C)Q+Q(\rad D).
+\]
+所以 $K/K\rad D$ 是 $Q/Q\rad D$ 中包含于根基的左 $C$-子模。由假设商是投射模，这个子模只能为零。故 $K=0$。
+
+\hd{第 4 步\quad 从核到分裂}
+在第 BN4 页的余单位中取 $Y=B$，得双模正合列
+\[
+              0\to K(B)\to P^\ell\otimes_A P\to B\to0 .
+\]
+它在右 $B$ 上分裂，故 $K(B)\otimes_B Y=K(Y)$。由 (BN6) 和刚才的判据，$K(B)$ 是投射双模。$B\otimes_k B^\op$ 自入射，因 $B$ 基本自入射，故投射双模也是内射双模。由此得
+\[
+               P^\ell\otimes_A P\simeq B\oplus Q_B.
+\]
+这里 $Q_B$ 是投射双模。在 $\Lambda^\op$ 上交换两个顶点组，用 $P^\op$ 作连接双模。左伴随给出的余单位对调左右作用后就是 $F G\to1$ 的余单位。得
+\[
+                P\otimes_B P^r\simeq A\oplus Q_A .
+\]
+\bt{后一处可直接看评价箭。$p\otimes h$ 送到 $h(p)$，其中 $h\in\Hom_A(P,A)$。在对立代数上把两个张量因子的次序调回即可。}
+\bnpart{6}{两个不同的伴随如何给出同一份逆}
+\hd{第 5 步\quad 双模层面的消去}
+把 $P^\ell\otimes_A P\otimes_B P^r$ 按两种顺序计算。投射双模与两侧分别投射的双模作张量，仍是投射双模。因而 $P^\ell$ 与 $P^r$ 模去投射双模直和项后同构。第 BN5 页的两式可使用同一份逆 $N$，即
+\[
+           P\otimes_B N\simeq A\oplus Q'_A,\qquad
+           N\otimes_A P\simeq B\oplus Q'_B.
+\]
+这是因为 $A,B$ 的正则双模都没有非零投射双模直和项。这样的直和项由中心幂等元给出，会使对应块的所有单模都投射，矛盾。故 $P$ 给出 Morita 型稳定等价，并且
+\[
+          b_0(\Lambda)-b_0(\Lambda^\op)=n(A)-n(B).
+\]
+
+\hd{顺便证明一个反向判据}
+取任意无半单块的自入射基本代数 $A,B$ 和两侧分别投射的 $P$。若
+\[
+                  \underline F:\smd B\longrightarrow\smd A
+\]
+为等价，则 $P$ 已给出 Morita 型稳定等价。确实，$F$ 不能杀掉任何单模，故 $P_B$ 生成。$\,{}_A P$ 也生成，因为若某个 $A$ 单模不是它的商，$G$ 就杀掉这个单模，而 $\underline G$ 是逆等价。
+
+于是两个余单位均逐模满，且在稳定范畴中可逆。故核投射。具体地，满射在稳定范畴可逆时，逆箭的复合差经投射模分解，可沿满射提升，调整后得到普通截面。此时核在稳定范畴为零。由第 BN5 页的双模判据及本页的消去得证。
+\bt{反之，若 $P$ 已给出 Morita 型稳定等价，上述两个核当然投射。因而第 BN4 页的检验在两个方向都成立。}
+\bnpart{7}{每个原始差值都能用两块实现}
+\hd{第 6 步\quad 从任意自入射两端出发}
+给定无半单块的非零基本自入射代数 $A,B$ 间 Morita 型稳定等价，方向取 $B\to A$，给出的双模为 $P_0$。取
+\[
+      P=P_0\oplus(A\otimes_k B)^{\oplus2},\qquad
+      \Lambda=\begin{pmatrix}A&P\\0&B\end{pmatrix}.
+\]
+仍有同一稳定等价。$\Lambda$ 连通基本，因为每一对跨块顶点的角均非零。
+
+左模 $Z=(X,Y,\alpha)$ 有正合列
+\[
+          0\to I F Y\to I X\oplus JY\to Z\to0,
+\]
+其中首箭两分量为 $-\alpha$ 和自然包含。$I,J$ 均正合保投射，限制正则模到两角是投射内射模。由伴随，前两项到 $\Lambda$ 的正次 Ext 都为零。因此左自内射维数至多一，对立侧同理。
+
+$A$ 的单模延零可嵌入 $I A$，$B$ 的单模延零到 $\Lambda$ 没有非零箭，由 $F$ 忠实即得。故两侧的底恰为两块且互补，左右自内射维数均为一。第 BN4--BN6 页给出 (BN1)。任一单模的投射维数无限，只需限制到它原来的角，限制保投射。由对偶，内射维数也无限。
+
+\hd{为何没有投射内射模}
+$A$ 点的投射模只支撑在 $A$，$B$ 点的内射模只支撑在 $B$。其余投射模和内射模均有两种分量。$B$ 点的投射模的 $A$ 分量至少含两份 $A$，而 $A$ 点的内射模的 $A$ 分量不可分解，故不能同构。
+\bt{至此，在预设两侧底互补的范围，(BN2) 已对自入射代数间的全部差值成立。第 BN18 页说明如何把一般 Morita 型的差值保留到自入射两端。}
+\bnpart{8}{同一侧的两项确实划分全部单模}
+\hd{第 7 步\quad 投射对偶}
+现只假定 $R$ 两侧自内射维数至多一。记
+\[
+        (-)^*=\rh_R(-,R):\Db(R\md)\to\Db(R^\op\md)
+\]
+为反变函子。它与另一侧的投射对偶互逆。用有上界的有限型投射分解 $P$ 表示任一有界对象，第一次取对偶得逐项投射的有下界复形 $Q$，上同调有界。第二次取对偶时，$\Hom_{R^\op}^\bullet(Q,R)$ 就计算出导出 Hom，因 $R$ 有长度至多一的内射分解。将它代入后，逐列比较同构只需对有限高度的双复形取总复形。若需保留另一侧作用，可用右模的自然嵌入 $R\to\Hom_k(R,R)$ 及其余核作内射分解。逐项双对偶即得所求。
+
+因此非零模不可能有 $\Hom_R(X,R)=0=\Ext^1_R(X,R)$。若单模的零次 Hom 非零，就嵌入投射模，所以一次 Ext 为零。由极小内射分解，
+\[
+ \begin{aligned}
+     L\mid S_R&\iff\Hom_R(L,R)\ne0\iff\Ext^1_R(L,R)=0,\\
+     L\mid T_R&\iff\Hom_R(L,R)=0\iff\Ext^1_R(L,R)\ne0.
+ \end{aligned}
+\]
+特别 $b_0(R)+b_1(R)=n(R)$，且 $a(R)+b(R)=n(R)$。
+
+\hd{第 8 步\quad 一个自等价}
+令 $\bnsg(R)=\Db(R\md)/\thick R$，商函子写作 $\pi$。因为 $\thick DR=\thick R$，投射对偶和 $D$ 都降到相应的奇异范畴。置
+\[
+    \bnS_R=(D\circ(-)^*)[-1],\qquad
+    D\bnS_R^{-1}\simeq\bnS_{R^\op}D,\qquad
+    \bnS_R\pi T_R=\pi D\Ext^1_R(T_R,R).
+\]
+\bt{这里只需 $\bnS_R$ 是自等价和这两条公式。下一页说明它正是奇异范畴上的 Serre 自等价。}
+\bnpart{9}{这个自等价给出 Serre 对偶}
+\hd{第 9 步\quad 先在一次合痕上验证}
+若 $X$ 为一次合痕，$\Ext_R^{>0}(X,R)=0$。此时有
+\[
+    \underline{\Hom}_R(X,Y)=\Hom_{\bnsg(R)}(\pi X,\pi Y),\qquad
+    \Ext^1_R(X,Y)=\Hom_{\bnsg(R)}(\pi X,\pi Y[1]).
+\]
+用 $Y\to\Omega^jY[j]$ 作分母即可。因为完美复形到这些靶的 Hom 最终消失，故这些分母余终。相应过渡箭是合痕列的连接映射，在正次均同构，零次到一次为满射，核是经投射模分解的箭。
+
+取函子性的投射展示 $P_1\to P_0\to X\to0$，记 $\nu=D\Hom_R(-,R)$，令 $\tau X=\ker(\nu P_1\to\nu P_0)$。有自然正合列
+\[
+             0\to\tau X\to\nu P_1\to\nu P_0\to\nu X\to0 .
+\]
+在两中项上取从 $Y$ 出发的 Hom。利用 $\Hom(Y,\nu P_i)=D\Hom(P_i,Y)$，在 $\nu P_0$ 处的上同调给出
+\[
+      \Ext^1_R(Y,\tau X)=D\underline{\Hom}_R(X,Y).
+\]
+确实，$\Hom(Y,\nu X)$ 的对偶为 $\Hom_R(X,R)\otimes_R Y$，到 $\Hom_R(X,Y)$ 的像正是经投射模分解的箭。
+
+若 $Y$ 也是一次合痕，以上两式及 $\pi(\tau X)[1]\simeq\pi(\nu X)[-1]$ 给出
+\[
+          D\Hom_{\bnsg(R)}(\pi X,\pi Y)
+             \simeq \Hom_{\bnsg(R)}(\pi Y,\bnS_R\pi X).
+\]
+每个奇异对象都可写成一次合痕的平移，由截断有上界投射分解得到。也可去掉平移，见下页。因而该对偶给出整个范畴的 Serre 自等价。
+\bt{展示可以用前两项自由分解，不必极小。更换展示多出的内射项在奇异商为零。}
+\bnpart{10}{将两侧的底变成两个自入射角}
+\hd{第 10 步\quad 去掉平移}
+若 $X$ 是一次合痕，则其投射对偶是一个右模，且嵌入投射模。第 BN8 页的双对偶给出普通双对偶同构。对 $\Hom_R(X,R)$ 取右投射覆盖，其核也是一次合痕。再取普通对偶，由一次 Ext 消失得到
+\[
+                   0\to X\to P\to X'\to0
+\]
+且 $P$ 投射，$X'$ 是右合痕的对偶，仍为一次合痕。于是第 BN9 页可取无平移的代表。两侧都是一次合痕时，自然性在整个奇异范畴成立，因为从稳定态射到奇异态射已经全忠实。
+
+\hd{第 11 步\quad 取角}
+设 (BN3) 第一式在两侧成立。$e,f$ 分别是 $S_\Lambda,D S_{\Lambda^\op}$ 对应的点集之和。先不假设互补。与第 BN3 页一样，
+\[
+    (1-e)\Lambda e=0,\qquad f\Lambda(1-f)=0,\qquad
+    A=e\Lambda e,\quad B=f\Lambda f\quad\text{均自入射}.
+\]
+$e\Lambda$ 为投射左 $A$-模，$\Lambda f$ 为投射右 $B$-模。若 $e,f$ 有交，在 $A$ 中没有从交外指向交内的箭。自入射代数内这样的划分必为直积。确实，若自入射代数 $C$ 内有 $(1-u)Cu=0$，则 $Cu$ 含有的投射模的底全在 $u$ 中。因底置换双射，$\add Cu=\add D(uC)$，故 $uC(1-u)=0$。
+
+所以交内与其余点在 $\Lambda$ 中也没有箭相连，且交内为自入射直积因子。删去这些因子不改变差值。以后可设
+\[
+                           ef=0,\qquad g=1-e-f .
+\]
+\bt{对剩余部分，$e$ 为只允许箭进入的点组，$f$ 为只允许箭离开的点组。仍允许每组内部有箭，也允许有中间点 $g$。}
+\bnpart{11}{中间点为何都只有有限投射维数}
+\hd{第 12 步\quad 一个方向的包含}
+记 $p=1-e$，$D_0=p\Lambda p$。取 $p$ 分量正合保投射，右伴随为延零 $W_0$。写 $\bnZ=D\Ext^1_\Lambda(T_\Lambda,\Lambda)$。因 $T_\Lambda$ 为 $D_0$ 的所有单模延零之和，(BN3) 第二式等价于
+\[
+                        \pd_{D_0}p\bnZ\le1 .
+\]
+(BN1) 更要求 $p\bnZ$ 投射。延零保持完美对象，因为 $W_0D_0$ 是 $\Lambda p$ 除去 $e\Lambda p$，而后者为投射左 $A$-模，延零后仍投射。因此在奇异范畴中 $\pi\bnZ\simeq\pi(e\bnZ)$，右边按 $e$ 延零。
+
+在 $\bnsg(\Lambda)$ 中以 $\bnU_J$ 记顶点组 $J$ 的单模像的厚闭包。由第 BN8 页得
+\[
+                  \bnS_\Lambda\bnU_{1-e}\ \subseteq\ \bnU_e .
+\]
+同理对立侧给 $\bnS_\Lambda^{-1}\bnU_{1-f}\subseteq\bnU_f$。故
+\[
+ \boxed{\quad
+    \bnS_\Lambda\bnU_{1-e}\subseteq\bnU_e\subseteq
+    \bnU_{1-f}\subseteq\bnS_\Lambda\bnU_f\subseteq
+    \bnS_\Lambda\bnU_{1-e} .\quad}                                     \tag{BN7}
+\]
+每个包含均为等号。
+
+\hd{第 13 步\quad 中间单模}
+$\bnU_e$ 与 $\bnU_{1-e}$ 的交为零。事实上 $e$ 上的延零 $\Lambda e\otimes_A-$ 保投射，有正合保投射的右伴随取 $e$ 分量，故从 $\bnU_e$ 到 $\bnU_{1-e}$ 的所有箭均为零。每个 $g$ 单模的像都在交内，因此其投射维数有限。极小分解末项给出不超过一。内射维数也不超过一，或直接用对立侧。
+\bt{例如若每个单模的投射维数无限，则 $g=0$。而若只假定无投射单模，这一步不能直接把有非零有限投射维数的单模删掉。}
+\bnpart{12}{从两端的点算出中间的双模}
+\hd{第 14 步\quad 两个全忠实函子}
+写 $I:A\md\to\Lambda\md$、$W:B\md\to\Lambda\md$ 为沿 $e,f$ 的延零。$I$ 及其右伴随取 $e$ 分量都正合保投射。$W$ 与取 $f$ 分量可从对立侧按 $D$ 得到，因为完美对象也就是有界内射复形的同构像。二者均给出全忠实的延零
+\[
+      \smd A\simeq\bnsg(A)\xrightarrow{\ I\ }\bnsg(\Lambda),
+      \qquad
+      \smd B\simeq\bnsg(B)\xrightarrow{\ W\ }\bnsg(\Lambda).
+\]
+左、右像分别为 $\bnU_e,\bnU_f$。例如 $I$ 有右伴随且全忠实，故像对直和项封闭。自入射代数上的稳定模与奇异范畴的等价由第 BN9--BN10 页直接得到。由 (BN7)，取 $e$ 分量接 $\bnS_\Lambda W$ 给出两角的稳定等价。
+
+\hd{第 15 步\quad 写成普通双模}
+取左 $B$-模 $Y$。所有组成因子在 $T_\Lambda$ 中，故 $\Hom_\Lambda(WY,\Lambda)=0$。置
+\[
+                  P=e\Lambda f/(e\Lambda g\Lambda f).
+\]
+取 $\Lambda f\otimes_B Y\to W Y$ 的核 $K_Y$。中间项对 $I A$ 的全部非负次 Ext 为零，由取 $f$ 分量的伴随即知。$K_Y$ 在 $e,g$ 两块分别为 $e\Lambda f\otimes_B Y,\ g\Lambda f\otimes_B Y$，所以
+\[
+ \begin{aligned}
+  \Ext^1_\Lambda(WY,\Lambda e)
+     &=\Hom_\Lambda(K_Y,I A)\\
+     &\simeq\Hom_A(P\otimes_B Y,A).
+ \end{aligned}
+\]
+末式正因为到 $I A$ 的箭要杀掉 $g$ 分量乘 $e\Lambda g$ 所得的像。张量的右正合性足以给出该余核。
+\bt{这里没有先假设乘法 $e\Lambda g\otimes_{g\Lambda g}g\Lambda f\to e\Lambda f$ 是单射。第 BN15 页才会证明它。}
+\bnpart{13}{抽出的稳定等价确实为 Morita 型}
+\hd{第 16 步\quad 在两侧分别投射}
+第 BN12 页给出关于 $Y$ 自然的同构
+\[
+     e D\Ext^1_\Lambda(WY,\Lambda)
+        \simeq \nu_A(P\otimes_B Y).
+\]
+左端对所有 $B$-模正合，因为 $\Hom_\Lambda(WY,\Lambda)=0$ 且 $\Ext^2_\Lambda(-,\Lambda)=0$。于是 $P_B$ 投射。对 $\Lambda^\op$ 应用同样计算得到 $\,{}_A P$ 投射。因此对稳定模范畴有
+\[
+ \boxed{\qquad
+     \nu_A\underline{(P\otimes_B-)}
+          \simeq e\,\bnS_\Lambda W:\smd B\xrightarrow{\sim}\smd A .
+          \qquad}                                                     \tag{BN8}
+\]
+确实在 $W Y$ 上导出对偶只有一次上同调，故第 BN8 页的平移恰把这个普通模放回零次。在箭上由前页同构的自然性得到 (BN8)。
+
+\hd{第 17 步\quad 保留计数差}
+删去 $A,B$ 的半单直积因子，用余下的中心幂等元截取 $P$，稳定范畴上的函子不变。若一侧变为零，另一侧稳定范畴也为零，差为零。否则由第 BN6 页，截取后为 Morita 型稳定等价。
+
+$A$ 的半单块数恰是 $\Lambda$ 的投射单模种数，因为 $\Lambda$ 投射单模必嵌入 $\Lambda$，故支撑在 $e$，且 $I$ 保持这些投射覆盖。对 $B^\op$ 同理。所以
+\[
+          a(\Lambda)-a(\Lambda^\op)=s(A)-s(B)\in\bnDA_k .
+\]
+第 BN7 页给出由自入射差值到这里的反向实现。结合第 BN18 页，一般形式和定理一均得证。\qedm
+\bt{删去自入射直积因子的步骤在第 BN10 页。它在左右各贡献同样多的非投射单模。若只要两种支持种数相同，不必检验连接双模是否已经删去所有投射双模项。}
+\bnpart{14}{中间角是遗传的}
+\hd{第 18 步\quad 沿外侧角的张量必须正合}
+仍取第 BN10--BN13 页去掉自入射直积因子后的代数，令
+\[
+ H=g\Lambda g,\qquad M=e\Lambda g,\qquad N=g\Lambda f,\qquad
+      p=g+f,\quad D_0=p\Lambda p .
+\]
+证明 $e\Lambda p$ 为投射右 $D_0$-模。对左 $D_0$-模 $Y$，用它的投射分解得到三角
+\[
+  I(e\Lambda p\bnLT_{D_0}Y)\to
+     \Lambda p\bnLT_{D_0}Y\to W_0Y\to I(e\Lambda p\bnLT_{D_0}Y)[1].
+\]
+在 $p$ 分量由恒等给出右边的比较，在 $e$ 分量由恒等给出左边的比较。向 $I A[2]$ 作 Hom，并用中项向 $I A$ 全次正交、$A$ 自入射，得
+\[
+        0=\Ext^2_\Lambda(W_0 Y,I A)
+            \simeq\Hom_A(\Tor^{D_0}_1(e\Lambda p,Y),A).
+\]
+$A$ 是余生成元，故右投射性成立。对立侧同理。
+
+\hd{第 19 步\quad 限制到中间}
+第 BN11 页给出每个 $H$ 单模延零后投射维数至多一。其投射覆盖及一次合痕都支撑在 $e+g$，因为 $f\Lambda(e+g)=0$。因此取 $g$ 分量仍得投射分解，$H$ 遗传。
+
+$M$ 是投射左 $A$-模和投射右 $H$-模，后者用 $D_0g=H$ 及上段。对任一左 $H$ 单模 $X$，用 $H$ 的长度一投射分解知 $M\otimes_H X$ 在 $A$ 上投射维数有限，因此投射。第 BN5 页的判据给出 $M$ 为投射双模。同理 $N$ 为投射双模。
+\bt{特别地，此处不是只证明中间角在奇异范畴中消失。它的整体维数、两条连接双模的投射性都有普通代数上的界。}
+\bnpart{15}{乘法单射和普通代数的直和分解}
+\hd{第 20 步\quad 不允许增加经过中间点的关系}
+在
+\[
+                     D_0=\begin{pmatrix}H&N\\0&B\end{pmatrix}
+\]
+上，任一投射右模 $U$ 的结构箭 $Ug\otimes_H N\to Uf$ 为单射。只需对 $U=D_0$ 验证，再取直和项即可。用于 $e\Lambda p$，其结构箭正是乘法
+\[
+                           M\otimes_H N\longrightarrow e\Lambda f .
+\]
+首项在 $A$-$B$ 双模上投射，因为两因子均为投射双模。由于 $A\otimes_k B^\op$ 自入射，乘法分裂。按第 BN12 页的 $P$ 取一个补，得
+\[
+             e\Lambda f=(M\otimes_H N)\oplus P
+\]
+为 $A$-$B$ 双模分解。因三角矩阵中只有这一处可复合两个非对角块，这个分解给出 (BN4) 的代数同构，乘法取张量到相应的直和项的包含。
+
+\hd{第 21 步\quad 记录反向需要的支撑条件}
+各角在第 BN10 页的标记下还满足下列条件。
+\begin{enumerate}
+ \item $\,{}_A M\oplus{}_A P$ 和 $N_B\oplus P_B$ 分别是生成元。
+ \item 对每个左 $H$ 投射单模 $U$，$M\otimes_H U\ne0$。对每个右 $H$ 投射单模 $V$，$V\otimes_H N\ne0$。
+\end{enumerate}
+第一项若在 $B$ 处失败，则某个单模 $Y$ 被 $P,N$ 张量杀掉。$WY=\Lambda f\otimes_B Y$，从而 $\Ext^1_\Lambda(WY,\Lambda)=0$，与 $ef=0$ 矛盾。第二项在左侧若失败，则 $U$ 延零后是投射单模，必在 $e$ 中，也矛盾。其余同理。
+\bt{这些条件用于保证从矩阵恢复的底恰好给出原标记。若某一角为空，对该角生成性或投射单模的要求按空条件处理。}
+\bnpart{16}{反向构造允许哪些遗传中间块}
+\hd{第 22 步\quad 输入}
+任取 (BN4) 中的 $A,H,B,M,N,P$，满足第 BN2 页所列条件、上页指定的乘法与两项支撑条件。对 $P$ 的条件等价于其给出两端稳定范畴的等价，见第 BN6 页。若两端稳定范畴均为零，允许 $P=0$。
+
+仍记三组点为 $e,g,f$。令 $D_0=p\Lambda p$，$p=g+f$。先有左自内射维数 $\ell(D_0)\le1$。对左模 $(X,Y,\alpha)$ 作第 BN7 页的标准正合列，首项由 $N\otimes_B Y$ 诱导，因 $N$ 是投射双模而投射。中项由 $X,Y$ 诱导，测到 $D_0$ 的 Ext 在次数大于一时消失，因为 $H$ 遗传且 $B$ 自入射。
+
+在 $\Lambda$ 中，$e\Lambda p$ 为左 $A$-投射模，在右 $D_0$ 上是
+\[
+                  (M\otimes_H gD_0)\oplus(P\otimes_B fD_0)
+\]
+也投射。对角为 $A,D_0$ 的两块再用标准列，首项支撑在 $e$，到 $\Lambda$ 的正次 Ext 为零。中项到 $\Lambda$ 的高于一次 Ext 也为零，故 $\ell(\Lambda)\le1$。对立侧同理。
+
+\hd{第 23 步\quad 底的支撑}
+$A$ 单模在 $S_\Lambda$ 内。$B$ 单模都不在其中，因为 $(1-f)\Lambda f$ 为右 $B$-投射生成元。对 $H$ 单模 $U$，延零 $\widetilde U$ 有正合列
+\[
+       0\to I(M\otimes_H U)\to\Lambda g\otimes_H U\to\widetilde U\to0 .
+\]
+首项投射，中项投射维数至多一。若 $\widetilde U$ 投射，则 $U$ 是 $H$ 的投射单模，且 $M\otimes_H U=0$，与支撑条件矛盾。故 $\widetilde U$ 的投射维数为一，也不在 $S_\Lambda$ 中。右侧对偶。
+\bt{至此 $S_\Lambda,D S_{\Lambda^\op}$ 分别给出 $e,f$。两侧 (BN3) 第一式由三角形状直接得到。}
+\bnpart{17}{为什么反向只需要二次 Ext}
+\hd{第 24 步\quad 一个正交关系}
+在奇异范畴中写 $J=\Lambda f\otimes_B-$，$F=P\otimes_B-$，略去 $\pi$。对 $B$-模 $Y$ 有三角
+\[
+                   I F Y\longrightarrow J Y\longrightarrow W Y
+                                            \longrightarrow I F Y[1].
+\]
+事实上 $JY\to WY$ 的核是 $I F Y$ 和 $\Lambda g\otimes_H(N\otimes_B Y)$ 之和，后一项投射。由伴随，对这支首箭前合成得
+\[
+     \Hom(JY,JY'[j])\longrightarrow\Hom(I F Y,JY'[j]).
+\]
+两边分别为 $\Hom_{\bnsg(B)}(Y,Y'[j])$ 与 $\Hom_{\bnsg(A)}(FY,FY'[j])$。右边可略去 $M\otimes_H N\otimes_B Y'$，因为它在 $A$ 上投射。首箭为 $P$ 分量的包含，因而这里恰为由 $F$ 诱导的同构。由长正合列知 $\Hom(WY,JY'[j])=0$。
+
+由 Serre 对偶知 $\Hom(JY'[j],\bnS_\Lambda WY)=0$。由 $J$ 的右伴随，$f\bnS_\Lambda WY$ 在 $\bnsg(B)$ 为零。中间单模均完美，故 $\bnS_\Lambda WY\in\bnU_e$。确实对任一有界复形，先除去其 $e,g$ 分量，所得为 $f$ 分量的延零，而 $W$ 保持完美复形。
+
+\hd{第 25 步\quad 返回普通扩张}
+因此 $\bnS_\Lambda\bnU_{1-e}\subseteq\bnU_e$。作用取 $p$ 分量，得到
+\[
+               pD\Ext^1_\Lambda(T_\Lambda,\Lambda)
+                  \quad\text{在 }D_0\text{ 上有有限投射维数}.
+\]
+由于 $\ell(D_0)\le1$，投射维数至多一。这就给出 (BN3) 第二式。右侧同理，用 $P$ 的对立双模。定理二的矩阵描述至此双向成立。\qedm
+\bt{(BN3) 允许 $p\bnZ$ 的投射维数为一。例如 $1\to2\to3\to4$ 的路径代数满足 (BN3)，却有 $D\Ext^1(S_1,\Lambda)=S_2$ 且 $\Ext^1(S_2,S_3)\ne0$，故不满足 (BN1)。}
+\bnpart{18}{为何覆盖全部 Morita 型稳定等价}
+\hd{第 26 步\quad 删除半单因子}
+任取给出 Morita 型稳定等价的两支双模。可先取基本代表，再截取没有半单直积因子的部分。经过半单块的交叉张量项均为投射双模，因经过的是若干份 $k$。正则双模的非半单块都不是投射双模，故可消去投射项而保留两式。再去掉两支双模中的投射双模项，仍为 Morita 型。若某一端全为半单，差已经为零。
+
+\hd{第 27 步\quad 取两个角}
+用 $C,D_0$ 记剩余两端。写两支复合为 $C\oplus Q_C,\ D_0\oplus Q_D$。由
+\href{https://arxiv.org/pdf/1412.7301\#page=8}{Hu--Xi，引理 3.1} 和
+\href{https://arxiv.org/pdf/1412.7301\#page=18}{其推论 4.4 前说明 (ii)}，可取幂等元 $u,v$ 满足
+\[
+   \add Cu=\add({}_C Q_C),\qquad
+   \add D_0v=\add({}_{D_0}Q_D),
+\]
+且相应两角自入射，仍有 Morita 型稳定等价。差项都为零时原等价为 Morita 等价，差为零。
+
+$Cu$ 中各不可分解项的 Nakayama 像仍在其中。故每项既投射又内射，必非单。对每一项 $X$，复合
+\[
+                 X\to\bntop X\simeq\bnsoc\nu_C X\to\nu_C X
+\]
+是非零根基箭。因而 $uCu$ 无半单块。同样适用于另一角。
+
+引理 3.1(5) 给出两侧被 $u,v$ 杀掉的单模之间的双射。这些单模上的两支普通函子复合已经是恒等，且均保投射，所以投射性对应。余下单模均非投射，故
+\[
+              s(C)-s(D_0)=n(uCu)-n(vD_0v).
+\]
+\bt{因此第 BN7 页的构造保留任意原始计数差。零差可从 $k[x]/(x^2)$ 的恒等双模出发实现。这里的自入射归约只用普通 Morita 型的文献结果。}
+\bnpart{19}{只查一侧时，任意正差都可能出现}
+\hd{一个可以逐项计算的例子}
+取 $H=k[x]/(x^2)$，对任意 $m\ge1$，令
+\[
+     A=H^{\times(m+1)},\quad B=H,\quad
+     P_0={}_A H_B,\quad P=P_0\oplus(A\otimes_k B)^{\oplus2}.
+\]
+$P_0$ 的左作用经过第一个投影。置 $\Lambda=\left(\begin{smallmatrix} A&P\\0&B\end{smallmatrix}\right)$。由第 BN7 页的同一计算，两侧自内射维数均为一、底互补，无非零投射内射模，所有单模两种维数均无限。并且
+\[
+               b_0(\Lambda)-b_0(\Lambda^\op)=m .
+\]
+在稳定范畴中 $F=P\otimes_B-$ 是到第一分量的嵌入，$L,G$ 均为取第一分量。故 $LF\to1$ 在稳定范畴可逆，由 (BN6) 得
+\[
+              \Ext^1_\Lambda(D\Ext^1_\Lambda(T_\Lambda,\Lambda),T_\Lambda)=0.
+\]
+两个方向的 $\Ext^1_R(S_R,T_R)$ 都因矩阵形状为零。
+
+\hd{对立侧的失败数}
+对 $R=\Lambda^\op$，现在的函子从 $A^\op$ 到 $B^\op$，在稳定范畴中为取第一分量。其左伴随为包含。对第一块的单模，余单位的核投射。对其余每个单模 $V$，余单位是从投射模出发的满射，其核稳定同构于 $\Omega V\simeq V$。又 $\nu_{A^\op}=1$，故
+\[
+        \dim_k\Ext^j_R(D\Ext^1_R(T_R,R),T_R)=m
+                    \qquad(j\ge1)
+\]
+由 (BN6) 即得。每一块只贡献一维，因为 $H$ 的单模有每步乘 $x$ 的极小投射分解。
+\bt{这组例子表明两个方向都需要检验。它们未给出稳定 AR 反例，因为缺少恰好一侧的消失条件。}
+\bnpart{20}{与普通 Gorenstein 对称性的区别}
+\hd{先比较所取的数}
+在两侧自内射维数至多一的范围，若无投射单模，(BN2) 同时比较以下三个数及其对立数。
+\begin{enumerate}
+ \item 正则模内射包中不可分解直和项的种数。
+ \item 能嵌入投射模的单模种数。
+ \item Gorenstein 投射单模种数。
+\end{enumerate}
+前两个由定义相等。后两个相等是因为每个一次合痕均为 Gorenstein 投射模。第 BN10 页可迭代到一条右无穷投射余分解，并在每一步保持对正则模的正次 Ext 消失。接上普通投射分解即可。
+
+\hd{全称形式}
+对任意基本有限维代数 $\Lambda$，令 $b_j(\Lambda)$ 为左极小内射分解第 $j$ 项的不可分解直和项种数。于是
+\[
+ \begin{aligned}
+ \GSC\iff{}&\forall\Lambda,\quad
+     b_j(\Lambda)=0\ (j\gg0)\ \Longrightarrow\
+                           b_j(\Lambda^\op)=0\ (j\gg0),\\
+ \ST_{\rm M}\iff{}&\forall\Lambda\text{ 如第 BN1 页},\quad
+                             b_1(\Lambda)=b_1(\Lambda^\op).
+ \end{aligned}
+\]
+第二行的假设只用到正则模、单模、一次与二次扩张和对偶。自内射维数至多一可以由对全部单模到正则模的二次 Ext 消失检验。若需核查一个给定输入，两行中的第二行无需搜索未知代数或未知等价。
+
+\hd{仍缺少的方向}
+普通猜想要求控制无限尾部。第 BN19 页已经实现在左右分解均终止时两边种数任意相差，但不能同时满足 (BN1)。要把普通不对称性送到这里，尚需把它变成两个一次 Ext 消失都成立、种数仍不同的一份输入。
+\bt{若再采用长稿中一般加性版本归约到 Morita 型的研究论证，则此条件也等价于一般版本。本文单独证明的 (BN2) 不依赖那一归约。}
+\end{document}

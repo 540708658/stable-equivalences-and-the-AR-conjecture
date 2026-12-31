@@ -1,0 +1,338 @@
+\section{The two ideals associated with a family of tubes}\label{sec:ideals}
+	Fix a nonempty compatible family in $\mathcal T=\mathcal T_A$.
+	We first show how to interpolate matrices at any finite set of homogeneous mouths.
+	The construction determines a semisimple quotient of the category of finitely presented functors.
+	It also gives a description of morphisms which are zero in this quotient.
+	The arguments will be used whether or not the tubes detect all the objects.
+
+\subsection{Choice of the tubes}
+	\begin{definition}\label{t:visible}
+		Write $\mathcal U$ for the additive closure of the chosen tubes and $\mathcal V$ for the objects without indecomposable summands in $\mathcal U$.
+		Put
+		\[
+			\mathcal W=\mathcal U^\perp={}^{\perp}\mathcal U .
+		\]
+		Here the orthogonals are taken with respect to $H$.
+		The equality follows from $\Ser\mathcal U=\mathcal U$.
+		An object of $\mathcal V$ without nonzero summands in $\mathcal W$ is called \emph{visible}.
+		We use $\mathcal U_i$ for the tubes of direction $i$, and $b(X)=(b_i(X))_i$.
+		The support of $X$ is the set of $i$ with $b_i(X)>0$.
+	\end{definition}
+
+	The category $\mathcal W$ is thick by the exact Hom sequences.
+	For $X\in\mathcal V$ equation \eqref{t:homlayers} shows that $X\in\mathcal W$ if and only if $b(X)=0$.
+	The objects of zero $b$ in $\mathcal T$ therefore form $\mathcal U\oplus\mathcal W$.
+	They constitute a thick subcategory, by subadditivity and the permutation of directions by suspension.
+	Thus $\mathcal U$ is thick as well, by orthogonality.
+	Each tube meeting $\mathcal W$ lies entirely in $\mathcal W$, by additivity of $b_i$ on meshes and constancy on $\tau$-orbits.
+
+	We call the choice \emph{complete in its directions} if it includes every tube with one of the chosen functions $\chi_i$.
+	This can always be achieved by Theorem~\ref{t:directions}.
+	We make this assumption for interpolation.
+	For the final comparison we shall use the following choices.
+	\begin{enumerate}
+		\item If some object is nonperiodic, take all the tubes satisfying \textup{(B)}.
+		They are nonempty by Theorem~\ref{t:directions}.
+		Then $\mathcal W$ consists of the remaining periodic components and their finite sums, by \eqref{t:homlayers} and the same theorem.
+		\item If every object is periodic and a nonempty compatible family exists, take a maximal one.
+		A union of a chain is compatible.
+		Maximality implies completeness in the chosen directions.
+	\end{enumerate}
+	In both choices every member of $\mathcal W$ is periodic.
+	For each tube $C$ in $\mathcal W$ there is some $V\in\mathcal W$ with $b_C(V)>0$.
+	For the first choice this follows by failure of \textup{(B)} and orthogonality to $\mathcal U$.
+	For the second, if $b_C$ vanished on $\mathcal W$, the whole suspension orbit of $C$ could be adjoined, by change of variables and orthogonality.
+	We shall state explicitly when we use this property.
+
+\subsection{Functors and ideals}
+	Let $\mathcal F=\mod\mathcal T$ be the category of finitely presented contravariant additive functors, and put $H_X=H(-,X)$.
+	These functors have their natural $k$-structures.
+	We recall the facts about this category that we need.
+	Triangles give weak kernels, so $\mathcal F$ is abelian with pointwise exactness.
+	Indeed a kernel between representables is an image of a representable and the preceding map in the triangle gives a presentation.
+	For a general map lift to projective presentations.
+	The inverse image of the relations of the target in the source projective is the projection of a kernel between finite sums of representables and thus finitely generated.
+	Factoring out the relations of the source gives the kernel, with a finite presentation by the same construction on its generators.
+	Cokernels have presentations by adjoining generators for the image to the relations of the target.
+	The $H_X$ are projective by Yoneda and injective by $H_X\cong D_k H(\Ser^{-1}X,-)$.
+	Completing a presentation to a triangle shows that every $F\in\mathcal F$ is $\Im H_f$ for some $f$.
+
+	For such an $F$ put $\chi_i(F)=\chi_i(f)$.
+	This is well defined and additive on short exact sequences by the limit of $\dim_k F(N_l(C))/l$ for $C\in\mathcal U_i$.
+	Form the Serre quotient
+	\begin{equation}\label{t:qdef}
+		\mathcal Q=\mathcal F/\bigcap_i\ker\chi_i,\qquad
+		\overline X=\text{image of }H_X\text{ in }\mathcal Q .
+	\end{equation}
+	We recall the description of the Serre quotient of an abelian category by a Serre subcategory $\mathcal C$.
+	Maps from $F$ to $G$ are represented by maps $F'\to G/G'$ with $F/F',G'\in\mathcal C$, up to further restriction and further quotient of this kind.
+	To compose, restrict to the inverse image of the allowed domain of the second map and divide the last target by the image of the ambiguity in the middle object.
+	These changes are allowed since $\mathcal C$ is closed under subquotients and extensions.
+	Common refinements by intersections and sums give the same compositions.
+	The kernel and cokernel of a representative give a kernel and cokernel in the quotient, by making the same refinements whenever a composite is zero.
+	Hence the quotient is abelian and the projection is exact.
+	In particular every subobject lifts to a subobject before passage to the quotient, by taking the inverse image of the image of a representative.
+	These observations also give the successive quotient property for two nested Serre subcategories.
+	The sum $\sum_i\chi_i$ is strictly positive on the nonzero objects of $\mathcal Q$, so $\mathcal Q$ is a length category.
+	We continue to write $\chi_i$ for the additive functions on it, and use the rank of a map in direction $i$ to mean $\chi_i$ of its image.
+
+	The following interpretation of the rank will be useful when composing maps.
+	Fix $C\in\mathcal U_i$, put $K=k((t))$ and use the formal family $L_C$ of Section~\ref{sec:generic}.
+	By the \emph{general fiber} of $X$ in direction $i$ we mean the vector space
+	\[
+		\sHom_{A_K}(L_C\otimes_{k[[t]]}K,X\otimes_k K).
+	\]
+	The construction is functorial in $X$, and it takes triangles to long exact sequences since extension of scalars is exact and preserves projectives.
+	By \eqref{t:smith} and \eqref{f:ordinaryrank} the dimension of this space is $b_i(X)$ and the rank on it of a morphism $f$ is $\chi_i(f)$.
+	Thus we can check injectivity, surjectivity or vanishing in any one of these models.
+	In using this description for a composite we take the same model for all its factors.
+
+	Between objects of $\mathcal V$ let $I$ be the kernel of $X\mapsto\overline X$ on morphisms.
+	For $f\colon X\to Y$ with these endpoints the correction in \eqref{t:slope} is nonpositive, since only $-\Omega C_f$ contributes.
+	Consequently
+	\begin{equation}\label{t:kerneltest}
+		f\in I\quad\Longleftrightarrow\quad
+		H(U,f)=0\ \text{for all }U\in\mathcal U,\qquad
+		r_f(G)\le\chi_i(f)
+	\end{equation}
+	for every homogeneous mouth $G$ of direction $i$ in the family.
+	Extend the definition of $I$ by the following table for $D=H/I$, with the source indexing the rows.
+	Define $J$ by the Serre pairing and put
+	\begin{equation}\label{t:ideals}
+		\begin{array}{c|cc}
+			D&\mathcal V&\mathcal U\\ \hline
+			\mathcal V&H/I&H\\
+			\mathcal U&0&\mathcal L
+		\end{array}
+		\qquad
+		\begin{aligned}
+			J(X,Y)&=I(Y,\Ser X)^\perp,\\
+			d(X,Y)&=\dim_k D(X,Y),\\
+			\epsilon(X,Y)&=d(X,Y)-d(Y,\tau X).
+		\end{aligned}
+	\end{equation}
+	This use of $J$ will be confined to stable morphisms.
+	For a full subcategory $\mathcal B$ we use $[\mathcal B]$ for the ideal of maps through its finite sums.
+
+	\begin{lemma}\label{t:ann}
+		The ideals $I$ and $J$ are invariant under shift and translation, $J\subseteq I$ and $IJ=JI=0$.
+		If either argument belongs to $\mathcal U$, then $I=J$ on the corresponding space.
+		On $\mathcal V\times\mathcal V$ we have $J=[\mathcal U]$.
+		There are perfect pairings
+		\begin{equation}\label{t:pairings}
+			J(X,Y)\times D(Y,\Ser X)\to k,\qquad
+			(I/J)(X,Y)\times(I/J)(Y,\Ser X)\to k .
+		\end{equation}
+	\end{lemma}
+	\begin{proof}
+		For two arguments in $\mathcal V$, a map of zero rank in all directions vanishes upon precomposition from $\mathcal U$ by \eqref{t:kerneltest}, and upon postcomposition into $\mathcal U$ by Serre duality.
+		All maps through $\mathcal U$ with these endpoints have zero general ranks.
+		Between two objects of $\mathcal U$ any map through $\mathcal V$ belongs to the infinite radical.
+		A map in the infinite radical between two objects of $\mathcal U$ vanishes upon precomposition from $\mathcal V$.
+		Indeed pair the composite with a reverse map under Serre duality and use $E=0$ on $\mathcal U\times\mathcal U$ in Lemma~\ref{t:paths}.
+		These checks and the table give the ideal property of $I$.
+		The assertion for $J$ and the products follows by naturality of the Serre pairing.
+		Invariance follows by the permutation of the tubes and the corresponding actions on the functions $\chi_i$.
+
+		With both arguments in $\mathcal U$ the two infinite radicals are mutual annihilators by $E=0$.
+		The other cases involving $\mathcal U$ follow directly from the table.
+		With both arguments in $\mathcal V$ the annihilator of the simultaneous evaluation kernel is spanned by the dual images of the evaluations.
+		Explicitly, evaluation by $u\colon U\to Y$ on $H(Y,\Ser X)$ and pairing with $X\to U$ gives precisely the functional associated with the composite $X\to U\to Y$.
+		This gives $J=[\mathcal U]\subseteq I$.
+		The two perfect pairings follow by taking annihilators.
+	\end{proof}
+
+\subsection{Evaluation and interpolation}
+	Let $\Gamma$ be a finite set of distinct homogeneous mouths in $\mathcal U$.
+	Given $X\in\mathcal V$ take the evaluation triangle
+	\begin{equation}\label{t:eval}
+		L_X=\bigoplus_{G\in\Gamma}G^{h(G,X)}
+		\xrightarrow{p_X} X\xrightarrow{q_X} T_\Gamma X
+		\xrightarrow{\delta_X}\Sigma L_X ,
+	\end{equation}
+	using a basis at each $G$.
+	Write $T=T_\Gamma$ when the set is specified.
+	The isomorphism class of $TX$ is independent of the bases.
+	For every map $f\colon X\to Y$ we can choose a morphism of these triangles by using the matrices of $H(G,f)$ in the first term.
+	We only use the resulting square on $q_X,q_Y$, and do not require functorial cones.
+	Let $t_\Gamma(X,Y)$ be the dimension of the joint image of $H(X,Y)$ in
+	\[
+		\bigoplus_{G\in\Gamma}\Hom_k(H(G,X),H(G,Y)).
+	\]
+
+	\begin{lemma}\label{t:evalformula}
+		The operation $T$ is a bijection on isomorphism classes in $\mathcal V$.
+		It respects direct sums, indecomposability and translation, and preserves $h(U,X)$ at every mouth $U$ of $\mathcal U$.
+		The map $\overline q_X$ is invertible.
+		For $X,Y\in\mathcal V$,
+		\begin{align}
+			d(TX,Y)&=d(X,Y)-t_\Gamma(X,Y),\label{t:eval1}\\
+			d(Y,TX)&=d(Y,X)+\sum_{G\in\Gamma}h(G,X)h(G,Y)-t_\Gamma(X,\tau Y),\label{t:eval2}\\
+			\epsilon(TX,Y)&=\epsilon(X,Y)-\sum_{G\in\Gamma}h(G,X)h(G,Y).\label{t:eval3}
+		\end{align}
+	\end{lemma}
+	\begin{proof}
+		For mouths in $\mathcal U$ the only maps between them are linear combinations of isomorphisms and almost vanishing maps, by Lemma~\ref{t:paths} and $E=0$.
+		Here an almost vanishing map is the connecting map of an almost split triangle, up to isomorphism and a scalar.
+		These two contributions are counted separately if the source is fixed by $\Ser$.
+		Apply $H(U,-)$ to \eqref{t:eval}.
+		The identity blocks of $H(U,p_X)$ give the full basis when $U\in\Gamma$.
+		The almost vanishing blocks give zero, since the maps to $X$ are radical.
+		The kernel of $H(U,\Sigma p_X)$ consists of its almost vanishing blocks.
+		Their number is the rank of $H(U,p_X)$ since $\tau G\cong G$.
+		This proves $h(U,TX)=h(U,X)$.
+
+		The two end terms $L_X,\Sigma L_X$ disappear in $\mathcal Q$, so $\overline q_X$ is invertible and $b(TX)=b(X)$.
+		The positive correction at height one in \eqref{t:homlayers} for any summand in $\mathcal U$ now shows that $TX\in\mathcal V$.
+		The map $H(G,\delta_X)$ is an isomorphism onto the almost vanishing blocks at each $G\in\Gamma$.
+		Thus the components of $\delta_X$ to $\Sigma G=\Ser G$ form a basis by Serre duality.
+		Evaluation in the opposite category at the mouths $\Sigma G$ reverses the construction.
+		The same dimension argument in the opposite category applies, so we have a two-sided inverse on classes.
+		The remaining assertions on classes follow from taking direct sums and translating the triangle.
+
+		Precomposition by $q_X$ is injective on $D(TX,Y)$ because it is invertible in $\mathcal Q$ and $D$ is faithful there on $\mathcal V$.
+		Its image is the joint evaluation kernel by exactness at $H(X,Y)$.
+		This proves \eqref{t:eval1}.
+		Postcomposition by $q_X$ is likewise injective on $D(Y,X)$.
+		Postcomposition by $\delta_X$ kills $I(Y,TX)$, and the next map has rank $t_\Gamma(X,\tau Y)$ by Serre duality applied to $H(Y,\Sigma p_X)$.
+		As $\dim_k H(Y,\Sigma L_X)=\sum_{G\in\Gamma}h(G,X)h(G,Y)$, this proves \eqref{t:eval2}.
+		Apply the latter equality to $\tau X$ in place of $X$ and subtract to obtain \eqref{t:eval3}.
+	\end{proof}
+
+	We use two ways of making $d(TY,Z)$ zero.
+	The first one suffices for interpolation.
+	The second will allow us to use powers of a fixed evaluation later on.
+
+	\begin{lemma}\label{t:interpolation}
+		Let $X,Y\in\mathcal V$ and prescribe arbitrary matrices $H(G,X)\to H(G,Y)$ at a finite set $\Gamma$ of homogeneous mouths in $\mathcal U$.
+		There is a second finite set $\Delta$ of homogeneous mouths, avoiding any given finite set of tubes as well as $\Gamma$ and its adjacent shifts, such that every prescription is realized by a map
+		\[
+			a\colon X\longrightarrow T_\Delta Y
+		\]
+		after using the isomorphisms $H(G,q_Y)$, $G\in\Gamma$, to compare the targets.
+		One may use the same $\Delta$ for finitely many pairs $X,Y$.
+	\end{lemma}
+	\begin{proof}
+		Put $X'=T_\Gamma X$.
+		For $Z=\tau X,\tau X'$ every nonzero member of $D(Y,Z)$ has positive rank in some direction.
+		By Proposition~\ref{t:generic} an allowed mouth detects this member.
+		Since the spaces are finite dimensional we can choose a finite set $\Delta$ for which the joint kernels are zero on both spaces, and do this for all pairs at once.
+		Put $Y'=T_\Delta Y$.
+		Equation \eqref{t:eval1} gives $d(Y',\tau X)=d(Y',\tau X')=0$.
+		Thus
+		\[
+			t_\Gamma(X,Y')=\epsilon(X,Y')-\epsilon(X',Y')
+			=\sum_{G\in\Gamma}h(G,X)h(G,Y)
+		\]
+		by \eqref{t:eval1} and \eqref{t:eval3}.
+		This is the dimension of the entire space of matrices.
+		The asserted isomorphisms follow from \eqref{t:eval} since the tubes to be avoided include the adjacent shifts.
+	\end{proof}
+
+	\begin{lemma}\label{t:iterate}
+		Choose one homogeneous mouth $G_i$ in each direction as in Proposition~\ref{t:generic} with its transversal, and let $T$ use this fixed set.
+		For $Y,Z\in\mathcal V$ we have $d(T^nY,Z)=0$ for all sufficiently large $n$.
+		The conclusion of Lemma~\ref{t:interpolation} holds with $T^nY$ for all large $n$ if the fixed mouths avoid the test mouths and their adjacent shifts.
+	\end{lemma}
+	\begin{proof}
+		For $G=G_i$ take its free family over $k[[t]]$ and the truncations $G_l$ from Proposition~\ref{t:generic}.
+		For fixed $V\in\mathcal V$, compute stable Hom from this family with three consecutive terms of a complete injective resolution of $V$.
+		More explicitly, use projective-injectives $Q^{-1},Q^0,Q^1$ with $\Im(Q^{-1}\to Q^0)=\ker(Q^0\to Q^1)=V$.
+		The cohomology at the middle of $\Hom(-,Q^\bullet)$ is stable Hom into $V$.
+		On the family the terms are free over $k[[t]]$ and commute with reduction, since the $Q^j$ are sums of duals of left projectives.
+		Here the Hom equations use the targets extended over $k[[t]]$.
+		On the special and generic fibers the middle cohomology has dimension $b_i(V)$, by \eqref{t:homlayers} and transversality.
+		Neither differential can have larger rank at the special point, so both ranks are constant.
+		Splitting off the unit blocks gives free cohomology of rank $b_i(V)$ commuting with every truncation.
+		The coefficient pairing used in \eqref{t:smith} makes the truncated cohomology $H(G_l,V)$ as a $k$-space, naturally in $V$ by comparison of resolutions.
+
+		The matrix of $q_V$ on this free cohomology is square, with zero reduction at $t=0$.
+		By \eqref{t:slope} and \eqref{t:eval} its rank over $k$ on $G_2$ is $2b_i(V)-h(G,V)=b_i(V)$.
+		Thus it is $t$ times an invertible matrix.
+		The spaces $D(T^nY,Z)$ embed by precomposition as a descending sequence of subspaces of $D(Y,Z)$.
+		For a member of their intersection its matrix on every transversal is divisible by every power of $t$.
+		Indeed a representative which differs by a member of $I$ gives the same matrix, by \eqref{t:kerneltest} on all the truncations.
+		The intersection is therefore zero by the general ranks.
+		Finite dimension proves the first assertion.
+		The proof of Lemma~\ref{t:interpolation} with the two vanishings now gives the second one.
+	\end{proof}
+
+\subsection{The quotient given by the general ranks}
+	Call a map $a$ \emph{generically invertible} if $\overline a$ is invertible in $\mathcal Q$.
+	Equivalently $\chi_i(a)$ equals the two ranks $b_i$ of its endpoints for each $i$.
+	All shifts of such a map are generically invertible.
+	By exactness the fiber and cone belong to $\mathcal U\oplus\mathcal W$.
+	We call the first object in a triangle $K\to X\xrightarrow{a}Y\to\Sigma K$ a fiber of $a$.
+
+	\begin{proposition}\label{t:semisimple}
+		The category $\mathcal Q$ is semisimple with one isomorphism class of simple objects for each direction.
+		On the whole stable category we have
+		\begin{equation}\label{t:surplus}
+			I=J+[\mathcal W].
+		\end{equation}
+	\end{proposition}
+	\begin{proof}
+		Every object of $\mathcal Q$ is the image of a morphism $\overline f$ and in computing this image we can omit summands of the two endpoints in $\mathcal U$.
+		Take $f\colon X\to Y$ in $\mathcal V$ and in each direction choose a homogeneous mouth attaining $\chi_i(f)$.
+		By Lemma~\ref{t:interpolation} we have an evaluation $q\colon X\to X'$ and $g\colon Y\to X'$ such that at the test mouths $g$ gives a generalized inverse of $f$ followed by $q$.
+		Thus, writing $F,G,Q$ for the three evaluated maps, we have $FQ^{-1}GF=F$.
+		Put $u=\overline q^{-1}\overline g$.
+		The actual matrix
+		\[
+			\begin{pmatrix}q&gf\\ f&0\end{pmatrix}
+			\colon X\oplus X\longrightarrow X'\oplus Y
+		\]
+		has rank $b_i(X)+\chi_i(f)$ at the chosen mouth in direction $i$ by elimination.
+		Elimination in $\mathcal Q$ gives rank $b_i(X)+\chi_i(\overline f u\overline f)$.
+		By \eqref{t:kerneltest} the latter is at least the former, hence the two are equal for every $i$.
+		Thus $\overline f u$ induces an automorphism on $\Im\overline f$ by finite length.
+		Composing with its inverse on this image gives a retraction.
+		Every subobject of $\overline Y$ lifts to a subobject of $H_Y$ and we may map a representable onto the latter.
+		So each such subobject splits.
+		Since every object embeds into some $\overline Y$, the quotient is semisimple.
+
+		If two simple images $\Im\overline f$ and $\Im\overline g$ have positive rank in direction $i$, choose a common test mouth there attaining both ranks.
+		Interpolate from the target of $f$ to the source of $g$, after an evaluation $q$ of the latter, by a map $a$ making the evaluated composite $gq^{-1}af$ nonzero.
+		Eliminating the $q$ block of $\left(\begin{smallmatrix}q&af\\g&0\end{smallmatrix}\right)$ as above shows that $\overline g\,\overline q^{-1}\overline a\,\overline f$ is nonzero.
+		The two simples are isomorphic.
+		Each direction occurs since the rank on at least one ordinary simple module is positive by Proposition~\ref{t:mesh}.
+		If the same simple object accounted for two directions their rank functions would be proportional, contrary to Theorem~\ref{t:directions}.
+		This argument does not prescribe the value of $\chi_i$ on its simple object.
+
+		To prove \eqref{t:surplus} it suffices to take $X,Y\in\mathcal V$.
+		Write $e(X,Y)=\dim_k(I/J)(X,Y)$ in this proof.
+		For an evaluation $q\colon Y\to Y'$ the map $I(Y',X)\to I(Y,X)$ is onto.
+		Indeed every map in the latter space vanishes on the evaluation and hence factors through $q$, and the factor has zero general ranks since $\overline q$ is invertible.
+		The kernel factors through $\Sigma L_Y$ and is in $J$.
+		The map $J(Y',X)\to J(Y,X)$ is also onto by \eqref{t:pairings} and injectivity of postcomposition by $\Ser q$ on $D$ with these endpoints.
+		So $e(Y',X)=e(Y,X)$.
+		Duality on $I/J$ gives $e(X,Y')=e(X,Y)$ as well.
+
+		Fix $f\in I(X,Y)$.
+		Choose $e(X,Y)+1$ test mouths in each direction and use Lemma~\ref{t:interpolation} for matrices from $Y$ to itself, with new target $Y'$.
+		The condition $af\in J(X,Y')$ on $a\in H(Y,Y')$ has codimension at most $e(X,Y)$.
+		In each direction projection of this subspace to at least one of the prescribed matrix spaces is still onto, since otherwise the sum of the lost dimensions would exceed the codimension.
+		The finitely many nonempty open conditions of invertibility at these selected mouths hold simultaneously for some $a$.
+		Then $a$ is generically invertible by \eqref{t:kerneltest}.
+		By duality of $J$ with $D$, postcomposition by $a$ maps $J(X,Y)$ onto $J(X,Y')$.
+		Subtract $j\in J(X,Y)$ from $f$ so that $a(f-j)=0$.
+		Now $f-j$ factors through the fiber of $a$, in $\mathcal U\oplus\mathcal W$.
+		This gives the required inclusion, and the reverse one follows from Lemma~\ref{t:ann} and the vanishing of $\overline W$ for $W\in\mathcal W$.
+	\end{proof}
+
+	\begin{corollary}\label{t:one-orbit}
+		For each suspension orbit $o$ of directions there is a visible object supported precisely on $o$.
+		This holds also when $\mathcal W=0$.
+	\end{corollary}
+	\begin{proof}
+		Choose a visible $V$ meeting $o$, possible by Proposition~\ref{t:mesh} and the vanishing of $b$ on $\mathcal U\oplus\mathcal W$.
+		In the semisimple category $\mathcal Q$, realize the entire part of $\overline V$ outside $o$ as the image of an actual map $a\colon L\to V$ by lifting the subobject and taking a representable onto it.
+		Omit summands in $\mathcal U$ from $L$.
+		Using interpolation at mouths attaining the ranks of $a$, form
+		$V\to T_\Delta L\to T_\Delta V$ with the last map induced by $a$.
+		On directions outside $o$ make the composite invertible by prescribing right inverses of the surjective matrices of $a$.
+		On $o$ its general rank is zero.
+		Since $o$ and its complement are shift invariant, the cone has nonzero image supported in $o$ by the long exact sequence in $\mathcal Q$.
+		Discard its summands in $\mathcal U$ and $\mathcal W$ to get $Z$.
+		A sum of shifts of $Z$ over one full turn of $o$ has the required support.
+	\end{proof}

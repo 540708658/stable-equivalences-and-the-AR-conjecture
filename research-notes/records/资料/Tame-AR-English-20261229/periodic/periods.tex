@@ -1,0 +1,242 @@
+\section{Periods of the coordinates}\label{per:periods-section}
+	For a given realization choose a rigid orbit of simple modules by the following rule.
+	If a vertex of simple modules has a neighbor, use such a vertex.
+	Otherwise take a rigid orbit of simple modules of maximal length in this realization.
+	Write $q$ for its length and use its full orbit $\mathcal X$, its family of tubes and the family $\mathcal F$ of Proposition~\ref{per:corner-count}.
+	The rule will be used to prove that all the coordinates of $\beta_0$ and $\beta_1$ have the same period under suspension when signs are disregarded.
+
+\subsection{Positions of rank one summands}
+	We first make two observations about the choice of $\mathcal F$.
+	The first also applies to orbits chosen without the above rule.
+
+	\begin{lemma}\label{per:no-free}
+		For a vertex of simple modules the following conditions are equivalent.
+		\begin{enumerate}
+			\item $f=0$.
+			\item There is no free rank one summand of a restriction.
+			\item For every simple module which is a unit the restriction has an internal arrow.
+		\end{enumerate}
+		In this case
+		\begin{equation}\label{per:no-free-count}
+			c=z=0,\qquad b=2a,\qquad 2s(A)=3d+a.
+		\end{equation}
+		The $b$ positions are precisely those of the full orbits of the restrictions of the $a$ simple modules which are units.
+	\end{lemma}
+
+	\begin{proof}
+		Each position counted by $f$ gives free summands.
+		Conversely, let $P$ be free and use \eqref{per:change} with $\mathcal F$.
+		The full orbit of $X_P$ is orthogonal for $\Phi$ by \eqref{per:phi-split}, so $X_P$ cannot contain a rank one summand counted outside $\mathcal F$, by its internal arrow.
+		Thus $v(P)$ is supported on the $f$ positions in $\mathcal F$.
+		But it has squared length one by \eqref{per:change-unit}.
+		This proves the equivalence of (1) and (2).
+		The implication from (2) to (3) follows from the four shifts, since the restriction of a simple unit has finite $\nu$-orbit orthogonal for $\Phi$.
+
+		Assume (3).
+		By Lemma~\ref{per:internal-only} we have $c=z=0$, $2s(A)=3d+a$, and the ordinary orbits of these units give distinct full orbits of restrictions, with the lengths of the $\nu$-orbits unchanged.
+		In the corner of Proposition~\ref{per:delete}, the simple modules are the restrictions of the retained simple modules.
+		The correspondence of tubes, \eqref{per:chi-R} and Lemma~\ref{per:restriction-comparison} show that the corner has no simple module in $\mathcal W^\circ$ and has the same $a$ simple units with their corresponding restrictions.
+		Indeed a retained simple module in the selected tubes lies in a nonexceptional tube, and a visible one has the same positive ranks after restriction.
+		If necessary one deletes the remaining selected simple modules as in Proposition~\ref{np:deletion}, preserving the restriction data and the absence of simple modules in the orthogonal subcategory.
+
+		If $a>0$, Corollary~\ref{np:no-orthogonal-simples} and Proposition~\ref{np:concrete} apply to the family used in Proposition~\ref{per:corner-count}.
+		In the absence of simple modules in the orthogonal subcategory the initial list of units there consists of the simple units.
+		Each of their restriction orbits with an internal arrow contributes its whole orbit outside $\mathcal F$, with $2\ell$ positions for an ordinary orbit of length $\ell$.
+		The preceding disjointness gives $b\geq 2a$.
+		On the other hand, comparing \eqref{per:ordinary-count} and \eqref{per:count-formula} gives $3f+b=2a$.
+		Hence $f=0$ and $b=2a$, with no other positions.
+		For $a=0$ the same conclusion follows directly from $3f+b=0$.
+	\end{proof}
+
+	The next observation is used when $d=q$.
+	In this case the corner of Proposition~\ref{per:delete} has only homogeneous tubes in $\mathcal U^\circ$.
+	It has no simple modules in these tubes, and the units among the simple modules of $A$ are still simple units in the corner, with the same restrictions under Lemma~\ref{per:restriction-comparison}.
+
+	\begin{lemma}\label{per:three-units}
+		Suppose $d=q$.
+		There are no simple units $S,S',T$, allowing $T$ to be either of the first two, with
+		\[
+			M_S\cong\Sigma M_T,\qquad M_{S'}\cong\tau M_S .
+		\]
+	\end{lemma}
+
+	\begin{proof}
+		Pass to the corner, keeping the same symbols for the corresponding simple modules.
+		All its principal ranks are one.
+		The units $S$ and $\Sigma T$ have the same data since they have the same restriction and all the tubes in the relevant direction are homogeneous.
+		Proposition~\ref{np:principal} gives $Q(S,\Sigma T)=2$.
+		In the corner we have $d(V,\Ser U)=0$ for any two visible simple modules $U,V$, by the identity contribution to \eqref{per:three}.
+		Consequently
+		\[
+			d(\Sigma T,S)=d(\nu T,\Ser S)=0,\qquad
+			d(S,\tau\Sigma T)=d(S,\Ser T)=0.
+		\]
+		Thus $\epsilon(\Sigma T,S)=0$ and $\epsilon(S,\Sigma T)=2$.
+
+		Choose a homogeneous mouth $U$ in the direction of $S$ and form the evaluation triangle
+		\[
+			U\longrightarrow S\longrightarrow S^+\longrightarrow\Sigma U .
+		\]
+		Proposition~\ref{np:evaluation} gives $\epsilon(S^+,\Sigma T)=1$, without changing the mouth values or the restriction of $S$.
+		By Proposition~\ref{np:units} we have $S^+\cong\Sigma T$.
+		The map $U\longrightarrow S$ is represented by an epimorphism of modules, and its kernel is stably isomorphic to $T$.
+		It has no nonzero projective summand, since such a summand would split off $U$.
+		Hence the kernel is isomorphic to $T$ as a module, and $U$ has length two.
+		But $S'$ and $S$ are distinct since their restrictions are partners.
+		They have the same direction, so $U$ has both of them as quotients.
+		Its top would have length two, contrary to indecomposability.
+	\end{proof}
+
+\subsection{A common period}
+	We consider the permutation of the $\rho+b$ coordinate positions induced by $\Sigma$, forgetting the signs.
+	In a cycle of length $2m$ the operator $\nu^m=(-1)^m\Sigma^{2m}$ acts on its coordinates by one constant sign.
+	We call the cycle positive or negative according to this sign.
+	These signs and the arguments with integral vectors are over the integers, in all characteristics of $k$.
+
+	\begin{proposition}\label{per:common-period}
+		Under the choice made at the beginning of this section, there exists a positive integer $m$ such that all cycles of coordinate positions have length $2m$.
+		The possibilities for $m$ and the cycles of the $2d$ mouth coordinates are as follows.
+		\[
+			\begin{array}{lll}
+				\toprule
+				\text{Choice of tubes}&m&\text{Mouth cycles}\\
+				\midrule
+				d=2q,\ \nu^q\text{ fixes both mouths in each second tube}
+					&q&\text{two positive}\\
+				d=2q,\ \nu^q\text{ interchanges these mouths}
+					&2q&\text{one positive}\\
+				d=q,\ q\text{ even}&q/2&\text{one positive and one negative}\\
+				d=q,\ q\text{ odd}&q&\text{one positive}\\
+				\bottomrule
+			\end{array}
+		\]
+		All the cycles of the $b$ outside positions are positive.
+	\end{proposition}
+
+	\begin{proof}
+		Consider first the mouth coordinates $(u+u')/2,(u-u')/2$ in one direction.
+		On returning to this direction after $d$ suspensions, the two differences $u,u'$ are permuted with signs.
+		The two coordinate positions are interchanged precisely when the product of these signs is $-1$, whether or not the tubes are interchanged.
+		This follows directly by writing the half sum and half difference.
+
+		When $d=2q$, the power $\nu^q$ fixes each mouth in the first tubes.
+		It either fixes the two mouths in every second tube or interchanges them in every second tube, by transitivity under $\Sigma$.
+		The operator $\Sigma^{2q}=\tau^{-q}\nu^q$ introduces the same additional sign on both differences.
+		This gives the first two cycle lengths in the table.
+		In the first case $\nu^q$ acts trivially on the mouth coordinates, and in the second $\nu^{2q}$ acts trivially.
+		When $d=q$, the power $\Sigma^q$ interchanges the two tubes since $\Sigma$ acts transitively on the $2q$ tubes of $\mathcal X$.
+		Its square acts on both differences as $(-1)^q$, since $\nu^q$ fixes every mouth in $\mathcal X$.
+		If $q$ is odd this gives one cycle of length $2q$, with $\nu^q$ acting trivially.
+		If $q$ is even, the two coordinate positions are fixed after $q$ steps, and $\nu^{q/2}$ interchanges the differences with a common sign.
+		It acts by opposite signs on the half sum and half difference.
+		No shorter return to a direction is possible, which proves the table.
+
+		Each direction has just one completion point.
+		For the rank one positions all finite $\Sigma$-orbits have the same length whenever any exist.
+		Indeed, take the union of two such orbits.
+		On their positions over a single point $\Sigma^d$ preserves the cyclic order \eqref{per:cyclic-order}, and hence acts by a rotation on that finite set.
+		Every orbit of the rotation has the same length.
+		Multiplication by $d$ gives the required equality of $\Sigma$-periods.
+		We need only find one position with the length in the table when $f+b>0$.
+
+		If the vertex has a neighbor then $d=2q$ and the first line applies by Lemma~\ref{per:other-vertex}.
+		A unit in the neighbor supplies a position fixed by $\nu^q$.
+		Its $\Sigma$-period is exactly $2q$ since its point has this period.
+		If no vertex of simple modules has a neighbor and $d=2q$, Corollary~\ref{per:long-isolated} and Lemma~\ref{per:no-free} give $f=0$ and $b=2a$.
+		When $b>0$ take a simple unit.
+		The mouth it uses in the second tube is used only once.
+		If $\nu^q$ fixes that mouth, the simple unit has orbit length $q$.
+		If $\nu^q$ interchanges the mouths, its orbit length is $2q$.
+		The $\nu$-orbit of its restriction has the same length, and the position has twice that period under $\Sigma$ by Proposition~\ref{np:relative-arrows}.
+		This gives the correct length in both cases.
+
+		Suppose $d=q$.
+		If there is no simple unit, Lemma~\ref{per:no-free} gives $f=b=0$.
+		Otherwise let $P$ be the restriction of a simple unit.
+		In its direction only one mouth in each rank two tube is available to visible simple modules.
+		By Proposition~\ref{per:simple-count}, after $q/\gcd(q,2)$ applications of $\nu$ the restriction is either $P$ or $\tau P$.
+		For even $q$ this means that $\Sigma^q$ fixes the position, giving period $q$.
+		For odd $q$ the position is fixed by $\Sigma^{2q}$.
+		If $\nu^q P\cong P$ then $\Sigma^{2q}P\cong\tau P$, and $\Sigma^q$ cannot fix the position since its square would fix the two members.
+		If $\nu^q P\cong\tau P$ then both members occur as simple unit restrictions.
+		Were the position fixed by $\Sigma^q$, all its $\Sigma$-translates would be positions of the same $\nu$-orbit of pairs, since $q$ is odd and $\nu$ acts by two steps on positions.
+		Every member of every such pair would occur among the simple unit restrictions.
+		In particular $P,\tau P,\Sigma^{-1}P$ would all occur, contradicting Lemma~\ref{per:three-units}.
+		Thus the period is $2q$ in both odd cases.
+
+		Finally, a position outside $\mathcal F$ under consideration belongs to an orbit with an internal arrow.
+		By Proposition~\ref{np:relative-arrows}, the $\nu$-orbit of either member has half the length of the $\Sigma$-orbit of the position and excludes its partner.
+		Hence $\nu^m$ fixes the two members individually and the cycle is positive.
+	\end{proof}
+
+\subsection{The lengths of the orbits}
+	In the following two results only the common length $2m$ of the cycles and the properties of $\mathcal F$ in Proposition~\ref{per:corner-count} are used.
+	They apply to another choice whenever the common length has been verified for it.
+
+	\begin{proposition}\label{per:lengths}
+		Let $Z$ be a simple module of any realization with a rigid orbit of simple modules, or a member of any vertex of the graph.
+		The length $\ell$ of its $\nu$-orbit is one of
+		\[
+			2m,\qquad m,\qquad m/2,
+		\]
+		where the last case requires $m$ even.
+		For $x=\beta_0(Z)$ the following assertions hold.
+		\begin{enumerate}
+			\item If $\ell=2m$, the vector $x$ has one entry on a positive cycle and one on a negative cycle.
+			\item If $\ell=m$, all its entries lie on positive cycles.
+				If it has two entries on the same cycle, their distance along the $\Sigma$-cycle is odd.
+			\item If $\ell=m/2$, the vector $x$ has two entries on one positive cycle at distance $m$ from one another.
+		\end{enumerate}
+		Every ordinary orbit of length $2m$ is rigid.
+		An ordinary orbit of length $m$ supported on two different cycles is rigid when $m$ is even.
+	\end{proposition}
+
+	\begin{proof}
+		In either situation $x$ is nonzero with at most two nonzero entries, each of absolute value one.
+		Moreover different members of the orbit give orthogonal vectors by Proposition~\ref{per:outside-multiplicity} or Lemma~\ref{per:mouth-bound}.
+		For a member of a vertex we use that different members of one $\nu$-orbit belong to distinct tubes by Lemma~\ref{per:four}.
+		It follows that $\ell$ is exactly the period of $x$ under the signed action of $\nu$.
+		Hence $\ell\mid 2m$.
+		As $\nu$ has period $m$ on each position without its sign and $\nu^\ell$ permutes at most two positions in the support, $m/\gcd(m,\ell)\leq2$.
+		This gives the three possible lengths.
+
+		For $\ell=2m$, orthogonality of $x$ and $\nu^m x$ requires a positive and a negative entry of the diagonal operator $\nu^m$ on the support, proving (1).
+		For $\ell=m$, the support lies on positive cycles.
+		If two entries on the same cycle were at even distance, some $\nu^j$ with $0<j<m$ would take one position to the other.
+		The overlap of the supports of $x$ and $\nu^jx$ cannot consist of only one position, by orthogonality.
+		Thus $\nu^j$ must interchange the two positions, and $2j=m$.
+		The two signs of the interchange agree, since $\nu^m$ acts positively on the cycle.
+		This would give inner product $2$ or $-2$, a contradiction.
+		For $\ell=m/2$, the operator $\nu^{m/2}$ has no fixed position and must interchange the two, moving by $m$ steps on the same cycle.
+		Its square fixes $x$, proving positivity.
+
+		In the two cases in which rigidity of a simple orbit is asserted, each vector has two entries on different cycles.
+		Thus $t_i=0$ throughout the orbit.
+		There are no internal $J$-arrows by Proposition~\ref{per:acyclic} and no internal $T$-arrows by the description following \eqref{per:two-lists}.
+		The supports of the vectors of the orbit are disjoint from those of its suspensions, since $\nu$ moves by two steps on each cycle and $\Sigma$ moves by one.
+		The mixed block in \eqref{per:two-lists} therefore gives $D_{ij}=D_{j,\nu^{-1}i}$ within this orbit.
+		If there were an internal arrow, there would be one at each vertex with a fixed displacement $a$ along the $\nu$-orbit, by Lemma~\ref{per:arrow-bound}.
+		The equality of the two entries would force $2a\equiv-1\pmod\ell$, impossible for even $\ell$.
+	\end{proof}
+
+	\begin{corollary}\label{per:edge-positive}
+		Every edge has both vertices of orbit length $m$.
+		Each endpoint uses two different positive cycles of $\beta_0$, and the two endpoints have just one such cycle in common.
+		In particular the existence of an edge requires at least three positive cycles among the $\rho$ coordinates.
+	\end{corollary}
+
+	\begin{proof}
+		The two orbit lengths of the endpoints of an edge are equal.
+		For a vertex $\mathcal Y$ of length $\ell$ and $Y\in\mathcal Y$ we have
+		\begin{equation}\label{per:w}
+			w_{\mathcal Y}=\sum_{j=0}^{2\ell-1}\Sigma^j\beta_0(Y)\pmod2,
+		\end{equation}
+		since the $2\ell$ consecutive suspensions represent the mouths of the distinct tubes once each.
+		For $\ell=2m$ this is zero.
+		For $\ell=m/2$ the two opposite positions in one cycle give the all-one vector on that cycle.
+		A member of another vertex of the same length then has even pairing with it, as that member uses two positions on one cycle.
+		These two lengths are excluded by \eqref{per:parity}.
+		For $\ell=m$ each of the two entries contributes the all-one vector of its cycle.
+		They must therefore lie on distinct cycles, and \eqref{per:parity} in both directions requires exactly one common cycle.
+		All of them are positive by Proposition~\ref{per:lengths}.
+	\end{proof}

@@ -1,0 +1,141 @@
+\section{The outside positions when a negative cycle occurs}\label{per:outside-section}
+	Suppose first that $d=q=R=2m$ in one of the two realizations.
+	Use the particular family $\mathcal F$ given by the construction in Proposition~\ref{per:corner-count}.
+	We shall associate a stable brick to each outside cycle and use the morphism dimensions of these bricks to distinguish their cycles after passing to another realization.
+
+\subsection{Stable bricks with one internal arrow}
+	\begin{lemma}\label{per:bricks}
+		There are stable bricks $E_1,\ldots,E_\kappa$ with the following properties, where $\mathcal E_i$ denotes the full orbit of $E_i$.
+		\begin{enumerate}
+			\item $\tau^2 E_i\cong E_i$, $\tau E_i\not\cong E_i$ and the $\nu$-orbit of $E_i$ has length $m$.
+				The full orbit has $4m$ members, and
+				\begin{equation}\label{per:brick-self}
+					h(E_i,\nu^a E_i)=[m\mid a],\qquad
+					\sum_{a=0}^{m-1}h(E_i,\Sigma\nu^a E_i)=1.
+				\end{equation}
+			\item For $i\ne j$ we have
+				\begin{equation}\label{per:brick-other}
+					h(E_i,\mathcal E_j)=1.
+				\end{equation}
+			\item Each $E_i$ satisfies \eqref{per:two-maps} with target $\mathcal X$.
+				Its vector $\beta_0(E_i)$ is a signed positive mouth coordinate vector and $\beta_1(E_i)$ has one nonzero entry, on the $i$-th outside cycle.
+				If $p=2$ and $\mathcal L$ is a vertex of length $m$ using both positive cycles of $\beta_0$, then
+				\begin{equation}\label{per:brick-odd}
+					h(E_i,\mathcal L)\equiv1\pmod2 .
+				\end{equation}
+		\end{enumerate}
+	\end{lemma}
+
+	\begin{proof}
+		For each outside cycle choose one rank one summand $P_i$ in a common direction.
+		By Propositions~\ref{np:concrete} and \ref{np:groups}, transported by Lemma~\ref{per:restriction-comparison}, these cycles come from different full orbits with internal arrows.
+		In particular $\nu^m P_i\cong P_i$ and $\Phi$ vanishes within its $\nu$-orbit.
+		Each such orbit has exactly one outgoing internal arrow at every member.
+		These statements hold also for every shift of the orbit, by Proposition~\ref{np:relative-arrows}.
+		The full orbits of distinct $P_i$ are mutually orthogonal for $\Phi$.
+		Indeed their components in Proposition~\ref{np:groups} each consist of just one full orbit.
+
+		As $d=2m\geq2$, Lemma~\ref{per:unit-existence} realizes each $P_i$ as $M_{E_i}$ for a unit $E_i$.
+		Choose the same signed positive mouth coordinate vector for all these units by Proposition~\ref{np:evaluation}.
+		The powers $\nu^m,\tau^2$ preserve the data of each $E_i$.
+		Proposition~\ref{np:units} gives $\nu^m E_i\cong E_i$ and $\tau^2 E_i\cong E_i$.
+		Its $\nu$-orbit has length $m$ because the direction has that orbit length.
+		Translation by $\tau$ interchanges the mouth values in each tube of rank two.
+		The odd shifts change the parity of the direction.
+		Consequently the $4m$ objects
+		\begin{equation}\label{per:brick-orbit}
+			\nu^a E_i,\quad \tau\nu^a E_i,\quad
+			\Sigma\nu^a E_i,\quad \Sigma\tau\nu^a E_i
+			\qquad(0\leq a<m)
+		\end{equation}
+		are distinct and form $\mathcal E_i$.
+
+		The different $\nu$-translates have disjoint directions and any odd shift is supported away from this orbit of directions.
+		Using $d(E_i,E_i)=1$, $d(E_i,\tau E_i)=0$ and \eqref{per:three} gives the first equality of \eqref{per:brick-self}.
+		In degree one the first general term vanishes by parity, and the second is $d(\nu^a E_i,\tau E_i)=0$.
+		This leaves $\phi(P_i,\Sigma\nu^a P_i)$, whose sum is one by the unique internal arrow.
+		This proves (1).
+
+		Apply Lemma~\ref{per:normalize} to the units before fixing the $E_i$.
+		The adjustments leave all the preceding arguments valid.
+		For $i\ne j$ the only members of $\mathcal E_j$ in the direction of $E_i$ are $E_j$ and $\tau E_j$.
+		The two values of $\epsilon(E_i,-)$ are either $1,0$ or $0,-1$ by \eqref{per:zero-one} and $\epsilon(E_i,\tau E_j)=-\epsilon(E_j,E_i)$.
+		For a unit $V$ of this direction, the sum $d(E_i,V)+d(V,\tau E_i)$ equals $|\epsilon(E_i,V)|$ by Proposition~\ref{np:units}.
+		On summing over $\mathcal E_j$ we can replace $d(V,\Ser E_i)$ by $d(V,\tau E_i)$.
+		Since the $\Phi$ terms are zero, \eqref{per:three} now gives \eqref{per:brick-other}.
+
+		Equation \eqref{per:unit-two} gives the two morphism spaces with target $\mathcal X$.
+		As $\Phi(P_i,\mathcal F)=0$, we have $C_{P_i}=0$, $X_{P_i}\cong\Sigma P_i$ and $v(P_i)=-\lambda(\Sigma P_i)$, on the same outside cycle.
+		The only entry of $\beta_0(E_i)$ is therefore its mouth coordinate.
+		For the indicated $\mathcal L$ the vector \eqref{per:w} is the all-one vector on the two positive cycles and zero on the remaining cycles.
+		Now \eqref{per:parity} gives \eqref{per:brick-odd}.
+	\end{proof}
+
+\subsection{The same bricks in the second realization}
+	Let the two choices have $n>0$ and $n'>0$.
+	We have proved $m=m'$, $p=p'$ and $n=n'$.
+	Take the objects of Lemma~\ref{per:bricks} across the additive stable equivalence, keeping the notation $E_i$ for their images.
+	We use the same convention for $\mathcal X,\mathcal L$ and the sets $\mathcal E_i$.
+	All the isomorphism classes of the shifts and the dimensions in \eqref{per:brick-self}--\eqref{per:brick-odd} are preserved by Proposition~\ref{f:stable}.
+	Use primes on the coordinate vectors of the second choice.
+
+	\begin{proposition}\label{per:outside-count}
+		The numbers $\kappa$ and $\kappa'$ of outside cycles are equal.
+		In particular $s(A)=s(B)$ if both choices have negative cycles.
+	\end{proposition}
+
+	\begin{proof}
+		An object $E_i$ cannot lie in a selected tube of the second choice.
+		Indeed $\tau^2 E_i\cong E_i$ and $\tau E_i\not\cong E_i$ would require a tube of rank two.
+		All the selected tubes of rank two in this realization belong to the vertex of length $2m$ giving the second choice.
+		Their $\nu$-orbits have length $2m$, whereas $\nu^m E_i\cong E_i$.
+		Thus $E_i$ is visible or belongs to the orthogonal subcategory, and \eqref{per:changed-H} applies.
+		Since $h(E_i,E_i)=1$, it gives
+		\begin{equation}\label{per:zero-two}
+			\|\beta'(E_i)\|^2
+			=2d_{\mathcal F'}(E_i,E_i)-2d_{\mathcal F'}(E_i,\tau E_i)
+			\in\{0,2\}.
+		\end{equation}
+		The upper bound follows from nonnegativity of all terms in the first line of \eqref{per:changed-H}.
+		At this point the entire vector may be zero.
+		The vector $x_i=\beta'_0(E_i)$ uses only positive cycles, as $\nu^m$ fixes it.
+
+		We show that $x_i$ has exactly one nonzero coordinate.
+		First suppose $p=1$.
+		Use Lemma~\ref{per:two-coordinates} with source $E_i$ and target the transported vertex $\mathcal X$, by Lemma~\ref{per:bricks}(3).
+		On one mouth from each of the $4m$ tubes of this vertex the inner products with $x_i$ are nonzero exactly twice.
+		Each target vector has one entry on the unique positive cycle and one on a negative cycle, by Proposition~\ref{per:lengths}.
+		Each position on the positive cycle occurs twice among the $4m$ target vectors, and distinct positions occur at disjoint sets of tubes.
+		Only the positive cycle can contribute to the inner product.
+		Thus $x_i$ has just one nonzero coordinate.
+
+		Now let $p=2$.
+		Choose $\mathcal L$ in the first realization as in Proposition~\ref{per:positive-count}.
+		By \eqref{per:brick-odd} the sum $h(E_i,\mathcal L)$ is odd.
+		In the second choice a vector of a member of $\mathcal L$ has two entries on positive cycles since the vertex has length $m$.
+		If the entries were on the same cycle, \eqref{per:w} would vanish modulo two and \eqref{per:parity} would contradict the odd sum.
+		Hence the vector in \eqref{per:w} is one on both positive cycles modulo two.
+		Equation \eqref{per:parity} shows that $x_i$ has an odd number of nonzero entries, and \eqref{per:zero-two} gives exactly one again.
+
+		It follows from \eqref{per:zero-two} that $\|\beta'(E_i)\|^2=2$ and that there is just one nonzero outside coordinate.
+		We claim that two different indices $i,j$ cannot use the same outside cycle.
+		Otherwise the terms $X_{M_{E_i}},X_{M_{E_j}}$ of the approximation sequences for $\mathcal F'$ each have a rank one direct summand on that cycle.
+		Indeed the $C$ terms belong to $\add\mathcal F'$, and a nonzero difference of multiplicities requires an actual occurrence.
+		Fix such a summand $P$ for $E_i$ and $T$ for $E_j$.
+		As $E_j$ runs through \eqref{per:brick-orbit}, the corresponding translates of $T$ run through the entire full orbit of $P$.
+		To see this, the $\nu$-orbit has length $m$ and uses every second position of the cycle.
+		The partner is obtained by $\tau$, and $\Sigma$ gives the remaining positions.
+		This also follows from the four distinct $\nu$-orbits in Proposition~\ref{np:relative-arrows}.
+
+		The internal arrow in the orbit of $P$ gives an index $a$ with $A(P,\nu^a P)=1$.
+		By \eqref{np:arrow-number} and simultaneous invariance,
+		\[
+			\phi(P,\tau\nu^a P)=1,\qquad \phi(P,\Sigma\nu^{-a}P)=1.
+		\]
+		These targets are at positions in different $\nu$-orbits of positions.
+		By equivariance of \eqref{per:change}, these two spaces contribute to the sum of $\phi'(M_{E_i},M_V)$ for $V\in\mathcal E_j$, computed with $\mathcal F'$.
+		This sum alone is at least two, contradicting \eqref{per:brick-other} by the first line of \eqref{per:changed-H}.
+		The argument needs only one actual occurrence of $P$ and $T$, even if other multiplicities cancel in the vectors.
+		We have proved $\kappa\leq\kappa'$.
+		Interchanging the realizations gives equality, and \eqref{per:signed-count} gives the conclusion.
+	\end{proof}

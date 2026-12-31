@@ -1,0 +1,277 @@
+"""Exact arithmetic for the two corners of dimensions 8 and 9. Python >=3.9."""
+from fractions import Fraction as F
+from itertools import product
+
+
+def unit(n, i):
+    return tuple(int(i == j) for j in range(n))
+
+
+def scaled(c, v):
+    return tuple(c * a for a in v)
+
+
+def add(*vs):
+    return tuple(map(sum, zip(*vs)))
+
+
+def sub(v, w):
+    return tuple(a - b for a, b in zip(v, w))
+
+
+def dot(x, y):
+    return sum(a*b for a,b in zip(x,y))
+
+
+def combine(x, vectors):
+    return tuple(dot(x, col) for col in zip(*vectors))
+
+
+def matprod(M, N, n):
+    return tuple(dot(M[i*n:i*n+n], N[j::n]) for i in range(n) for j in range(n))
+
+
+class Span:
+    def __init__(self, vectors=()):
+        self.vecs = []
+        self.rows = {}
+        for v in vectors:
+            self.insert(v)
+
+    def reduce(self, v):
+        v = tuple(v)
+        x = [0] * len(self.vecs)
+        for i, (w, y) in self.rows.items():
+            a = v[i]
+            if a:
+                v = sub(v, scaled(a,w))
+                for j,b in enumerate(y):
+                    x[j] += a*b
+        return v, tuple(x)
+
+    def insert(self, v):
+        w, x = self.reduce(v)
+        if any(w):
+            i = next(i for i,a in enumerate(w) if a)
+            c = F(1,w[i])
+            self.rows[i] = (scaled(c,w),scaled(c,tuple(-a for a in x)+(1,)))
+            self.vecs.append(tuple(v))
+            return True
+        return False
+
+    def __len__(self):
+        return len(self.vecs)
+
+    def coords(self, v):
+        w,x = self.reduce(v)
+        assert not any(w), w
+        return x
+
+    def contains(self, v):
+        return not any(self.reduce(v)[0])
+
+
+E = [unit(8,i) for i in range(8)]
+one,u,v,w,U,V,W,s = E
+zero = (0,)*8
+
+
+def mul(x,y):
+    a = [x[0]*y[i] + y[0]*x[i] for i in range(8)]
+    a[0] = x[0]*y[0]
+    for i,j in product(range(3), repeat=2):
+        k = 3-i-j
+        if 0 <= k < 3:
+            a[4+k] += x[i+1]*y[j+1]
+    a[7] += dot(x[1:4],y[4:7])+dot(x[4:7],y[1:4])+x[1]*y[3]+x[3]*y[1]
+    return tuple(a)
+
+
+def act(a, x):
+    return mul(a,x[:8]) + mul(a,x[8:])
+
+
+def pairing(y,x):
+    return add(mul(y[:8],x[:8]),mul(y[8:],x[8:]))
+
+
+def matrix_pair(x,y):
+    return matrix(lambda z:act(pairing(y,z),x))
+
+
+def matrix(h):
+    return tuple(a for row in zip(*(X.coords(h(z)) for z in X.vecs)) for a in row)
+
+
+assert all(mul(mul(x,y),z)==mul(x,mul(y,z)) for x,y,z in product(E,repeat=3))
+assert len(Span(tuple(mul(x,y)[7] for y in E) for x in E)) == 8
+assert sub(mul(u,w),mul(v,v))==s
+
+X = Span(act(a,b) for a in E for b in (u+v,v+w))
+assert len(X)==8
+Y = Span()
+yvecs = []
+for i in range(16):
+    y = unit(16,i)
+    if Y.insert(tuple(pairing(y,x)[7] for x in X.vecs)):
+        yvecs.append(y)
+assert len(Y)==8
+H = {(i,j):pairing(y,x) for i,x in enumerate(X.vecs) for j,y in enumerate(yvecs)}
+P = {(i,j):matrix_pair(x,y) for i,x in enumerate(X.vecs) for j,y in enumerate(yvecs)}
+L = [matrix(lambda x:act(a,x)) for a in E]
+R0 = Span(L[1:])
+PP = Span(P.values())
+print("E, X, Y, action(rad E), P(X,X):",8,len(X),len(Y),len(R0),len(PP))
+print("rad E acts via projectives:",all(PP.contains(z) for z in L[1:]))
+print("action commutes:",all(matprod(a,b,8)==matprod(b,a,8) for a,b in product(PP.vecs,repeat=2)))
+assert len(PP)==7 and len(R0)==6 and not any(L[-1]) and all(PP.contains(z) for z in L[1:])
+dh=64-len(Span(tuple(a for g in L[1:4] for a in sub(matprod(f,g,8),matprod(g,f,8))) for f in [unit(64,i) for i in range(64)]))
+print("dimension Hom(X,X)",dh,"stable",dh-len(PP))
+Phi = {k:P[k]+(H[k][7],) for k in P}
+J2 = Span(Phi.values())
+assert len(J2)==8
+J2.coords((0,)*64+(1,))
+
+# Block order E_1, E_2, X, Y. Columns of X and rows of Y use dual coordinates.
+def rowtimes(y,f):
+    return tuple(dot(y,f[i::8]) for i in range(8))
+
+
+def coltimes(f,x):
+    return tuple(dot(f[i:i+8],x) for i in range(0,64,8))
+
+
+def tracepair(f,g):
+    i,j = Phi_key[f]
+    return dot(Y.vecs[j],coltimes(g[:64],unit(8,i)))
+
+
+Phi_key={a:k for k,a in Phi.items()}
+e1,e2=0,8
+n=33
+b=[unit(n,i) for i in range(n)]
+o=(0,)*n
+T=[[o for j in range(n)] for i in range(n)]
+
+
+def at(i,c):
+    return (0,)*i+tuple(c)+(0,)*(n-i-len(c))
+
+
+for i,j in product(range(8),repeat=2):
+    T[i][j]=at(0,mul(E[i],E[j]))
+    T[17+i][25+j]=at(9,J2.coords(Phi[i,j]))
+    T[25+j][17+i]=at(0,H[i,j])
+    T[17+i][j]=at(17,coltimes(L[j],E[i]))
+    T[j][25+i]=at(25,Y.coords(rowtimes(Y.vecs[i],L[j])))
+    f,g = J2.vecs[i],J2.vecs[j]
+    T[9+i][9+j]=at(9,J2.coords(matprod(f[:64],g[:64],8)+(tracepair(f,g),)))
+    T[9+i][17+j]=at(17,coltimes(f[:64],E[j]))
+    T[25+j][9+i]=at(25,Y.coords(rowtimes(Y.vecs[j],f[:64])))
+
+for i in range(8,25):
+    T[e2][i]=b[i]
+for i in [*range(8,17),*range(25,33)]:
+    T[i][e2]=b[i]
+prod={(i,j):[(a,z) for a,z in enumerate(T[i][j]) if z] for i,j in product(range(n),repeat=2)}
+
+
+def assoc(i,j,k):
+    coeff={}
+    for t,a in prod[i,j]:
+        for p,c in prod[t,k]:
+            coeff[p]=coeff.get(p,0)+a*c
+    for t,a in prod[j,k]:
+        for p,c in prod[i,t]:
+            coeff[p]=coeff.get(p,0)-a*c
+    return not any(coeff.values())
+
+
+assert all(assoc(i,j,k) for i,j,k in product(range(n),repeat=3))
+def trace(z):
+    return z[7]+sum(z[9+i]*a[64] for i,a in enumerate(J2.vecs))
+
+
+G=[tuple(trace(c) for c in row) for row in T]
+assert len(Span(G))==n and G==list(zip(*G))
+comm=Span(sub(T[i][j],T[j][i]) for i,j in product(range(n),repeat=2))
+print("Associativity checks",n**3,"symmetric pairing rank",len(Span(G)),"center",n-len(comm))
+assert n-len(comm)==9
+Jidx = [i for i in range(n) if i not in (e1,e2)]
+R=Span(b[i] for i in Jidx)
+powers=[n]
+while len(R) and len(powers)<20:
+    powers.append(len(R))
+    R=Span(combine(z,T[i]) for i in Jidx for z in R.vecs)
+    if len(powers)==2:
+        print("arrows",powers[1]-len(R),"no loops:",all(R.contains(b[i]) for i in Jidx if i<17))
+        assert all(R.contains(b[i]) for i in Jidx if i<17)
+assert not len(R)
+print("radical powers incl. B:", powers+[0])
+for i,a in enumerate(L[1:7],1):
+    f=at(9,J2.coords(a+(0,)))
+    z=add(b[i],f)
+    assert all(combine(z,T[j])==combine(z,[T[t][j] for t in range(n)]) for j in range(n))
+    print("cent. lift",i,"matches in J/[B,B] mod J(E_1)^2:",
+          Span(comm.vecs+b[4:8]).contains(sub(b[i],f)))
+    assert Span(comm.vecs+b[4:8]).contains(sub(b[i],f))
+
+def hoch1(N,vertices,block,center):
+    # use derivations killing primitive idempotents, with arbitrary values inside each corner
+    indices=range(N)
+    full=[i for i in indices if i not in vertices]
+    allowed={i:[j for j in indices if block[j]==block[i]] for i in full}
+    nvar=sum(len(y) for y in allowed.values())
+    piv={}
+    def insert(d):
+        d={k:z for k,z in d.items() if z}
+        while d:
+            k=min(d)
+            c=d[k]
+            if k not in piv:
+                piv[k]={p:F(v,c) for p,v in d.items()}
+                return
+            for p,v0 in piv[k].items():
+                v=d.get(p,0)-c*v0
+                if not v:
+                    d.pop(p,None)
+                else:
+                    d[p]=v
+    for i,j in product(full,repeat=2):
+        rows={}
+        def push(a,k,z):
+            row=rows.setdefault(a,{})
+            row[k]=row.get(k,0)+z
+        for p,z in prod[i,j]:
+            assert p<N
+            for a in allowed.get(p,()):
+                push(a,(p,a),z)
+        for p in allowed[i]:
+            for a,z in prod[p,j]:
+                push(a,(i,p),-z)
+        for p in allowed[j]:
+            for a,z in prod[i,p]:
+                push(a,(j,p),-z)
+        for row in rows.values():
+            insert(row)
+    inner=sum(block[i][0]==block[i][1] for i in indices)-center
+    der=nvar-len(piv)
+    print("algebra dimension",N,"variables",nvar,"rank",len(piv),"relative derivations",der,"inner",inner,"HH^1",der-inner)
+    return der-inner
+
+
+ha=hoch1(8,[0],[(0,0)]*8,8)
+hb=hoch1(33,[0,8],[(0,0)]*8+[(1,1)]*9+[(1,0)]*8+[(0,1)]*8,9)
+
+assert (ha,hb)==(11,12)
+
+# Check the non-scalar terms and the difference in the quadratic relation.
+psi = [add(u,W), sub(v,scaled(F(1,2),V)),add(w,U),U,V,W]
+FA = [at(9,J2.coords(a+(0,))) for a in L[1:7]]
+for f,a in zip(FA,psi):
+    assert comm.contains(sub(f,at(0,a)))
+def mult(x,y):
+    return combine(x,[combine(y,row) for row in T])
+t=at(9,J2.coords((0,)*64+(1,)))
+assert sub(mult(FA[0],FA[2]),mult(FA[1],FA[1]))==scaled(F(5,2),t)
+print("second corner socle coefficient",F(5,2))

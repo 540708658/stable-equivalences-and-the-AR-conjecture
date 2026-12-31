@@ -1,0 +1,133 @@
+\subsection{Products of extensions after a change in the socle}
+	We first work without the grading.
+	The bound in Lemma~\ref{int:layers} has the following analogue for a system of labels.
+
+	\begin{lemma}\label{cov:second-layer}
+		Let $\mathcal X=(X_i)$ be a system of labels over a self-injective algebra satisfying \eqref{f:dimensionbound}.
+		Put $Q_{ij}=h(\Omega X_i,X_j)$ and let $D_{ij}$ be the dimension of the image of the product
+		\[
+			\bigoplus_l H(\Omega X_i,X_l)\otimes_k H(\Omega X_l,X_j)
+			\longrightarrow H(\Omega^2 X_i,X_j),\qquad
+			u\otimes v\longmapsto v\,\Omega u .
+		\]
+		Then $R=Q^2-D$ is nonnegative and has operator norm at most two.
+	\end{lemma}
+	\begin{proof}
+		Nonnegativity follows by counting the dimensions of the domains.
+		For an integral column $x\ge0$ put $U_0=\mathcal X^x$, $Z=\Omega U_0$, and take the map
+		$p\colon Z\to U_1=\mathcal X^{Q^t x}$ whose components form bases of all $H(Z,X_j)$.
+		Choose the bases separately for each summand of $U_0$, with the same choices on repeated copies, and take the corresponding direct sum of triangles
+		\[
+			\Omega U_1\xrightarrow{\lambda} Z_2\longrightarrow Z
+			\xrightarrow{p} U_1 .
+		\]
+		For each $j$, precomposition with $p$ gives an isomorphism $H(U_1,X_j)\to H(Z,X_j)$.
+		Thus precomposition with $\lambda$ embeds $H(Z_2,X_j)$ in $H(\Omega U_1,X_j)$ with image the kernel of precomposition with $\Omega p$.
+		The latter map is exactly the product in the statement, repeated according to $x$.
+		In particular
+		\[
+			r_j=h(Z_2,X_j)=(R^t x)_j .
+		\]
+
+		Choose a subspace $W_j\subseteq H(Z_2,X_j)$ of dimension $w_j=\lfloor r_j/2\rfloor$ for each $j$.
+		Let $b\colon Z_2\to V=\mathcal X^w$ have as components bases of the chosen subspaces.
+		Complete the first square to a morphism of triangles
+		\[
+		\begin{tikzcd}
+			\Omega U_1\arrow[r,"\lambda"]\arrow[d,equal]&Z_2\arrow[r]\arrow[d,"b"]&
+			Z\arrow[r,"p"]\arrow[d,"f"]&U_1\arrow[d,equal]\\
+			\Omega U_1\arrow[r,"b\lambda"]&V\arrow[r]&Y\arrow[r,"g"]&U_1 .
+		\end{tikzcd}
+		\]
+		The components of $b\lambda$ ending at $X_j$ are independent.
+		It follows that $H(g,X_j)$ is onto.
+		Its composite with $H(f,X_j)$ is the isomorphism $H(p,X_j)$, so both maps are isomorphisms.
+		Take a triangle
+		\[
+			Z\xrightarrow{f}Y\longrightarrow M\xrightarrow{a}U_0 .
+		\]
+		We have a surjection $H(a,X_j)\colon H(U_0,X_j)\to H(M,X_j)$ for every $j$.
+
+		We claim that, for fixed $M$ up to stable isomorphism, all the tuples $(W_j)_j$ obtained in this manner lie in one orbit under $\prod_i\GL_{x_i}(k)$.
+		In fact the components of $a$ with target $X_i$ form a generating set of fixed size for $H(M,X_i)$.
+		All such lists are equivalent under $\GL_{x_i}(k)$.
+		Thus a change of basis of $U_0$ and completion to a morphism of triangles give $f$ up to the same change on $\Omega U_0$ and an isomorphism of $Y$.
+		The map $g$ consists of bases and the change of basis of $U_1$ is determined by $gf=p$, since $H(f,X_j)$ is an isomorphism.
+		By our choices this is the change induced by the same matrices on the repeated copies in the first triangle.
+		Completing $g$ to its triangle determines the images
+		\[
+			\Im\big(H(V,X_j)\xrightarrow{H(b\lambda,X_j)}H(\Omega U_1,X_j)\big)
+			=H(\lambda,X_j)(W_j)
+		\]
+		up to this change of basis.
+		The choice of the isomorphism of $V$ has no effect on these images.
+		Injectivity of $H(\lambda,X_j)$ proves the claim.
+		This argument does not require a functorial choice of the cones.
+
+		The relation between the tuples of subspaces and the reduced representatives of $M$ is constructible for fixed $x$.
+		On Grassmannian charts take bases for the subspaces.
+		Represent the stable maps by ordinary maps and use a pushout along an embedding into an injective to form a triangle.
+		An isomorphism with such a triangle can be expressed by matrices for the maps and their inverses, with equality of composites modulo maps through projectives.
+		These factorizations are expressed by additional matrices.
+		There are finitely many dimension vectors to consider, since there are only a fixed number of cones and the dimension of an injective envelope is bounded by a constant times that of the module.
+		In particular the dimensions of the reduced $M$ are $O(\sum_i x_i)$.
+		Projection gives the asserted constructibility.
+
+		On a stratum of modules of dimension $n$ and orbit dimension $d$, the dimension of this relation is at most
+		$d+n+\sum_i x_i^2$ by \eqref{f:dimensionbound} and the claim.
+		The fibers over the tuples, when nonempty on the stratum, contain a whole orbit of dimension $d$.
+		As the tuples fill the product of Grassmannians, we obtain
+		\[
+			\sum_j\lfloor r_j^2/4\rfloor\le\sum_i x_i^2+O\Big(\sum_i x_i\Big).
+		\]
+		Replacing $x$ by arbitrarily large multiples gives $\|R^t x\|\le 2\|x\|$.
+		Rational approximation and nonnegativity of $R$ give the bound on the whole real space.
+	\end{proof}
+
+	We apply this lemma to $A_0$.
+	The parameter inequality holds for $A_0$, since reduced modules for $A$ and $A_0$ are modules for the same socle quotient.
+	Indeed the indecomposable loci differ only by the finitely many projective classes on either side, and the direct sum argument of Lemma~\ref{f:parameters} applies.
+	In particular we will not need any preservation of products under a change in the socle.
+
+	\begin{proposition}\label{cov:three}
+		In cases \textup{(I)} and \textup{(II)} we have $3\nmid b$.
+	\end{proposition}
+	\begin{proof}
+		Continue to assume $3\mid b$.
+		Use Lemma~\ref{cov:second-layer} on $\mathcal X$ over $A_0$.
+		The three matrices $Q,D,R$ commute with the permutation of the labels by $\nu$, since on $A_0$ the Nakayama functor preserves extension products.
+		Restrict them to the orbit-constant subspace in the orthonormal basis of normalized orbit sums, writing $M,D_0,R_0$ for the resulting matrices.
+		Thus $M=M(1)$ in the notation of Lemma~\ref{cov:rank-one}, and
+		\begin{equation}\label{cov:bound}
+			R_0=M^2-D_0,\qquad 0\le D_0\le M,\qquad \|R_0\|\le2 .
+		\end{equation}
+		Here the entrywise upper bound comes from the full second extension dimensions, which give $M^t=M$ by \eqref{cov:reverse} on the base.
+		If $Mv=2v$ for a vector $v>0$, then $R_0v\ge2v$.
+		Equality of norms forces $R_0v=2v$, and so $D_0=M$.
+
+		We show that each vertex $t$ with a loop in the folded quiver has a rigid neighbor $y$ with $(D_0)_{yt}>0$.
+		The list of graphs is given by Lemma~\ref{int:other-quiver} and Proposition~\ref{int:case-II}.
+		For a path with loops at both ends take $v=(1,1,1)^t$ in the order along the path.
+		For a path with a loop at the middle vertex take $v=(1,2,1)^t$.
+		In case \textup{(II)} with a loop at the short vertex take $v=(1,\sqrt2)^t$, in decreasing order of lengths.
+		Each gives $Mv=2v$, so the assertion follows.
+		For a path with a loop at just one end $t$, the middle vertex $y$ is rigid and $(R_0)_{yy}=2$.
+		By the norm bound the rest of its row is zero.
+		Since $(M^2)_{yt}=1$, the assertion holds in this case too.
+
+		For these $y,t$ the only two-step walk from $y$ to $t$ goes along the edge and then the loop.
+		Thus there are labels $P$ on $y$ and $W$ on $t$ with a nonzero product in $H(\Omega^2P,W)$ of this form.
+		By Serre duality choose a map from $W$ to $\Ser\Omega^2P\cong\Sigma\nu^{-1}P$ with nonzero composite.
+		This gives a nonzero product of three first extensions, the last one going back along the edge.
+		Decompose the three maps into homogeneous components for the chosen lifts by Lemma~\ref{f:graded}.
+		At least one product of three such components is nonzero.
+		A lifted product starts at $\Omega^3\widehat P$ and ends at a lift of $\nu^{-1}P$.
+		By \eqref{cov:reverse} and orthogonality, its target must be $T^{-1}\widehat P$, since $J^3=1$.
+		Thus the total layer difference is zero.
+
+		The two layer differences along the edge already sum to zero by Lemma~\ref{cov:rank-one}.
+		The loop therefore has layer difference zero.
+		There is just one such arrow per source, and its difference is the same at every source by $T$-translation.
+		We have proved that the whole diagonal of $M(\zeta)^*-M(\zeta)$ is zero.
+		This contradicts rank one, including when the graph has no loops.
+	\end{proof}

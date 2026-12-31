@@ -1,0 +1,172 @@
+\subsection{The orbit of greater length}
+
+	We will need a second alternating sum when $A$ has a single orbit of even length and the lengths on the other side are unequal.
+	We prove the required vanishing of the internal extensions on the longer orbit without assuming any periodicity for arbitrary stable objects.
+
+	\begin{lemma}\label{int:long-rigid}
+		Suppose that $A$ is as in Proposition~\ref{int:matrix-form} with one orbit of length $q=2h$, where $h$ is odd.
+		If $B$ has two orbits of lengths $2h,h$, the orbit of length $2h$ is rigid.
+	\end{lemma}
+
+	\begin{proof}
+		For objects in one stable category write
+		\[
+			D_q(U,V)=\sum_{a=0}^{q-1}(-1)^a\chi_4(U,\nu^a V).
+		\]
+		We consider both the ordinary simple modules of $A$ and the images in $\smod A$ of the ordinary simple modules of $B$.
+		For $U$ in either family, $D_q(U,-)$ is additive on all triangles.
+		Indeed, move $\nu^a$ from the second variable to the first and take the sums of the even and odd translates of $U$ separately.
+		Each direct sum is four-periodic under $\Omega$, since $\tau^2U\cong U$ and $\nu^q U\cong U$.
+		Thus we may apply the additivity of $\chi_4$ in the second variable from Lemma~\ref{per:folded-four}.
+		The same argument gives additivity in the first variable for any fixed $V$ from either family.
+
+		Consequently the values of $D_q$ on the two families generate the same ideal of $\Z$.
+		Indeed each family generates the integral Grothendieck group by Proposition~\ref{f:stable}.
+		Express the first argument from one family in terms of the other, and then the second, using additivity with the remaining argument fixed at a member of one of the two families.
+		The actual values on each family can be computed on its own algebra by Proposition~\ref{f:stable}.
+
+		Any member of an odd orbit gives zero in either variable, by cancellation.
+		Since $q$ is even, replacing a simple on the long orbit by its $\nu$-translate changes only the sign of $D_q$.
+		For a representative $S$ of that orbit on either side, the generator up to sign is
+		\begin{equation}\label{int:eq-alt}
+			D_q(S,S)=2-2\sum_{a=0}^{q-1}(-1)^a\dim_k\Ext^1(S,\nu^aS).
+		\end{equation}
+		The degree zero and degree three terms come from $a=0,q-1$, respectively, and both contribute one.
+		By \eqref{int:eq-reverse} the degree two dimension at $a$ is the degree one dimension at $-1-a$ modulo $q$.
+		This gives \eqref{int:eq-alt}.
+
+		On the $A$-side the two outgoing arrows have endpoints in one pair.
+		They are interchanged by $\nu^h$ since $\pi$ acts transitively on all $2h$ vertices and on the $h$ pairs.
+		Their signs in \eqref{int:eq-alt} are opposite, so the ideal is $2\Z$.
+		On the $B$-side the edge weight between the two orbits is $\sqrt2$.
+		The estimate at a single vertex in the proof of Lemma~\ref{int:other-quiver} gives at most one internal arrow per source on the long orbit.
+		If there were one, \eqref{int:eq-alt} would give zero or four, neither of which generates $2\Z$.
+	\end{proof}
+
+\subsection{The two comparisons still required}
+
+	We state explicitly the data for the two remaining cases.
+	In each case $A$ denotes the side without a rigid orbit, and $B$ the other side.
+	We continue to assume that the algebras are basic, connected, representation-infinite, tame and self-injective over $k$, with additively equivalent stable categories and with all ordinary simple modules fixed by $\tau^2$ up to isomorphism.
+	We use the following two descriptions.
+	\begin{enumerate}[label=\textup{(\Roman*)}]
+		\item\label{int:row-I}
+		The algebra $A$ has two orbits of length $q$, with the products of \eqref{int:eq-matrix} for $h=q$, or of \eqref{int:eq-two} for $a=1$ and all $c_\alpha\ne0$.
+		The algebra $B$ has three orbits, each of length $q$.
+		Here $q$ is odd and $b\geq5$.
+		\item\label{int:row-II}
+		The algebra $A$ has one orbit of length $q=2h$, with the products of \eqref{int:eq-matrix}.
+		The algebra $B$ has two orbits of lengths $2h,h$.
+		Here $h$ is odd and $b\geq4$.
+	\end{enumerate}
+	The products in these descriptions allow the socle terms on the original algebra.
+	When using gradings, we take the algebra with the same socle quotient given by Proposition~\ref{int:matrix-form} or \eqref{int:eq-paths}, and the system $\mathcal X$ obtained from the images of the simple $B$-modules by Proposition~\ref{f:socle}.
+	Write $H=b-3$.
+
+	\begin{proposition}\label{int:case-I}
+		In case \textup{(I)} we have $\gcd(q,3)=1$, $q\mid H$ and
+		\[
+			G_A=\begin{pmatrix}b+1&b-1\\ b-1&b+1\end{pmatrix}
+			\quad\text{or}\quad
+			G_A=\begin{pmatrix}4&2\\2&b+1\end{pmatrix},
+			\qquad \det G_B=\det G_A=4b .
+		\]
+		The two matrices are integrally congruent.
+		The folded quiver of $B$ is as in the three-orbit case of Lemma~\ref{int:other-quiver}.
+		In particular $B$ has a rigid orbit.
+		The vertices of $A$ form $q$ cyclically ordered pairs, each with one vertex from each orbit, and there is one arrow from each vertex to each vertex of the next pair.
+		After the indicated change of multiplication there is a grading by $\Z/H\Z$ in which all arrows have degree one and the socle has degree three.
+		Every indecomposable summand of the radical of every $X_i$ is gradable.
+		The maximum length of a nonzero path is $b$.
+	\end{proposition}
+
+	\begin{proof}
+		The assertions about $B$ follow from Lemma~\ref{int:other-quiver} and the determinant comparison above.
+		The pair of columns $e_1-e_2,e_1$ gives the change of basis from the first displayed matrix to the second.
+		For the products \eqref{int:eq-matrix} all the assertions on $A$ follow from Proposition~\ref{int:matrix-form} and Corollary~\ref{int:matrix-periods}.
+		For \eqref{int:eq-two} use Proposition~\ref{int:straight-periods}.
+		As $a=1$, \eqref{int:eq-displacements} gives
+		\[
+			c=d,\qquad t=2c,\qquad 3c=bc=1\quad\text{in }\Z/q\Z.
+		\]
+		Thus $q\mid H$ and $\gcd(q,3)=1$.
+		Translate the initial vertex on $V$ to make the displacements of $v,w$ both $c$, and number the pairs in steps of $c$.
+		The full straight paths have length three or $b$, and the nonzero triples along $f$ have length three.
+		Consequently the degrees one modulo $H$ on the arrows give the required grading by \eqref{int:eq-paths}.
+		The four turn relations, up to nonzero scalars at each source, are
+		\begin{equation}\label{int:eq-I}
+			u^2\in k^\times vw,\quad vx\in k^\times uv,\quad
+			xw\in k^\times wu,\quad wv\in k^\times x^{b-1}.
+		\end{equation}
+		Every path of length at least three with nonzero image modulo $Z$ is a power of $x$.
+		The assertion on radicals follows from Lemma~\ref{int:bands-degree}.
+	\end{proof}
+
+	\begin{proposition}\label{int:case-II}
+		In case \textup{(II)} we have $\operatorname{char}k=2$, $\gcd(h,3)=1$, $h\mid H$ and
+		\[
+			G_A=[2b],\qquad \det G_B=2b .
+		\]
+		The orbit of length $2h$ on the $B$-side is rigid.
+		In the order of decreasing lengths its folded arrow matrix is
+		\[
+			\overline Q_B=\begin{pmatrix}0&1\\2&\epsilon\end{pmatrix},
+			\qquad \epsilon\in\{0,1\}.
+		\]
+		The vertices of $A$ form $h$ cyclically ordered pairs, with one arrow from each vertex to each vertex of the next pair.
+		After the indicated change of multiplication the maximum length of a nonzero path is $b$, and the arrows have degree one and the socle degree three in a $\Z/H\Z$-grading.
+		Every indecomposable summand of the radical of every $X_i$ is gradable.
+	\end{proposition}
+
+	\begin{proof}
+		The assertions for $A$ are Proposition~\ref{int:matrix-form} and Corollary~\ref{int:matrix-periods}.
+		Use the determinant comparison, Lemma~\ref{int:long-rigid} and the edge multiplicities in Lemma~\ref{int:other-quiver} for $B$.
+		The estimate with $v$ supported at the shorter orbit in \eqref{int:eq-norm} gives $\epsilon^2\leq\epsilon$.
+	\end{proof}
+
+	\begin{theorem}\label{int:reduction}
+		Let $A$ and $B$ be basic connected representation-infinite tame self-injective algebras over the algebraically closed field $k$ with additively equivalent stable categories.
+		Suppose that $\tau^2$ fixes each ordinary simple module up to isomorphism on both sides and that at least one of the two algebras has no rigid orbit of simple modules.
+		Then $s(A)=s(B)$, or after at most one use of Proposition~\ref{f:tilt} on each side and possibly interchanging the sides, one of the following holds.
+		\begin{enumerate}
+			\item Both algebras have a rigid orbit of simple modules.
+			\item The comparison is as in case \textup{(I)} of Proposition~\ref{int:case-I} or case \textup{(II)} of Proposition~\ref{int:case-II}.
+		\end{enumerate}
+		The resulting algebras are again basic connected representation-infinite tame self-injective algebras with additively equivalent stable categories.
+		The condition on $\tau^2$ and the two numbers being compared are unchanged.
+	\end{theorem}
+
+	\begin{proof}
+		Apply Corollary~\ref{int:list} to each side without a rigid orbit.
+		Whenever the change of Proposition~\ref{int:change}\textup{(1)} is needed, make it on that algebra.
+		Proposition~\ref{f:tilt} gives all the asserted preservation properties.
+		If the count has not followed already and both algebras now have a rigid orbit, the first alternative holds.
+		Otherwise choose an algebra still without a rigid orbit and call it $A$.
+		We may use the table in Theorem~\ref{int:finite-corners}.
+		Its bounds on the opposite orbit lengths still hold because the replacement on the other side preserves the permutation on the simples.
+		Lemma~\ref{int:other-quiver} applies to the resulting pair.
+
+		In the first two rows the $B$-orbits all have length $q$.
+		Two orbits give the desired count.
+		If there is just one orbit on the $B$-side, $B$ has no rigid orbit, so the table applies on that side too.
+		The one-orbit against two-orbit comparison in the proof of Theorem~\ref{int:finite-corners} now applies verbatim, since it uses only the table and Proposition~\ref{f:pairing}.
+		Thus the only remaining possibility is three orbits.
+		If $q$ is even use Lemma~\ref{int:even}.
+		For $b=4$ the two possibilities for $G_A$ are integrally congruent to $\left(\begin{smallmatrix}4&2\\2&5\end{smallmatrix}\right)$, by the same change of basis as in Proposition~\ref{int:case-I}.
+		Lemma~\ref{int:sixteen} excludes this value.
+		We obtain case \textup{(I)}.
+
+		In the third row the $B$-orbits have length $h$ or $2h$.
+		There must be an orbit of length $2h$ by the parity assertion in Proposition~\ref{f:pairing}, applied at the valuation of $2h$.
+		If all lengths are $2h$, Lemma~\ref{int:even} gives the count.
+		Otherwise Lemma~\ref{int:other-quiver} leaves exactly one of each length.
+		If $h$ is even this violates the parity assertion at the valuation of $h$.
+		Thus $h$ is odd and we obtain case \textup{(II)}.
+
+		The fourth row gives equality by Lemma~\ref{int:eight}.
+		In the last row $q$ is even and the opposite lengths are $q$ or $2q$.
+		If all are $q$, apply Lemma~\ref{int:even}.
+		If all are $2q$, the positive valuation of $q$ occurs on just one side and there only once.
+		If both lengths occur, there is one of each by Lemma~\ref{int:other-quiver}, and the valuation of $2q$ occurs on just one side and there only once.
+		Both possibilities contradict Proposition~\ref{f:pairing}.
+	\end{proof}

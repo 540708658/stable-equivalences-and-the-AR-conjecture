@@ -1,0 +1,3936 @@
+% Single-file note. Compile twice with pdfLaTeX.
+\documentclass[10pt,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[paperwidth=155mm,paperheight=235mm,
+  left=16.65mm,right=16.65mm,top=20.3mm,bottom=19.5mm,
+  headheight=11pt,headsep=11.5pt]{geometry}
+\usepackage{microtype,fancyhdr,xcolor,needspace}
+\definecolor{navy}{RGB}{0,0,125}
+\newcommand{\term}[1]{\textcolor{navy}{\emph{#1}}}
+\definecolor{citeblue}{RGB}{0,0,185}
+\usepackage[unicode,colorlinks=true,linkcolor=citeblue,citecolor=citeblue,
+  urlcolor=citeblue,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={The stable Auslander--Reiten conjecture for algebras of polynomial growth},
+  pdfsubject={Stable equivalences of algebras of polynomial growth}}
+\newcommand{\shorttitle}{The stable Auslander--Reiten conjecture for algebras of polynomial growth}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\fontsize{8}{9}\selectfont\thepage}
+\fancyhead[RE,LO]{\fontsize{8}{9}\selectfont\shorttitle}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{11.5pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheoremstyle{main}{0pt}{9pt}{\itshape}{}{\bfseries}{}{.6em}{}
+\theoremstyle{main}
+\newtheorem*{theorem}{Theorem}
+\newenvironment{demonstration}{\par\pushQED{\qed}\noindent\textit{Proof}\enspace
+  \ignorespaces}{\popQED\par}
+\newcommand{\smod}{\underline{\mathrm{mod}}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{\textcolor{black}{#2}}}
+\newcommand{\arXiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\proofpart}[1]{\par\addvspace{6pt}\Needspace{4\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}
+\newcounter{partno}
+\newcommand{\partnamehere}{Part}
+\newcommand{\detail}[1]{\par\addvspace{10pt}\Needspace{6\baselineskip}%
+  \refstepcounter{partno}\pdfbookmark[1]{\partnamehere\space\thepartno. #1}{d.\thepartno}%
+  \noindent\textit{\partnamehere~\thepartno.\quad #1.}\enspace\ignorespaces}
+\allowdisplaybreaks[1]
+\begin{document}
+\fontsize{10}{11.5}\selectfont
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\thispagestyle{empty}
+\pdfbookmark[0]{\shorttitle}{main}
+{\noindent\fontsize{13.6}{15.5}\selectfont\bfseries
+The stable Auslander--Reiten conjecture\\
+for algebras of polynomial growth\par}
+\vspace{2pt}
+{\noindent\fontsize{8.25}{9.65}\selectfont\itshape Working draft. Part 14 and its supporting calculations A--F await independent verification.\par}
+\vspace{10pt}
+
+\begin{theorem}
+Let $A$ and $B$ be finite-dimensional algebras over an algebraically
+closed field $k$. Suppose that their stable module categories are
+$k$-linearly equivalent. If $A$ is of polynomial growth, then $A$
+and $B$ have the same number of isomorphism classes of nonprojective
+simple modules.
+\end{theorem}
+
+\begin{demonstration}
+Write $\smod\,R$ for the category of finite-dimensional right
+$R$-modules modulo maps through projectives, and $s(R)$ for the
+number of nonprojective simple right $R$-modules up to isomorphism.
+
+Let $\mu_R(d)$ be the least number of one-parameter families needed
+to cover all but finitely many isomorphism classes of indecomposable
+$R$-modules of dimension $d$. A family consists of the specializations
+at $t=\lambda\in k$ of a $k[t]$-$R$-bimodule free of rank $d$ over
+$k[t]$. We say that $R$ is of \term{polynomial growth} if
+$\mu_R(d)\le c d^a$ for all $d\ge1$ and some constants $c,a\ge0$.
+This includes algebras of finite representation type.
+
+\proofpart{Reduction to self-injective algebras}
+Polynomial growth is preserved by stable equivalences. Indeed, let
+$g_R(d)$ count the isomorphism classes of indecomposable
+infinite-dimensional modules of length $d$ over their endomorphism
+rings. With $\gamma_R(N)=\sum_{d\le N}g_R(d)$, we have for tame $R$
+\[
+ \mu_R(d)=\sum_{j\mid d}g_R(j),\qquad
+ \gamma_R(N)\le\sum_{d\le N}\mu_R(d)\le N\gamma_R(N)
+\]
+by \cite[Theorems~4.4 and~5.6]{CB91} and \cite[p.~618]{KZ00}.
+By \cite[Corollary~2]{KZ00}, tameness is preserved. Moreover,
+$\gamma_A(N)\le\gamma_B(cN)$ and $\gamma_B(N)\le\gamma_A(cN)$
+for some integer $c\ge1$. The translation $D\operatorname{Tr}$,
+where $D=\Hom_k(-,k)$, identifies $\smod\,R$ with the category
+modulo injectives used in \cite{KZ00}.
+
+Polynomial growth also passes to corners. Put $C=eRe$ for an
+idempotent $e$ of $R$. The functor $X\mapsto X\otimes_C eR$ is
+fully faithful by adjunction, since $(X\otimes_C eR)e\simeq X$.
+In particular an indecomposable $C$-module of dimension $d$ is
+obtained by restriction from an indecomposable $R$-module of
+dimension at most $d\dim_k eR$. In a family $M$ the summand $Me$
+is free over $k[t]$ and specializes to the corresponding restrictions.
+Keeping just the summands of rank $d$ gives
+\[
+                  \mu_C(d)\le\sum_{j\le d\dim_k eR}\mu_R(j).
+\]
+
+A \term{node} is a nonprojective noninjective simple module for which
+the almost split sequence starting at it has projective middle term.
+Remove the nodes of both algebras by \cite[Lemma~3.12(1)--(3)]{XZ26}.
+This preserves the stable categories and the counts $s(A),s(B)$.
+For either resulting algebra $R$, let $eR$ be a basic additive
+generator of the projectives $P$ for which $\nu_R^jP$ is projective
+for all $j\ge0$, where
+$\nu_R=D\Hom_R(-,R)$. Its \term{Frobenius part}
+$\End_R(eR)\simeq eRe$ is self-injective \cite[\S2.3]{XZ26}
+and of polynomial growth. By \cite[Lemma~5.1(2)]{XZ26}, the two
+parts are stably equivalent and equality for them implies $s(A)=s(B)$.
+A zero part gives equality immediately. We may thus assume that $A,B$
+are basic self-injective of polynomial growth with no semisimple blocks.
+
+\newpage
+\noindent In fact the reduction only needs polynomial growth of the original
+Frobenius part of $A$. The proof of \cite[Lemma~3.13(4)]{XZpre}
+identifies the Frobenius part after node separation with an
+idempotent corner of the original part, up to Morita equivalence.
+Apply the corner bound above and then transfer polynomial growth
+to the other part by stable equivalence.
+
+The rest of the argument takes place in the stable category of
+one self-injective algebra at a time. We use its usual triangulated
+structure \cite{ARS95}. We never assume the given equivalence to
+be a triangle functor. Equation numbers are local to each part.
+
+\detail{Stable morphisms and ranks on tubes}
+
+Write $\mathcal T=\smod\,A$, $H(X,Y)=\mathcal T(X,Y)$ and
+$h(X,Y)=\dim_k H(X,Y)$. A reduced representative has no projective
+summand. We use the suspension $\Sigma=\Omega^{-1}$, the Nakayama
+functor $\nu$, the translation $\tau=\Omega^2\nu$ and the Serre
+functor $\mathbb S=\Sigma\tau=\Omega\nu$. For $P_i=e_iA$ with top
+$S_i$ and socle $S_{\pi i}$ we have $\nu S_i=S_{\pi^{-1}i}$.
+Periodicity refers to $\tau$.
+
+\proofpart{Additive invariants}
+For indecomposable $X$, the dimension of $H(X,Y)$ is its length
+over $\End_{\mathcal T}(X)$ since the residue division algebra is $k$.
+The same holds for the image of $H(X,f)$ for a morphism $f$.
+For a reduced module, maps to or from a simple module agree with
+their stable classes. A nonzero factorization through a projective
+would split off a projective cover or an injective envelope.
+
+If one indecomposable projective in a connected nonsemisimple
+self-injective algebra has length two, so do the projectives in
+its $\pi$-orbit. They are also the injectives in that orbit, so
+no arrow leaves or enters it. Thus the block is a radical-square-zero
+oriented cycle, and its stable indecomposables are isolated simples.
+Conversely an isolated stable indecomposable must be simple by
+inclusion of a simple submodule. Its projective cover modulo its
+socle is reduced, indecomposable and maps onto the simple, so the
+cover has length two. We count isolated vertices individually.
+The remaining blocks are the connected components of the undirected
+graph of nonzero stable Hom spaces. Adjacent simples are joined
+through a reduced nonsplit length-two extension, and each reduced
+indecomposable admits a map from a simple.
+
+For a nonisolated indecomposable $X$ the support of the simple
+socle of $H(X,-)$ determines $\mathbb S X$. If $E\to X$ is the
+minimal right almost split map, the first four terms, starting in
+degree zero, of the minimal projective resolution of the simple
+contravariant functor at $X$ are represented by
+\[
+                       X,\quad E,\quad \tau X,\quad\Omega X.
+\]
+The almost split triangle gives exactness. Since $E\ne0$, the maps,
+including the shifted connecting map, are radical. Thus the object
+values of $\Omega,\Sigma,\tau,\mathbb S,\nu$ are determined.
+
+Given $f:X\to Y$, split off a maximal summand $X_0$ killed by $f$.
+The second map in a triangle on the remaining map is a minimal weak
+cokernel. Otherwise a nonzero summand projection of its cone
+annihilating the second map would factor through the connecting
+map, splitting off a summand of the suspended source killed by the
+suspended map. Hence the target of this minimal weak cokernel plus
+$\Sigma X_0$ recovers the cone up to isomorphism. We can use the
+relations among the objects of triangles and the group
+$K_0(\mathcal T)=\Z^{s(A)}/C_A\Z^{s(A)}$, with projectives as columns
+of the Cartan matrix $C_A$. We do not transport specified connecting
+maps. For corresponding representation-finite blocks the stable
+translation quivers coincide, and the configuration count in
+\cite[Theorem~3.6 and Corollary~4.6]{CKL} gives equality.
+
+Work in one connected representation-infinite block. We use either
+of two families $\mathcal Z$ in its stable category, the simples
+or the reduced inverse images of the simples on the other side.
+We also write $\mathcal Z$ for their direct sum. Each family consists
+of orthogonal stable bricks permuted by $\nu$, and detects nonzero
+objects by Hom in either direction. If $h(\mathcal Z,Y)$ or
+$h(Y,\mathcal Z)$ is bounded as $Y$ varies, so are $h(Y,Y)$ and,
+for fixed $G$, $h(G,Y)$ and $h(Y,G)$. On the side where the family
+consists of simples, the bound on the socle or top bounds the
+dimension of the injective envelope or projective cover.
+
+\proofpart{Periodic components}
+Periodicity propagates to neighbours by local finiteness. A finite
+component would have zero Hom to and from its complement by successive
+almost split factorizations and nilpotence of the radical of the
+endomorphism ring of its additive generator. This contradicts
+connectedness and infinite representation type. Collapse translation
+orbits. For the sum $N$ over any one orbit set $u(Z)=h(N,Z)$ on orbit
+representatives. Almost split triangles give, with multiplicities,
+\[
+  2u(Z)-\sum_{V\to Z}u(V)=[N:Z]_\oplus+[N:\Omega Z]_\oplus .
+\]
+Here $[N:Z]_\oplus$ counts summands isomorphic to $Z$.
+The values are positive since a zero propagates, and the defect
+at the chosen orbit is positive. Along an infinite simple ray from
+this orbit successive differences are nonincreasing and nonnegative.
+Any further neighbour contributes at least half the initial value
+by the inequality there and reverse adjacency. Thus there is no
+loop or repeated forward edge, and at most one other edge. Repeating
+at each vertex excludes branching and multiple edges. A two-sided
+line would contradict strict defect at the chosen vertex. The graph
+is a ray. Counting arrows between adjacent orbits at both ends gives
+equal orbit sizes, say $r$. This gives a stable tube.
+
+Write $U_{i,l}$ for the vertex of quasi-length $l\ge1$ above the
+mouth reached by descending, with $i$ modulo $r$ and $\tau$ decreasing
+$i$ by one. Put $N_l=\bigoplus_i U_{i,l}$ and $N_0=0$.
+Suppressing $i$ on maps, choose compatible meshes
+\[
+ U_{i,l}\xrightarrow{(b_l,a_l)^t}
+ U_{i,l-1}\oplus U_{i+1,l+1}
+ \xrightarrow{(a_{l-1},-b_{l+1})}U_{i+1,l}.                         \tag{1}
+\]
+Proceed upwards. Prescribed descending arrows give bases modulo
+the radical squared and can be used in the first map. Every map
+from a lower to a higher level factors through the prescribed ascent
+at its source. Factor through the left almost split map, use induction
+on the lower level for its descending component and interchange
+steps in the preceding mesh. The lower component of the second map
+in the new mesh is consequently the old ascent followed by an
+automorphism, by irreducibility. Normalize the last vertex.
+
+In the module category start with reduced mouth representatives and
+add projectives recursively at the new upper vertex only. We obtain
+$\widetilde U_{i,l}$ for which (1) is an almost split sequence plus
+split sequences, $a$ injective and $b$ surjective. Indeed pad the
+sequence at its prescribed ends with split sequences, with maps
+$\alpha,\beta$. For the lower vertex $Y$ lift the stable projection
+and inclusion to $\rho,\iota$ with $\rho\alpha=b_l$ and
+$\beta\iota=a_{l-1}$. Errors through projectives extend across
+$\alpha$ or lift along $\beta$. Extend $1-\rho\iota$ along
+$a_{l-1}$ to a map $q$ factoring through a projective. Replacing
+$\rho$ by $\rho+q\beta$ gives $\rho\iota=1$. Taking the complement
+gives the asserted monomorphism and epimorphism by exactness. At
+the mouth $Y=0$. Retain these projectives for ordinary Hom.
+
+\proofpart{The infinite radical}
+Set $\mathfrak a=\bigcap_{d\ge1}\operatorname{rad}^d\mathcal T$ and
+$F=H/\mathfrak a$. Maps between distinct components lie in
+$\mathfrak a$. In one tube a basis modulo $\mathfrak a$ consists
+of paths descending first and then ascending, one for each permitted
+lowest level. Indeed irreducible paths span each radical layer and
+(1) interchanges ascent and descent or kills the path at the mouth.
+Thus for $Y$ at level $m$ we have $\dim F(N_l,Y)\le\min(l,m)$.
+
+Every infinite radical map out of a tube vertex factors through
+its ascent with remaining factor in the infinite radical. In each
+positive radical power factor off the left almost split map, leaving
+the preceding power. The descending chains stabilize for fixed
+endpoints. Apply the same height induction as for (1). Dually
+infinite radical maps into a vertex factor through descent from
+the next level with first factor in $\mathfrak a$.
+Applying $F(-,Y)$ to (1) thus retains middle exactness. A composite
+in $\mathfrak a$ can be subtracted off through the upper vertex
+before applying exactness. The defect at the last space is the
+multiplicity of the first vertex in $Y$. Thus $u_l=\dim F(N_l,Y)$
+satisfies $2u_l-u_{l-1}-u_{l+1}\ge[l=m]$, with brackets denoting
+an indicator. Successive differences are nonincreasing and
+nonnegative, so $u_l\ge\min(l,m)$. This proves independence and
+the dual assertion follows likewise.
+
+Whenever one endpoint belongs to a tube,
+\[
+ E(U,Y):=h(U,Y)-\dim F(U,Y)-\dim F(Y,\mathbb S U)\ge0.              \tag{2}
+\]
+Assume $U$ lies in the tube. If $f:U\to Y$ has nonzero image in
+$F$, precomposition with a pure descent $d:U'\to U$ from arbitrarily
+high levels preserves this property. Choose $g:Y\to\mathbb S U'$
+with nonzero trace on $gfd$. Then $(\mathbb S d)g$ pairs nontrivially
+with $f$ and belongs to $\mathfrak a(Y,\mathbb S U)$ for sufficiently
+high levels. Thus the annihilator of the infinite radical on the
+right lies in the infinite radical on the left. The restricted
+pairing on the two infinite radicals has rank $E(U,Y)$. Use Serre
+duality for the other endpoint. The two mesh defects of $h$ are
+accounted for separately by the two $F$ terms by middle exactness
+and injectivity on path bases of postcomposition with ascent and
+precomposition with descent. Hence $E$ is additive on meshes in
+either periodic variable and is the sum over the corresponding
+mouth interval, with repetitions.
+
+\proofpart{Two defects}
+For $f:X\to Y$ write $r_f(Z)=\operatorname{rk}H(Z,f)$ and put
+$\beta_f=[X]+[\Omega Y]-[\Omega\operatorname{Cone}(f)]$ in the split
+Grothendieck group. Extending ranks additively gives
+\[
+                        r_g(\beta_f)=r_f(\tau^{-1}\beta_g).          \tag{3}
+\]
+Represent $f,g$ as connecting maps of short exact sequences and
+take the alternating sum of the nine ordinary Hom dimensions,
+with middle terms negative. Summing first over the target gives
+the connecting rank $r_g$. Summing first over the source gives
+the rank of precomposition with $\Omega f$, which is
+$r_f(\tau^{-1}-)$ by Serre duality. Projective summands contribute
+zero. For an almost split connecting map the rank is the
+multiplicity of its source. Sum (3) over a translation orbit in
+a tube $C$ and solve the second difference equation with $N_0=0$.
+We get
+\[
+\begin{split}
+ r_g(N_l)&=l\chi_C(g)+\sum_{j\ge1}\min(l,j)[\beta_g:C_j],\\
+ \chi_C(g)&=\lim_{l\to\infty} r_g(N_l)/l\in\Z_{\ge0}.
+\end{split}                                                       \tag{4}
+\]
+Here $[\beta_g:C_j]$ is the signed total multiplicity at level $j$.
+Beyond the finite support of the defect first differences rotate
+at each step. Their sum over $r$ steps is the difference of successive
+layer totals. Thus $r_g(U_{i,rl})=l\chi_C(g)+O_g(1)$. With
+$b_C(Y)=\chi_C(1_Y)$ we obtain from (2) and the path bases
+\[
+\begin{split}
+ h(N_l,Y)&=l b_C(Y)+
+ \sum_{j\ge1}\min(l,j)\big([Y:C_j]+[\Omega Y:C_j]\big),\\
+ b_C(Y)&=\sum_{i\bmod r} E(U_{i,1},Y).
+\end{split}                                                       \tag{5}
+\]
+If neither $X$ nor $\Omega Y$ has a summand in $C$, the corrections
+in (4) for $f$ are nonpositive. Then $\chi_C(f)=0$ exactly when
+$H(U,f)=0$ for all $U$ in $C$. The corrections in (5) are nonnegative.
+
+
+\detail{Generic ranks and nonperiodic objects}
+
+We use two consequences of tameness. In each dimension all but
+finitely many indecomposables are fixed by $\tau$ \cite[Theorem~D]{CB88}.
+For $J=\operatorname{rad}A$, the set
+$\mathcal D=\operatorname{ind}\operatorname{Fac}J$ is finite, where
+$\operatorname{Fac}$ allows quotients of finite direct sums
+\cite[Proposition~5.2 and Remark~5.3]{CCWX}. The latter reference
+also gives the right module version by passage to the opposite algebra.
+
+\proofpart{Coordinates}
+For reduced $M$ put $x(M)=(t_M,u_M)$, the multiplicities in its
+top and the direct summand multiplicities in $R_M=MJ$, respectively.
+The latter belong to $\mathcal D_0=\mathcal D\setminus\{P_iJ\}_i$.
+Indeed $R_M$ is a quotient of the radical of the projective cover
+and $\mathcal D$ contains no projective. An embedding of $P_iJ$
+in $R_M$ would extend, with target $P_i$, to a map from $M$.
+Its image lies in $P_iJ$, splitting off a nonzero summand inside
+$MJ$, a contradiction.
+
+Put $S=\bigoplus_i S_i$. For $Z\in\mathcal D$ let $T_Z(M)$ be the
+subspace of $H(Z,M)$ killed by every map $M\to S$. This is the
+stable image of $\Hom_A(Z,R_M)$ and, by Serre duality, the common
+kernel of precomposition with a basis of $H(\mathbb S^{-1}S,Z)$.
+For $Y\in\mathcal D_0$ form the covariant functor
+\[
+             T_Y\Big/\sum_{Z\in\mathcal D} T_Z\operatorname{rad}(Y,Z),
+\]
+using stable images of ordinary radical maps. Its value at $M$ has
+dimension $[R_M:Y]_\oplus$. Indeed, if the composite of $Y\to R_M$
+with inclusion factors through a projective $P$, it already factors
+through $PJ$, hence is radical as a map into $R_M$. Weak kernels
+and cokernels in $\mathcal T$ ensure finite presentation of the
+functor. Completing a presentation map to a triangle realizes it
+as an image between representables. By Serre duality its dimension
+is $r_{f_Y}(M)$ for a fixed $f_Y$. Top coordinates are $h(M,S_i)$.
+
+\proofpart{Parameter spaces}
+For a nonnegative integral vector $x=(t,u)$ set $P=P(t)$,
+$W=PJ$ and $R=R(u)$, with multiplicities as above. Call $x$
+feasible if $F_x=\Hom_A(W,R)$ contains an epimorphism $f$.
+Then $M=P/\ker f$ is reduced, since a projective summand would
+supply an excluded $P_iJ$. The orbits of $\operatorname{Aut}P
+\times\operatorname{Aut}R$ on this open set correspond to isomorphism
+classes by lifting to projective covers. Finite sets of ordinary or
+stable rank conditions are constructible by elimination on fixed
+rank strata. We take general values for each finite set separately.
+
+For presentations $f_M,f_N$ let $c(M,N)$ be the cokernel dimension
+of the map
+\[
+\begin{split}
+ \Hom_A(P_M,P_N)\oplus\Hom_A(R_M,R_N)&\longrightarrow\Hom_A(W_M,R_N),\\
+ (a,b)&\longmapsto b f_M-f_N a|_{W_M}.
+\end{split}
+\]
+Then $c(M,N)\le\dim\operatorname{Ext}^1_A(M,N)$. Restrict a map in
+the target to $\Omega M$ and compose into $N$. If this extends to
+$P_M$, lift to $P_N$ and subtract the resulting restriction.
+The remainder factors through $f_M$. The kernel maps onto
+$\Hom_A(M,N)$ with kernel $\Hom_A(P_M,\Omega N)$, whence
+\[
+\begin{split}
+ h_0(M,N)&:=\dim\Hom_A(M,N)=B(x(M),x(N))+c(M,N),\\
+ B(x(M),x(N))&=t_M^t[N]+h_0(R_M,R_N)-h_0(W_M,R_N).
+\end{split}                                                       \tag{1}
+\]
+Here $[N]$ is the composition vector. The stabilizer is open in
+the corresponding linear kernel, so $c(M,M)$ is the orbit
+codimension in any characteristic.
+
+Constructibility, finitely many possible vector decompositions
+and Krull--Schmidt give a unique general multiset of summand
+vectors. For a dominant decomposition $M=\bigoplus M_j$ take
+irreducible strata of indecomposable choices of codimensions $b_j$
+in their vector spaces. The dimension of the image after base
+change is at most
+\[
+       \dim F_x-c(M,M)+\sum_j\big(c(M_j,M_j)-b_j\big).
+\]
+Indeed subtract the orbit dimensions of the separate terms as
+these variations preserve the total isomorphism class. The connected
+base change groups preserve the chosen component closures.
+Biadditivity and nonnegativity of $c$ force each $b_j$ and all
+off-diagonal $c$ to vanish. Conversely vanishing of the cross terms
+makes the differential of direct sum and base change surjective,
+giving dominance.
+
+For a generally indecomposable vector, tameness bounds the general
+orbit codimension by one, by the dimension of the incidence with
+the finitely many parametrizing families and exceptions.
+For independent general points the cross term $c$ is zero. Otherwise
+it equals one both there and on the general diagonal by semicontinuity.
+The linear kernel above is then locally free near a general diagonal
+point. The identity extends to an invertible solution nearby, making
+independent general points isomorphic, contrary to codimension one.
+It follows that the general decomposition for $nx$ consists of $n$
+independent copies of the general decomposition for $x$.
+
+\proofpart{Piecewise linearity}
+For fixed $Y$ the general value $H_Y(x)$ of $h(M,Y)$ is a maximum
+of finitely many integral linear forms. For a fixed $f$ the general
+value $R_f(x)$ of $r_f(M)$ is continuous, positively homogeneous
+and piecewise integral linear with finitely many pieces. We mean
+extensions to the whole nonnegative cone.
+
+Indeed, fix spaces $L_{ji}\subseteq\Hom_k(B_i,C_j)$ and allow
+independent entries in each block, with source and target multiplicities
+$na_i,nb_j$. The minimum kernel dimension divided by $n$ tends to
+\[
+ \max_{V_i\subset B_i}\left(\sum_i a_i\dim V_i-
+                         \sum_j b_j\dim\sum_i L_{ji}V_i\right).      \tag{2}
+\]
+Restriction gives the lower bound. For the upper bound stratify
+pairs of matrices and kernel vectors by the spans $V_i$ of each
+group of coordinates of the vector. Choosing the subspaces costs
+bounded dimension. The vector costs at most $n\sum_i a_i\dim V_i$,
+and the number of independent matrix conditions is exactly
+$n\sum_j b_j\dim\sum_i L_{ji}V_i$. Maximize over finitely many
+dimension patterns, subtract the matrix space dimension and divide
+by $n$. The cokernel formula follows by duality.
+
+In the stable triangle $W\xrightarrow{f_M}R\to M\to\Sigma W$,
+$h(M,Y)$ is the sum of the kernel dimension of $H(f_M,Y)$ and the
+cokernel dimension of $H(\Sigma f_M,Y)$. Both are of the above form
+and attain their minima simultaneously. Their sum scales exactly
+under multiplication of $x$ by $n$, so (2) gives the original value.
+For $h_0(M,Y)$ use the graph presentation of $M$ by $P\oplus R$
+modulo $W$. Eliminating the restrictions from $P$ gives
+$h_0(\operatorname{top}M,Y)$ plus the kernel dimension of
+$\Hom_A(R,Y)\to\operatorname{Ext}^1_A(\operatorname{top}M,Y)$.
+For $f:U\to V$ put $K=\ker(U\oplus P_V\to V)$ using a projective
+cover. Subtraction gives
+\[
+                r_f(M)=h_0(M,U)-h_0(M,K)+h_0(M,\Omega V).           \tag{3}
+\]
+This proves the assertions. We use convexity only for $H_Y$.
+
+\proofpart{One step of translation}
+Fix a stable triangle $U\xrightarrow f V\xrightarrow g Z\to\Sigma U$
+and put $a(X)=h(X,X)$. We bound
+$|r_f(X)-r_f(\tau^{-1}X)|$ uniformly when $a(X)=1$.
+Let $L=\Omega V$ and
+$E=\operatorname{im}H(X,f)\subseteq H(X,V)=\operatorname{Ext}^1_A(X,L)$.
+Represent $\beta\in E$ by $L\xrightarrow i M\xrightarrow q X$,
+allowing projectives in $M$. For fixed middle term consider the
+stable pairs $(i,\beta)$. Fixing $i$ leaves at most one stable
+$\operatorname{Aut}X$ orbit of $\beta$ by triangle comparison.
+Fixing $\beta$ allows at least the stable automorphism orbit of $i$,
+of dimension $\dim O$ for $O=H(M,M)i$, since units are open and
+stable units lift to ordinary units.
+
+The kernel of $q_*:H(L,M)\to H(L,X)$ has dimension at most $a(V)$.
+Precomposition on $H(L,X)$ with $\Omega f$ has rank
+$r_f(\tau^{-1}X)$ by Serre duality. For $qy$ in its kernel write
+$qy=z\,\Omega g$. Also $g\beta=0$ implies $\Omega g=b i$.
+If $\beta z=0$ then $z$ factors through $q$, giving $qy\in q_*O$.
+The additional condition costs at most $h(\Omega Z,V)$ dimensions.
+Consequently
+\[
+ h(L,M)-\dim O\le a(V)+r_f(\tau^{-1}X)+h(\Omega Z,V).
+\]
+The dimension of the possible $\beta$ for fixed $M$ is at most
+this bound plus $a(X)$. Middle terms require at most $\dim L+\dim X$
+parameters by tameness and decomposition. All these are constructible
+incidences, using matrix equations, full ranks and extension along
+$L\to I(L)$ to record connecting classes. Replacing $X$ and the
+whole triangle by $m$ copies, dividing by $m^2$ and passing to the
+limit removes the linear term and gives
+\[
+ r_f(X)-r_f(\tau^{-1}X)\le a(X)+a(V)+h(\Omega Z,V).
+\]
+Apply this in the opposite category to $f^{\mathrm{op}}$ and
+$\mathbb S\tau^{-1}X$ for the reverse bound, using
+$r_{f^{\mathrm{op}}}^{\mathrm{op}}(\mathbb S Y)=r_f(Y)$.
+
+\proofpart{Affine tails}
+The simultaneous translates and syzygies of the simples are
+orthogonal stable bricks detecting in both directions. Each member
+$L$ has open orbit in the reduced module variety. Indeed the reduced
+locus is given by annihilation by the socle ideal, since otherwise
+a projective embeds and splits. Stable Hom dimensions from a fixed
+module are upper semicontinuous. Ordinary Hom dimensions are upper
+semicontinuous and ranks of composites through projectives are
+lower semicontinuous by injectivity of the projectives. Near $L$
+all incoming stable Hom dimensions from the other labels are zero.
+Detection forces the one from $L$ to equal one after shrinking.
+Ordinary Hom dimension from $L$ is then locally constant, so the
+identity extends to invertible solutions. Pulling back to $F_{x(L)}$
+shows that every fixed test takes its general value at $L$.
+
+For $Y_0=S_i$ or $\Omega S_i$, put $v_j=x(\tau^jY_0)$. Then
+$v_{j+1}=T(v_j)$ for a fixed finite piecewise integral linear map,
+by applying $\tau^{-1}$ to the coordinate tests. Step vectors are
+bounded by the preceding estimate. There exist $a$ and $b>0$ with
+$v_{a-b}+v_{a+b}=2v_a$. To see this, list the integral forms
+defining the pieces and all rows of $T-1$ on them. Along a sequence
+of base indices tending to infinity make each form constant or
+divergent with fixed sign, maximizing the number divergent. Pass
+diagonally to eventually constant steps at each fixed offset.
+Divergent forms keep their signs at each such offset. The eventual
+values of the remaining forms are uniformly bounded over all offsets,
+since otherwise a sequence of offsets and sufficiently late base
+indices gives one more divergent form. Their values now determine
+the piece, and the rows governing steps must themselves be among
+the bounded forms. This finite deterministic recurrence has eventually
+periodic steps. Transfer two consecutive periods back to the original
+orbit.
+
+By convexity and openness we have for every $Y$
+\[
+ 2h(\tau^aY_0,Y)\le h(\tau^{a-b}Y_0,Y)+h(\tau^{a+b}Y_0,Y).
+\]
+Translating $Y$ makes the centre arbitrary. Along each residue class
+the integer first differences are monotone and bounded, so both
+tails are affine. Choose a common multiple $p$ of the steps for
+all $S_i,\Omega S_i$ and the order of $\nu$ on simples. Since
+$\Omega^{2p}S_i=\tau^p S_i$, the sequence $h(\Omega^jS_i,Y)$ is
+eventually affine on each tail modulo $2p$. For $a_j=r_f(\Omega^jS_i)$,
+exactness expresses $a_j+a_{j+1}$ as a signed sum of three adjacent
+Hom dimensions. Hence $a_{j+2p}-a_j$ is eventually affine on each
+class, and bounded by the translation estimate over $p$ steps.
+It is eventually constant. In particular, after resetting the origin,
+\[
+             x(\tau^{-np}S_i)=x_0+nv\quad(n\gg0),\qquad v\ge0,     \tag{4}
+\]
+with $x_0$ feasible.
+
+\proofpart{A detecting vector}
+For nonperiodic indecomposable $X$ the reduced dimensions of
+$\tau^{np}X$ tend to infinity by the finite exceptions in each
+dimension. Thus $h(S,\tau^{np}X)$ tends to infinity. Choose $S_i$
+with positive slope. By (4), continuity and homogeneity,
+\[
+\begin{gathered}
+ H_X(v)>0,\qquad H_P(v)=0\quad(P\text{ periodic}),\\
+ R_{\delta_V}(v)=0\quad(V\text{ any fixed indecomposable}),
+\end{gathered}                                                     \tag{5}
+\]
+where the almost split connecting map $\delta_V$ reads multiplicity
+of $V$.
+
+Some positive multiple $nv$ is feasible. Removing the fixed source
+and target blocks from the epimorphisms in (4) leaves bounded
+cokernel dimension in $F_v\otimes M_n(k)$. For arbitrarily large
+$n$ prime to the characteristic its maximum rank is divisible by
+$n$. Indeed take a primitive $n$th root $\zeta$ and the skew Laurent
+series division ring $k(u)((t;\sigma))$ with $tu=\zeta ut$.
+Its centre is $K=k(u^n)((t^n))$ with basis of the division ring
+$u^a t^b$, $0\le a,b<n$. Over an algebraic closure of $K$, represent
+$u$ diagonally with distinct eigenvalues and $t$ by a weighted cyclic
+permutation satisfying the relation and prescribed powers. These
+generate all matrix units, hence split the algebra. Tensor a basis
+of $F_v$ with arbitrary division ring coefficients. Maximum split
+rank is open in their central coordinates and attained over the
+infinite field $K$. Elimination over the division ring then makes
+the split rank a multiple of $n$. Scalar extension preserves the
+original maximum. The bounded minimum cokernel dimension must
+therefore vanish for large such $n$.
+
+In the general decomposition of $nv$ no summand has open orbit by
+the last test in (5). Some generally indecomposable summand vector
+of orbit codimension one has positive general stable Hom to $X$
+and zero general stable Hom to each fixed periodic object. The
+open sets for these tests may depend on the test.
+
+
+\detail{Deforming a tube}
+
+\proofpart{The jump in ordinary Hom}
+For a tube $C$ of rank $r$ use the lifted meshes of Part~1 and put
+$V_l=\widetilde U_{0,rl}$. The dimension recurrence gives
+$\dim V_l=l\dim N_1$. Descending one step and ascending one step
+increases the index by one. Repeat $r$ times to obtain $t$. By
+the mesh relations $t^j$ is descent by $rj$ followed by ascent by
+$rj$, of rank $(l-j)\dim N_1$ for $0\le j\le l$. Thus $V_l$ is
+free over $k[t]/(t^l)$. Descent by $r$ commutes with $t$ and has
+kernel $t^{l-1}V_l$, giving truncation to $V_{l-1}$. The inverse
+limit is a finite free $k[[t]]$-module $L$ with $A$-action.
+
+For fixed $Y$ let $c_{i,j}=h_0(\widetilde U_{i,j},Y)$. The ordinary
+almost split defect gives
+\[
+ c_{i+1,j+1}-c_{i+1,j}=c_{i,j}-c_{i,j-1}-[Y:U_{i,j}]_\oplus .
+\]
+In the other variable the correction is at the final vertex.
+Summing in groups of $r$ steps gives
+$h_0(V_l,V_m)=l h_0(N_1,V_m)-(l-m)_+$ and
+$h_0(N_1,V_m)=m h_0(N_1,N_1)-(rm-1)$. Thus
+\[
+ h_0(V_l,V_m)=a lm+\min(l,m),\qquad a=h_0(N_1,N_1)-r.              \tag{1}
+\]
+For two distinct tubes the formula is $lm\,h_0(N_1,N'_1)$.
+
+Use independent parameters $u,v$ in the module homomorphism equations
+from $L(u)$ to $L(v)$. Their kernel over $k[[u,v]]/(u^l,v^m)$
+has dimension (1), using the top coefficient pairing to identify
+the dual of the source parameter algebra. Fixing $l$, dividing by
+$m$ and passing to the limit gives kernel dimension $al$ over
+$k((v))[u]/(u^l)$ by elementary divisors. Applying the same argument
+over $k((v))[[u]]$ gives generic kernel dimension $a$. At the origin
+it is $a+1$. Removing unit blocks leaves a matrix of generic rank one.
+
+The residual matrix vanishes on the diagonal. Otherwise the general
+diagonal point has full generic rank and constant rank elimination
+extends the identity to an invertible solution at independent
+general points. Indeed the action coefficients generate a finite
+type domain $B_0\subseteq k[[t]]$, and $B_0\otimes_k B_0$ embeds
+in $k[[u,v]]$ since any finite independent list of series is
+distinguished by finitely many coefficients. The isomorphism
+condition is constructible, so fixing a general first parameter
+would give a constant isomorphism class on a dense open set.
+
+This is impossible. For each fixed stable map $f$,
+\[
+ r_f(V_l)=l\,r_f(L_{k((t))})+O_f(1)=l\chi_C(f)+O_f(1).             \tag{2}
+\]
+The first equality follows from Part~2, (3), by elementary divisors,
+the second from the pointwise mesh recurrence. Each almost split
+connecting map therefore has generic rank zero, excluding every
+fixed nonprojective indecomposable summand. A generically projective
+family would give zero generic stable ranks to the simples. The
+tops and hence dimensions of the reduced representatives of $V_l$
+would be bounded, whereas the path basis gives stable endomorphism
+dimension at least $l$. These arguments use one test at a time
+on closed points of $\operatorname{Spec} B_0$.
+
+The residual matrix is divisible by $u-v$. After division some
+entry is a unit, since otherwise $l=1$, $m\ge2$ in (1) would give
+kernel dimension greater than $am+1$. Thus the matrix reduces to
+one $u-v$ block and zero blocks. Ordinary Hom jumps by one from
+independent general parameters to the general diagonal.
+
+Decompose the geometric generic fibre and spread the finitely many
+coefficients and changes of basis over an integral variety dominating
+the parameter space, shrinking to preserve indecomposability.
+For every pair of summands the ordinary Hom dimension can only
+increase on the diagonal, by semicontinuity. For a varying summand
+its self-comparison increases strictly by the identity extension
+argument. Since the total increase is one and there is no fixed
+nonprojective summand, precisely one nonprojective indecomposable
+varies, with multiplicity one. Removing the fixed projectives
+preserves the jump and (2). Among the finitely many parametrizing
+families supplied by tameness, take an irreducible component of
+the isomorphism incidence dominating our parameter space. It also
+dominates the parameter line since otherwise the class is fixed.
+We obtain a rational one-parameter family $G$ with general ranks
+$\chi_C(f)$ for each $f$ and
+\[
+                         h_0(G,G)-h_0(G,G')=1,                     \tag{3}
+\]
+where $G'$ is an independent general member.
+
+\proofpart{The mouth}
+A varying indecomposable family satisfying (3) has general member
+at the mouth of a homogeneous tube. Indeed general members are
+$\tau$-fixed. Avoid the finitely many tubes with projective middle
+summands, since a projective occurs only in the almost split sequence
+ending at its quotient by the socle. Each fixed tube has finitely
+many vertices in bounded dimension, by the endomorphism lower
+bound from paths. In a homogeneous tube without projective corrections
+the dimension at level $d$ is $d$ times the mouth dimension.
+We may fix $d$ and parametrize the mouths and the first $d$ meshes
+on a dominant incidence. These conditions are constructible in
+bounded dimension. Minimal projective presentations compute translation,
+and a nonsplit extension with the translated end terms is almost
+split if annihilated by the radical, by almost split duality.
+Indecomposability, isomorphisms and the nonunits of local endomorphism
+rings are tested by matrix conditions. The first stable middle
+term being indecomposable detects the mouth. The mouths must vary
+since they determine the level-$d$ objects. For independent general
+mouths $U,U'$ put $\Delta=h_0(U,U)-h_0(U,U')\ge1$. By (1) and
+its distinct-tube counterpart, $1=d^2(\Delta-1)+d$, so $d=1$.
+
+\proofpart{Transverse lines}
+Take a generally indecomposable vector $y$ of orbit codimension one
+as in Part~2. Vanishing of the independent cross term $c$ and
+Part~2, (1), give (3). On an open set we obtain homogeneous mouths
+in tubes with no projective corrections. Through any such $G$
+take a line transverse to the orbit. Its saturation is dense by
+surjectivity of the differential of base change times the line,
+since the stabilizer is smooth. Complete the line at $G$ and write
+$M_l$ for its truncations. Presentations by epimorphisms give
+$x(M_l)=ly$ and no projective summand.
+
+Again there is a rank-one residual block vanishing on the diagonal.
+After division by $u-v$ it has a unit entry. Otherwise at $u=0$,
+$v^2=0$ the identity would extend to an isomorphism from the
+constant module to the first order deformation. Lift it to the
+deformed projective covers, with reduction the identity. Indeed
+the error modulo the parameter is a map $P\to\Omega G$, which
+lifts to the free deformed kernel by relative projectivity.
+The resulting isomorphism on radicals places the tangent direction
+in the image of the map defining $c$, contradicting transversality.
+Consequently (1) holds for $M_l$ with $a=h_0(G,G)-1$.
+
+Truncation and multiplication by the parameter give the exact
+sequences, with opposite signs in the last map,
+\[
+          0\to M_l\to M_{l-1}\oplus M_{l+1}\to M_l\to0.            \tag{4}
+\]
+Applying ordinary Hom with $M_l$ in either variable gives connecting
+rank one by (1). Starting with $M_1=G$, suppose $M_l$ is at level
+$l$. It is indecomposable and fixed by translation. The extension
+class generates a simple endomorphism module on each side, hence
+(4) is almost split and $M_{l+1}$ is at the next level. Formula (2)
+for this line and dominance of its saturation now identify all
+slopes of this tube with the general ranks for $y$. The argument
+works for each test separately, without intersecting infinitely many
+open sets.
+
+Thus for every nonperiodic indecomposable $X$, Part~2, (5), supplies
+infinitely many homogeneous tubes $C$ with $b_C(X)>0$ and
+\[
+             \text{(B)}\qquad b_C(P)=0
+                \quad\text{for every periodic object }P.
+\]
+Equivalently $h(N_l(C),P)$ is bounded in $l$ for each such $P$.
+If all objects are periodic there is no such tube, since the maps
+to the simples would bound the reduced dimensions of all layers.
+
+\proofpart{Selection of tubes}
+Let $\mathcal U$ be the additive closure of a nonempty set of tubes
+closed under shifts and satisfying $b_C(V)=0$ for every selected $C$
+and every $V\in\mathcal U$. Part~1, (2) and (5), give
+\[
+     h(U,V)=\dim F(U,V)+\dim F(V,\mathbb S U)
+                      \quad(U,V\in\mathcal U).                    \tag{5}
+\]
+For each selected tube use the family $G_C$ constructed above.
+By (2) and Serre duality a general $G_D$ is stably orthogonal
+in both directions to the mouths of $C$ and any prescribed finite
+set of shifts. Thus $b_C(G_D)=b_C(\Sigma G_D)=0$ by the nonnegative
+corrections in Part~1, (5). Again by (2), independent general
+$G_C,G_D$ have zero stable Hom and first extensions both ways,
+also for $C=D$. Indeed take general first parameters for each
+second parameter in an open set and use constructibility and
+dimension on the product.
+
+On a dense open set $G_C$ has fixed vector $y$. For independent
+general points $c(G_C,G'_C)=0$ by extension vanishing and
+$c(G_C,G_C)=1$ by (3) and Part~2, (1). Their orbits are dense in
+$F_y$ as a union, since a proper closed subset has only finitely
+many components of codimension one and each contains at most one
+dense orbit. This constructible union is dominant. The transverse
+line argument applies and $\chi_C$ is the general rank function
+at $y$.
+
+The distinct vectors so obtained are integrally independent.
+Otherwise moving terms to opposite sides gives disjoint nonnegative
+decompositions. All cross terms vanish, so the direct sum differential
+makes both decompositions general, contradicting uniqueness. There
+are therefore only finitely many vectors. The coordinates are ranks,
+so distinct functions $\chi_i$ are not proportional. Call them
+directions, and write $b_i(X)=\chi_i(1_X)$. Each direction admits
+infinitely many actual homogeneous mouths realizing its general
+values on any prescribed finite set of maps and avoiding finitely
+many specified tubes.
+
+Adjoin all tubes with the same rank functions. Shifts act on the
+functions by inverse shifts of tests, preserving closure. The slopes
+of a new tube on old ones vanish. The reverse vanishing follows
+from $E(U,V)=E(V,\mathbb S U)$ and nonnegativity in Part~1, (2)
+and (5). Replacing one more tube by another with the same function
+gives the internal condition for two new tubes.
+
+If nonperiodic objects exist, select all tubes satisfying (B).
+By detection and (5) their orthogonal consists of the remaining
+periodic tubes and their sums. If all objects are periodic and
+some $C$ satisfies $b_C(\Sigma^jN_1(C))=0$ for all $j\in\Z$,
+mouth additivity allows all its shifts to be selected. Take a
+maximal such collection by unions of chains. It is already closed
+under adjoining tubes of the same direction. A tube $D$ in the
+orthogonal must have $b_D(\Sigma^j N_1(D))>0$ for some $j$, since
+otherwise all its shifts could be added.
+
+In both cases $\mathcal W=\mathcal U^\perp={}^{\perp}\mathcal U$
+is thick by Serre duality and shift invariance. Its objects are
+periodic individually, and it contains the whole tube of any of
+its indecomposables by translation and almost split triangles.
+If $D\subseteq\mathcal W$ and $b_D$ vanishes on $D$ and $\Sigma D$,
+there is $Z_0\in\mathcal W$ with no summand in those tubes and
+$b_D(Z_0)>0$. In the first case take a periodic witness to failure
+of (B), which cannot belong to a selected tube by (2) of Part~1
+and Serre duality. In the second case use maximality as above.
+
+
+\detail{Two quotients and the count under complete detection}
+
+Take the selection $\mathcal U$ of Part~3, closed under adjoining
+tubes with the same direction. Write $\mathcal V$ for objects with
+no summand in $\mathcal U$, $b(X)=(b_i(X))_i$, and call an object
+visible if it has no summand in $\mathcal U$ or $\mathcal W$.
+
+\proofpart{Two ideals}
+On $\mathcal V$ let $I$ consist of maps of rank zero in every
+direction. By Part~1, (4), these are exactly the maps killed by
+all $H(U,-)$ for $U\in\mathcal U$. Extend $I$ to $\mathcal T$
+by prescribing the quotient $D=H/I$ in the following table with
+sources as rows. Take orthogonals in the Serre pairing.
+\[
+\begin{gathered}
+ \begin{array}{c|cc}
+    D&\mathcal V&\mathcal U\\\hline
+   \mathcal V&H/I&H\\
+   \mathcal U&0&F
+  \end{array}
+  \qquad J(X,Y)=I(Y,\mathbb S X)^\perp,\\
+  d(X,Y)=\dim D(X,Y),\qquad
+  \epsilon(X,Y)=d(X,Y)-d(Y,\tau X).
+\end{gathered}
+\]
+This defines an ideal. Maps in $I$ between objects of $\mathcal V$
+are killed by postcomposition into $\mathcal U$ by Serre duality.
+Infinite radical maps within $\mathcal U$ vanish after precomposition
+from $\mathcal V$, since the Serre test pairs two infinite radical
+maps within $\mathcal U$, giving zero by Part~3, (5). Maps between
+distinct components are in the infinite radical, and maps between
+objects of $\mathcal V$ factoring through $\mathcal U$ have zero
+rank in every direction. This verifies the remaining compositions.
+
+Both ideals are invariant under $\Sigma,\mathbb S,\tau$, with
+$J\subseteq I$ and $IJ=JI=0$. Indeed $J=I$ if one endpoint is in
+$\mathcal U$ by Part~3, (5), while on $\mathcal V$ we have
+$J=[\mathcal U]$, the ideal of factorizations through finite sums,
+by taking the Serre annihilator of the common evaluation kernel
+in a finite-dimensional space. The product identities follow by
+naturality. Put
+\[
+ e(X,Y)=h(X,Y)-d(X,Y)-d(Y,\mathbb S X)=\dim(I/J)(X,Y).
+\]
+For $q:X\to X'$ in $\mathcal V$ with cone in $\mathcal U$ we have
+$e(X,Y)=e(X',Y)$ and similarly in the other variable. Indeed
+$I(X',Y)\to I(X,Y)$ is surjective by triangle lifting, since
+$q$ is generically invertible in every direction. The kernel factors
+through $\mathcal U$. Surjectivity on $J$ follows dually from
+injectivity of the corresponding composition on $D$. We use
+injectivity on $D$, without inverting $q$ there.
+
+\proofpart{Evaluation and interpolation}
+For a finite set $\Gamma$ of distinct selected homogeneous mouths
+and $X\in\mathcal V$ use full basis evaluation
+\[
+ L_X=\bigoplus_{G\in\Gamma}G^{h(G,X)}
+ \xrightarrow{\alpha_X}X\xrightarrow{q_X}TX
+ \xrightarrow{\delta_X}\Sigma L_X .                               \tag{1}
+\]
+Then $TX\in\mathcal V$ and $b(TX)=b(X)$. For a selected mouth
+$W$, maps to a mouth $G$ are spanned by identities and almost
+vanishing maps. The latter are killed on composition into $X$.
+Hence the image of $H(W,\alpha_X)$ is $[W\in\Gamma]H(W,X)$,
+and the kernel of $H(W,\Sigma\alpha_X)$ is the almost vanishing
+part of dimension $[W\in\Gamma]h(W,X)$. Thus mouth values agree
+and general values agree since $L_X$ and its shifts have all slopes
+zero. Part~1, (5), at level one excludes selected summands of $TX$.
+For $G\in\Gamma$, $H(G,\delta_X)$ maps isomorphically onto the
+corresponding almost vanishing block. Serre duality gives a full
+basis of components to $\Sigma G=\mathbb S G$. The opposite
+construction by coevaluation inverts $T$ on isomorphism classes.
+It is additive, preserves indecomposables, commutes with $\tau$
+and fixes $\mathcal W$. On maps one can complete squares
+$(Tf)q_X=q_Yf$ by approximation and the triangle axiom, without
+requiring uniqueness.
+
+Let $t_\Gamma(X,Y)$ be the dimension of the joint image of $H(X,Y)$
+under evaluation at the $G\in\Gamma$. Then
+\[
+\begin{split}
+ d(TX,Y)&=d(X,Y)-t_\Gamma(X,Y),\\
+ \epsilon(TX,Y)&=\epsilon(X,Y)-\sum_{G\in\Gamma}h(G,X)h(G,Y),\\
+ \epsilon(X,TY)&=\epsilon(X,Y)+\sum_{G\in\Gamma}h(G,X)h(G,Y).
+\end{split}                                                       \tag{2}
+\]
+Precomposition with $q_X$ has image the joint test kernel.
+The codimension for postcomposition with $\tau q_X$ equals the
+rank of $H(Y,\tau TX)\to H(Y,\mathbb S L_X)$ since $I$ is killed
+here. The next map has rank $t_\Gamma(X,Y)$ by duality, giving
+the second equality. Use $\epsilon(Y,\tau X)=-\epsilon(X,Y)$
+for the third.
+
+Choose one homogeneous mouth per direction. The iterated map
+$q_Y^n:Y\to T^nY$ kills maps from the first $n$ levels of these
+tubes. Indeed the truncations in Part~3 express level $l$ as
+an extension of level $l-1$ by the mouth. The first step kills
+the restriction to the mouth, so the composite factors through
+level $l-1$. Now use induction. The common kernel on $H(Y,X)$
+for these growing tests decreases to $I$ by Part~1, (4), hence
+stabilizes there. Injectivity on $D$ and (2) give for $n\gg0$
+\[
+\begin{split}
+ d(T^nY,X)&=0,\\
+ d(X,T^nY)&=n\sum_i b_i(X)b_i(Y)+\epsilon(X,Y).
+\end{split}                                                       \tag{3}
+\]
+For another finite set $\Gamma'$ of homogeneous test mouths, possibly
+several per direction, let $X'$ be the evaluation transform at
+$\Gamma'$. Once $d(T^nY,\tau X)=d(T^nY,\tau X')=0$, (2) gives
+\[
+          t_{\Gamma'}(X,T^nY)=\sum_{G\in\Gamma'}h(G,X)h(G,Y).
+\]
+Thus arbitrary matrices can be prescribed simultaneously. Choose
+$\Gamma$ away from $\Gamma'$ and its adjacent shifts to identify
+the values of $Y$ and $T^nY$ there. Actual ranks at these mouths
+are bounded above by general ranks by Part~1, (4). Hence injectivity
+or surjectivity attained there holds generically.
+
+\proofpart{The generic quotient}
+In the abelian category $\mathcal F=\operatorname{mod}\mathcal T$
+of finitely presented contravariant functors the representables
+$h_X=H(-,X)$ are projective and injective, and every object is
+the image of some $h_f$, by completing a presentation to a triangle.
+Define $\chi_i$ on functors by the limiting slope of the dimensions
+on layers. These functions are additive on exact sequences, and
+their sum bounds lengths in the Serre quotient
+\[
+             \mathcal Q=\mathcal F/\bigcap_i\ker\chi_i .
+\]
+A subobject of a representable in the quotient lifts to a subobject
+before quotienting, by taking the image of a subquotient
+representative and then its preimage. It is therefore represented
+by the image of $h_f$ for some $f:X\to Y$. Remove selected summands
+at both ends. Choose actual mouths realizing the general rank of
+$f$ in every direction. By interpolation choose $q:X\to T^nX$
+and $g:Y\to T^nX$ so that $g$ at each test mouth is a section
+of $f$ on its image followed by $q$, extended to the entire space.
+In $\mathcal Q$ put $u=q^{-1}g$, suppressing the Yoneda notation.
+At the test mouths the matrix
+\[
+                  \begin{pmatrix} q&gf\\ f&0\end{pmatrix}
+\]
+has rank $b_i(X)+\chi_i(f)$, a lower bound on its general rank.
+Eliminating in $\mathcal Q$ gives general rank $b_i(X)+\chi_i(fuf)$.
+Hence $\chi_i(fuf)=\chi_i(f)$ for all $i$. Thus $fu$ induces an
+automorphism of $\operatorname{im} f$ by finite length. Its inverse
+gives a retraction. Every subobject of a representable splits and
+$\mathcal Q$ is semisimple.
+
+Each $\chi_i$ is positive on just one simple up to isomorphism.
+For two such simples choose presenting maps attaining positive
+ranks at the same actual mouth. Interpolate from the first target
+to a sufficiently high evaluation transform of the second source,
+so the composite with the two maps is nonzero at that mouth. Use
+the squares of (1) to transform the second map, with $q$ invertible
+at the test mouth. The composite is generically nonzero and induces
+a nonzero morphism between the simples. Each direction occurs,
+since maps to the simples cannot all remain bounded on the layers.
+Distinct directions are not proportional, so their simples differ.
+Suspension preserves the common kernel and permutes these simples.
+
+\proofpart{Complete detection}
+Assume now $\mathcal W=0$. If $b(X)=b(Y)$ in $\mathcal V$,
+interpolation gives $X\to T^nY$ generically invertible in all
+directions, as are its shifts. Exactness gives its cone zero slopes,
+so the cone belongs to $\mathcal U$ by Part~1, (5), and
+$\mathcal W=0$. Hence $e$ depends only on $b$ in each variable.
+Let $S$ be the sum of visible ordinary simples. Then $b_i(S)>0$
+for every $i$ by subadditivity along composition series. Visible
+simple identities have positive rank in some direction, so
+$d(S,S)=h(S,S)$ and $e(S,S)=0$. Choose $m$ with $b(X)\le mb(S)$
+and interpolate $X\to T^n S^m$ generically injective in every
+direction. Its shifts have the same property, so the $\mathcal V$
+part $L$ of its cone satisfies $b(X\oplus L)=mb(S)$. Nonnegative
+additivity gives $e(X,X)=0$. Applying this to sums of pairs yields
+\[
+                            I=J,\qquad I^2=0.                     \tag{4}
+\]
+
+\proofpart{A hereditary quotient}
+Along the ascending ray $U_l$ of each selected mouth $U$ use
+\[
+ \Phi_U(M)=\varinjlim_l\Hom_{\mathcal F}(M,h_{U_l}),\qquad
+ \mathcal R=\mathcal F/\bigcap_U\ker\Phi_U,\qquad PX=\overline{h_X}.
+\]
+The contravariant functors $\Phi_U$ are exact by injectivity and
+exactness of filtered colimits. The cohomological functor $P$
+has morphism kernel $I$. Indeed postcomposition with ascent into
+a selected tube is injective on $D$ by the path basis for selected
+sources and by duality and infinite radical extension for sources
+in $\mathcal V$. Maps of $I$ into a selected tube vanish after
+enough ascents. Only infinite radical maps inside $\mathcal U$
+require checking. In the reverse Serre test a sufficiently long
+ascent followed by any reverse map belongs to the infinite radical
+between fixed endpoints, so Part~3, (5), applies. A nonzero map
+of $D$ can be postcomposed into $\mathcal U$ remaining nonzero,
+by the identity for selected targets or by evaluation and duality
+for endpoints in $\mathcal V$. By injectivity,
+$\Hom_{\mathcal F}(\operatorname{im}h_f,h_{U_l})$ identifies with
+the composites of $f$ into $U_l$. This proves the kernel assertion
+and shows that $\chi_i$ descend to $\mathcal R$.
+
+If $Pa:PL\to PX$ is epic, form the triangle
+$K\xrightarrow j L\xrightarrow a X\xrightarrow\delta\Sigma K$.
+Then $\delta\in I$, so $Pj$ is the kernel by shift invariance.
+For $g:L\to Y$ with $gj\in I$ subtract a map in $I(L,Y)$ to make
+$gj=0$. Indeed surjectivity of restriction to $I(K,Y)$ is dual
+by (4) to injectivity of $D(Y,\mathbb S K)\to D(Y,\mathbb S L)$,
+which follows by applying $P$ and using $\mathbb S\delta\in I$.
+Represent any $PX\to PY$ by a map from a subobject of $h_X$ to
+a quotient of $h_Y$. Cover the subobject by a representable and
+lift to $h_Y$ by projectivity. This gives $a,g$ as above with $Pa$
+epic. The adjusted $g$ factors through $a$, proving fullness.
+Thus $\mathcal T/I$ embeds fully faithfully in $\mathcal R$.
+
+The image is closed under kernels of epimorphisms and cokernels
+of monomorphisms by the long exact sequence and shift invariance
+of $I$. For $0\to PY\to M\to PX\to0$ choose an epimorphism
+$PL\to M$. Its composite $Pa$ has kernel $PK$. The extension
+is a pushout along $PK\to PY$. Lift this map by fullness and
+compose its suspension with $\delta$. The result belongs to $I$
+and triangle comparison realizes the pushout. Thus the image is
+extension closed. It is also summand closed since indecomposables
+retain local endomorphism rings and endomorphism spaces are finite
+dimensional.
+
+Let $\mathcal L\subseteq\mathcal R$ be the common zero subcategory
+of the $\chi_i$. Every object is an image of some $Pf$. For objects
+in $\mathcal L$ the component to a target in $\mathcal V$ vanishes
+by the table for $D$, giving an embedding into $PU'$ with
+$U'\in\mathcal U$. For $U'$ of quasi-length $l$ the path basis
+and eventual vanishing of the infinite radical give
+$\sum_U\dim\Phi_U(PU')=l$. The mouths are therefore simple.
+Mesh connecting maps belong to $I$ and give short exact sequences.
+Induction from the mouths shows that every composition factor of
+$PU'$ is such a mouth. By extension closure all of $\mathcal L$
+is in the image.
+
+An arbitrary object embeds in some $PX$. Intersecting with its
+selected summand and using extension closure reduces to $M\subseteq PX$
+with $X\in\mathcal V$. There is no nonzero $\mathcal L$-subobject
+of $PX$ since $D(\mathcal U,X)=0$. Lift a complement of $M$ in
+the semisimple quotient $\mathcal R/\mathcal L=\mathcal Q$ to
+$N\subseteq PX$. Then $M\cap N=0$ and $PX/(M\oplus N)\in\mathcal L$.
+Closure under kernels of epimorphisms and summands gives essential
+surjectivity.
+
+The pushout construction gives
+\[
+ \operatorname{Ext}^1_{\mathcal R}(PX,PY)
+             \simeq I(X,\Sigma Y)\simeq D(Y,\tau X)^*.              \tag{5}
+\]
+The association of an extension to a connecting map is natural
+for pullbacks and pushouts by triangle comparison, and additive by
+direct sums. For a split extension lift a section $s$. Then
+$as-1\in I$, so $\delta=\delta as=0$ by (4), giving injectivity.
+By the last description in (5), epimorphisms in the second variable
+give surjections on first extensions. Hence Yoneda two-extensions
+vanish and $\mathcal R$ is hereditary.
+
+\proofpart{Two exceptional sequences}
+Use either family $\mathcal Z$ of Part~1. On the labels $D$ has
+identity dimension matrix. By Serre duality and $\nu$-invariance,
+$H(Z,\Omega Z')$ is at most one-dimensional and, if nonzero,
+spanned by an almost vanishing map. It vanishes in $D$, by generic
+evaluation outside the selection and the pairing of Part~1 inside
+it, since almost vanishing maps annihilate the infinite radical.
+The same holds for $D(Z',\mathbb S Z)$. Thus both Hom and first
+extensions from the second layer $P\Sigma\mathcal Z$ to the first
+$P\mathcal Z$ vanish by (5).
+
+Draw arrows within one layer for nonzero first extensions.
+In each selected tube some mouth $U$ satisfies $E(U,Z)>0$ for
+a label $Z$. Otherwise all layer Hom dimensions to the labels
+are bounded and hence so are the layer endomorphism dimensions
+by Part~1, contrary to the path basis. The mouth interval of every
+label $Y$ in this tube avoids that position, since $E(Y,Z)=0$
+by orthogonality and Part~1, (2). Number the missing mouth zero
+and write intervals from socle to top as
+$[a(Y),d(Y)]\subseteq[1,r-1]$, with $\tau$ shifting one step left.
+If $F(Q,\tau Y)\ne0$, descent followed by ascent requires
+\[
+                     a(Q)\le a(Y)-1\le d(Q)\le d(Y)-1 .
+\]
+Thus there is no cycle inside a tube or arrow between distinct tubes.
+By (5) no visible label points to a selected one.
+
+If visible labels form a cycle, traverse it backwards repeatedly,
+choosing $A_1,A_2,\ldots$ and $0\ne\eta_j\in I(A_{j+1},\Sigma A_j)$.
+Starting at $L_1=A_1,v_1=1$, take triangles
+\[
+\begin{gathered}
+ L_{j-1}\to L_j\xrightarrow{v_j}A_j
+                  \xrightarrow{\delta_{j-1}}\Sigma L_{j-1},\\
+ \delta_{j-1}\in I,\qquad (\Sigma v_{j-1})\delta_{j-1}=\eta_{j-1}.
+\end{gathered}
+\]
+Lifting is possible by (5) since $Pv_{j-1}$ is epic.
+The connecting maps and their shifts evaluate to zero on selected
+mouths. Both mouth sums and $b$ are additive, so Part~1, (5),
+keeps $L_j$ in $\mathcal V$. Inductively $h(\mathcal Z,L_j)=1$.
+Indeed the identity of the new label maps nontrivially under
+$\delta_{j-1}$, while the preceding boundary $\Omega\delta_{j-1}$
+kills the almost vanishing maps from labels since the boundary
+lies in the square-zero ideal. But some fixed $b_i(L_j)$ grows
+without bound, contradicting the fixed mouth bound of Part~1.
+
+Order the labels acyclically. The two layers then give an exceptional
+sequence in the bounded derived category of $\mathcal R$. If $PY$
+is in its common right orthogonal, $D(Z,Y)=D(Y,\mathbb S Z)=0$,
+the latter by first extensions from the second layer. Thus
+$h(Z,Y)=0$ by (4), so $Y=0$. Heredity splits each bounded complex
+as the sum of its shifted cohomologies. Successively taking cones
+of full evaluations in all derived degrees in reverse exceptional
+order therefore leaves zero. The classes generate and the unit
+upper triangular Euler matrix gives independence. Consequently
+\[
+                    2|\mathcal Z|=\operatorname{rk}K_0(\mathcal R).
+\]
+Both families use the same $\mathcal R$. The shift in its derived
+category is distinct from the stable suspension used to form
+the second layer.
+
+\detail{Restriction to the orthogonal subcategory}
+Suppose now that $\mathcal W\ne0$. Retain the notation of Part~4
+up to the construction of the semisimple quotient $\mathcal Q$.
+In this part the arguments of $I,J,D$ and $\epsilon$ belong to
+$\mathcal V$ and may have summands in $\mathcal W$.
+Write $M_X=H(-,X)|_{\mathcal W}$ and $P_U=M_U$ for $U\in\mathcal W$.
+We say that a map is generically invertible if it is invertible
+in every direction in $\mathcal Q$.
+
+\proofpart{Maps of generic rank zero}
+First $I=J+[\mathcal W]$. Indeed, given $g\in I(X,Y)$, put
+$c=e(X,Y)$ and choose $c+1$ distinct test mouths in each direction.
+By interpolation in Part~4, after sufficiently many evaluations of
+$Y$ at other mouths we obtain $Y'$ for which the simultaneous tests
+on $H(Y,Y')$ are onto. Since $e(X,Y')=c$, the condition
+$ag\in J(X,Y')$ on $a:Y\to Y'$ has codimension at most $c$.
+In each direction the projection to at least one test block remains
+onto, since otherwise the codimension would be at least $c+1$.
+Intersecting the corresponding determinant open sets gives such an
+$a$ generically invertible. Composition with $a$ maps $J(X,Y)$ onto
+$J(X,Y')$ by dualizing the injection on $D$ in the opposite
+direction. Subtracting a map in $J$ from $g$, we may thus suppose
+$ag=0$. The resulting map factors through the fibre of $a$, which
+has rank zero in every direction and belongs to
+$\mathcal U\oplus\mathcal W$. This proves the assertion.
+
+\proofpart{Faithfulness after restriction}
+The pointwise finite-dimensional functors $M_X$ are injective.
+Indeed, $H(\mathbb S^{-1}X,-)|_{\mathcal W}$ is the filtered colimit
+of $H(U,-)|_{\mathcal W}$ over arrows $\mathbb S^{-1}X\to U$.
+Direct sums give common refinements and the weak kernel of a
+difference equalizes parallel arrows. Every element at a test object
+is represented by its own arrow and equality is witnessed on a
+common refinement by the same weak kernel argument. Pointwise
+duality and the tensor--Hom adjunction give injectivity. In particular
+\[
+ \begin{aligned}
+ \operatorname{Nat}(P_U,M_X)&=H(U,X),\\
+ \operatorname{Nat}(M_X,P_U)&=M_X(\mathbb S^{-1}U)^*=H(X,U).
+ \end{aligned} \tag{1}
+\]
+
+If $f:X\to Y$ is generically invertible and $M_f=0$, the
+$\mathcal W$-summand $i:U\to X$ of its fibre maps onto $M_X$ upon
+restriction. Complete $i$ to a triangle $L\to U\to X\to\Sigma L$.
+Since the test objects are closed under shifts, we obtain a split
+exact sequence $0\to M_L\to P_U\to M_X\to0$. Thus $M_{ig}=1$ for
+some $g:X\to U$ by (1). On any visible indecomposable summand the
+corresponding diagonal entry of $ig$ lies in the radical, so that
+its restriction, being both nilpotent and the identity, is zero.
+
+Suppose some $f$ killed by $M$ has positive rank in a direction
+belonging to a suspension orbit $o$. For any visible $Z$ supported
+on $o$, a finite sum $h:L\to L'$ of shifts of copies of $f$ has
+$\chi_i(h)\ge b_i(Z)$ for all $i$. At mouths attaining these ranks,
+interpolate twice to obtain
+\[
+ Z\longrightarrow T^nL\xrightarrow{T^nh}T^nL'
+       \longrightarrow T^mZ
+\]
+invertible there. First embed into complements of the kernels,
+then prescribe a left inverse on the images. The evaluations
+defining $T$ use other mouths. Since $M_{q_Y}$ is invertible, the
+evaluation squares give $M_{T^nh}=0$. Hence $M_Z=0$ by the preceding
+paragraph.
+
+Such a nonzero $Z$ exists. In $\mathcal Q$ choose a representable
+meeting $o$ and lift its isotypic part off $o$ as the image of a map
+$a:L\to V$, deleting selected summands. At mouths off $o$ where
+$a$ has full rank, interpolation gives
+$v=(T^na)u:V\to T^nV$ generically invertible off $o$ and zero on
+$o$ in $\mathcal Q$. The cone of $v$, stripped of summands in
+$\mathcal U$ and $\mathcal W$, has precisely the required property
+by the long exact sequence in $\mathcal Q$.
+
+If an indecomposable $X$ meets both $o$ and its complement, sum
+consecutive shifts of $X$ and of this $Z$ over the orbit and take
+multiples to equalize their multiplicities on $o$, obtaining
+$X_*,Z_*$. Every indecomposable summand of $X_*$ still meets both
+sides. Interpolate a map $Z_*\to T^nX_*$ generically invertible on
+$o$ and write its cone as $U\oplus L$ with $U\in\mathcal U$,
+$L\in\mathcal V$. Then $b(L)$ is nonzero and supported off $o$, so
+$D(L,\Sigma Z_*)=D(\Sigma Z_*,\mathbb S L)=0$. Thus
+$H(L,\Sigma Z_*)=0$ by $I=J+[\mathcal W]$ and $M_{\Sigma Z_*}=0$.
+This splits $L$ off $T^nX_*$, contrary to preservation of
+indecomposability and of the coordinates by $T$.
+
+Consequently the visible indecomposables supported on $o$ and
+the selected tubes in $o$ form a union of connected components.
+Indeed, maps between visible objects on opposite sides vanish by
+the same ideal decomposition and Serre duality. For maps involving
+a selected tube use Part~1, (5), and closure under shifts. Both
+sides are nonempty, since the other contains $\mathcal W$. This
+contradicts connectedness, proving $\ker M\subseteq I$. Now
+$\ker M=[\mathcal W]^\perp$ for the Serre pairing, and
+$J^\perp=I$. Intersecting $I$ with $[\mathcal W]^\perp$ and using
+$I=J+[\mathcal W]$ gives $J$. Taking orthogonals yields
+\[
+                 \ker M=J=[\mathcal U],\qquad I=[\mathcal W].
+ \tag{2}
+\]
+
+\proofpart{The quotient by representables}
+Let $\mathcal A$ be the additive idempotent completion of the
+restrictions $M_X$ of visible objects, with all natural transformations.
+Let $\Phi$ consist of maps factoring through finite sums of $P_U$,
+and write $B(K,L)$ for morphisms modulo $\Phi$, also for other
+functors. Put $\mathcal P=\mathcal A/\Phi$. By (1) and (2),
+$D(X,Y)$ embeds into $B(M_X,M_Y)$ and
+\[
+ \Phi(M_X,M_Y)=(I/J)(X,Y),\qquad
+ \Phi(K,L)^*\simeq\Phi(L,\mathbb S K).                     \tag{3}
+\]
+Here and below an autoequivalence acts on restrictions by inverse
+change of the test variable. To see the second assertion for
+summands, the Serre trace on $I/J$ is nondegenerate. For a
+factorization through $P_U$ the two factors belong to
+$K(\mathbb S^{-1}U)^*$ and $L(U)$. Pairing with the reverse arrow
+amounts to evaluating at $U$ and applying this functional. Thus
+arbitrary natural transformations transpose under the pairing, which
+remains perfect on idempotent corners. On every finite list of
+visible objects $\Phi$ is finite-dimensional and nilpotent, since
+its lifts factor through $\mathcal W$ and belong to the radical
+of the stable endomorphism ring of the list.
+
+For a finitely generated subfunctor $N\subseteq M_X$ choose
+$i:U\to X$, $U\in\mathcal W$, with $N=\operatorname{im}M_i$,
+and complete it to
+\[
+       \Omega Y\xrightarrow j U\xrightarrow i X
+                         \xrightarrow{g}Y\longrightarrow\Sigma U .
+\]
+A selected summand of $Y$ would map trivially to $\Sigma U$ and
+split off $X$, so $Y\in\mathcal V$. The map $g$ is generically
+invertible. Precomposition with $\bar g$ on $B(M_Y,L)$ is injective.
+Indeed, take $L=M_Z$ first. If $uM_g$ factors through a representable,
+lift it by (1) to $v:X\to Z$ through $\mathcal W$. Then $vi=0$
+by (2) and Yoneda, so $v=cg$ with $c\in I$ by generic invertibility.
+Now $u-M_c$ kills $M_g$, hence factors through the image of $M_Y$
+in $P_{\Sigma U}$ and extends across that representable by injectivity
+of $L$. The same argument passes to summands. Pointwise duality in
+the opposite category gives injectivity for postcomposition.
+
+Denote the cokernels of pre- and postcomposition by $Q_g^+(L)$ and
+$Q_g^-(L)$, respectively. Then
+\[
+ \begin{aligned}
+ Q_g^+(L)&=B(N,L),\\
+ \dim Q_g^+(M_Z)&=\epsilon(X-Y,Z),\\
+ \dim\operatorname{im}\{D(X,Z)\to B(N,M_Z)\}
+              &=d(X,Z)-d(Y,Z).
+ \end{aligned}                                                    \tag{4}
+\]
+For the first identity extend the first factor of a representable
+factorization to $M_X$, subtract, and extend the resulting map on
+$\operatorname{im}M_g$ to $M_Y$. For the last, an actual map
+vanishing on $N$ modulo representables can be adjusted by a map
+through $\mathcal W$ to kill $i$, and then factors through $g$.
+A map $u:U\to Z$ descends to $N$ precisely when $uj\in J$.
+Those with $uj=0$ come from $X\to Z$ and include the representable
+factorizations. Hence the extra dimension in the middle identity is
+\[
+ \dim\ker\{J(\Omega Y,Z)\to J(\Omega X,Z)\}
+                      =d(Z,\tau Y)-d(Z,\tau X)
+\]
+by exactness and Serre duality.
+
+More precisely,
+\[
+ Q_g^+(L)^*\simeq Q_{\tau g}^-(L),\qquad
+ Q_g^-(L)\simeq Q_g^+(\tau L)^*.                                 \tag{5}
+\]
+For $L=M_Z$ pair the following subquotients of $H(U,Z)$ and
+$H(Z,\mathbb S U)$,
+\[
+ \frac{\{u:uj\in J\}}{I(X,Z)i},\qquad
+ \frac{\{v:(\mathbb S i)v\in J\}}{(\mathbb S j)I(Z,\tau Y)}.
+\]
+The first is $B(N,M_Z)$ and the second follows by the dual extension
+argument using $\operatorname{im}M_{\mathbb S j}$. Each numerator
+annihilates exactly the other denominator. The pairing respects
+summands by (1). Applying the first isomorphism to $\tau^{-1}g$
+gives the second. In particular, a simple precomposition cokernel
+supported at $P$ gives a postcomposition cokernel supported at
+$\tau^{-1}P$.
+
+\proofpart{Simultaneous approximation}
+Fix one homogeneous mouth per direction. Via $M_{q_Y^n}^{-1}$ the
+spaces $A_n(X,Y)=D(X,T^nY)$ form an increasing filtration in
+$B(M_X,M_Y)$, with products adding degrees by the evaluation squares.
+For each finitely generated $N\subseteq M_X$ all sufficiently high
+degrees map onto $B(N,M_Y)$. In (4) denote the target of $g$ by $Y'$.
+Once $d(T^nY,\tau X)=d(T^nY,\tau Y')=0$, the image has dimension
+\[
+ d(X,T^nY)-d(Y',T^nY)
+   =\epsilon(X-Y',T^nY)=\epsilon(X-Y',Y),
+\]
+since $b(X)=b(Y')$. This gives the assertion by (4).
+
+With pointwise discrete finite-dimensional values, natural
+transformations form a closed linear subspace of a product and are
+linearly compact. Indeed, a finitely solvable system of linear
+equations defines a functional on the span of the rows which extends
+to the entire row space. The finite-dimensional subspace $\Phi$
+is closed. By extension of representable factorizations the kernels
+of restriction to $N$ form a neighbourhood basis in the quotient.
+Consequently
+\[
+ B(M_X,M_Y)=\varprojlim_N B(N,M_Y),\qquad
+ \overline{\bigcup_n A_n(X,Y)}=B(M_X,M_Y).                        \tag{6}
+\]
+In the endomorphism ring these kernels are open left ideals.
+Density also holds before dividing by $\Phi$, since every map in
+$\Phi$ already comes from degree zero.
+
+\detail{Completion on a finite list}
+Fix a nonzero finite sum $X$ of visible objects, and retain just the
+directions with $b_i=b_i(X)>0$. Choose actual homogeneous mouths
+$G_i$ as in Part~3, avoiding adjacent shifts of one another.
+A mouth may be fixed by suspension. Put
+\[
+ E=\End M_X,\quad R=E/\Phi,\quad
+ A_n=D(X,T^nX),\quad A_*=\bigcup_{n\ge0}A_n\subset R .
+\]
+Here $T$ uses the $G_i$ simultaneously. The list need not be
+invariant under translation.
+
+\proofpart{Poles and leading coefficients}
+Along the transverse line $G_i(u)$ through $G_i=G_i(0)$ the spaces
+$H(G_i(u),Y)$ for fixed $Y\in\mathcal V$ form a free module of rank
+$b_i(Y)$ locally at zero. Indeed, apply ordinary Hom to three
+consecutive terms of a complete projective resolution of $Y$.
+The terms are locally free since the projectives are injective.
+The middle cohomology has the same dimension at zero and generically,
+so both differentials have locally constant rank and can be reduced
+by elimination. Reduction modulo $u^l$ followed by restriction of
+scalars computes stable Hom from the $l$th object of the tube, by
+Part~3, (4), using the pairing on $k[u]/(u^l)$ given by the
+coefficient of $u^{l-1}$ in a product.
+
+The matrix of $q_Y$ is $u$ times a unit. It vanishes at the mouth,
+and modulo $u^2$ its $k$-rank is $b_i(Y)$ by Part~1, (4), since its
+fibre contains $b_i(Y)$ copies of the mouth. For $a\in A_n$
+represented by $g:X\to T^nX$ put
+\[
+ \pi_i(a)=H(G_i(u),q_X^n)^{-1}H(G_i(u),g)\in M_{b_i}(k(u)).
+\]
+Dominance of the transverse family and the evaluation squares give
+a joint algebra embedding, each matrix having the corresponding
+generic rank. Moreover,
+\[
+ A_n=\{a\in A_*:\text{all pole orders at zero are at most }n\}.
+ \tag{1}
+\]
+Indeed, for a representative at level $m>n$ all base mouth values
+of $g$ vanish. Thus $g$ factors through $q_X$. Its composite with
+the connecting map of the last evaluation vanishes by testing
+dually against the $G_i$, since $\Sigma G_i=\mathbb S G_i$ and
+$H(G_i,q_X)=0$. Hence $g$ lifts through the last evaluation map.
+Induction proves (1).
+
+Write $A_*^{(i)}$ for the ideal supported on branch $i$. We have
+\[
+                \dim(A_n\cap A_*^{(i)})\ge nb_i^2-O_X(1).          \tag{2}
+\]
+Use first only the mouth $G_i$ and call the operation $T_i$.
+By Part~4, (2), $d(X,T_i^nX)\ge nb_i^2+\epsilon(X,X)$.
+Lift the complementary isotypic part in $\mathcal Q$ to the image
+of $v:L\to X$ of rank zero in direction $i$ and full rank elsewhere,
+with $L\in\mathcal V$. For $f:X\to T_i^nX$ the composite $fv$
+vanishes at $G_i$ and lifts repeatedly to $L\to X$ by the preceding
+dual test, remaining of generic rank zero in direction $i$.
+Thus the combined image of all $f$ in the other directions has
+dimension at most $d(L,X)$. The kernel embeds into $A_n$ by further
+evaluations at the other mouths. These commute with evaluation at
+$G_i$ since distinct base mouths are orthogonal to one another and
+to adjacent shifts of each other. The octahedral axiom identifies
+successive evaluations with the evaluation at the sum and preserves
+the composite map. This proves (2). Leading coefficients embed each
+successive quotient on branch $i$ into $M_{b_i}(k)$ by (1). The
+total deficit is bounded by (2), so all sufficiently high degrees
+admit arbitrary leading coefficients on that branch alone.
+
+\proofpart{Central elements}
+On a branch of size $b$ use the following polynomial, interpreted
+as $y$ when $b=1$,
+\[
+ \sum_{\pi,\rho\in\mathfrak S_{\{0,\ldots,b-1\}}}
+ \operatorname{sgn}(\pi)\operatorname{sgn}(\rho)
+ x^{\pi(0)}y\,x^{\pi(1)+\rho(0)}y\cdots
+ x^{\pi(b-1)+\rho(b-2)}y\,x^{\rho(b-1)} .
+\]
+For diagonal $x$ the coefficient along a path of $b$ steps is the
+product of two Vandermonde determinants on its first and last $b$
+positions. A nonzero contribution must traverse every vertex and
+return to the starting point. Cyclic rotation preserves the product,
+so the polynomial is scalar, also for arbitrary $x$ by density.
+Distinct diagonal entries and a cyclic permutation matrix give a
+nonzero value. Replace $y$ by $y+s v$ and take the coefficient of
+$s$. This is again central and nonzero when $v$ is the matrix unit
+of a single edge of the cycle, used once from each starting point.
+No division by $b$ is required.
+
+Choose $x,y$ of fixed sufficiently high pole orders and $v$ of
+arbitrary sufficiently high order in $A_*^{(i)}$ with these leading
+terms. We obtain scalars supported on branch $i$ of every sufficiently
+high order. Choose such $z_i$ of common order $L$ invertible in $k$
+and put $z=\sum_i z_i$. In high degrees multiplication by $z$
+identifies graded pieces $L$ degrees apart. Subtracting leading
+terms shows that $A_*$ is finite and torsion-free over $k[z]$,
+hence free of rank $L\sum_i b_i^2$ by (1) and Part~4, (3).
+The same count gives ranks $Lb_i^2$ and $L$ for the single-branch
+ideal and its scalar submodule. Central elements are scalar on each
+branch, since the leading terms give a basis of the full matrix
+algebra after scalar extension to $k(u)$.
+
+\proofpart{The rational algebra}
+Over $k(z)$ the idempotents $z_i/z$ separate the branches.
+The centre $K_i\subset k(u)$ of branch $i$ is a field of degree $L$
+over $k(z)$. By L\"uroth's theorem $K_i=k(x_i)$, where a fractional
+linear change makes $x_i$ have a pole at zero. Its order is one
+since the field contains functions of every sufficiently high pole
+order. The degree of $z$ as a rational function of $x_i$ equals
+its pole order $L$ at infinity, hence $z$ is a polynomial in $x_i$.
+
+The algebra on branch $i$ is central simple of dimension $b_i^2$
+over $K_i$, becoming a full matrix algebra over $k(u)$.
+Here is a splitting argument. Choose a nonzero element of minimum
+matrix rank $a$. Right multiplication by a suitable element makes
+the product invertible on the image of the original matrix. This is
+a nonempty open condition after scalar extension, hence attainable
+over the infinite field $K_i$. Projecting to the invertible part by
+the minimal polynomial gives an idempotent of rank $a$. In its
+corner the determinant of a general element is a homogeneous form
+of degree $a$ in $a^2$ variables over $K_i$. Indeed, the generic
+matrix after extension has minimal polynomial equal to its
+characteristic polynomial and linear dependences descend.
+If $a>1$, substitute polynomials of degree at most $d$ in $x_i$
+for the variables. Clearing denominators gives at most $ad+O(1)$
+homogeneous equations in $a^2(d+1)$ unknowns. For large $d$ these
+have a nonzero common solution over $k$, contradicting minimality.
+Thus $a=1$ and the action on the corresponding minimal left ideal
+splits the algebra.
+
+Enlarge the standard $k[x_i]$-lattice by its images under $A_*$.
+Finiteness over $k[z]$ gives another full free lattice. Choose bases
+adapted to the actual summand idempotents. We obtain
+\[
+                 A_*\subseteq\prod_i M_{b_i}(k[x_i])               \tag{3}
+\]
+of finite codimension by equality of ranks over $k[z]$. The ranks of
+the actual summand idempotents are their respective $b_i$-values.
+
+\proofpart{The topology on restrictions}
+Let $g:L\to Y$ between visible objects be generically invertible,
+with fibre $K\oplus W$, $K\in\mathcal U$, $W\in\mathcal W$.
+Taking first the cone $L'$ of $K\to L$ gives a triangle
+$W\to L'\to Y\to\Sigma W$. Any selected summand of $L'$ would
+split off $Y$. The first step is invertible on restriction.
+By Part~5, (4), precomposition with $M_g$ in $B$ is injective and
+\[
+ \dim\frac{B(M_L,M_Z)}{B(M_Y,M_Z)M_g}
+      =\epsilon(L-Y,Z)-h(K,Z),\qquad Z\in\mathcal V .              \tag{4}
+\]
+In fact, precomposition with $L\to L'$ on $D$ has codimension the
+rank of $H(L,Z)\to H(K,Z)$. Postcomposition with its translate has
+codimension the rank of $H(Z,\tau L')\to H(Z,\mathbb S K)$.
+The ideal $I$ vanishes in these tests, so Serre duality makes
+the ranks sum to $h(K,Z)$.
+
+Every nonzero $p(z)$ acts injectively by right multiplication on
+$R$ by (4), and remains central by density. For general $\lambda$
+on each branch $z_i(x_i)=\lambda$ has $L$ distinct roots, since
+$L$ is invertible in $k$. These are realized by distinct actual
+homogeneous mouths. Indeed, express $x_i$ as a ratio of central
+elements supported there and avoid the finitely many exceptions
+for their representatives, $z$ and the evaluation maps. The
+nonconstant rational map from the transverse line to $x_i$ has
+cofinite image on this open set. Isomorphic mouths give equal
+central scalar values under the evaluation identifications.
+
+A representative $g:X\to T^LX$ of $z-\lambda$ vanishes on all
+these mouths and factors through their simultaneous evaluation
+$q':X\to X'$ as $g=hq'$. Now $h$ is generically invertible and
+$\epsilon(X',X)=\epsilon(T^LX,X)$ by Part~4, (2). Formula (4)
+for $h$ gives codimension zero. Thus $z-\lambda$ is a unit in $R$.
+
+Let $E_0$ be the finite set of exceptions where $z-\lambda$ is a
+nonunit. Since $R\ne0$ has nonzero finite-dimensional left quotients
+and the eigenvalues of $z$ on them lie in $E_0$, this set is nonempty.
+Put $w_0=\prod_{\lambda\in E_0}(z-\lambda)$. Every open left ideal
+contains $w_0^jR$ for some $j$. Conversely these powers have finite
+codimension by (4) and are closed as continuous images of a linearly
+compact space, hence open. Density and linear compactness give a
+surjection $\widehat A_*=\varprojlim_j A_*/w_0^j A_*\to R$.
+Completing (3) gives a finite-codimensional subalgebra of a finite
+product of power series matrix algebras, by elementary divisors
+over $k[z]$. After inverting $w_0$ every two-sided ideal is a
+product of a subset of the simple factors. As $w_0$ acts regularly
+on $R$, the kernel is saturated, and $R$ is the projection onto
+the surviving branches. Thus
+\[
+                R\subseteq\prod_t M_{n_t}(k[[u_t]])                \tag{5}
+\]
+has finite codimension and contains all sufficiently deep powers
+of the parameters in the respective matrix lattices. The latter
+assertion follows by annihilating the torsion quotient in (3) by
+a nonzero polynomial in $z$. Each $i$ retains at least one branch,
+since otherwise $z_i$ would vanish in $R$, contrary to Part~5.
+Every retained branch over $i$ has $n_t=b_i(X)$. Thus an actual
+map invertible over all these fraction fields is generically
+invertible in every direction.
+
+The ring $R$ is finite free over $k[[w_0]]$. Lifting idempotents
+from the quotient by $w_0$ shows it is semiperfect, with residue
+division rings $k$. Since $\Phi$ is finite-dimensional and nilpotent,
+$E$ is likewise semiperfect and left and right Noetherian.
+This gives Krull--Schmidt decompositions and lifting of isomorphisms
+on each finite list, with no action of translation on its centre
+required.
+
+\detail{The obstruction to hereditary orders}
+Put $D_0=\tau^{-1}$. Recall two consequences of Part~3.
+Every object of $\mathcal W$ is periodic under translation. If
+$C\subset\mathcal W$ is a tube and $b_C$ vanishes on $C$ and
+$\Sigma C$, there is $Z_0\in\mathcal W$ with no summands in those
+two tubes and $b_C(Z_0)>0$.
+
+\proofpart{Three alternatives}
+Take one copy of each indecomposable restriction summand on a
+finite list, measuring its total rank by summing ranks over the
+fraction fields in Part~6, (5). We shall show that some list
+in $\mathcal P$ has one of the following properties.
+
+\smallskip
+\noindent (i) A summand has total rank at least two.
+
+\noindent (ii) A summand has total rank one and its endomorphism
+ring is a proper subring of its branch $O=k[[t]]$.
+
+\noindent (iii) Two nonisomorphic summands of total rank one on the
+same branch have endomorphism rings $O$, with opposite morphism
+lattices $t^aO,t^bO$ satisfying $a+b\ge2$.
+\smallskip
+
+Suppose none occurs. The basic category of each list is a product
+of completed path categories of directed cycles. Indeed each summand
+has total rank one, and distinct branches are orthogonal. Within
+a branch the two exponents for a pair sum to one, since a zero sum
+would give an isomorphism. Rescale the lattices so the exponents
+from one chosen summand to all others vanish. Composition forces
+all exponents to be zero or one, with the zero exponents giving a
+total order. In that order the successive arrows are $1$ and the
+return arrow is $t$, also for a singleton. Every finite list of
+abstract summands embeds in an actual finite list and this description
+persists on full subcategories.
+
+\proofpart{A simple functor on all finite lists}
+Fix an indecomposable summand $P$. Choose a visible $X$ such that
+$M=M_X$ contains $P,D_0P$ and any prescribed finite list of tests.
+Take a maximal left ideal $D'$ of $E=\End M$ corresponding to $P$,
+so $\Phi\subset D'$. Let $K$ be the joint kernel on $M$ of a finite
+set of left generators of $D'$. Its annihilator is exactly $D'$.
+Indeed, a map killing $K$ factors through the image of the column of
+generators and extends by injectivity of $M$. As $E/D'$ is
+finite-dimensional, some finitely generated $N\subseteq K$ has
+the same annihilator. Thus $\operatorname{Nat}(N,M)=E/D'$.
+The representable factorizations vanish since the first factors
+extend and $\Phi$ kills $N$.
+
+Realize $N$ as an image from a representable as in Part~5, (4).
+Take the cone of the corresponding map and project away its
+$\mathcal W$-summands. The octahedral axiom and thickness give
+\[
+   \Omega Y\xrightarrow j U\xrightarrow i X
+                         \xrightarrow g Y\longrightarrow\Sigma U, \tag{1}
+\]
+where $Y$ is visible and $U\in\mathcal W$. The projection leaves
+the cokernel in $B$ unchanged, so $Q_g^+(M)$ is the specified
+simple left module.
+
+Cancel the invertible blocks of $\bar g$ in $\mathcal P$.
+The remaining radical map has source a single copy of $P$, since
+the source belongs to $\operatorname{add} M$ and its precomposition
+cokernel surjects onto the semisimple top of the maps from that
+source to $M$. Add the remaining target $Q$ to the list. As
+precomposition is injective with finite-dimensional cokernel,
+inverting the central parameter gives an isomorphism. Thus $Q$
+is a single indecomposable on the same branch and the remaining
+map is a path of positive length times a unit.
+
+In any finite list containing both endpoints, $\dim Q_g^+(L)$
+for indecomposable $L$ counts occurrences of $L$ on this path
+including the starting point but excluding the endpoint.
+Indeed the quotient retains just the shorter paths to $L$.
+For $Q_g^-(L)$ one counts the endpoint instead of the starting
+point, by considering paths from $L$. The difference is
+$[L\simeq P]-[L\simeq Q]$, with brackets denoting indicators.
+For $L=D_0P$ the first dimension is $[D_0P\simeq P]$ and the
+second is one by Part~5, (5). Therefore $Q\simeq D_0P$.
+
+Repeat the construction with any one further test object $L$.
+On a list containing both realizations each map goes from $P$ to
+$D_0P$ and has precomposition cokernel of dimension one at $P$.
+Thus each is the shortest positive path times a unit, making one
+full turn for equal endpoints. They differ by units already in the
+full subcategory on their endpoints. Consequently the first
+realization satisfies, for every $L$,
+\[
+                         \dim Q_g^+(L)=m_P(L),                    \tag{2}
+\]
+where $m_P$ is the direct summand multiplicity. This simple functor
+kills the radical. No further object can be inserted between $P$
+and $D_0P$ on any enlarged list.
+
+\proofpart{The representable error terms}
+Let $S$ be the sum of the visible ordinary simple modules. By
+subadditivity along composition series $b_i(S)>0$ for every $i$.
+Part~5, (2), gives $M_S\ne0$. Orthogonality of the simples and
+nonzero generic ranks of their identities give
+\[
+                  \Phi(M_S,M_S)=0,\qquad \nu M_S\simeq M_S.       \tag{3}
+\]
+Choose $P$ among the indecomposable summands of $M_S$. Its $\nu$-orbit
+is finite. Lifting the invertible blocks modulo the nilpotent
+ideal in (1), we have in $\mathcal A$
+$M_g=1_{D'}\oplus u$ with $u:P\to D_0P$, now using $D'$ for a
+complement. Apply natural transformations into an injective $L$ to
+the restricted long exact sequence. Precomposition is injective in
+$B$, so (2) gives
+\[
+ \begin{aligned}
+ \dim L(U)=m_P(L)&+\dim\operatorname{coker}
+            \{\Phi(D_0P,L)\to\Phi(P,L)\}\\
+                &+\dim\ker\{\Phi(\Omega D_0P,L)\to\Phi(\Omega P,L)\}.
+ \end{aligned}                                                    \tag{4}
+\]
+For $L=P$ the errors vanish by (3) and
+$\Phi(\Omega D_0P,P)^*=\Phi(P,P)$. Hence $\dim P(U)=1$ and
+$M_i$ has a nonzero component supported in the designated copy
+of $P$ alone. Any extra summand of $U$ maps trivially under $i$
+and its suspension would split off $Y$. Thus $U$ is indecomposable.
+
+We can perform this step on a specified copy of $P$ in any visible
+source. Insert $N=\ker u\subset P$ in that copy, then form (1)
+and project as before. The same simple functor $B(N,-)$ results.
+The projection onto the complement kills $N$, hence factors through
+the new map in $B$. Split off that block as an identity and clear
+the corresponding entry from the specified source, first in the
+quotient, then by lifting. Any remaining error in $\Phi$ lifts by
+Part~5, (1)--(2), to an actual map through $\mathcal W$ and can be
+subtracted without changing evaluation on selected tubes. The fibre
+stays in $\mathcal W$ and we can iterate the step, keeping the
+complement fixed on restriction.
+
+\proofpart{A nonzero error on the orbit}
+We claim that for some $j\in\Z$,
+\[
+     \Phi(P,D_0^jP)\ne0\quad\text{or}\quad
+                  \Phi(P,\Omega D_0^jP)\ne0.                      \tag{5}
+\]
+Otherwise put $P_i=D_0^iP$ and choose a realization with fibre $U_i$
+for each $P_i$. For $L=P_j,D_0P_j,\Omega P_j,\Omega D_0P_j$ the
+errors in (4) vanish, cancelling the common $\Omega$ for the
+kernel in the shifted tests. The values are simple functor values
+and the remaining radical maps act by zero. Evaluating the second
+realization at $U_i$ therefore gives
+\[
+ \begin{aligned}
+ \dim P_j(U_i)&=[P_i\simeq P_j],\\
+ h(U_i,U_j)&=[P_i\simeq P_j]+[P_i\simeq\mathbb S^{-1}P_j].
+ \end{aligned}                                                    \tag{6}
+\]
+The second contribution comes from $\Omega D_0P_j$. If
+$P_i\simeq P_j$, a nonzero element of $P_j(U_i)$ extended by zero
+to the source of the second realization is killed by its map $g$.
+It therefore lifts to $U_i\to U_j$, acting nontrivially on the
+one-dimensional value. The reverse construction gives a nonnilpotent
+composite and hence an isomorphism. The converse follows from the
+first equality. Applying the same argument to the shifted realization
+gives $P_i\simeq\mathbb S^{-1}P_j$ exactly when
+$U_i\simeq\mathbb S^{-1}U_j$. In particular, translating the first
+realization shows that $P$ has the same finite translation period as
+$U=U_0$.
+
+Say $U$ has quasi-length $a$ in the tube $C$. Sum (6) over one
+translation orbit in the first variable and use Part~1, (5), to get
+\[
+           a b_C(U)+a(1+[\Sigma C=C])=1+[\Sigma C=C].
+\]
+Thus $a=1$ and $b_C$ vanishes on the mouths of $C$ and, by Serre
+duality, on those of $\Sigma C$. Choose $Z_0$ as at the beginning
+of this part.
+
+On objects without summands in $C,\Sigma C$ take
+$D_C=H/\ker\chi_C$, with dimension $d_C$, and put
+$\epsilon_C(X,Y)=d_C(X,Y)-d_C(Y,\tau X)$. Evaluate simultaneously
+at all mouths $V$ of $C$. With $v_V(Y)=h(V,Y)$ the computation of
+Part~4 gives
+\[
+ \begin{aligned}
+ v_V(T_CY)&=v_{\tau V}(Y),\\
+ \epsilon_C(T_CY,X)-\epsilon_C(Y,X)&=-\sum_V v_V(Y)v_V(X).
+ \end{aligned}
+\]
+Indeed the only mouth contributions are identities and almost
+vanishing maps, and $H(V,\Sigma V')=H(V',\tau V)^*$. After rotation
+the sum of the mouth values remains $b_C$, excluding summands in
+$C,\Sigma C$. The evaluation map is generically invertible since
+$b_C$ vanishes on both tubes. The layer argument of Part~4 works
+in arbitrary tube rank. Every higher object is an extension of
+the preceding layer by a mouth, since the meshes identify the
+cokernels of successive ray maps down to the first layer.
+Thus $d_C(T_C^nY,X)=0$ for $n$ large and all mouth matrices from
+a fixed source to $T_C^nY$ can be prescribed simultaneously.
+
+In the opposite category use $\Sigma C$, which yields the same
+whole-layer rank since $\Sigma N_l(C)\simeq\mathbb S N_l(C)$.
+Use sufficiently many copies of the translation orbit of $Z_0$ to
+obtain enough dimension at every mouth. Interpolation in the opposite
+category gives a map $P'\to X$ generically onto for $\chi_C$,
+where $P'\in\mathcal W$ by thickness. Starting at $V_0=X$, move
+the specified summand successively to obtain
+$M_{V_n}\simeq D'\oplus D_0^nP$ with successive fibres $D_0^nU$.
+The codimension calculation of Part~6, (4), gives
+\[
+ \epsilon_C(V_n,X)-\epsilon_C(V_{n+1},X)=h(D_0^nU,X).
+\]
+The right hand side is positive at multiples of the period because
+the first arrow in (1) into $X$ is nonzero. Thus
+$\epsilon_C(V_n,X)\to-\infty$. Yet precomposition with $P'\to X$
+gives
+\[
+ d_C(X,\tau V_n)\le h(P',\tau V_n)
+              =\dim M_{V_n}(\tau^{-1}P'),
+\]
+bounded by periodicity of $P'$. This proves (5).
+
+\proofpart{A perturbation of least positive displacement}
+Let $\mathcal L_0$ be the finite $\nu$-orbit of $P$. By (5) and
+Part~5, (3), $\Phi(U,D_0^mV)\ne0$ for some $U,V\in\mathcal L_0$
+and $m\in\Z$. In the second case of (5) duality gives
+$\Phi(P,\nu D_0^{-j}P)\ne0$. We may take $m>0$. Indeed choose
+a nonzero composite $U\xrightarrow v P_T\xrightarrow{w}D_0^mV$
+and $b:P_R\to U$ with $wvb\ne0$. Choose a common positive period
+$d$ for $R,T$. Under the chosen identifications $D_0^{-d}$ acts
+on $H(R,T)$ by an invertible linear map $\theta$. Every tail of
+the sequence of $\theta^a(vb)$ spans a space containing $vb$.
+Thus $w\theta^a(vb)\ne0$ for arbitrarily large $a$. Translating
+by $D_0^{ad}$ restores $vb$ and yields a nonzero factorization
+from $U$ to $D_0^{m+ad}V$ through a representable.
+
+Choose the least positive displacement $l$, and a power $\rho$ of
+$\nu$ realizing a pair $U,\rho U$. Let $\mathcal L$ be the
+$\rho$-orbit of $U$ and $L=\bigoplus_{p\in\mathcal L}p$. We have
+\[
+ \begin{gathered}
+ 0\ne f_p\in\Phi(p,D_0^l\rho p),\qquad
+ \Phi(L,D_0^jL)=0\quad(0\le j<l),\\
+ \Phi(D_0^lL,D_0^lL)=0 . 
+ \end{gathered}                                                   \tag{7}
+\]
+If $D_0^jp\simeq q\in\mathcal L$ for $1\le j\le l$, the target of
+$f_p$ is $D_0^{l-j}\rho q$, a contradiction. Hence the paths from
+$p$ to $D_0^{l-1}p$ do not overlap.
+
+Perform $l$ steps at each starting point and take their direct sum.
+On restriction the map is an identity on a complement plus
+$u=\operatorname{diag}(u_p):L\to D_0^lL$, the composite of the
+paths modulo $\Phi$. Add to the actual map lifts through $\mathcal W$
+of $\lambda_p f_p$, $\lambda_p\in k^\times$. The fibre
+$R_\lambda$ remains in $\mathcal W$ since evaluation on the
+selected tubes and their shifts remains invertible. Let $a_p$ be
+the component in $p$ of its first arrow. We have
+\[
+                     \dim p(R_\lambda)=1,\qquad f_pa_p\ne0.
+\]
+Indeed the calculation of (4) counts $p$ once on the paths and the
+errors vanish by $\Phi(L,L)=0$ and
+$\Phi(\Omega D_0^lL,p)^*=\Phi(p,D_0^{l-1}L)=0$.
+If $f_pa_p=0$, extend $f_p$ by zero and use injectivity to factor
+it through the perturbed arrow. The second factor is zero in $B$
+by injectivity of precomposition and vanishes on $D_0^lL$ by (7),
+a contradiction.
+
+Thus $u_{\rho p}a_{\rho p}=-\lambda_pf_pa_p\ne0$. Each $a_p$ is
+supported on a single indecomposable summand and the equations
+force all these summands to coincide. The suspension of any extra
+summand would split off the visible target. Hence $R_\lambda$ is
+indecomposable. Under isomorphism the one-dimensional values change
+by scalars, so multiplication around the orbit preserves
+$\prod_p\lambda_p$. There are infinitely many isomorphism classes,
+of bounded dimension since the source and target are fixed.
+
+If any such fibre were fixed by translation, all the maps
+$D_0^{jl}f_{\rho^jp}$ would act on it by isomorphisms of lines,
+giving nonzero composites of arbitrary length. Their representable
+factorizations use only finitely many indecomposable representables
+up to isomorphism, since the test objects in $\mathcal W$ are
+periodic. Between consecutive factorizations the map of representables
+through a restriction summand belongs to the categorical radical.
+Otherwise a nonzero representable summand would split off, contrary
+to nilpotence of $\Phi$. The endomorphism ring of the sum of the
+finitely many representables has nilpotent radical. This contradiction
+excludes translation-fixed fibres, in violation of homogeneity in
+each dimension. Thus one of (i)--(iii) occurs.
+
+\detail{Families of finite-dimensional cokernels}
+Work in $\mathcal P$ on a finite list $M=M_X$ as in Part~7, and put
+$R=B(M,M)$. Choose $w$ to be a positive power of $w_0$ from Part~6,
+so every branch valuation of $w$ is positive and finite.
+In this part the modules over $R$ are left modules.
+
+\proofpart{A common isomorphism test}
+For $0\ne G\in\operatorname{add}M$ and a radical map
+$v:G^n\to G^n$ invertible over the fraction fields, put
+\[
+                    C_v=B(G^n,M)/B(G^n,M)v.                      \tag{1}
+\]
+This nonzero finite-dimensional module has a minimal projective
+resolution given by the displayed presentation. Indeed,
+precomposition is injective over the fraction fields and has finite
+codimension by the lattice inclusion. Also $B(-,M)$ identifies
+$(\operatorname{add}M)^{\rm op}$ with the finitely generated
+projective left modules. By semiperfectness, isomorphic cokernels
+give units $L,K$ with
+\[
+                              Lv=v'K                              \tag{2}
+\]
+and a reverse pair. A nontrivial decomposition would give a
+nontrivial idempotent pair for $v=v'$ by taking the sum of minimal
+resolutions and transporting the projection.
+
+Choose a primitive cyclic word $a=(a_j)$ of length $n$ on
+$\{1,2\}$, with one representative per rotation class. The number
+of choices is at least
+\[
+                  (2^n-2^{\lfloor n/2\rfloor+1})/n,               \tag{3}
+\]
+since a proper period divides $n$ and is at most $n/2$.
+Set $Te_j=c_je_{j+1}$ with indices modulo $n$, $c_0=\lambda\in
+k^\times$ and all other $c_j=1$. Use primes for the second word
+and parameter. In each case (2) will give constant matrices
+$A,B_0$ satisfying
+\[
+ \begin{array}{ll}
+ A_{ij}=0 &(a'_i>a_j),\\
+ (B_0)_{ij}=0 &(a'_i<a_j),\\
+ A_{ij}=(B_0)_{ij}&(a'_i=a_j),\\
+ B_0T=T'A.&
+ \end{array}                                                      \tag{4}
+\]
+If $a'_i=a_j$ and $A_{ij}\ne0$, the target sequence read from
+$i$ is lexicographically at least the source sequence read from
+$j$. Indeed $(B_0)_{i+1,j+1}=(c'_i/c_j)A_{ij}$ and the first
+unequal letters must have the target letter larger.
+
+For a unit pair, the two triangular conditions imply equality of
+the letter multiplicities by rank. The diagonal blocks for equal
+letters are invertible. Nonzero terms of their determinants give
+a matching in which sequences can only increase. The reverse
+matching forces equality of multisets, hence the same cyclic word.
+Primitivity distinguishes the starting positions, so the blocks
+for equal letters are triangular in sequence order with nonzero
+diagonal. Multiplication along the diagonal around the cycle gives
+$\lambda=\lambda'$. For an idempotent pair the diagonal values are
+constant along the cycle. Ordering first by letter and then by
+sequence gives block triangular matrices with triangular diagonal
+blocks. Thus both idempotents are zero, or both are identities,
+by applying the same argument to their complements.
+
+\proofpart{A summand of total rank at least two}
+Take $G=P$ to be this summand. On each branch choose bases adapted
+to the summand idempotents and then to a composition flag for the
+constant matrices. The local endomorphism ring has upper triangular
+constant matrices with the same residue scalar in every diagonal
+position on every branch. After taking $n$ copies, the constant
+diagonal blocks of $L,K$ are respectively $A,B_0$ in all positions.
+Choose any two positions, possibly on the same branch, and place
+there respectively
+\[
+                 \operatorname{diag}(t^{h+a_j}),\qquad
+                            t^{h+3}T^{-1},
+\]
+using the parameter of the corresponding branch. Put $t^{h+3}1_n$
+in the remaining positions and zero off the diagonal, with $h$
+fixed sufficiently large. Comparing the smaller power entry by
+entry in the first block gives the first three lines of (4).
+The second gives $AT^{-1}=T'^{-1}B_0$. Units and idempotents map
+to units and idempotents in the residue matrix ring, and an
+idempotent reducing to zero or one is trivial.
+
+\proofpart{A proper subring in rank one}
+Here every element of $\End P\subset k[[t]]$ has zero linear
+coefficient, since otherwise subtracting the constant and inverting
+the power series under substitution would give $t$ and then all of
+$k[[t]]$ by closedness. Take $G=P^2$ and put
+\[
+ \begin{gathered}
+ D_a=\operatorname{diag}(t^{h+2a_j}),\qquad H_0=t^{h+6}1_n,\\
+ Z=\begin{pmatrix}0&0\\1_n&0\end{pmatrix},\qquad
+ Y=\begin{pmatrix}0&T\\0&0\end{pmatrix},\\
+ v=(1+tZ)\operatorname{diag}(D_a,H_0)(1+tY)^{-1}.
+ \end{gathered}
+\]
+Write $L_*=(1+tZ)^{-1}L(1+tZ)$ and
+$K_*=(1+tY')^{-1}K(1+tY)$. Then
+$L_*\operatorname{diag}(D_a,H_0)=\operatorname{diag}(D_{a'},H_0)K_*$.
+The upper diagonal blocks have constant terms $A,B_0$ and the
+lower ones the same constant term $C$. The first block gives the
+first three lines of (4). The exponent gap of at least two forces
+the constant and linear terms of the lower left block of $L_*$
+and upper right block of $K_*$ to vanish. Since $L,K$ themselves
+have zero linear terms, expansion gives $C-A=0$ and $B_0T-T'C=0$.
+The constant matrices of $L,K$ are block upper and lower triangular
+respectively, so the preceding unit and idempotent tests apply.
+
+\proofpart{Two rank-one summands on the same branch}
+Take $G=P\oplus Q$ and rescale the two lattices so both exponents
+are positive, changing the depth bound by a fixed amount. Now $L,K$
+have block diagonal constant terms. With $D_a,H_0$ as above put
+\[
+ U^{-1}=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad
+ V^{-1}=\begin{pmatrix}T&1\\1&0\end{pmatrix},\qquad
+ v=U\operatorname{diag}(D_a,H_0)V^{-1}.
+\]
+For constant terms $\operatorname{diag}(A,C)$ and
+$\operatorname{diag}(C',B_0)$ we have
+\[
+ \begin{aligned}
+ (U^{-1}LU)(0)&=\begin{pmatrix}A&0\\ A-C&C\end{pmatrix},\\
+ ((V')^{-1}KV)(0)&=\begin{pmatrix}B_0&T'C'-B_0T\\0&C'\end{pmatrix}.
+ \end{aligned}
+\]
+Comparing blocks yields $C=C'$, and the two off-diagonal blocks
+must vanish. Thus $A=C$ and $B_0T=T'A$. The first diagonal block
+supplies the other three conditions as before.
+
+\proofpart{Uniform denominators}
+All constructions use powers between $h+1$ and $h+6$ and invertible
+matrices over the power series lattices. For $h$ sufficiently large
+they give radical maps, since the deep lattices are contained in
+the order and geometric series invert $1$ minus any product in
+these lattices. The negative valuations of inverse entries have
+absolute value at most $h+6$, up to the fixed changes of lattices.
+Thus a single integer $D\ge1$, independent of $n,a,\lambda$, makes
+$w^Dv^{-1}$ integral in the order. In particular $w^DC_v=0$.
+Over the finite quotient by $w^D$ the matrices depend polynomially
+on $\lambda,\lambda^{-1}$ and cokernels are constructible by rank
+stratification. This gives infinitely many pairwise nonisomorphic
+indecomposable cokernels per word, with no overlap between words.
+
+\detail{Realization and the growth estimate}
+Return to the underlying self-injective block $A$, write $M=M_X$,
+$E=\End M$ and $R=E/\Phi$. All triangles in this part are formed
+over $A$.
+
+\proofpart{A central lift}
+Choose a lift $v_0\in E$ of $w_0$ represented by an actual map
+under the evaluation identifications. It is radical since $w_0$
+is radical and $\Phi$ is nilpotent. Its two actions on the
+finite-dimensional ideal $\Phi$ are nilpotent. Choose $b$ with
+$v_0^b\Phi=\Phi v_0^b=0$. For $a\ge2b$ we have
+\[
+ [v_0^a,x]=\sum_{j=0}^{a-1}v_0^j[v_0,x]v_0^{a-1-j}=0 .
+\]
+Increasing $a$ if necessary we obtain
+\[
+ \begin{gathered}
+ c=v_0^a\in Z(E),\qquad w=w_0^a\in Z(R),\\
+ c\Phi=0,\qquad \Phi(M_{\Omega X},M_X)(\Omega c)=0 .
+ \end{gathered}                                                   \tag{1}
+\]
+The last identity uses the radical action on a finite-dimensional
+right module and the endomorphism ring isomorphism given by shifting.
+Choose a representative $g_0:X\to T^sX$ of $c$ by composing
+evaluation squares. It is generically invertible. Write $W_0$ for
+the $\mathcal W$-summand of its fibre and fix $N\ge1$ with
+$c^NH(W_0,X)=0$, by pointwise finite dimensionality.
+
+\proofpart{A fixed precision}
+Choose a fixed $a$ with the $G$ of Part~8 a summand of $M^a$ in
+$\mathcal P$. Extend $v$ by the identity on a complement to
+$v_*\in M_l(R)$, $l=an$. Fix $D\ge1$ with $w^Dv_*^{-1}\in M_l(R)$.
+Lift $v_*$ and $w^Dv_*^{-1}$ to $\alpha,\beta\in M_l(E)$.
+By (1),
+\[
+ c\beta\alpha=c^{D+1}1_l,\qquad
+ c^{D+1}M_l(E)\subseteq(\operatorname{rad}M_l(E))\alpha .
+\]
+The ideal $c^{D+1}E$ is closed by linear compactness and has finite
+codimension since its image modulo $\Phi$ does and $\dim\Phi<\infty$.
+It is therefore open. By Part~5, (6), actual maps at a fixed level
+$m$ surject onto $E/c^{D+1}E$. Choose representatives entrywise to
+obtain
+\[
+ \begin{aligned}
+ h&:X^l\longrightarrow (T^mX)^l,\\
+ (M_{q_X^m}^{-1})^{\oplus l} M_h
+       &=\alpha'=(1+r)\alpha,\qquad r\in\operatorname{rad}M_l(E).
+ \end{aligned}                                                    \tag{2}
+\]
+The resulting restriction has the same kernel, and the row module
+over the quotient has the same cokernel. The level $m$ is
+independent of matrix size, word and parameter. By Part~6 every
+direction retains a branch, so $h$ is generically invertible.
+
+\proofpart{Lifting the last term}
+Follow $h$ by $N$ successive evaluated copies of $g_0^{\oplus l}$.
+The resulting $g:X^l\to Y=(T^{m+Ns}X)^l$ has restriction
+$u=c^N\alpha'$ under the evaluation identifications. Its fibre lies
+in $\mathcal U\oplus\mathcal W$. Write $W$ for the $\mathcal W$-part.
+Restrict its triangle to $\mathcal W$ and apply natural transformations
+into the injective $M$. By Yoneda there is an exact sequence of
+left $E$-modules
+\[
+ 0\longrightarrow
+ \frac{E^{1\times l}}{E^{1\times l}u}
+ \longrightarrow H(W,X)\longrightarrow\Phi(M_{\Omega Y},M_X)
+ \longrightarrow0 .                                               \tag{3}
+\]
+The last term is the kernel of precomposition by $M_{\Omega g}$.
+Indeed precomposition is injective modulo $\Phi$ by Part~6, (4),
+and the reverse inclusion follows from the last step and (1).
+
+To compute the image of $c^N$ on the middle term we need lifts
+of the whole last term killed by $c^N$. Keep only the last step
+$g_1$ of $g$, with the same target $Y$. Its orthogonal fibre is
+$W_0^l$, since the vertical evaluation maps are invertible on
+orthogonal tests and their shifts, so exactness and Yoneda identify
+these fibre summands. Complete the square from $g$ to $g_1$ with
+identity at $Y$ to a morphism of triangles. The resulting map from
+(3) for $g_1$ to (3) for $g$ induces the identity on the last term.
+The image of $H(W_0^l,X)$ therefore covers the last term and is
+itself killed by $c^N$. Hence, under the injection in (3),
+\[
+ \begin{aligned}
+ c^N H(W,X)&=c^NE^{1\times l}/E^{1\times l}c^N\alpha'\\
+           &\simeq R^{1\times l}/R^{1\times l}v_*\simeq C_v .
+ \end{aligned}                                                    \tag{4}
+\]
+Here $\ker(c^N:E\to E)=\Phi$ by (1) and regularity of $w$, and left
+multiplication by a unit preserves the row space.
+
+Since $C_v$ is nonzero and indecomposable, exactly one indecomposable
+summand $Y_v$ of $W$, counted with multiplicity, contributes to
+(4). Choose representatives without projective summands. Computing
+the fibre as the ordinary kernel after adding a projective cover
+of the target gives
+\[
+       \dim_kY_v\le an\bigl(\dim_k X+
+                 \dim_k P_A(T^{m+Ns}X)\bigr)=Cn.                   \tag{5}
+\]
+This uses no realization of the abstract summand $G$ itself.
+
+\proofpart{Counting one-parameter families}
+Each word gives infinitely many nonisomorphic $Y_v$. To distinguish
+the families, consider any rational one-parameter family $Z_\mu$
+of dimension at most $Cn$. Apply the following partial test on its
+parameter line. Compute $H(Z_\mu,X)$ and the image of $c^N$ using
+the fixed actual representatives and evaluation maps, requiring
+$H(Z_\mu,q)$ to be invertible whenever its inverse is used.
+Ordinary Hom spaces, the subspaces of maps through projectives and
+the quotients are obtained by linear algebra, choosing bases on
+rank strata.
+
+Choose a basis of $R/w^D R$ and fixed actual lifts at a common
+level to the precision $c^{D+1}E$. Require preservation of the
+computed image and check the identity and multiplication table on
+it. These tests hold for every $Y_v$ in (4), since $c^N$ kills
+$\Phi$ and $w^D$ kills $C_v$. Any further accepted point determines
+one left module up to isomorphism. For a given word the condition
+that the result be isomorphic to some $C_v$ for that word is
+constructible. Indeed calculate the cokernel in the finite quotient
+of Part~8 and eliminate $\lambda$ and an invertible change of basis.
+
+The constructible subsets belonging to different words are disjoint.
+At most one is infinite on a parameter line, since an infinite
+constructible subset of the line is cofinite. Taking minimal families
+in all dimensions up to $Cn$ leaves only finitely many exceptions.
+Each word must occur infinitely often on at least one family.
+Writing $\mu_A(d)$ for the least number of families needed in
+dimension $d$, Part~8, (3), now gives
+\[
+          \sum_{d\le Cn}\mu_A(d)
+                    \ge (2^n-2^{\lfloor n/2\rfloor+1})/n .         \tag{6}
+\]
+
+\proofpart{Transfer by endolength}
+Let $g_A(d)$ count the generic modules of endolength $d$ and set
+$\gamma_A(N)=\sum_{d\le N}g_A(d)$. By \cite[Corollary~2]{KZ00}
+the corresponding self-injective blocks satisfy
+$\gamma_A(N)\le\gamma_B(cN)$ and $\gamma_B(N)\le\gamma_A(cN)$
+for a fixed positive integer $c$. The quotient by injectives here
+agrees with the quotient by projectives. By \cite[Theorems~4.4
+and~5.6]{CB91} and \cite[p.~618]{KZ00}, tameness transfers and
+$\mu_A(d)=\sum_{j\mid d}g_A(j)$. Thus
+\[
+          \gamma_A(N)\le\sum_{d\le N}\mu_A(d)\le N\gamma_A(N).     \tag{7}
+\]
+Compose the changes of scale on $\gamma$ for passage to a basic
+algebra, the equivalence of corresponding blocks and passage back.
+Dividing by $Cn$ only once when passing from (6) to $\gamma$
+gives for both corresponding original blocks, with a fixed $C'$,
+\[
+                 \sum_{d\le C'n}\mu(d)\ge 2^n/n^3
+                     \qquad(n\text{ sufficiently large}).         \tag{8}
+\]
+This contradicts polynomial growth. The argument transfers only
+endolength counts across the equivalence.
+
+\detail{Tubes in idempotent subalgebras}
+
+Let $A$ be one of our connected representation-infinite blocks. Write
+$\operatorname{soc}e_iA=S_{\pi i}$, so that $\nu$ acts on projectives
+and simples by $\pi^{-1}$. Suppose that $e$ is the sum of the
+primitive idempotents in a nonempty proper union of $\pi$-orbits.
+We prove that, if $D=eAe$ is representation-infinite, there is a
+homogeneous tube $C$ of $A$ with
+\[
+                  b_C(\Sigma_A^j N_1(C))=0\quad (j\in\Z).       \tag{1}
+\]
+No periodicity assumption on $A$ is needed.
+
+\proofpart{Induction and coinduction}
+Choose a Frobenius functional $\ell$ supported on the spaces
+$e_iAe_{\pi i}$ and nonzero on every projective socle. Then
+$\ell(ab)=\ell(b\sigma(a))$ with $\sigma(e_i)=e_{\pi i}$.
+The restriction of $\ell$ to $D$ is nondegenerate. Indeed, a nonzero
+element can be multiplied into the socle, and the endpoint of the
+resulting path is still in the corner. Thus $D$ is self-injective and
+$\operatorname{soc}D=e(\operatorname{soc}A)e$. For each vertex $j$
+outside $e$, put $W_j=e_jAe$ and $W=\bigoplus_jW_j$. The socle of
+$D$ annihilates $W$, which therefore has no projective summand.
+Moreover $W$ meets each block of $D$. The quiver of $A$ is strongly
+connected, since any arrow can be continued into the socle and its
+endpoint can then be advanced around a $\pi$-orbit. An arrow entering
+a block of $D$ from outside the block must come from outside $e$.
+
+For a right $D$-module $Y$ write
+\[
+ \begin{gathered}
+ FY=Y\otimes_D eA,\qquad IY=\Hom_D(Ae,Y),\\
+ \eta_Y:FY\longrightarrow IY,\qquad
+ \eta_Y(y\otimes b)(w)=ybw,\qquad KY=\operatorname{im}\eta_Y .
+ \end{gathered}
+\]
+These two adjoints of restriction are fully faithful, since their
+restrictions are naturally the identity. Their images are generated
+and cogenerated, respectively, at the vertices of $e$. They agree
+on projectives via $\eta$. An indecomposable nonprojective cannot
+become projective under either functor, by the top or socle of a
+projective with the indicated support. The corner estimate at the
+start of the proof applies to $D$.
+
+For a projective cover $Q\to Y$ of a module without projective summands,
+$FQ$ covers both $FY$ and $KY$. Indeed, both maps are surjective,
+their sources are generated at $e$, and they restrict to the given
+cover. Right exactness identifies the first kernel with $K\Omega_DY$
+inside $FQ=IQ$, and left exactness identifies the second with
+$I\Omega_DY$. Hence
+\[
+ \begin{gathered}
+ \Omega_A FY\simeq K\Omega_DY,\qquad
+ \Omega_A^2 FY\simeq I\Omega_D^2Y,\\
+                     \tau_A FY\simeq I\tau_DY .                   \tag{2}
+ \end{gathered}
+\]
+Here both functors commute with the Nakayama functor by restriction of
+$\sigma$. Induction is fully faithful also on stable morphisms. Every
+map to $FY$ factoring through a projective factors through $FQ$,
+whose restriction is projective. This argument does not require the
+restriction of an arbitrary projective to be projective.
+
+Writing $(-)^*$ for vector space duality, we have
+\[
+             ((\ker\eta_Y)e_j)^*\simeq H_D(Y,W_{\pi^{-1}j}).        \tag{3}
+\]
+In fact, put $Q'=eAe_j$, so $(Q')^*\simeq W_{\pi^{-1}j}$. In
+$(Y\otimes_D Q')^*=\Hom_D(Y,(Q')^*)$ the image of the dual map is
+spanned by the forms $(y,b)\mapsto\mu(ybw)$ for $\mu\in Y^*$,
+$w\in W_j$. These are precisely the linear span of the maps through
+$D^*$. The first factor $Y\to D^*$ is specified by $\mu$. The second
+is dual to a left $D$-map $Q'\to D$, necessarily right multiplication
+by some $w$. Indeed the corresponding map $Ae\otimes_D Q'\to Ae$
+kills the kernel of multiplication to $Ae_j$, since this kernel
+vanishes at $e$ and the left socle of $Ae$ is supported there. Extend
+from the image to $Ae_j$ by injectivity of $Ae$. This proves (3).
+
+\proofpart{Choosing a tube in the corner}
+In bounded dimension, all but finitely many indecomposables $Y$
+have both $Y$ and $FY$ fixed by translation. Use the linear bound on
+$\dim FY$, full faithfulness and homogeneity in each dimension.
+Then $FY\simeq IY$ by (2). No nonzero submodule of $IY$ vanishes
+at $e$, whereas $\ker\eta_Y$ does, so that $\eta_Y$ is an isomorphism.
+Apply the deformation of Part~3 to any tube $T$ in a
+representation-infinite block of $D$. The varying indecomposable
+summand of its general fibre avoids the finite exceptional set.
+Applying (3) to the fixed test object $W$ gives
+\[
+                              b_T(W)=0 .                           \tag{4}
+\]
+Part~3 now implies that the summands of $W$ are translation-periodic.
+In finite blocks this is automatic. As $\nu_D$ permutes the $W_j$,
+all their indecomposable summands are also $\Omega_D$-periodic.
+
+Choose a summand in a representation-infinite block and let $C_0$
+be its tube. The function $b_T$ is additive on meshes of its second
+variable and constant on translation orbits. Consequently (4)
+implies $b_T(N_1(C_0))=0$. Taking slopes in both variables in the
+layer formula of Part~1 and using Serre duality gives
+\[
+             b_T(N_1(C_0))=b_{C_0}(N_1(\Sigma T)).
+\]
+Thus $C_0$ satisfies condition (B) of Part~3. If the entire block
+were periodic, the dimensions of the stable morphism spaces from
+$N_l(C_0)$ to the simples would be bounded. These are the ordinary
+top multiplicities. The projective covers would have bounded
+dimension, contradicting the at least linear growth of
+$h(N_l(C_0),N_l(C_0))$. The block has a nonperiodic object.
+
+By Part~3 there are infinitely many homogeneous tubes satisfying (B).
+Choose one, say $T$, avoiding the finitely many tubes containing
+summands of $W$ or any of their shifts. The layer formula and Serre
+duality give
+\[
+          H_D(\Omega_D^jV,W)=H_D(W,\Omega_D^jV)=0
+                    \quad(V\in T,\ j\in\Z).                        \tag{5}
+\]
+By (2), (3) and (5), $F$ and $K$ agree on these shifts, whence
+$\Omega_A^jFV\simeq F\Omega_D^jV$ for all $j$, and
+$\tau_A FV\simeq F\tau_D V$.
+
+\proofpart{The image is a component}
+The almost split sequence $0\to\tau_DV\to E\to V\to0$ stays exact
+under $F$, since
+\[
+ (\operatorname{Tor}_1^D(V,eA))^*
+         \simeq\operatorname{Ext}^1_D(V,(eA)^*)=0
+\]
+by (5) and the decomposition of $(eA)^*$ into projectives and $W$.
+Restriction shows that the image sequence is nonsplit. Each radical
+endomorphism of $FV$ is induced from $V$ and factors through the
+second map. By Auslander--Reiten duality the class corresponds to
+a nonzero functional killing the radical of the stable local endomorphism
+ring, hence is almost split. As induction preserves projectives,
+the stable quiver has exactly the asserted neighbours at each image
+vertex, on both sides. Thus $C=F(T)$ is a homogeneous tube. Stable
+full faithfulness and the formula for the shifts reduce (1) to (B)
+for $T$. In the absence of a tube satisfying (1), every nonzero
+proper $\pi$-stable corner on either side is therefore representation-finite.
+
+
+\detail{Deleting an orbit without internal arrows}
+
+Suppose all nonzero proper $\pi$-stable corners are representation-finite.
+Let $O$ be a proper orbit with no arrow, including a loop, between
+its vertices. We construct a graded self-injective algebra $A_0$
+with the same vertices, socle quotient and permutation $\pi$ as $A$,
+all of whose projective socles have the same positive degree.
+
+\proofpart{The finite corner}
+Put $f=\sum_{i\in O}e_i$, $e=1-f$ and $D=eAe$. Part~10 shows that
+$D$ is self-injective and identifies its socle. There is no semisimple
+block, since all the corresponding socle elements are in the radical.
+For a standard block the mesh category of the ordinary Auslander--Reiten
+quiver, including projectives, is the category of indecomposables.
+Path length grades its full subcategory of projectives. The socle,
+being the annihilator of the radical, is homogeneous at each starting
+vertex, of degree $d_i>0$. Choose the Frobenius form supported in the
+socle degrees at the prescribed endpoints. Given a nonzero homogeneous
+$x\in e_iDe_j$, choose homogeneous $y$ with $\ell(xy)\ne0$. Then
+$\deg y=d_i-\deg x$. Every component of $\sigma(x)$ has degree at
+least $\deg x$, because twisting preserves the radical filtration
+of the ordinary module category, which is path length in the mesh
+category. Thus $\ell(y\sigma(x))\ne0$ gives $d_j\ge d_i$.
+Strong connectivity makes all these degrees equal within the block.
+
+By \cite[Theorem~1.2(3)]{LL}, a nonstandard block has type
+$(D_{3m},1/3,1)$ with $m\ge2$ in characteristic two. The translation
+exponent is $(6m-3)/3=2m-1$. We use the presentation and Cartan
+calculation of \cite[\S11.2, Theorem~19(1), relations R1--R5]{Bon}
+for the quotient by $\tau^{2m-1}$. The block is weakly symmetric.
+The unique loop $\gamma$ at $p$ gives local algebra $k[\gamma]/(\gamma^4)$,
+and each other vertex has local algebra of dimension two.
+Write $u$ for the return path through the other vertices on the
+special cycle, with paths multiplied from left to right.
+The only relation to be changed is
+\[
+                 u=\gamma^2+\eta\gamma^3,\qquad \eta=0,1.           \tag{1}
+\]
+Here $\gamma^3$ is a socle element. For $\eta=1$ the presentation
+includes $\gamma^4=0$, and for $\eta=0$ this follows from $u^2=0$.
+Both forms are representation-finite and self-injective. With $\eta=0$
+give $\gamma$ degree one, assign total degree two to $u$ and total
+degree three to each other cycle. The cycles have disjoint arrow
+sets. At a nonspecial vertex a socle path follows another cycle or
+goes around the special cycle with one insertion of $\gamma$.
+Thus the relations are homogeneous with common socle degree three.
+
+Change each necessary $\eta=1$ to zero and denote the result by $D^0$.
+It has the same socle quotient $\bar D$ and the same permutation as
+$D$. Rescale the degrees on the blocks to a common positive socle degree.
+
+\proofpart{The data needed for reconstruction}
+Set $W_i=e_iAe$, $W=fAe$, and let $\mathcal P_D$ denote morphisms
+through projectives. The absence of internal arrows gives
+$f(\operatorname{rad}A)f=fAeAf$, so the radical of each outside
+projective is generated at $e$. The $W_i$ are nonzero with no
+projective summands. Left multiplication on $D\oplus W$ gives
+\[
+ A\Big/\bigoplus_{i\in O}\operatorname{soc}e_iA
+   \simeq
+ \begin{pmatrix}
+    D & \Hom_D(W,D)\\
+    W & k^O+\mathcal P_D(W,W)
+ \end{pmatrix}.                                                     \tag{2}
+\]
+An element in the kernel at the upper right would kill the whole
+radical of the corresponding outside projective, and no socle starting
+inside ends outside. Surjectivity follows from
+$\dim eAe_i=\dim W_{\pi^{-1}i}=\dim W_i=\dim\Hom_D(W_i,D)$
+by Frobenius duality and the Nakayama automorphism. The kernel at
+the lower right consists precisely of the indicated socles. Its
+radical image is the span of $xy$ with $x\in W$, $y:W\to D$,
+which is the projective ideal and meets the diagonal scalars trivially.
+Killing the upper left socle gives $A/\operatorname{soc} A$.
+
+Since $W$ is annihilated by $\operatorname{soc}D$, to replace $D$
+by $D^0$ in the latter quotient it suffices to construct a
+$\bar D$-$\End_{\bar D}W$-bimodule isomorphism
+\[
+ \begin{gathered}
+ \Psi:\Hom_D(W,D)\longrightarrow\Hom_{D^0}(W,D^0),\\
+                \overline{\Psi(y)(x)}=\overline{y(x)} .            \tag{3}
+ \end{gathered}
+\]
+Indeed the product $xy$ in the lower right depends only on the
+values of $y$ modulo the socle. Thus both the projective ideal
+and all its products are preserved.
+
+\proofpart{The exceptional loop}
+First suppose that at every block to be changed one has
+\[
+                       e_pAfAe_p\subseteq(\gamma^2).               \tag{4}
+\]
+Let $U$ be the radical ideal with zero linear coefficient of $\gamma$.
+Use the span of positive length paths with the two individual paths
+$\gamma,\gamma^2$ omitted. Its images $U,U^0$ are identified by the
+same paths. Indeed (1) without prefixes or suffixes is the only
+defining relation with a $\gamma^2$ coefficient, which must vanish
+in a combination belonging to this span. All multiples of (1) by
+positive length paths differ only by zero multiples of $\gamma^3$,
+and $\gamma^4=0$ on both sides. Multiplication on either side by
+an arrow cannot produce either omitted path. This identifies the
+ideals as $\bar D$-bimodules, fixes $u$ and $\gamma^3$ and respects
+the maps to $\bar D$. Use the identity on unchanged radicals.
+Every map $W\to D$ has image in the radical since $W$ has no
+projective summand. By (2) and (4) its image in each changed
+block is in $U$. Postcomposition gives the injection in (3), which
+is onto by equality of dimensions.
+
+If (4) fails at $p$, some product through an outside vertex has
+nonzero linear coefficient of $\gamma$. As $\pi p=p$, the corner
+spaces between $p$ and each vertex of $O$ are nonzero. Choose a
+different vertex $a$ of the old exceptional block. It is fixed by
+$\pi$ and has no loop in $A$, because an arrow with both ends retained
+survives in a corner. Delete $a$ instead. The new corner is again
+representation-finite. Its block containing $p$ contains all of $O$.
+Both the product through $O$ and $(\gamma^2)$ lie in the square
+of the new radical. Thus $p$ has no loop there, although its local
+algebra has dimension four, so that this block cannot be exceptional.
+Every other block is adjacent to $a$ in the original quiver and
+disjoint from $O$. Its nonzero corner spaces persist in the old
+corner, so all its vertices lie in the old exceptional block away
+from $p$, with local dimension two. No change is needed there either.
+Use (2) for this deletion with the identity in (3).
+
+\proofpart{Restoring the socles}
+Write $D_*$ for $D^0$ or the corner after the alternative deletion,
+and adjust $O,W$ accordingly. Choose a homogeneous Frobenius form
+$\ell$ supported in the common socle degree $d$, with degree-preserving
+Nakayama automorphism $\sigma$ taking $e_i$ to $e_{\pi i}$.
+Dualizing (3) on each summand and using
+$(eAe_i)^*\simeq e_{\pi^{-1}i}Ae$ yields
+$\nu_{D_*}W_i\simeq W_{\pi^{-1}i}$.
+Every summand of $W_i$ is gradable. Indeed the grading action of
+$k^\times$ permutes only finitely many classes in a given dimension
+and hence fixes them. The eigenspace argument in Part~13 gives an
+integral grading. Normalize each indecomposable summand to have
+lowest degree zero. Two graded lifts of isomorphic indecomposables
+differ by a shift, since the degree-zero part of a product of inverse
+isomorphisms is a sum of composites of homogeneous components, one
+of which must be a unit in the local endomorphism ring. Thus one can
+choose degree-preserving semilinear isomorphisms
+\[
+ \gamma_i:W_i\longrightarrow W_{\pi i},
+       \qquad \gamma_i(xb)=\gamma_i(x)\sigma(b).
+\]
+
+Grade the Hom spaces and projective ideal in (2) by homogeneous maps.
+Adjoin $\omega_i:i\to\pi i$ in degree $d$ for each outside vertex,
+killed on both sides by the radical. Add a coefficient of $\omega_i$
+only to the following radical products, with $u=\sum_a x_a y_a$
+and both $u,v$ in the projective ideal:
+\[
+\begin{aligned}
+ x\in W_i,\ y:W_{\pi i}\to D_* &\quad\longmapsto\ \ell(y(\gamma_i x)),\\
+ u:W_j\to W_i,\ v:W_{\pi i}\to W_j
+   &\quad\longmapsto\ \sum_a\ell(y_a(v(\gamma_i x_a))).             %
+\end{aligned}                                                       \tag{5}
+\]
+For $v=\sum_b z_b t_b$ the second value is also
+$\sum_b\ell(t_b(\gamma_i(u z_b)))$, since
+\[
+ \ell(y_a(z_b)t_b(\gamma_i x_a))
+   =\ell(t_b(\gamma_i x_a)\sigma(y_a(z_b))).
+\]
+Thus it is independent of both decompositions. To check associativity
+on three radical factors from $i$ to $\pi i$, if both intermediate
+vertices lie inside, use the Frobenius identity. With one inside,
+use the two expansions of (5). If both are outside, expand the
+first factor $u$. Both associations give
+$\sum_a\ell(y_a(vw\gamma_i x_a))$ for the remaining factors $v,w$.
+All new coefficients occur in total degree $d$.
+
+Extend $\ell$ by one on each $\omega_i$ and by zero elsewhere.
+The outside idempotents pair perfectly with the new socles, and
+$W$ pairs perfectly with the corresponding Hom spaces in both orders.
+For nonzero $u$ choose $z$ with $uz\ne0$ and then $t$ with
+$\ell(t(\gamma_i(uz)))\ne0$. The second expansion pairs $u$
+nontrivially with $zt$. Thus the new algebra $A_0$ is self-injective,
+with the same $\pi$ and, by (2) and (3), the same socle quotient.
+Its tameness follows from that quotient since modules without
+projective summands are exactly the modules it supports. We have
+not assumed a stable equivalence between $A$ and $A_0$.
+
+\detail{Positivity on the Nakayama fixed space}
+
+Let $A$ be basic self-injective without semisimple blocks. Write $H$ for
+stable Hom, $h$ for its dimension and $p_A(Y,Z)$ for the dimension of the
+space of maps from $Y$ to $Z$ factoring through projectives. We use
+representatives without projective summands, called reduced modules.
+We need only the following parameter bound. In the variety of modules of
+total dimension $d$, the stratum of orbits of dimension $b$ has dimension
+at most $b+cd$ for a fixed $c$. This holds if finitely many constructible
+families of dimension at most $cd$ cover the modules up to isomorphism.
+For tame algebras take $c=1$ by forming direct sums of the one-parameter
+families and the finitely many exceptions.
+
+Take nonzero reduced modules $X_1,\ldots,X_m$, called labels, satisfying
+$h(X_i,X_j)=\delta_{ij}$. Assume that $\nu$ permutes them and that every
+nonzero stable object admits a finite reduction to zero by triangles
+\[
+                X_i\longrightarrow Y\longrightarrow Y'
+                      \longrightarrow\Sigma X_i
+\]
+with nonzero first arrow. For ordinary simples one takes a simple
+submodule, forms the quotient and discards its projective summands.
+Ordinary length decreases. Part~1 transports the first arrows and the
+isomorphism classes of their cones, so labels coming from the other
+algebra also satisfy these conditions. For the covering algebras in
+Part~13 no realization by another algebra is assumed.
+
+Write $\nu X_j\simeq X_{\rho j}$, $Pe_j=e_{\rho j}$ on coordinate
+columns, and let $P_A$ be the matrix for $\nu$ on indecomposable
+projectives. Thus the permutation from top to socle is $P_A^{-1}$.
+
+\proofpart{Defects and unimodularity}
+List first all indecomposable projectives, then the labels, in a tuple
+$(Z_i)_i$. Put
+\[
+ M_{ij}=p_A(Z_i,Z_j),\qquad \Phi(Y)_i=p_A(Z_i,Y),\qquad
+ \Pi=\operatorname{diag}(P_A,P).
+\]
+One has $p_A(Y,Z)=p_A(Z,\nu Y)$. Indeed, precomposition with the composite
+$P(Y)\to Y\to I(Y)$ of a projective cover and an injective envelope
+has rank $p_A(Y,Z)$ on maps to $Z$. Nakayama duality on projectives
+identifies this rank with the rank of
+$\Hom_A(Z,\nu P(Y))\to\Hom_A(Z,\nu I(Y))$, which is $p_A(Z,\nu Y)$
+by lifting through the cover. Thus $M^t=M\Pi=\Pi M$.
+
+For a short exact sequence $0\to L\xrightarrow{f}E\to N\to0$, put
+$\kappa_Y=\dim\ker H(Y,f)$. Projectively factoring maps to $N$ lift
+through $E$. Those to $E$ killed by the last arrow are precisely the
+composites with $f$ of ordinary maps whose stable classes lie in
+$\ker H(Y,f)$. Hence
+\[
+             p_A(Y,E)-p_A(Y,L)-p_A(Y,N)=\kappa_Y.                 \tag{1}
+\]
+In a reduction triangle, realized by adding a projective to its middle
+term, $\kappa_{X_j}=0$ by orthogonality. Induction places every
+$\Phi(Y)$ in the integral column lattice of $M$. The ordinary simples
+give its first standard basis vectors since maps from reduced modules to
+simples factoring through projectives vanish. Applying (1) to
+$0\to X_i\to I(X_i)\to\Sigma X_i\to0$ gives the remaining standard
+basis vectors. Thus $M$ is unimodular.
+
+Write $-C^t$ for the lower right block of $M^{-1}$. Then
+$C^t=PC=CP$. With the last $m$ coordinates indexed by the labels put
+\[
+ \begin{aligned}
+ d(Y)&=(M^{-1}\Phi(Y))_{\rm last},\qquad \ell(Y)=\sum_i d_i(Y),\\
+ p(Y,Z)&=p_A(Y,Z)-\Phi(Y)^t M^{-t}\Phi(Z),\\
+ t_i(Y)&=h(Y,X_i),\qquad s_i(Y)=h(X_i,Y).
+ \end{aligned}
+\]
+We have $p(Y,Z)=p(Z,\nu Y)$, and $p$ vanishes if either argument is
+projective or a label. In a stable triangle
+\[
+ \Omega N\xrightarrow{\alpha}L\xrightarrow{f}E\longrightarrow N
+                 \xrightarrow{\delta}\Sigma L
+\]
+write $\kappa=(\kappa_{X_i})_i$. Applying (1) after adding a projective
+to $E$, and taking the long exact stable Hom sequences, gives
+\[
+ \begin{aligned}
+ d(L)+d(N)-d(E)&=C^t\kappa,\\
+ p(Y,L)+p(Y,N)-p(Y,E)&=d(Y)^t\kappa-\kappa_Y,\\
+ t(E)+P\kappa&=t(L)+t(N)-(\operatorname{rk}H(\alpha,X_i))_i,\\
+ s(E)+\kappa&=s(L)+s(N)-(\operatorname{rk}H(X_i,\delta))_i.
+ \end{aligned}                                                     \tag{2}
+\]
+Indeed Serre duality applied to $H(X_j,\alpha)$ followed by a shift
+gives $\operatorname{rk}H(\delta,X_i)=\kappa_{X_{\rho^{-1}i}}$.
+Thus $\kappa=0$ means equivalently that the first arrow induces
+injections on all $H(X_i,-)$, or that the second arrow induces
+injections on all $H(-,X_i)$. Call the arrows with these properties
+\term{relative monomorphisms} and \term{relative epimorphisms},
+respectively, and the triangles \term{relatively exact}. Each class
+of arrows is closed under composition.
+
+Along reductions $d$ counts the multiplicities independently of the
+choices, and $\ell$ vanishes precisely on stable zero objects. Reducing
+the second variable shows that $p$ is a sum of nonnegative kernel
+dimensions. For triangles with zero middle term (2) yields
+\[
+ \begin{aligned}
+ d(\Sigma Z)&=C^ts(Z)-d(Z),\qquad d(\Omega Z)=Ct(Z)-d(Z),\\
+ p(Y,\Sigma Z)&=d(Y)^ts(Z)-p(Y,Z)-h(Y,Z),\\
+ p(Y,\Omega Z)&=d(Y)^tP^{-1}t(Z)-p(Y,Z)-h(Z,\nu Y).
+ \end{aligned}                                                     \tag{3}
+\]
+In particular $Ce_i=e_i+d(\Omega X_i)$, so $C$ is entrywise nonnegative.
+For ordinary simple labels $C$ is the ordinary Cartan matrix, with
+projective composition vectors as columns. For transported simples the
+same description holds on their original side by Part~1.
+
+\proofpart{A uniform bound on the number of layers}
+Reduction and the long exact sequences give detection in both directions.
+On reduced modules $\ell$ and ordinary dimension bound one another up to
+constant factors. Indeed dimension is at most the sum of label dimensions
+in a reduction. Conversely use an ordinary composition series, (2) and
+$C\geq0$. For an ordinary simple $S_a$ we have
+$h(Y,S_a)\leq\sum_i d_i(S_a)t_i(Y)$. Thus the ordinary top length and
+hence dimension are bounded by a constant times $\sum_i t_i(Y)$.
+There is a dual bound using the socle.
+
+For $X^w=\bigoplus_i X_i^{w_i}$ take the evaluation $Y\to X^{t(Y)}$
+on bases of the stable maps. This is a relative epimorphism. The
+preceding arrow of its triangle is a relative monomorphism acting by
+zero on all $H(-,X_i)$. Such maps form a nilpotent ideal. Indeed if
+precomposition by $a$ and $b$ successive ideal maps kills all maps into
+$L$ and $N$, respectively, then for a triangle $L\to E\to N\to\Sigma L$
+a map into $E$ factors through $L$ after $b$ such precompositions and
+vanishes after $a$ more. Apply this first to reductions of the simples
+and then to the ordinary radical filtration. A uniform exponent is
+$\operatorname{LL}(A)\max_a\ell(S_a)$, with $\operatorname{LL}$ denoting
+Loewy length. Iterating the preceding arrows of the evaluations
+therefore terminates within this bound, since a zero relative
+monomorphism has zero source.
+
+Every stable arrow factors as a relative epimorphism followed by a
+relative monomorphism. If the arrow out of $Y$ is not a relative
+monomorphism it kills a nonzero $X_i\to Y$, itself a relative
+monomorphism. Factor through the second arrow of the resulting triangle
+and induct on the length, which drops by one.
+
+\proofpart{Two extrema and self-extensions}
+Fix nonnegative integral columns $u,v$ of disjoint support with
+$Pu=u$, $Pv=v$. For $a\geq1$ consider reduced modules $Z$ with
+$t(Z)\leq au$, $s(Z)\leq av$. Then $\ell(Z),\dim Z=O(a)$. Put
+\[
+ r=\sup\frac{\ell(Z)}a,\qquad
+ b=\lim_{\epsilon\downarrow0}
+       \inf_{\ell(Z)/a>r-\epsilon}\frac{\dim\End_A Z}{a^2},
+\]
+over feasible pairs. Choose such pairs with both ratios tending to
+$r,b$ and $a\to\infty$. Simultaneous scaling by direct sums leaves
+the ratios unchanged. All subsequent estimates refer to this sequence.
+
+For every ordinary self-extension of $Z$ the reduced part of the
+middle term $E$ is feasible at $2a$. Indeed (2) gives
+$P\kappa\leq2au$, $\kappa\leq2av$, whence $\kappa=0$ by disjointness
+and invariance. Thus $\ell(E)=2\ell(Z)$ and uniformly
+$\dim\End_A E\geq(4b-o(1))a^2$, even with projective summands.
+For $D=\dim Z$, $e=\dim\End_A Z$ we obtain
+\[
+ \begin{aligned}
+ h(\Omega Z,Z)&=\dim\operatorname{Ext}^1_A(Z,Z)\\
+ &\leq 2cD+4e-\min_E\dim\End_A E=o(a^2).
+ \end{aligned}                                                     \tag{4}
+\]
+To see the inequality, with the two copies of $Z$ fixed, the space of
+upper triangular cocycles has dimension
+$\dim\operatorname{Ext}^1_A(Z,Z)+D^2-e$. For fixed $E$, embeddings
+use at most $\dim\Hom_A(Z,E)\leq2e$ parameters, identifications of
+the quotient use $e$, and vector space sections use $D^2$. Each
+nonempty fibre over a cocycle contains a free orbit of the automorphism
+group of $E$. Subtract its dimension and allow $2cD$ parameters for
+the middle terms. With the orbit-stratum bound let $E$ vary in the
+whole stratum and subtract instead the dimension of the freely acting
+$\operatorname{GL}_{2D}$. The orbit of $E$ has dimension
+$(2D)^2-\dim\End_A E$, giving the same estimate.
+
+\proofpart{The remaining projective factorization term}
+Put $K=\Omega Z$, $L=\Sigma Z$, both of dimension $O(a)$. For the
+successive evaluation triangles $U\to U'\to X^w\to\Sigma U$ of $L$
+the second equality in (2) gives
+\[
+ p(K,L)=\sum_{\rm layers}\dim\ker\{H(K,U)\to H(K,U')\}=o(a^2).      \tag{5}
+\]
+To prove the estimate suppose on a subsequence that a kernel has
+dimension at least $\epsilon a^2$, using the uniform bound on the
+number of layers. It contains a map which does not factor through
+any $W$ with $\ell(W)<\delta a$, for a fixed small $\delta>0$.
+Indeed such a reduced $W$ has dimension $d\leq c_1\delta a$, and
+the two ordinary maps and the middle module require at most
+$(\dim K+\dim U+c)d$ parameters. Taking the composite and passing to
+the stable quotient gives the desired dimension bound. In the
+orbit-stratum version the image for a fixed isomorphism class of $W$
+has dimension at most $(\dim K+\dim U)d$. For each composite the
+possible middle modules contain the whole orbit of each such module,
+so subtracting orbit dimension from the incidence estimate gives the
+same bound. Only finitely many strata occur for each $a$. Taking
+$\delta$ small makes the bound strictly less than $\epsilon a^2$.
+
+Factor the chosen map as above and compose its second factor with the
+successive relative monomorphisms $U\to U'\to\cdots\to L$. We get a
+relative epimorphism $\alpha:K\to W$ and a relative monomorphism
+$\beta:W\to L$ with $\ell(W)\geq\delta a$ and $\beta\alpha=0$.
+Consequently $H(\beta,X_i)=0$ since precomposition by $\alpha$ is
+injective. Complete $\beta$ to a triangle
+\[
+               Z\longrightarrow F\xrightarrow{q}W
+                              \xrightarrow{\beta}\Sigma Z .
+\]
+It is relatively exact, so $\ell(F)=\ell(Z)+\ell(W)$. Since $\beta$
+is a relative monomorphism, (2) gives $s(F)=s(Z)$ and
+$t(F)\leq t(Z)+t(W)$. Lift $\alpha$ to $\gamma:K\to F$ with
+$q\gamma=\alpha$. In the triangle $K\xrightarrow{\gamma}F\to E\to Z$
+we have $\operatorname{rk}H(\gamma,X_i)\geq t_i(W)$. Hence
+\[
+              t(E)+P\kappa\leq2t(Z),\qquad s(E)+\kappa\leq2s(Z).
+\]
+It follows that $\kappa=0$ and $E$ is feasible at $2a$ with length
+$2\ell(Z)+\ell(W)$, contradicting the definition of $r$. This proves (5).
+
+\proofpart{The unused top and socle multiplicities}
+Put $u'=au-t(Z)$ and $v'=av-s(Z)$. We prove
+\[
+             (u')^td(L),\quad(v')^td(K),\quad(u')^tC^tv'
+                    \quad\text{are all }o(a^2).                  \tag{6}
+\]
+If $d_i(L)>0$, choose a relative monomorphism $W\to L$ with
+$d_i(W)>0$ and $\ell(W)$ minimal. Every nonzero $W\to X_j$ is a
+relative epimorphism. The preceding object in its triangle maps
+relatively monomorphically into $W$ and has multiplicity vector
+$d(W)-e_j$. Thus $j=i$ and $d_i(W)=1$. Evaluation on a basis now gives
+$t(W)=e_i$. Repeat on the relative quotient. For two successive
+relative epimorphisms the octahedral axiom makes the preceding object
+for their composite an extension of the two preceding objects. Lengths
+add by subtraction, and the top vector is subadditive by (2). Thus
+for $l\leq d_i(L)$ there is a relative monomorphism $W_l\to L$ with
+$\ell(W_l)\geq l$, $t(W_l)\leq le_i$.
+
+If both $u'_i$ and $d_i(L)$ are at least $\epsilon a$, take
+$l=\lfloor\epsilon a\rfloor$ and complete $W_l\to L$ to
+$Z\to F\to W_l\to\Sigma Z$. By (2),
+\[
+              t(F)+P\kappa\leq t(Z)+le_i,\qquad
+              s(F)+\kappa\leq s(Z).
+\]
+Thus $\kappa=0$, increasing length by at least $l$ within the
+original bounds, a contradiction along any such subsequence.
+Dually choose a shortest relative quotient of $K$ containing $j$ and
+repeat on its relative kernel. For $l\leq d_j(K)$ this gives a
+relative epimorphism $K\to W_l$ with $\ell(W_l)\geq l$ and
+$s(W_l)\leq le_j$. In $K\to W_l\to F\to Z$ one has
+$t(F)+P\kappa\leq t(Z)$ and $s(F)+\kappa\leq s(Z)+le_j$.
+Therefore $v'_j$ and $d_j(K)$ cannot both be bounded below by a
+positive multiple of $a$ on a subsequence.
+
+Finally suppose $(C^t)_{ij}>0$ and both $u'_i,v'_j$ admit such a lower
+bound. Then $i\ne\rho j$ by invariance and disjointness. By (3) and
+Serre duality,
+\[
+       d_i(\Omega X_{\rho j})=(C^t)_{ij}>0,\qquad
+       s(\Omega X_{\rho j})=e_j .
+\]
+Its shortest relative subobject containing $i$ has top $e_i$ and
+socle $e_j$, by detection and injectivity on $H(X_l,-)$ for all $l$.
+Adding a number of copies proportional to $a$ contradicts the supremum
+again. Since every coordinate is $O(a)$ and there are finitely many
+coordinates, this proves (6).
+
+\proofpart{The quadratic form}
+For bookkeeping extend $p$ bilinearly to formal symbols $Q(w)$ by
+\[
+ \begin{gathered}
+ p(Q(w),Y)=w^td(Y),\qquad p(Y,Q(w))=d(Y)^tP^{-1}w,\\
+ p(Q(w),Q(z))=w^tCz .
+ \end{gathered}
+\]
+Write $x=d(Z)$, $t=t(Z)$ and $s=s(Z)$. Substitution in (3) gives
+\[
+ \begin{aligned}
+ p(K,K)&=t^tCt-x^t(1+P^{-1})t+p(Z,Z),\\
+ p(L,L)&=s^tCs-x^t(1+P)s+p(Z,Z),\\
+ p(K,L)&=t^tC^ts-x^t(s+t)+p(Z,Z)+h(Z,Z)-h(K,Z).
+ \end{aligned}
+\]
+For instance $p(K,Z)=p(Z,\Omega\nu Z)=x^tt-p(Z,Z)-h(Z,Z)$, whereas
+$p(L,Z)=x^tPs-p(Z,Z)-h(Z,\nu Z)$. The last term cancels against
+$h(L,Z)$, without any assumption that $\nu Z\simeq Z$.
+
+Set $K'=K\oplus Q(u')$ and $L'=L\oplus Q(Pv')$. Since $C^t=CP=PC$,
+replacing $K,L$ on the left by $K',L'$ replaces $t,s$ on the right
+by $au,av$. The three new terms in the mixed pairing are precisely
+those in (6), so $p(K',L')=o(a^2)$ by (5). Consequently
+\[
+ \begin{aligned}
+ a^2(u-v)^tC(u-v)
+  &=p(K',K')+p(L',L')-2p(K',L')\\
+  &\quad +2h(Z,Z)-2h(K,Z).
+ \end{aligned}
+\]
+All contributions except the two subtracted terms are nonnegative,
+and (4)--(6) bound the latter by $o(a^2)$. Divide by $a^2$ and pass
+to the limit. Taking the positive and negative parts of an integral
+fixed column, then using rational approximation, gives
+\[
+                        w^tCw\geq0\qquad(Pw=w).                  \tag{7}
+\]
+Since $C$ is symmetric on the fixed space this also gives Hermitian
+semipositivity on its complexification.
+
+\detail{The socle quotient and the signature}
+
+Let $A,A_0$ be basic self-injective algebras without semisimple blocks
+with identified socle quotients $R$ and the same permutation $\pi$
+from top to socle. Let $X_1,\ldots,X_m$ satisfy the three conditions
+of Part~12 over $A$.
+
+\proofpart{Projective factorizations involving a label}
+Each label has open orbit in the variety of $R$-modules of its
+dimension vector. Indeed, for fixed $U$, the function $h(U,Y)$ is
+upper semicontinuous, since ordinary Hom dimension is upper
+semicontinuous and $p_A(U,Y)$ is the rank of the map on Hom from
+the cover to the injective envelope in Part~12. Near $X_i$ we have
+$h(X_j,Y)=\delta_{ij}$ by orthogonality and detection. Thus
+$\dim\Hom_A(X_i,Y)$ and $p_A(X_i,Y)$ are both locally constant.
+Solving the constant-rank system locally extends the identity to
+a regular family of homomorphisms, invertible on an open neighbourhood.
+
+For a module $X$ with open orbit set $L=\operatorname{rad}X$.
+Its covers $Q,Q_0$ have common quotient $\bar Q$ by their socles,
+a projective cover over $R$. By duality
+\[
+ \operatorname{rad}P_i\simeq (Re_{\pi i})^*,\qquad
+ U=\operatorname{rad} Q\simeq U_0=\operatorname{rad} Q_0.
+\]
+Every map $U\to L$ kills $\operatorname{soc}Q$. Otherwise some
+$\operatorname{rad}P_i$ embeds in $L$. The inverse on its image,
+viewed as a map to $P_i$, extends by injectivity to $X$. Its image
+lies in $\operatorname{rad}P_i$ since $X$ has no projective summand.
+The embedding would split in $X$ although its image lies in the
+radical of $X$. Hence
+\[
+ \Hom_R(U,L)\simeq\Hom_R(\operatorname{rad}\bar Q,L)
+                   \simeq\Hom_R(U_0,L).
+\]
+The isomorphism $U\simeq U_0$ need not induce the identity on the
+common quotient.
+
+The restriction of the cover lies in an open
+$\operatorname{Aut}_R\bar Q\times\operatorname{Aut}_R L$ orbit
+in the middle space. Indeed, a surjection $a$ gives the module
+$\bar Q/\ker a$ in regular coordinates locally on minor charts.
+Isomorphisms between the quotients lift to isomorphisms of their
+covers and give precisely the stated orbit relation. Use openness
+of the orbit of $X$. Automorphisms of $\bar Q$ lift to both covers.
+Thus both radical restrictions have open orbits also under the
+full groups of automorphisms of their sources and target.
+After identifying $U$ with $U_0$ these orbits coincide by
+irreducibility of the common vector space. Taking kernels and
+then using the dual argument gives, as $R$-modules,
+\[
+         \Omega_A X\simeq\Omega_{A_0}X,\qquad
+         \Sigma_A X\simeq\Sigma_{A_0}X .
+\]
+Now $p_A(Y,X)=\dim\Hom_A(Y,Q)-\dim\Hom_A(Y,\Omega_A X)$.
+For $Y$ without projectives the first space is $\Hom_R(Y,U)$.
+This and the dual formula give equality of $p$-dimensions for
+projective factorizations and of stable Hom dimensions in both
+directions between $X$ and every $Y$. We only compare pairs with
+one such open-orbit member.
+
+\proofpart{Transfer of the labels}
+Orthogonality and detection have transferred. The projective
+composition columns are determined by $R,\pi$, so $M$ and the
+columns $\Phi(Y)$ of Part~12 are unchanged. Consequently $d(Y)$
+is a nonnegative integral column over $A_0$ and $\ell$ vanishes
+only on the zero stable object. For any nonzero $X_i\to Y$ over
+$A_0$ with cone $Y'$, the kernel calculation in Part~12, (1) gives
+$d(Y)=e_i+d(Y')$. Thus reduction terminates, without using any
+Nakayama invariance on the new side. Now
+\[
+ \begin{aligned}
+ p_{A_0}(Y,\nu_{A_0}X_i)&=p_{A_0}(X_i,Y)=p_A(X_i,Y)\\
+                 &=p_A(Y,X_{\rho i})=p_{A_0}(Y,X_{\rho i}).
+ \end{aligned}
+\]
+The two targets also have the same composition columns by the
+choice of $\pi$. Thus $d(\nu_{A_0}X_i)=e_{\rho i}$, and length one
+gives $\nu_{A_0}X_i\simeq X_{\rho i}$. This transfers all three
+conditions with the permutation. Tameness passes to $A_0$ since
+the modules without projectives are precisely the $R$-modules.
+For a polynomial family, the condition of annihilation by the
+socle is polynomial in the parameter. If it holds for infinitely
+many values, it holds identically.
+
+
+\proofpart{Integral gradings}
+Write $A$ again for the graded algebra $A_0$. Put the idempotents
+in degree zero and let $d\ne0$ be the common socle degree for
+projectives with tops in degree zero. For each $X_i$ the scalings
+fixing its isomorphism class form a subgroup of $k^\times$ containing
+an open set, hence the whole group. Take a root of unity $\zeta$
+of order $b$ prime to the characteristic, with
+$b>\dim X_i\cdot\max|\deg a|$ over nonzero homogeneous $a\in A$.
+A twisting isomorphism $\theta$ satisfies
+$\theta(xa)=\zeta^{\deg a}\theta(x)a$. Join the generalized
+eigenspaces for $\lambda$ and $\lambda\zeta^{\deg a}$ by an arrow
+of weight $\deg a$ for each nonzero homogeneous action. The signed
+sum of weights along any simple undirected cycle is a multiple of $b$
+of absolute value less than $b$, and hence zero. Integrating these
+weights assigns integer degrees. This proves the gradability
+assertion used in Part~11 as well.
+
+Normalize the labels to have least degree zero and the projectives to
+have top degree zero. Denote upward shift by $r$ by $rZ$. A homogeneous
+Frobenius functional gives a degree-preserving twist, so uniqueness
+of the normalized indecomposable lifts gives
+$\nu_{\mathrm{gr}} Z_i\simeq(-d)Z_{\Pi i}$. Set
+\[
+ M(t)_{ij}=\sum_r p_{\mathrm{gr}}(rZ_i,Z_j)t^r,\qquad
+ \Phi_t(Y)_i=\sum_r p_{\mathrm{gr}}(rZ_i,Y)t^r,
+\]
+using degree-zero maps through graded projectives. The ordinary
+projective ideal decomposes by degree, since in a factorization
+through a free module one can take homogeneous components of both
+maps and shift the intermediate projectives. A nonzero stable
+homogeneous map from a shifted label can therefore be chosen at
+each step. Forgetting the grading lowers $\ell$ by one in this
+reduction. Graded covers and injective envelopes remain covers and
+envelopes after forgetting degrees. Apply Part~12, (1) degree by
+degree, observing that a shift $s$ multiplies $\Phi_t$ by $t^s$.
+The same column argument and graded duality yield
+\[
+ \begin{gathered}
+ M(t)^{-1}\in\operatorname{Mat}_{n+m}(\Z[t,t^{-1}]),\\
+ M(t)^*=t^{-d}M(t)\Pi=t^{-d}\Pi M(t)\qquad(|t|=1).                 \tag{1}
+ \end{gathered}
+\]
+Here $n$ is the number of indecomposable projectives, $*$ denotes
+conjugate transpose, and the sign follows from
+$p_{\mathrm{gr}}(rZ_i,Z_j)=p_{\mathrm{gr}}((d-r)Z_j,Z_{\Pi i})$.
+
+\proofpart{Finite covers}
+For a complex root of unity $t$ of order $q$, reduce degrees modulo
+$q$. The covering algebra has module category the category of
+$\Z/q$-graded modules. Its projectives and simples are $rP_a,rS_a$
+and it is basic self-injective. All $q$ shifts of the labels satisfy
+the conditions of Part~12 by the decomposition of stable Hom and the
+length decrease after forgetting degrees. The Nakayama permutation
+is $(i,r)\mapsto(\Pi i,r-d)$. No condition on the characteristic
+relative to $q$ is required.
+
+The parameter bound of Part~12 holds on the cover. Repeat an ungraded
+module in every degree, moving by the degree of each homogeneous
+element under its action. Forgetting a graded module and repeating
+it gives the sum of all its shifts, by separating the original
+homogeneous sources. Thus every indecomposable on the cover is a
+summand of the repetition of an ordinary indecomposable of no larger
+dimension. For each ordinary one-parameter family impose the equations
+for a split inclusion and retraction. The incidence is constructible,
+and each parameter gives only finitely many summands up to isomorphism.
+On a stratum of orbit dimension $b$ this gives dimension at most
+$b+1$ for indecomposables. The finitely many ordinary exceptions
+contribute only finitely many classes. For direct sums of dimension
+$D$ record the parameters of all summands. At most $D$ parameters
+are needed and at fixed parameters only finitely many classes occur,
+giving the bound $b+D$.
+
+The $(r,s)$ block of the covering matrix $\widetilde M$ is the sum
+of the coefficients in $M(t)$ of exponents congruent to $r-s$
+modulo $q$. On vectors $(t^{-s}v)_s$ the two actions, of
+$\widetilde M$ and of the covering permutation, are therefore
+$M(t)$ and $t^{-d}\Pi$. These are computations on integer matrices
+over $\mathbb C$.
+
+\proofpart{Two signatures}
+On the eigenspace of $\Pi$ for $\lambda=e^{i\alpha}$ write
+$n_\lambda,m_\lambda$ for the dimensions in the projective and
+label blocks. By (1) the forms
+\[
+                     e^{i(\alpha-d\theta)/2} M(e^{i\theta})
+\]
+are Hermitian, continuous and nonsingular there. Evaluate at
+$d\theta=\alpha$ and $d\theta=\alpha+2\pi$. At each value the
+eigenspace lies in the fixed space for the covering permutation,
+and is preserved by the matrix and its inverse. Before multiplication
+by the phase, the leading block of $M(t)$ is positive semidefinite
+by Part~12, (7) for the ordinary simples of the cover. The trailing
+block of the inverse is negative semidefinite by the same assertion
+for the lifted labels, since it is the restriction of $-C^t$.
+By nonsingularity the positive and negative indices are at least
+$n_\lambda$ and $m_\lambda$, respectively, hence are equal to
+these dimensions. The signature before multiplication is therefore
+$n_\lambda-m_\lambda$ at both endpoints. The phases are $1$ and
+$-1$. Constancy of signature gives $n_\lambda=m_\lambda$.
+Summing yields $n=m$, as required whenever Part~11 applies.
+
+\detail{The remaining Nakayama orbits}
+
+Suppose we have not obtained equality in a pair of corresponding
+representation-infinite blocks. If there is a nonperiodic object,
+take all tubes satisfying (B) as in Part~3. If all objects are
+periodic and there is a tube satisfying Part~10, (1), take a maximal
+compatible family containing all its shifts. Either choice gives a
+nonempty family of selected tubes. Part~4 gives equality if the
+orthogonal subcategory vanishes, and Parts~5--9 contradict polynomial
+growth otherwise. Thus all objects must be periodic and neither side
+can have such a tube. Indeed the test in Part~10, (1) is expressed
+in terms of stable Hom dimensions, translation and shifts of objects,
+all preserved by Part~1.
+
+By Part~10 every nonempty proper $\pi$-stable corner on each side is
+representation-finite. If a proper orbit on either side has no
+internal arrow, Parts~11--13 give equality. It remains to consider
+the case where every orbit contains an arrow with both ends in it.
+The calculations invoked below are included at the end of the proof.
+
+\proofpart{The separated quiver}
+Work on one side and let $r$ be the number of $\pi$-orbits. If
+$r\ge2$, strong connectivity gives an arrow entering each orbit
+and one leaving it. Applying the permutation, and using the internal
+arrows as well, shows that every vertex has at least two arrows
+in and two out. If $r=1$, both degrees are constant and equal.
+Degree one would give a representation-finite Nakayama algebra,
+so the same lower bound holds.
+
+The separated quiver of the radical-square-zero quotient has
+Dynkin or Euclidean components, by tameness and the separated
+quiver construction. Its undirected adjacency matrix has spectral
+radius at most two. Since the minimum degree is at least two, every
+degree is two, by the Rayleigh quotient on the all-ones vector.
+If $r\ge3$, take the corner on two orbits connected by an arrow.
+It is connected and self-injective, and the internal arrows survive.
+The preceding degree argument applies to this corner, contradicting
+finite representation type. Consequently $r=1$ or $2$. In the latter
+case each vertex has exactly one incoming and one outgoing arrow
+between orbits. The orbits therefore have the same size. Write $q$
+for the common orbit length on the side in question.
+
+\proofpart{The two remaining types of multiplication}
+Put $J=\operatorname{rad} A$. Calculation~A gives a general element
+$u\in J$ with $J^2=uJ=Ju$. The annihilator filtration of $J/\operatorname{soc} A$
+in Calculation~B assigns lengths to the arrow directions. Call a
+direction long if its length is at least four. In the absence of
+long directions, Calculation~B gives a graded realization to which
+Part~13 applies. Otherwise the auxiliary algebra $B_4$ of
+Calculation~B determines the following cases.
+
+If $B_4$ is not a product of copies of $k$, connectedness forces
+every direction to be long. The radical-square-zero cycle case is
+impossible by Calculation~C. In the matrix case let $h$ be the
+number of vertex pairs and $L$ the maximum path length. For $L\ge5$
+the change of arrows in Calculation~D gives the second quotient of
+Calculation~E, contradicting polynomial growth. For $L=4$ and
+$h\nmid L-3$, Calculation~D and Part~13 give equality. Thus we
+need keep only the two-vertex matrix case $L=4$, $h=1$.
+
+If $B_4$ is a product of copies of $k$ and all directions are long,
+the quotient by $J^3$ is the first quotient of Calculation~E.
+It again contradicts polynomial growth. In the mixed case,
+Calculation~F gives equality except possibly for two orbits of length
+$q$ with three directions of length three and the fourth of length
+$n\ge4$, where $q\mid n-3$. In this last case the $q$th power of
+the Nakayama automorphism is inner on an algebra with the same
+socle quotient and permutation. Hence $\nu^q$ fixes every label
+coming from the other side by Part~13.
+
+\proofpart{Comparing the two sides}
+If both sides are mixed, the last observation gives $q_B\mid q_A$
+and $q_A\mid q_B$, so the numbers of simples are both $2q_A$.
+If both are of the remaining matrix type they both have two simples.
+
+For a mixed block and a matrix block use the group
+\[
+            G_R=K_0(\smod\,R)/(1-\nu)K_0(\smod\,R).
+\]
+Part~1 identifies the two groups. To present $G_R$, identify the
+simple generators along each orbit and take one projective relation
+per orbit. Calculation~F gives the relation matrix
+$\left(\begin{smallmatrix}4&2\\2&n+1\end{smallmatrix}\right)$
+with determinant $4n$ on the mixed side. In the matrix block
+each of the three intermediate radical layers contains both vertices
+once. Including top and socle, the relation is $(8)$ for one orbit
+and the matrix is $\left(\begin{smallmatrix}5&3\\3&5\end{smallmatrix}\right)$
+for two orbits. The group orders are eight and sixteen, respectively.
+Since $n\ge4$, equality forces $4n=16$ and then $q\mid n-3=1$.
+The mixed block also has two simples.
+
+It remains to justify the multiplication and growth assertions used
+above. We do this in the following six calculations.
+
+\par\medskip
+\renewcommand{\partnamehere}{Calculation}
+\setcounter{partno}{0}
+\renewcommand{\thepartno}{\Alph{partno}}
+\renewcommand{\theHpartno}{calculation.\Alph{partno}}
+
+\detail{A general radical element and the first three layers}
+
+Let $A$ be one of the basic connected self-injective algebras in Part~14,
+$J=\operatorname{rad}A$, $n$ the number of vertices, $G=\operatorname{gr}_J A$,
+$G_i=J^i/J^{i+1}$ and $R=G_0=k^n$. We write paths in the order of traversal.
+Each vertex has two incoming and two outgoing arrows, counted with multiplicity.
+
+\proofpart{A common generator}
+For a general element $u$ of $J$ we have
+\[
+         J^2=uJ=Ju,\qquad J^{d+1}=u^dJ=Ju^d\quad(d\geq1).       \tag{1}
+\]
+Indeed, the separated quiver is a union of even cycles, allowing a pair
+of parallel edges. On one component let $x,y$ be the indicator vectors of
+the sources and sinks, respectively. Write $X_i$ for the simple at $i$,
+$X^x=\bigoplus_i X_i^{x_i}$ and $P_x$ for its projective cover.
+At each sink choose a general one-dimensional quotient of the corresponding
+multiplicity space in $P_xJ/P_xJ^2$. The resulting quotient $M$ of $P_x$
+has top $X^x$ and socle $X^y$. All the edge maps of the separated
+representation have nonzero scalars. An endomorphism induces one common
+scalar on these lines, and the endomorphisms inducing zero form a
+square-zero ideal. Thus $M$ is indecomposable. The alternating product
+of the scalars and their inverses around the cycle is invariant under
+base changes and varies through $k^\times$. Hence a general choice
+avoids the finitely many exceptions to $\tau M\simeq M$ in this dimension
+\cite{CB88}.
+
+The image of $K=\Omega M$ in $P_xJ/P_xJ^2$ consists of a line at each
+sink. Since $K$ has no projective summand, its top multiplicities are
+\[
+ \dim_k\Hom_A(K,X_i)=h(K,X_i)=h(X_i,\tau M)=y_i.
+\]
+Consequently $KJ=P_xJ^2$ and $K=wA$, where $w$ is the sum of nonzero
+lifts of generators of these lines. Such $w$ range over a dense open
+subset of $P_xJ$. The sources of the components partition the vertices,
+as do their sinks. Thus each $w$ is recovered from their sum $u$ by
+right multiplication by the sum of the corresponding sink idempotents.
+It follows that $uA=\bigoplus K$ and $uJ=J^2$. Passing to the opposite
+algebra gives the other dense open condition $Ju=J^2$. Their intersection
+gives (1) by induction. In particular, the dimensions at any fixed
+starting or ending vertex are nonincreasing from layer one on, by right
+or left multiplication by $u$, respectively.
+
+\proofpart{Three layers of equal dimension}
+If $\dim_k G_3=2n$, multiplication by the class of $u$ on either side
+gives isomorphisms $G_1\to G_2\to G_3$. On the vector space $B=G_1$
+define $\theta$ and $\mu$ by $ua=\theta(a)u$ and $ab=\mu(a,b)u$,
+using the old graded multiplication. Comparing the two products of
+three elements and cancelling $u^2$ gives
+\[
+ \theta\mu(a,b)=\mu(\theta a,\theta b),\qquad
+ \mu(\mu(a,b),\theta c)=\mu(a,\mu(b,c)).
+\]
+Thus $a\circ b=\mu(a,\theta^{-1}b)$ makes $B$ an associative algebra
+with unit $u$ and automorphism $\theta$. Embed $R$ by $r\mapsto ru$.
+Left multiplication by $ru$ in $B$ agrees with the old left action of
+$r$, and the old right action of $r$ becomes right multiplication by
+$\theta(ru)$, since $(ar)u=a(ru)$. We keep the notation $e_i$ for
+the images of the vertex idempotents. Then
+\[
+ \dim e_iB=\dim Be_i=2,\qquad
+ \#\{\text{arrows from }i\text{ to }j\}=\dim e_i B\theta(e_j).
+\]
+With the new multiplication written by juxtaposition, put
+\[
+ \Gamma=R\oplus\bigoplus_{a\geq1} Bz^a,\qquad
+ (bz^a)(cz^d)=b\theta^a(c)z^{a+d}.                              \tag{2}
+\]
+Sending $bz^a$ to $bu^{a-1}$ in the old multiplication for $a>0$
+defines a graded epimorphism $\Gamma\to G$ identical on $R$. The
+identity $ub=\theta(b)u$ verifies multiplicativity, and (1) gives
+surjectivity. It is an isomorphism in degrees zero through three.
+
+\proofpart{The possibilities for $B$}
+If $e_i$ splits, both summands generate one-dimensional ideals on
+either side and hence are central field factors. If $e_i$ is primitive
+with two-dimensional simple top, its right ideal is already simple.
+Every primitive idempotent of the corresponding matrix block in the
+semisimple quotient uses both dimensions on either side. Thus the block
+splits off as $\operatorname{Mat}_2(k)$. For the remaining primitive
+idempotents both radicals are one-dimensional and annihilated by the
+radical. These blocks are oriented cycles modulo paths of length two.
+The sum of all factors of each type is invariant under $\theta$.
+By the arrow count above and connectedness only one type occurs.
+
+If $B=k^{2n}$, use its primitive idempotents as arrows. The unique
+nonzero continuation is given by $g=\theta^{-1}$, and the paths
+following $g$ form bases in lengths at most three. For matrix blocks
+$\theta$ permutes the blocks cyclically. The two vertices in each block
+have all four arrows to the next pair. For fixed endpoints both
+length-two paths through the two intermediate vertices are nonzero
+and proportional, since the two matrix-unit lines being multiplied
+share the same rank-one projection at the intermediate vertex.
+
+In the remaining case write $r$ for the successor on the cycles and
+$p$ for the inverse permutation induced by $\theta$ on their vertices.
+The permutations commute and generate a transitive group. One may
+assume $\theta(e_i)=e_{p^{-1}i}$. Indeed, for complete orthogonal
+systems $(f_i),(g_i)$ congruent modulo the radical, $w=\sum_i g_if_i$
+is a unit with $wf_i=g_iw$. Replacing $z$ by $wz$ in (2) conjugates
+$\theta$ on the left by $w$. The vertices and cycle arrows now yield
+\[
+         X_i:i\longrightarrow pi,\qquad Y_i:i\longrightarrow pri.
+\]
+The products $XX,XY$ give a basis in degree two, $YY=0$, and $YX$ is
+a nonzero multiple of $XY$ at each starting vertex.
+
+\detail{The annihilator filtration}
+
+Put $Z=\operatorname{soc}A$, $H=J/Z$ and $V=J/J^2$. In this calculation
+$H$ denotes a nonunital algebra. We have $Z\subset J^2$ since each
+indecomposable projective has simple socle and two outgoing arrows.
+Choose a Frobenius functional $\lambda$ which takes value one on each
+chosen socle generator and vanishes on a complementary basis respecting
+endpoints. Write $\lambda(xy)=\lambda(y\sigma(x))$, where the Nakayama
+automorphism $\sigma$ sends $e_i$ to $e_{\pi i}$, and $\pi$ sends a
+projective top to its socle.
+
+\proofpart{Lengths}
+Take $u$ as in Calculation~A. For $d\geq1$ put $K_0=0$ and
+\[
+ K_d=\ker R_u^d=\{x:xH^d=0\}=\{x:H^dx=0\}=\ker L_u^d               \tag{1}
+\]
+in $H$, where $R_u,L_u$ are right and left multiplication. Indeed,
+$xu^d\in Z$ for a lift $x$ is equivalent to $xu^dJ=xJ^{d+1}=0$,
+hence to $xJ^d\subseteq Z$. The two annihilator conditions agree by
+the Frobenius identity and $\sigma(J)=J$. In particular,
+\[
+ K_dH^a+H^aK_d\subseteq K_{\max(d-a,0)}.                          \tag{2}
+\]
+Choose an arrow basis of $V=H/H^2$ respecting endpoints and the
+filtration $(K_d+H^2)/H^2$. Let $L_\alpha$ be one plus the least index
+at which the arrow $\alpha$ appears. Lift $\alpha$ from $K_{L_\alpha-1}$,
+so that $J^a\alpha J^b=0$ when $a+b\geq L_\alpha$. The elements
+\[
+              \alpha u^j,\qquad 0\leq j<L_\alpha-1,               \tag{3}
+\]
+form a basis of $H$, as do $u^j\alpha$. Indeed, right multiplication
+by $u^j$ maps $V$ onto $H^{j+1}/H^{j+2}$ with kernel $(K_j+H^2)/H^2$
+since $H^{j+2}=H^2u^j$. This gives the Jordan chains in (3).
+
+At every vertex the multisets of outgoing and incoming lengths coincide.
+The pairing
+\[
+                H\times H\to k,\qquad(x,y)\mapsto\lambda(xy)      \tag{4}
+\]
+is nondegenerate, since its two radicals on $J$ are $Z$. It pairs
+$e_iH$ perfectly with $He_{\pi i}$ and makes $R_u$ adjoint to $L_u$.
+The incoming lengths at $\pi i$ and $i$ coincide by invariance of
+(1) under $\sigma$.
+
+\proofpart{Long arrows}
+For $1\leq j<q$, $q\geq3$, put
+\[
+       G_j(q)=H^j/(H^{j+1}+H^j\cap K_{q-j-1}).                    \tag{5}
+\]
+Products with total degree less than $q$ are well defined by (2).
+By (3) a basis of $G_j(q)$ is given by $\alpha u^{j-1}$ for
+$L_\alpha\geq q$. Thus multiplication on either side by $u$ identifies
+successive layers. The projections as $q$ increases respect both the
+products and these identifications.
+
+Call an arrow long if $L_\alpha\geq4$, and denote the spaces of the
+chosen arrows of lengths three and two by $S$ and $W$, respectively.
+If some arrow is long, the three layers in (5) for $q=4$ give an
+algebra $B_4$ with automorphism $\theta$ by Calculation~A. Each
+nonzero $B_q$ for $q>4$ is an equivariant unital quotient of $B_4$.
+For the vertex images $p_i$ the incoming and outgoing length counts give
+\[
+  \dim p_iB_4=\dim B_4p_i=\#\{\alpha:s(\alpha)=i,\ L_\alpha\geq4\}.
+\]
+Here $s(\alpha)$ is the starting vertex. If this dimension is one,
+$p_i$ is a field factor. The argument of Calculation~A applies to
+dimension two. A matrix block or a radical-square-zero cycle uses both
+arrows in each direction at every vertex it meets. The sum of the
+blocks of each such type is $\theta$-invariant. By connectedness,
+unless $B_4$ is a product of copies of $k$, all arrows are long. In
+that event the first three layers of $G$ have dimension $2n$ by
+Calculation~A, and the cycle case is excluded by Calculation~C.
+
+\proofpart{Paths of long arrows}
+Suppose $B_4$ is a product of copies of $k$. Its primitive idempotents
+are an arrow basis in $G_1(4)$ with successor $g=\theta^{-1}$.
+The quotients $B_q$ delete whole $g$-cycles, so these bases respect
+the filtration and the lengths are constant on each cycle. On
+$G_1(4)$ the long arrow lines at each vertex are characterized by
+having one-dimensional image on multiplication by the entire first
+layer. Thus $\sigma$ permutes these lines by a permutation $\sigma_0$
+commuting with $g$.
+
+Let $U_\alpha(b)$ be the path of length $b$ starting at $\alpha$ and
+following $g$. In $G_j(q)$ the $U_\alpha(j)$ with $L_\alpha\geq q$
+form a basis by (2) of Calculation~A. In particular
+$U_\alpha(L_\alpha-1)\ne0$ in $H$. In $A$ it extends by one arrow
+to a nonzero socle element. For long arrows $\delta,\epsilon$ with
+$\epsilon\ne g\delta$, (5) gives
+\[
+           \delta\epsilon\in J^3+\operatorname{ann}_A J^2.         \tag{6}
+\]
+An extension by a shorter arrow vanishes by the length condition.
+For a turn between long arrows, the annihilator in (6) is killed by
+the at least two preceding arrows, and the $J^3$ term raises the
+length while retaining an arrow of length $L_\alpha$. It too vanishes.
+Consequently
+\[
+       U_\alpha(L_\alpha)\ne0,\qquad
+       g^{L_\alpha}\alpha=\sigma_0\alpha.                          \tag{7}
+\]
+For the second equality rotate the first arrow with $\lambda$.
+The short and higher radical terms in $\sigma(\alpha)$ contribute zero.
+For $j\geq3$ the paths $U_\alpha(j)$ with $L_\alpha>j$ form a basis of
+$H^j/H^{j+1}=G_j(j+1)$. Each last proper prefix
+$A_\alpha=U_\alpha(L_\alpha-1)$ belongs to $K_1$ and only straight
+extensions on either side are nonzero.
+
+\proofpart{Short arrows}
+By (4), $K_1=(H^2)^\perp$ pairs perfectly with $V$. Its image in $V$
+is $W$ and the restriction to $K_1$ has radical $K_1\cap H^2$ on
+either side. Thus the form on $W$ is nondegenerate and $K_1\cap H^2$
+is dual to $V/W$. The $A_\alpha$ pair with long arrows and annihilate
+$S$. They span $H^3\cap K_1$ by (3) and their linear independence.
+Vectors annihilating the long arrows and dual to $S$ complete the
+long two-step paths to a basis modulo $H^3$.
+
+For a chosen lift $x$ of an arrow in $S$ we have
+$xH+Hx\subset K_1\cap H^2$. Products involving $S$ in $H$ are therefore
+determined by
+\[
+                            \lambda(xyz),                         \tag{8}
+\]
+and the other two entries need only be specified modulo $J^2$.
+If at least two entries are in $S$, suitable changes of lifts of any
+entry leave (8) unchanged. With only one such entry its lift matters.
+Triples involving $W$ vanish.
+
+If there are no long arrows then $J^4=0$. In an endpoint basis choose
+lifts of $S,W$ and of $K_1\cap H^2$. Delete the socle coefficients in
+products of two arrows except for $W$ times $W$. Products of three
+radical elements are unchanged, so associativity persists. The
+nondegenerate pairing on $W$ and multiplication by $J^2$ on nonzero
+$S$ directions show that the socle is unchanged. Indeed the kernel of
+the latter test on $V$ is $W$, and products from $J^2$ are unchanged.
+The resulting algebra is self-injective with the same socle quotient
+and permutation. Give $W,S$, the second-layer basis and the socle
+degrees $3,2,4,6$, respectively. Part~13 now gives equality.
+
+\detail{The radical-square-zero cycle case}
+
+Let $I$ be a nonempty set of $n$ vertices with commuting permutations
+$p,r$. We exclude a quotient with arrows $X_i:i\to pi$, $Y_i:i\to pri$
+and relations
+\[
+ X_iY_{pi}=\lambda_iY_iX_{pri},\qquad Y_iY_{pri}=0,\qquad
+ \text{all paths of length three vanish},                         \tag{1}
+\]
+where $\lambda_i\in k^\times$. This is precisely the quotient by $J^3$
+in the last case of Calculation~A.
+
+\proofpart{The isomorphism equations}
+Set $s=p^{-1}r$, $t=p^{-1}r^2$, $\mu_i=\lambda_{p^{-1}i}$. At $i$
+place $V_i\oplus V_{p^{-1}i}\oplus V_{p^{-2}i}$, each $V_j$ a copy of
+$V=W\oplus W$. On columns $X_i$ shifts the first two summands by
+identity maps into the second and third at $pi$, killing the third.
+Put
+\[
+ Y_i=\begin{pmatrix}0&0&0\\N&0&0\\Z_i&\mu_iN&0\end{pmatrix},
+ \qquad N=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+\]
+Since $N^2=0$, (1) holds for arbitrary $Z_i:V_i\to V_{si}$.
+An isomorphism from the tuple $Z$ to $Z'$ commutes with $X$ and
+therefore at $i$ has the form
+\[
+ \begin{pmatrix}
+ g_i&0&0\\ f_i&g_{p^{-1}i}&0\\h_i&f_{p^{-1}i}&g_{p^{-2}i}
+ \end{pmatrix},\qquad g_i\text{ invertible}.
+\]
+Commuting with the $Y_i$ gives
+\[
+ g_{ri}N=Ng_i,\qquad Z'_ig_i-g_{si}Z_i=f_{ri}N-\mu_iNf_i.         \tag{2}
+\]
+Hence $g_i=\left(\begin{smallmatrix}A_i&0\\B_i&A_{r^{-1}i}\end{smallmatrix}\right)$
+with $A_i$ invertible. Take
+$Z_i=\left(\begin{smallmatrix}0&M_i\\0&L_i\end{smallmatrix}\right)$.
+On the right in (2) the upper right block vanishes, as does the sum
+of the lower right block and $\mu_i$ times the upper left block at
+$r^{-1}i$. Thus
+\[
+ \begin{aligned}
+ A_{si}M_i&=M'_iA_{r^{-1}i},\\
+ L'_iA_{r^{-1}i}&=A_{p^{-1}i}L_i+B_{si}M_i-\mu_iM'_{r^{-1}i}B_{r^{-1}i}.
+ \end{aligned}                                                   \tag{3}
+\]
+Put $i=rj$, fix $M_{rj}=M'_{rj}=D_j$, and write $K_j=L_{rj}$.
+Then
+\[
+ A_{tj}D_j=D_j A_j,\qquad
+ K'_jA_j=A_{sj}K_j+B_{tj}D_j-\mu_{rj}D_{r^{-1}j}B_j.              \tag{4}
+\]
+
+\proofpart{Eliminating the $B_j$}
+Regard $D=(D_j:W_j\to W_{tj})$ as a representation of the oriented
+cycles of $t$, where all $W_j=W$. Write $E=\End(D)$ and put
+\[
+ \mathcal V=\left(\bigoplus_j\Hom_k(W_j,W_{sj})\right)
+ \Big/\left\{(B_{tj}D_j-\mu_{rj}D_{r^{-1}j}B_j)_j\right\},
+\]
+with arbitrary $B_j:W_j\to W_{r^{-1}j}$. By (4), $A\in E^\times$,
+and the classes of $K,K'$ are in one orbit under
+$K_j\mapsto A_{sj}K_jA_j^{-1}$. In fact right multiplication by
+$A_j^{-1}$ replaces $B_j$ by $B_jA_j^{-1}$ in the displayed subspace.
+
+Pair with $H_j:W_{sj}\to W_j$ by $\sum_j\operatorname{tr}(H_jK_j)$.
+Vanishing of the coefficients of $B_j$ gives
+$D_{t^{-1}j}H_{t^{-1}j}=\mu_{rj}H_jD_{r^{-1}j}$. As $r^{-1}t=s$,
+\[
+ \mathcal V^\vee=\Hom(D^\sharp,D),\qquad
+ (D^\sharp)_l=W_{sl},\qquad (D^\sharp)_{l\to tl}=\mu_{rtl}D_{sl}. \tag{5}
+\]
+The dual action is $H_j\mapsto A_jH_jA_{sj}^{-1}$. Relabelling and
+rescaling the arrows in (5) define an autoequivalence.
+
+\proofpart{A dimension estimate}
+For each $j$ let $U_{j,d}$ be the chain on $d$ basis vectors starting
+at $j$, following $t$, and ending in zero. For any positive integer
+$a$ take $D=\bigoplus_{j\in I}(U_{j,2}\oplus U_{j,4})^a$.
+Then $\dim W_j=6a$ and $D^\sharp\simeq D$, since all chain coefficients
+can be normalized and all starting points occur with equal multiplicities.
+An identification turns (5) into $E$ with action
+\[
+                      H\mapsto AH\theta(A)^{-1}                  \tag{6}
+\]
+for an automorphism $\theta$ of $E$. Write $\mathfrak b=\operatorname{rad}E$.
+The action preserves $\mathfrak b,\mathfrak b^2$ and on their quotient
+factors through $(E/\mathfrak b)^\times$. We have
+\[
+ \dim E/\mathfrak b=2na^2,\qquad \dim\mathfrak b/\mathfrak b^2\geq4na^2.
+                                                                    \tag{7}
+\]
+Indeed a map of chains of lengths $d,d'$ is determined by the image
+of the first vector. Allowed target positions $b$, starting at zero,
+have $b\geq\max(0,d'-d)$ and must lie over the source starting vertex.
+For maps to single positions the positions add under nonzero composition.
+The position-zero maps between copies of equal chains yield $2n$ blocks
+$\operatorname{Mat}_a(k)$. All other maps span a nilpotent ideal, since
+a position-zero map in that ideal goes from length four to length two
+and two such maps cannot be consecutive. This ideal is $\mathfrak b$.
+For each target starting point and pair of copies, the following
+positions survive modulo $\mathfrak b^2$:
+\[
+ \begin{array}{c|cccc}
+ (d,d')&(2,2)&(4,4)&(4,2)&(2,4)\\ \hline
+ b&1&1&0&2\\
+ \text{lower bound for a radical composite}&2&2&1&3
+ \end{array}
+\]
+The bounds follow by trying both intermediate lengths. Each source
+starting point is determined by the target position, even if a chain
+visits a vertex repeatedly. This proves (7).
+
+Take the functionals in $\mathcal V=E^\vee$ annihilating $\mathfrak b^2$
+and choose a linear section of their restriction to
+$(\mathfrak b/\mathfrak b^2)^\vee$. Lift this section linearly to tuples
+$K$. We obtain at least $4na^2$ parameters. By (2)--(6), each
+isomorphism class has parameter fibre contained in a single dual orbit
+of dimension at most $2na^2$. The modules have dimension $36na$.
+For a tame algebra, taking direct sums of the finitely many families
+and exceptions in each dimension at most $36na$ gives finitely many
+families of dimension at most $36na$ covering all modules of that
+dimension. The incidence condition of isomorphism is constructible
+by projection of the equations with an invertible intertwiner. Its
+fibres over the covering families have dimension at most $2na^2$.
+Thus $4na^2\leq36na+2na^2$, impossible for $a>18$. Inflation preserves
+isomorphism classes, so no tame algebra admits this quotient.
+
+\detail{Higher terms in the matrix case}
+
+Number the vertices $(a,i)$, $a\in\Z/h\Z$, $i=0,1$, with arrows
+$x^a_{ij}:(a,i)\to(a+1,j)$. In $G=\operatorname{gr}_J A$ take
+\[
+        x^a_{i1}x^{a+1}_{1k}=x^a_{i0}x^{a+1}_{0k}\ne0.            \tag{1}
+\]
+Indeed, take matrix units in each block of Calculation~A and conjugate
+the isomorphisms in the target blocks independently to match matrix
+units, replacing $z$ by $wz$ there. Put $L=\max\{d:J^d\ne0\}\geq4$.
+
+\proofpart{Layers}
+In $G$ all positive-length paths with given length and endpoints
+coincide by changing one internal index at a time. Take a nonzero path
+of length $L$ in $A$. It remains nonzero in $G$, even after changing
+arbitrary internal indices. For a cut $bc$ of this path, the Frobenius
+identity $\lambda(bc)=\lambda(c\sigma(b))\ne0$ shows that the cut
+vertex starts a path of length $L$, since $\sigma$ preserves radical
+powers. In particular both vertices of the next pair do, and repetition
+gives the assertion at every vertex. Hence $\operatorname{soc}A=J^L$
+and $\pi(a,i)=(a+L,\rho_a(i))$ for a permutation $\rho_a$ of two letters.
+Every allowed path of length $1\leq d<L$ is a prefix of a nonzero
+path of length $L$. Thus from each vertex every intermediate layer
+has two basis vectors, one at each possible endpoint. Write
+$P^a_{ik}(d)$ for the path from $(a,i)$ to $(a+d,k)$ with all internal
+indices zero. Completing a nonzero lowest-degree component at a fixed
+endpoint to the socle kills all higher terms. It follows that $G$
+is itself self-injective with the same permutation.
+
+\proofpart{Changing the lifts}
+In $A$ write $\Delta^a_{ik}=x^a_{i1}x^{a+1}_{1k}-x^a_{i0}x^{a+1}_{0k}$.
+Initially all differences lie in $J^3$. Suppose they lie in $J^d$ for
+$3\leq d\leq L-1$. If $h\nmid d-2$ they lie in $J^{d+1}$ by endpoints.
+Otherwise write $\Delta^a_{ik}\equiv c^a_{ik}P^a_{ik}(d)$ modulo $J^{d+1}$.
+Replacing $x^a_{ij}$ by $x^a_{ij}+w^a_{ij}P^a_{ij}(d-1)$ changes
+\[
+   c^a_{ik}\mapsto c^a_{ik}+(w^a_{i1}-w^a_{i0})
+                                  +(w^{a+1}_{1k}-w^{a+1}_{0k}).    \tag{2}
+\]
+Products of two corrections have degree at least $d+1$.
+Taking differences in the two internal indices of a length-three path
+in either order gives
+\[
+ \Delta^a_{i1}x^{a+2}_{1j}-\Delta^a_{i0}x^{a+2}_{0j}
+ =x^a_{i1}\Delta^{a+1}_{1j}-x^a_{i0}\Delta^{a+1}_{0j}.
+\]
+If $d+1<L$, comparison in layer $d+1$ gives
+\[
+             c^a_{i1}-c^a_{i0}=c^{a+1}_{1j}-c^{a+1}_{0j}.          \tag{3}
+\]
+Write $c^a_{ik}=t_a+b_ai+d_ak+s_aik$. Thus $s_a=0$,
+$d_a=b_{a+1}$, and $w^a_{ij}=-t_aj-b_aij$ eliminates every coefficient
+simultaneously, including for $h=1,2$.
+
+\proofpart{The penultimate layer}
+If $d=L-1$ and $h\mid L-3$, (3) is forced only for $j=\rho_a(i)$.
+Put $\epsilon_a=\rho_a(0)$ and $q_a=\operatorname{sgn}\rho_a$. Then
+$\rho_a(i)=\epsilon_a+q_ai$, so
+\[
+             d_a=b_{a+1}+\epsilon_a s_{a+1},\qquad s_a=q_as_{a+1}.
+\]
+After the same change of lifts only $s_{a+1}\rho_a(i)k$ remains, at
+most one independent parameter. It vanishes when the product of the
+signs is negative and the characteristic is different from two.
+If $h\nmid L-3$ there is no such parameter.
+
+Whenever all differences have been moved into the socle, the algebra
+given by (1) and the vanishing of paths of length $L$ surjects onto
+$A/\operatorname{soc}A$. Changing internal indices bounds its dimension
+by $2h+4h(L-1)$, exactly the dimension of this quotient. It is also
+$G/\operatorname{soc}G$. As all projective socles of $G$ have degree
+$L$, Part~13 applies.
+
+\detail{Two quotients with exponential growth}
+
+In each of the following cases a tame algebra $\Lambda$ admitting
+the indicated quotient must satisfy
+\[
+                   \sum_{d\leq Cn}\mu_\Lambda(d)\geq c\,2^n/n
+\]
+for fixed $c,C>0$ and all sufficiently large $n$. Here $\mu_\Lambda(d)$
+is the least number of one-parameter families covering the indecomposables
+of dimension $d$ up to finitely many exceptions.
+
+\proofpart{A unique nonzero continuation}
+Suppose each vertex has two arrows in and two out. Suppose the
+nonzero paths of length two are $\alpha\,g\alpha$ for a successor
+permutation $g$, these paths are independent, and all paths of length
+three vanish. This is a string algebra. Start at a fixed direct arrow.
+In one round take one or two direct arrows, following $g$ for the
+second, then traverse backwards the other arrow entering the endpoint.
+The next direct arrow is the other arrow leaving the new vertex. The
+two choices give permutations of starting arrows, since $g$ and both
+interchanges are permutations. Let $m$ be a common multiple of their
+orders.
+
+Given a primitive cyclic binary word of length $n>1$, repeat the
+round for each letter $m$ consecutive times. The result closes up and
+is a band with direct runs of lengths one or two and inverse runs of
+length one. Any rotational period preserves the beginnings and lengths
+of direct runs. Since changes of run length occur in just one residue
+class modulo $m$, the period shifts the runs by a multiple of $m$,
+and primitivity of the word gives primitivity of the band. This also
+separates distinct cyclic words. Inversion produces an inverse run of
+length two and cannot identify two of our bands. By the band
+classification \cite{BR87} (see also \cite[p.~8]{EKM}), each band
+gives infinitely many pairwise nonisomorphic rank-one band modules of
+dimension at most $3mn$, disjoint up to isomorphism from the others.
+There are at least $(2^n-2^{\lfloor n/2\rfloor+1})/n$ primitive cyclic
+words, by summing over possible shorter periods.
+
+\proofpart{The fourth radical power in the matrix case}
+Use the vertices and arrows of Calculation~D, with the equalities of
+the two length-two paths at each pair of endpoints imposed exactly.
+Let $R$ be the completed path algebra with these relations. It is the
+subalgebra of $\operatorname{Mat}_{2h}(k[[t]])$ with diagonal constant
+term and arbitrary degree-$d$ blocks only in row group $a$ and column
+group $a+d$ for $d>0$. Each arrow maps to $t$ times a matrix unit,
+and changing internal indices identifies every path of a fixed positive
+length and given endpoints. Thus $R$ is finite free and complete over
+$k[[t^h]]$, and $J_R^d$ consists of the series of order at least $d$.
+The quotient under consideration is $R/J_R^4$, of dimension $14h$.
+
+Take a primitive cyclic word $l=(l_j)_{j\in\Z/n\Z}$ on $\{1,2\}$
+satisfying
+\[
+                     \sum_j(3-l_j)\equiv1\pmod h.                 \tag{1}
+\]
+The last $h$ letters can always be chosen to obtain this residue.
+After excluding proper powers and dividing by rotations, at least
+$(2^{n-h}-2^{\lfloor n/2\rfloor+1})/n$ choices remain. Fix one
+representative per class. For $\lambda\in k^\times$ put
+$T_b e_j=c_{b,j}e_{j+1}$, where $c_{0,0}=\lambda$ and all other
+$c_{b,j}$ equal one. Grouping the $n$ copies at each pair of vertices
+into two blocks of size $n$, take block diagonal $U,V$ given by
+\[
+ U_a^{-1}=\begin{pmatrix}I&0\\I&I\end{pmatrix},\qquad
+ V_b^{-1}=\begin{pmatrix}T_b&I\\I&0\end{pmatrix}.
+\]
+In the first block row $(a,j)$ of $D_l$ put $t^{l_j}$ in the first
+block column $(a+l_j,j)$. In its second block row $(a,j)$ put $t^3$
+in the second block column $(a+3,j)$. All other entries are zero.
+Set
+\[
+         v=UD_lV^{-1},\qquad
+         Y_{l,\lambda}=\operatorname{coker}(v:R^n\to R^n).         \tag{2}
+\]
+Use columns of right modules. The product $v$ belongs to
+$\operatorname{Mat}_n(J_R)$ by the block shifts, although the auxiliary
+constant matrices need not belong to $\operatorname{Mat}_n(R)$.
+Over $k((t))$ its inverse has degrees $-1,-2,-3$ and the corresponding
+group shifts. Thus $v^{-1}\operatorname{Mat}_n(J_R^4)$ lies in
+$\operatorname{Mat}_n(R)$, so $Y_{l,\lambda}$ is killed by $J_R^4$
+and has dimension at most $14hn$.
+
+\proofpart{Recovering the word}
+The presentation (2) is a minimal projective resolution over $R$,
+since $v$ is injective and radical. Isomorphic cokernels give a pair
+of units $L,K$ satisfying
+\[
+                              Lv=v'K.                            \tag{3}
+\]
+A decomposition would likewise yield a pair of nontrivial idempotents.
+Indeed $R$ is semiperfect, and taking projective covers of the summands
+separately decomposes the kernel of the cover as well. Passing to
+$R/J_R^4$ does not affect these modules or their decompositions.
+
+Write $L_*=U^{-1}LU$, $K_*=(V')^{-1}KV$. Then
+$L_*D_l=D_{l'}K_*$. The constant terms of $L,K$ preserve the two
+vertices in each pair, so the corresponding constant blocks of $L_*,K_*$
+are lower and upper triangular, respectively. In the lower left block
+compare each column in degree $l_j<3$, and in the upper right block
+each row in degree $l'_i<3$. The off-diagonal constant blocks vanish.
+Multiplying out the changes of basis therefore gives
+\[
+ \begin{gathered}
+ L_{*,a}(0)=\operatorname{diag}(A_a,A_a),\qquad
+ K_{*,b}(0)=\operatorname{diag}(B_b,D_b),\\
+ B_bT_b=T'_bD_b,\qquad D_{a+3}=A_a .
+ \end{gathered}
+\]
+The last equality comes from degree three. In the first blocks compare
+the smaller of $l_j,l'_i$ in each entry to obtain
+\[
+ \begin{array}{ll}
+ A_a(i,j)=0 & (l'_i>l_j),\\
+ B_b(i,j)=0 & (l'_i<l_j),\\
+ A_a(i,j)=B_{a+l_j}(i,j)&(l'_i=l_j).
+ \end{array}                                                      \tag{4}
+\]
+The shift relation gives
+\[
+ B_{a+3}(i+1,j+1)=
+        \dfrac{c'_{a+3,i}}{c_{a+3,j}}A_a(i,j).                    \tag{5}
+\]
+If $l'_i=l_j$ and $A_a(i,j)\ne0$, follow (5) and (4) to the first
+different letters. At that position the target letter must be larger.
+Thus inside each equal-letter block a nonzero entry can only go from
+a source sequence to a lexicographically greater or equal target
+sequence read cyclically from the indicated starting positions.
+
+For units the two opposite triangular restrictions in (4) force equal
+letter multiplicities and invertible equal-letter blocks. A nonzero
+determinant term gives a nondecreasing matching of the cyclic sequences.
+Applying the inverse gives the opposite matching, so the two multisets
+agree and the selected words coincide. Primitivity makes all starting
+sequences distinct. Ordering them makes the equal-letter blocks triangular
+with all diagonal entries nonzero. On the diagonal (5) followed by (4)
+moves
+\[
+                      (a,j)\mapsto(a+3-l_{j+1},j+1).
+\]
+This is a single cycle of length $hn$ by (1). Multiplication around
+it gives $\lambda'=\lambda$, since each pair $(a+3,j)$ occurs once.
+For an idempotent pair on a fixed presentation the same triangularity
+holds, and the diagonal entries agree around the cycle. They are all
+zero or all one. The full $A_a,B_b$ are block triangular by (4), so
+these idempotents are all zero or all identity. The same holds for the
+original pair modulo the radical and hence for the pair itself. This
+proves indecomposability in arbitrary characteristic.
+
+\proofpart{Counting families over $\Lambda$}
+Inflate the modules along the quotient. For a given one-parameter
+family over $\Lambda$ the set of parameters whose fibres are isomorphic
+to some member attached to a fixed word is constructible. Indeed use
+the band matrices or take the cokernel of (2) modulo $J_R^4$, choosing
+bases on rank strata, and project away the word parameter and the
+isomorphism matrix. For distinct words the resulting constructible
+sets on the parameter line are disjoint. At most one can be infinite.
+Each word requires an infinite set on at least one of the finitely
+many parameter lines in the dimension range, even after finitely many
+exceptions. The two word counts give the asserted bound.
+
+In the split case with all arrows long, $A/J^3$ is the first quotient.
+In the matrix case with $L\geq5$, the degree-three corrections can
+be removed by Calculation~D and $A/J^4$ is the second quotient.
+
+\detail{Long and short arrows together}
+
+Assume all proper nonzero Nakayama-stable corners are representation-finite
+and each $\pi$-orbit has an internal arrow. By Part~14 there are one or
+two orbits of a common length $q$. Suppose there are both long and short
+arrows. Use $J,Z,H,K_d,\lambda,\sigma,S,W$ as in Calculation~B.
+Products are taken in the original algebra unless a socle modification
+is specified.
+
+\proofpart{Two changes of multiplication or representatives}
+First choose bases by endpoints for vertices, arrows, deeper layers
+and the socle. Keep products of two $W$ arrows and delete the socle
+components of all other products of two arrows. Triple products of
+radical elements are unchanged, hence associativity holds. The ideal
+$Z$ remains the socle. Indeed $K_1=\operatorname{ann}_H H$ pairs
+perfectly with the arrow space, $K_1\cap H^2$ is dual to the quotient
+by $W$, and the pairing on $W$ is nondegenerate. Multiplication by
+$W$ detects the component of $K_1$ modulo $H^2$, and multiplication
+by the remaining arrows detects the deeper component. This works on
+either side. The modified algebra is self-injective with unchanged
+socle quotient and permutation. Part~13 therefore transports the
+simple labels and their Nakayama permutation.
+
+Second, products in $H$ involving an $S$ arrow lie in $K_1\cap H^2$
+and are determined by $T(a,b,c)=\lambda(abc)$. With at least two $S$
+entries this depends only on arrow classes, since inserting a term of
+$J^2$ leaves a short arrow and forces vanishing. For general $t\in J$
+left multiplication by $t$ identifies $S$ with
+$(K_1\cap H^2)/(K_1\cap H^3)$ by the left Jordan chains of
+Calculation~B. This quotient pairs perfectly with $S$. Thus at each
+vertex $T(t,-,-)$ pairs the incoming and outgoing $S$ directions
+nondegenerately. The general element $t$ may involve long arrows.
+
+\proofpart{Arrows between the orbits}
+In the two-orbit case call the orbits $U,V$, their internal arrows
+$u,x$ and their crossing arrows $v:U\to V$, $w:V\to U$, suppressing
+the starting vertex. Number each orbit by $\pi=+1$. Each arrow type
+has constant displacement. The length balance gives $L_v=L_w$.
+If these arrows are long and $g(v)=w$ somewhere, then $vw$ is nonzero
+in $G_2(4)$. In the corner on $U$ the square of its radical maps
+in $G_2(4)$ into the span of $uu$, which is zero or a different basis
+vector. Hence $vw$ and $u$ give independent arrows of the corner at
+every starting vertex by translation. There are also two incoming
+arrows at each vertex. The separated quiver contains a cycle,
+contradicting representation-finiteness. The same argument excludes
+$g(w)=v$. The only alternative $g(v)=x$, $g(w)=u$ makes all arrows
+long. Thus the crossing arrows are short. In the one-orbit case
+there is exactly one long and one short arrow at every vertex.
+Consequently there is at most one outgoing long arrow at every vertex
+in either case.
+
+\proofpart{Vanishing of all-short triples}
+Consider either one orbit with long arrow $X$ and $S$ arrow $Y$
+such that every $Y^3$ vanishes, or two orbits with both internal
+arrows long and crossing arrows of type $S$. In the latter case write
+$X$ for the internal and $Y$ for the crossing arrows. Three crossings
+cannot end at the $\pi$-translate of the starting vertex. In both cases
+the nondegenerate contraction above gives $T(X,Y,Y)\ne0$ at each
+vertex. Its rotations are nonzero since the two short arrows make
+the higher corrections irrelevant and $\sigma$ permutes the short
+lines. Let $p,d$ be the permutations of vertices given by the long
+and short arrows. Then $d^2p=\pi$ and $d$ commutes with $\pi$, so
+$p,d$ commute.
+
+Modulo $J^3$ the long second-layer direction is $XX$, and the other
+is dual to the short arrow. Both $XY$ and $YX$ are nonzero in this
+second direction whereas $YY$ has zero component there. All socles lie
+in $J^3$, so the quadratic relations are $YY=0$, $XY=\lambda_iYX$
+with nonzero $\lambda_i$. Calculation~C with $r=p^{-1}d$ excludes
+this case, even for parallel arrows.
+
+\proofpart{Cases admitting a grading}
+With one orbit and a $W$ direction only straight long paths and the
+quadratic pairing on $W$ remain after the socle modification. Assign
+degrees $1/L$ to the long arrows of length $L$ and $1/2$ to $W$.
+The same applies to two orbits with crossings of type $W$. An internal
+$S$ arrow, if present, has nonzero cube by the contraction, and is
+assigned degree $1/3$. Clear the denominators in all these gradings.
+
+There remains the one-orbit case with an $S$ arrow $Y$ and $Y^3$
+nonzero everywhere by transitivity. Write $d_X,d_Y$ for the two
+displacements. If $T(X,Y,Y)\ne0$ then $d_X+2d_Y=3d_Y=1$ in
+$\Z/q\Z$, so the arrows are parallel. At each vertex replace $X$ by
+\[
+                    X-\frac{T(X,Y,Y)}{T(Y,Y,Y)}Y .
+\]
+This determines the long line uniquely and $\sigma$ carries it to
+the corresponding line. All triples with two short and one long
+arrow have zero value. For nonparallel arrows this already holds.
+If $T(Y,X,X)\ne0$ then $d_Y+2d_X=Ld_X=1$, so we may add a multiple
+of $X^{L-2}$ to $Y$ to kill this coefficient using $X^L$. This is
+still an admissible lift and preserves the preceding vanishing.
+Rotate only the initial long arrow, first in $XXY$ and then in $XYX$,
+to obtain $YXX$. Higher corrections of the long arrow vanish because
+$Y$ remains present. Thus all mixed quadratic products vanish in $H$.
+Its basis consists of proper long prefixes and $Y,Y^2$. After the
+socle modification use the degrees $1/L,1/3$. In each graded case
+Part~13 gives equality.
+
+\proofpart{The remaining mixed case}
+Assume $x$ long and $v,w$ of type $S$. Nondegeneracy of the contraction
+at $V$ gives $T(u,v,w)\ne0$, so $u$ cannot be of type $W$. The case
+with $u$ long has already been excluded. Hence
+\[
+                L_u=L_v=L_w=3,\qquad L_x=n\geq4.
+\]
+A basis of $H$, with all possible starting vertices understood, is
+\[
+              u,v,w,\ uv,vw,wu,\ x,x^2,\ldots,x^{n-1}.
+\]
+Indeed the three short two-step paths pair respectively with $w,u,v$,
+and cannot pair with $x$. The last long prefix pairs only with $x$.
+This proves independence and the number of elements is correct by
+Calculation~B.
+
+Up to rotation, the only triples involving short arrows contributing
+to $\lambda$ are $uvw,u^3,vxw$. The first is nonzero, and each of
+the others is either everywhere zero or everywhere nonzero. Rotation
+only uses the first-layer action of $\sigma$ since there are at least
+two short arrows. Two copies of $x$ and one short arrow cannot close
+at the $\pi$-translate. After deleting the socle components of arrow
+products, degrees $a,b,c,d$ for $u,v,w,x$ give a grading with socle
+degree one precisely under the conditions
+\[
+ \begin{gathered}
+ nd=1,\qquad a+b+c=1,\\
+ 3a=1\quad(u^3\ne0),\qquad b+d+c=1\quad(vxw\ne0).
+ \end{gathered}
+\]
+In fact each product involving a short arrow is expanded in the last
+prefixes by pairing with a complementary arrow. Each nonzero coefficient
+requires exactly the corresponding triple to have degree one. If either
+of the last two conditions is absent, a rational solution exists, and
+Part~13 applies after clearing denominators.
+
+If both occur, the arrow displacements satisfy the same equations
+modulo $q$. Thus $d_x=d_u$, $3d_x=1$, and $q\mid n-3$. On the modified
+algebra take a functional equal to one on the socle generators and zero
+on vertices and the displayed proper prefixes. Write $g=(u\,v\,w)(x)$
+for the straight successor and $f=(u)(v\,x\,w)$ for the other successor,
+respecting actual endpoints. Let $\sigma_0$ translate the arrows by
+$\pi$, and $B_y$ be the full straight path starting with $y$. Then
+\[
+ \sigma(y)=\frac{\lambda(B_y)}{\lambda(B_{gy})}\sigma_0 y
+          =\frac{\lambda(y\,fy\,f^2y)}
+                 {\lambda(fy\,f^2y\,f^3y)}\sigma_0 y .
+\]
+For the first equality only the straight complement pairs nontrivially
+with $y$. It is $x^{n-1}$ for $x$ and respectively $vw,wu,uv$ for
+$u,v,w$. On the other side these complements pair with $\sigma_0 y$.
+The second equality follows by rotating the nonzero triples.
+Multiplying along each orbit, $\sigma^q$ scales the four arrow types
+by $Z_u,Z_v,Z_w,Z_x$ with
+\[
+                    Z_x=Z_u=1,\qquad Z_uZ_vZ_w=1.
+\]
+Thus $\sigma^q$ is inner, by conjugation with a diagonal unit constant
+on each orbit. By Part~13 the original labels from the opposite
+algebra are individually fixed by $\nu^q$. Finally the proper prefixes
+together with the top and socle give the folded Cartan relations
+\[
+                         \begin{pmatrix}4&2\\2&n+1\end{pmatrix}.
+\]
+These are precisely the relations used for the comparison in Part~14.
+
+\proofpart{Conclusion}
+Calculation~F gives the last relation matrix used in Part~14.
+Thus the numbers of simple modules agree in each corresponding
+pair of representation-infinite blocks. The representation-finite
+blocks and isolated objects were counted in Part~1. Summing and
+applying the reduction to Frobenius parts gives $s(A)=s(B)$.
+\end{demonstration}
+
+\begingroup
+\pdfbookmark[1]{References}{refs}
+\renewcommand{\refname}{References}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}%
+  {-13pt plus -1pt minus -1pt}{9pt}{\normalfont\fontsize{10}{11.5}\selectfont\bfseries}}
+\makeatother
+\fontsize{8.25}{9.65}\selectfont
+\setlength{\labelsep}{5pt}
+\begin{thebibliography}{CCWX26}
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\bibitem[ARS95]{ARS95}
+Auslander, M., Reiten, I., Smal{\o}, S.O.:
+\doi{10.1017/CBO9780511623608}{Representation Theory of Artin Algebras}.
+Cambridge Studies in Advanced Mathematics, vol.~36.
+Cambridge University Press, Cambridge (1995)
+\bibitem[Bon23]{Bon}
+Bongartz, K.: On representation-finite selfinjective algebras,
+coverings, multiplicative bases \dots\ \arXiv{2305.17418v1} (2023)
+\bibitem[BR87]{BR87}
+Butler, M.C.R., Ringel, C.M.:
+\doi{10.1080/00927878708823416}{Auslander--Reiten sequences with few
+middle terms and applications to string algebras}.
+Comm. Algebra \textbf{15}, 145--179 (1987)
+\bibitem[CKL13]{CKL}
+Chan, A., Koenig, S., Liu, Y.: Simple-minded systems, configurations
+and mutations for representation-finite self-injective algebras.
+\arXiv{1305.2576v1} (2013)
+\bibitem[CCWX26]{CCWX}
+Chen, L., Chen, Z., Wen, Y., Xia, W.: Auslander--Reiten translation
+and the representation dimension of tame algebras.
+\arXiv{2611.41684} (2026)
+\bibitem[CB88]{CB88}
+Crawley-Boevey, W.W.: On tame algebras and bocses.
+Proc. Lond. Math. Soc. (3) \textbf{56}, 451--483 (1988)
+\bibitem[CB91]{CB91}
+Crawley-Boevey, W.:
+\doi{10.1112/plms/s3-63.2.241}{Tame algebras and generic modules}.
+Proc. Lond. Math. Soc. (3) \textbf{63}, 241--265 (1991)
+\bibitem[EKM26]{EKM}
+Easwar, R., Kuber, A., Mittal, M.: On Zeta functions and
+$\mu$-series of string algebras. \arXiv{2604.03108} (2026)
+\bibitem[KZ00]{KZ00}
+Krause, H., Zwara, G.:
+\doi{10.1112/S0024609300007293}{Stable equivalence and generic modules}.
+Bull. Lond. Math. Soc. \textbf{32}, 615--618 (2000)
+\bibitem[LL22]{LL}
+Li, N., Liu, Y.: The liftability question for stable equivalences
+between representation-finite self-injective algebras.
+\arXiv{2107.09393v2} (2022)
+\bibitem[XZ26]{XZ26}
+Xi, C., Zhang, J.:
+\doi{10.1007/s00208-026-03422-8}{New invariants of stable equivalences and
+Auslander--Reiten conjecture}. Math. Ann. \textbf{394}, Art.~99 (2026)
+\bibitem[XZ23]{XZpre}
+Xi, C., Zhang, J.: New invariants of stable equivalences of algebras.
+\arXiv{2207.10848v4} (2023). Preprint numbering for the proof of Lemma~3.13(4)
+\end{thebibliography}
+\endgroup
+\end{document}

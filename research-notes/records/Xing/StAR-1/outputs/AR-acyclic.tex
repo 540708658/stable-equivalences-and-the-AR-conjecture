@@ -1,0 +1,879 @@
+\IfFileExists{C:/Windows/Fonts/simsun.ttc}{\PassOptionsToClass{fontset=windows}{ctexart}}{\PassOptionsToClass{fontset=fandol}{ctexart}}
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+\usepackage[left=22.5mm,right=22.5mm,top=23.7mm,bottom=22.5mm,headsep=7mm,headheight=17pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,booktabs,tabularx,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{17304A}\definecolor{teal}{HTML}{00675C}\definecolor{rulegray}{HTML}{C1D1D9}
+\hypersetup{colorlinks=true,bookmarksopen=true,bookmarksopenlevel=0,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={稳定等价的 AR 猜想与 Gorenstein 对称猜想}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}稳定等价的 AR 猜想与同调猜想}\fancyhead[R]{\small\color{teal}主文\quad 稳定等价与自内射维数}
+\fancyfoot[C]{\small\color{ink}\thepage}\renewcommand{\headrulewidth}{.4pt}
+\linespread{1.55}\setlength{\parindent}{0pt}\setlength{\parskip}{.72em}\setlength{\emergencystretch}{2em}\raggedbottom
+\setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=2em,topsep=.25em,itemsep=.25em,parsep=0pt}
+\newcommand{\sect}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\bfseries\color{teal}#1}\hspace{.72em}{\LARGE\bfseries\color{ink}#2}\par\vspace{.3em}}
+\newcommand{\hd}[1]{\par\smallskip{\bfseries\color{ink}#1}\quad}
+\newcommand{\bt}[1]{\par\vfill{\color{rulegray}\hrule height .6pt}\vspace{.45em}{\small #1\par}}
+\newcommand{\qedm}{\hfill$\square$}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\md}{\mbox{-}\mathrm{mod}}
+\newcommand{\pr}{\mbox{-}\mathrm{proj}}
+\newcommand{\smd}[1]{\underline{#1\md}}
+\newcommand{\stgr}[1]{\underline{#1\mbox{-}\mathrm{grmod}}}
+\newcommand{\X}{\mathcal X}\newcommand{\Y}{\mathcal Y}\newcommand{\C}{\mathcal C}
+\newcommand{\U}{\mathcal U}\newcommand{\W}{\mathcal W}
+\newcommand{\HR}{\mathcal H}\newcommand{\TA}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\FF}{\mathbb F}
+\newcommand{\Db}{\mathrm D^b}\newcommand{\Kb}{\mathrm K^b}
+\DeclareMathOperator{\Ext}{Ext}\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\pd}{pd}\DeclareMathOperator{\idim}{id}
+\DeclareMathOperator{\domdim}{domdim}\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Tor}{Tor}\DeclareMathOperator{\add}{add}\DeclareMathOperator{\Filt}{Filt}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\thick}{thick}\DeclareMathOperator{\per}{per}
+\newcommand{\ST}{\mathsf{StAR}}\newcommand{\GSC}{\mathsf{GSC}}
+\newcommand{\cx}[1]{\textup{#1}}
+\newcommand{\arrowp}[2]{\underline{\textup{(#1)}\Rightarrow\textup{(#2)}}}
+\newcommand{\Gr}{\mathrm G}
+\newcommand{\Ga}{\mathsf G}
+\newcommand{\Rf}{\mathsf P}
+\newcommand{\Gfam}{\mathfrak G}
+\newcommand{\Tf}{\mathsf T}
+\newcommand{\ud}{\underline{\End}}
+\newcommand{\rh}{\mathbf R\!\Hom}
+\newcommand{\stpart}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\DX}{\mathcal D}
+\newcommand{\scrF}{\mathscr F}
+\newcommand{\Cat}{\mathcal C}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\Gsym}{\operatorname{Sym}}
+\newcommand{\resAR}{\mathsf{StAR}_{\rm res}}
+\newcommand{\perpAR}{\mathsf{StAR}_{\perp}}
+\newcommand{\ufhom}{\underline{\Hom}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\ftpart}[2]{\newpage\sect{F#1}{#2}}
+
+\newcommand{\GP}{\operatorname{Gproj}}
+\newcommand{\okX}{\mathcal R}
+\newcommand{\Cond}{\mathsf{Exist}}
+\newcommand{\minAR}{\mathsf{StAR}_{\rm min}}
+\newcommand{\graAR}{\mathsf{StAR}_{\rm Gp}}
+\newcommand{\rtpart}[2]{\newpage\sect{R#1}{#2}}
+\newcommand{\Syz}{\mathcal S}
+\newcommand{\fC}{\mathcal H}
+\newcommand{\ffinj}{\mathcal I_{\rm f}}
+\newcommand{\lvl}{\mathsf L}
+\newcommand{\tocjump}[2]{\hyperlink{sec#1.1}{#2}}
+\newcommand{\gotop}{\hyperlink{introAK.0}{\small\color{teal}稳定等价的 AR 猜想与同调猜想}}
+\fancyhead[L]{\gotop}
+\begin{document}
+\fontsize{12pt}{16pt}\selectfont
+\newpage
+\pagenumbering{arabic}\renewcommand{\thepage}{AK\arabic{page}}
+\fancyhead[R]{\small\color{teal}正合复形与奇异范畴}
+\pdfbookmark[0]{奇异范畴的双侧有限性、Serre 函子和正交类}{introAK}
+\newcommand{\akpart}[2]{\newpage\sect{AK#1}{#2}}
+\newcommand{\akI}{\mathcal I}
+\newcommand{\akP}{\mathcal P}
+\newcommand{\akE}{\mathcal E}
+\newcommand{\akB}{\mathcal B}
+\newcommand{\akS}{\mathcal S}
+\newcommand{\akC}{\mathcal C}
+\newcommand{\akK}{\mathrm K}
+\newcommand{\akD}{\mathrm D}
+\newcommand{\akQ}{\mathcal Q}
+\newcommand{\akY}{\mathcal Y}
+\newcommand{\akX}{\mathcal X}
+\newcommand{\akM}{\mathcal M}
+\newcommand{\akF}{\mathscr F}
+\newcommand{\akH}{\mathscr H}
+\newcommand{\akT}{\mathscr T}
+\newcommand{\akN}{\mathcal N}
+\newcommand{\akZ}{\mathcal Z}
+\newcommand{\akR}{\mathcal R}
+\newcommand{\akU}{\mathcal U}
+\newcommand{\akHom}{\operatorname{Hom}^\bullet}
+\newcommand{\akac}{\mathrm{ac}}
+\newcommand{\aksg}{\mathrm D_{\mathrm{sg}}}
+\newcommand{\akproj}{\operatorname{proj}}
+\newcommand{\akinj}{\operatorname{inj}}
+\newcommand{\akProj}{\operatorname{Proj}}
+\newcommand{\akInj}{\operatorname{Inj}}
+\newcommand{\akmd}{\operatorname{mod}}
+\newcommand{\akMd}{\operatorname{Mod}}
+\newcommand{\akcn}{\operatorname{Cone}}
+\newcommand{\aktot}{\operatorname{Tot}^{\oplus}}
+\newcommand{\akHF}{\mathsf{HF}}
+\newcommand{\aklt}{\otimes^{\mathbf L}}
+\newcommand{\akch}{\mathsf c}
+\newcommand{\akdh}{\mathsf d}
+\newcommand{\aklp}{\mathsf L}
+\newcommand{\akrp}{\mathsf R}
+\begin{center}
+ {\LARGE\bfseries\color{ink}从奇异范畴的单侧有限性到两侧对偶}\\[5pt]
+ {\large\color{teal}一个全忠实函子、两个正交类及 Serre 函子}\\[4pt]
+ {\small 研究稿\quad 2026 年 12 月 15 日}
+\end{center}
+取代数闭域 $k$ 上的有限维代数 $A$，$D=\Hom_k(-,k)$。本章用\textbf{右模}。令 $\akB=\Db(\akmd A)$，其中模有限生成。定义
+\[
+  \akS=\akB/\thick A=\aksg(A^\op),\qquad
+  \akC=\akB/\thick DA\simeq\aksg(A)^\op .
+\]
+再用任意维右模，取无界正合复形的同伦范畴
+\[
+       \akP=\akK_{\akac}(\akProj A),\qquad
+       \akI=\akK_{\akac}(\akInj A).
+\]
+$\akHF(A)$ 始终指左模奇异范畴的 Hom 有限维。因此 $\akS$ 的 Hom 有限性是 $\akHF(A^\op)$。
+
+\hd{定理一}
+仅假设 $\akHF(A^\op)$。有显式的全忠实三角函子 $\Phi:\akP\to\akI$，保任意积和余积，且自然地
+\[
+        \Hom_{\akI}(\Phi P,I)=\Hom_{\akK(\akMd A)}(P,I).
+\]
+下列五个条件等价。
+\begin{enumerate}
+ \item $\akHF(A)$。
+ \item $\Phi$ 是三角等价。
+ \item $\Phi$ 将紧对象送到紧对象。
+ \item $\Phi$ 的像包含 $\akI$ 的紧生成元 $\akch(A/\rad A)$。
+ \item 在任意正合内射复形 $I$ 上，若每个正合投射复形到它的链映射都零伦，则 $I$ 可缩。
+\end{enumerate}
+第 (4) 项的生成元可选成各项都有限维的复形。在这五项成立时，$\akS$ 与 $\akC$ 三角等价，而且两边都有 Serre 自等价。
+\bt{下页给出单侧有限时的两个核公式及普通 Gorenstein 对称性。第 AK21 页刻画左 Serre 函子与 Serre 自等价。第 AK26--AK31 页以同一个 Serre 条件分别刻画普通对称性和完整稳定计数。}
+\akpart{2}{一个对角逼近核给出的四个函子}
+\hd{来自第 MX 章的输入}
+由《对角双模、奇异范畴与 Gorenstein 对称性》MX2--MX8，$\akHF(A^\op)$ 等价于存在有限维双模的短正合列
+\[
+      0\to K\to E\to A\to0,\quad
+         E\in\akE=\add\Filt\{A\otimes_k W: W\in\akmd A\},\quad
+                              K_A\text{ 内射}.                           \tag{AK1}
+\]
+取极小右 $\akE$-逼近即可。$\Filt$ 指有限次扩张。$E,K$ 左投射，列在两侧分别分裂。记 $T(X)=X\otimes_A K$。第 AK3 页的 $\Phi$ 是逐项作 $T$ 后再平移一次。还有两个三角函子
+\[
+       \theta,\mu:\akS\to\akC,\qquad
+       \theta X=(X\otimes_A K)[1],\qquad \mu X=(X\otimes_A DK)[-1].
+\]
+两只双模都左投射、右内射，故两式有定义。对立代数的相应构造加上对偶，给出两侧有限时的逆函子。
+
+\hd{定理二}
+若 $\akHF(A^\op),\akHF(A)$ 都成立，则 $\mu,\theta$ 都是三角等价，且
+\[
+    \boxed{\quad D\Hom_{\akS}(X,Y)\simeq\Hom_{\akC}(\theta Y,\mu X[-1]).
+                    \quad}                                             \tag{AK2}
+\]
+所以 $\akS$ 的右 Serre 函子为 $\theta^{-1}\mu[-1]$。
+
+\hd{定理三}
+设 $r=\idim A_A<\infty$，则 $\akHF(A^\op)$ 自动成立。此时 $\theta$ 是自然商，$\mu$ 是 $-\aklt_A DA$ 诱导的函子。取两侧正交，与 $\akI$ 中紧对象相交，并用 $\akI^c=\akS$ 识别，得到
+\[
+  \begin{aligned}
+  (\im\Phi)^\perp\cap\akI^c&\simeq\ker\theta=\thick(DA)/\thick A,\\
+  {}^\perp(\im\Phi)\cap\akI^c&\simeq\ker\mu\simeq{}^\perp_{\akB}\thick A .
+  \end{aligned}                                                       \tag{AK3}
+\]
+第一行消失恰当 $\ell=\idim {}_AA<\infty$。若 $\ell=\infty$，则右模 $DA$ 给出的非零紧对象 $\akch(DA)$ 可用有上界、每项有限生成的正合内射复形表示。
+\bt{没有断言第二行消失即推出第一行消失。第 MX21--MX23 页已给出在 $r$ 有限时 $\akHF(A)\iff\ell<\infty$。本章将它改写成无界正合复形的等价与正交条件。}
+\akpart{3}{经过一个复形的全部箭都零伦}
+\hd{第 1 步\quad 一个消失}
+一切 Hom 复形对次数取直积，张量积复形取直和总复形。任取右模的正合复形 $Z$，不限制其项，设 $F\in\akE$。则 $Z\otimes_A F$ 正合，且对任意逐项投射的复形 $P$ 和逐项内射的复形 $I$ 有
+\[
+ \boxed{\quad
+   H^*\akHom(P,Z\otimes_A F)=H^*\akHom(Z\otimes_A F,I)=0 .
+          \quad}                                                       \tag{AK4}
+\]
+若 $F=A\otimes_k W$，则 $Z\otimes_A F=Z\otimes_k W$ 可缩，因为 $Z$ 在 $k$ 上可缩。每一步滤过列在左侧分裂，故同 $Z$ 张量仍逐项正合。再取上述两种 Hom，由投射性、内射性及积的正合性，仍为复形的正合列。用长正合列、直和项即证。
+
+\hd{第 2 步\quad 双方的表示公式}
+对 $P\in\akP$，(AK1) 张量后给出
+\[
+       0\to TP\to P\otimes_A E\to P\to0 .
+\]
+列逐项分裂，因为 $P$ 逐项投射。取其在同伦范畴的连接箭 $\delta_P:P\to TP[1]=\Phi P$。它与链映射自然相容，且 $\Phi P\in\akI$。由 (AK4) 得
+\[
+ \begin{aligned}
+     \Hom_{\akI}(\Phi P,I)&\overset{\delta_P^*}{\simeq}\Hom_{\akK}(P,I)
+                                             &&(I\in\akI),\\
+     \Hom_{\akP}(Q,P)&\overset{(\delta_P)_*}{\simeq}\Hom_{\akK}(Q,\Phi P)
+                                             &&(Q\in\akP).
+ \end{aligned}                                                         \tag{AK5}
+\]
+把两式用于 $Q,P$，由自然性即知 $\Phi$ 全忠实。因为 $K$ 有限维，张量保余积且保积。这里投射模的积仍投射，因任一投射都是自由模的直和项，而 $(V\otimes_k A)$ 型模的积仍是这种模。内射模的和、积同理用 $DA$ 即可。
+\bt{不需要从各层可缩推出整个 $Z\otimes_A F$ 可缩。证明只需要两种 Hom 的消失。下文 $\akK$ 不带括号时表示 $\akK(\akMd A)$。}
+\akpart{4}{对立代数上构造反向的函子}
+\hd{第 3 步\quad 对立侧的逼近}
+现在再加上 $\akHF(A)$。给 $A^\op$ 取 (AK1)，把两边作用换回 $A$ 的作用后记为
+\[
+                0\to K_l\to E_l\to A\to0 .
+\]
+此时 $K_l$ 左内射、右投射，$E_l\in\add\Filt\{V\otimes_k A:V\in A\md\}$。以下写 $M^\vee=\Hom_{A^\op}(M,A)$，以右 $A$-模取对偶，仍为 $A$-双模。因各列右分裂，有
+\[
+               0\to A\to E_l^\vee\to K_l^\vee\to0,\qquad
+                                  E_l^\vee\in\akE .
+\]
+最后一条用 $(V\otimes A)^\vee=A\otimes DV$。
+
+令 $U=-\otimes_A K_l^\vee=\Hom_{A^\op}(K_l,-)$。它正合，且 $U(DA)=D K_l$ 为右投射模，故 $U$ 将一切内射模送到投射模。对 $I\in\akI$，下面的列逐项分裂
+\[
+             0\to I\to I\otimes_A E_l^\vee\to UI\to0 .
+\]
+取连接箭 $\epsilon_I:\Psi I=UI[-1]\to I$。由 (AK4)，对 $P\in\akP,\ J\in\akI$ 有
+\[
+    \Hom_{\akP}(P,\Psi I)\simeq\Hom_{\akK}(P,I),\qquad
+    \Hom_{\akI}(I,J)\simeq\Hom_{\akK}(\Psi I,J).
+\]
+与 (AK5) 比较，由 Yoneda 引理得 $\Psi\Phi\simeq1,\ \Phi\Psi\simeq1$。例如任给 $P,Q\in\akP$，
+\[
+   \Hom_{\akP}(Q,\Psi\Phi P)\simeq\Hom_{\akK}(Q,\Phi P)
+                           \simeq\Hom_{\akP}(Q,P).
+\]
+这证明定理一的 $(1)\Rightarrow(2)$。两个正合函子均保逐项有限生成的复形。只限制到这些复形上也得到三角等价。
+\bt{这里要取的是关于右正则模的对偶 $(-)^\vee$。在无穷维复形上直接用两次 $k$-对偶不能保证恢复原来的项。}
+\akpart{5}{把有限模放入正合内射复形}
+\hd{第 4 步\quad 一个通用模型}
+本页到第 AK8 页不假设 Hom 有限性。以下给出所用的紧对象模型，并固定其表示同构。令 $X$ 是有限生成右模的有界复形，$P_X\to X$ 为有上界的逐项有限生成投射分解，取
+\[
+                Q_X=\akcn(P_X\to X).
+\]
+对模 $M$ 取函子性内射分解 $M\to iM$，例如反复用 $M\to\Hom_k(A,M)$ 及其余核。对复形 $Z$ 逐项取此分解，记 $i_\oplus Z$ 为所得双复形的直和总复形。置
+\[
+                   \akch X=i_\oplus Q_X.
+\]
+投射分解可用双侧 bar 分解与 $X$ 张量，或反复用 $M\otimes_k A\to M$。这些选取对模加性，直和总复形对链映射的锥相容。$Z\to i_\oplus Z$ 对有上界的 $Z$ 为拟同构。事实上取从下方逐步扩大的有限粗截断，先对有限个列验算，再取递增并。故 $\akch X\in\akI$。
+
+\hd{第 5 步\quad 对任意 $I\in\akI$ 的表示}
+有自然同构
+\[
+                \Hom_{\akI}(\akch X,I)\simeq H^0\akHom(X,I).             \tag{AK6}
+\]
+先看一只模 $M$，$M\to iM$ 的锥有下界且正合。这样的复形到逐项内射复形的每支箭都零伦，从最低次起由内射性逐步延拓同伦即可。因此 $i_\oplus Z\to I$ 上的 Hom 可沿 $Z\to i_\oplus Z$ 计算。对有界 $Z$ 用有限列归纳。对有上界的 $Z$ 用上述有限粗截断，各 Hom 塔的限制逐次满射，其比较箭的锥逐次正合，逆极限仍正合。可用积上的 $1-$移位满射证明最后一步。
+
+再由 $P_X$ 为有上界的投射复形，$\akHom(P_X,I)$ 正合，得 (AK6)。对应于 $1_{\akch X}$ 的是 $X\to Q_X\to i_\oplus Q_X$。
+\bt{(AK6) 表明 $\akch$ 使有界正合复形及完美复形成为零对象。此计算对任意有界复形成立，因此 $\akch$ 诱导三角函子 $\akS\to\akI$。}
+\akpart{6}{在内射复形一侧验证全忠实}
+\hd{第 6 步\quad 直和与直积的商}
+记 $\akHom_{\mathrm f}$ 为有限支撑的 Hom 复形，即每个次数改用直和。取有界的 $X,Y$。由 (AK6)，$\Hom_{\akI}(\akch X,\akch Y[n])$ 为下列锥的第 $n$ 次上同调
+\[
+     \akcn\left(\akHom(X,i_\oplus P_Y)\longrightarrow
+                                     \akHom(X,i_\oplus Y)\right).
+\]
+它自然拟同构于
+\[
+     \akcn\left(\akHom_{\mathrm f}(P_X,P_Y)
+                             \longrightarrow\akHom(P_X,P_Y)\right).     \tag{AK7}
+\]
+具体地，对 $Z=P_Y$ 将左项与
+\[
+          \bigoplus_{j}\akHom(P_X,i(Z^j))[-j]
+\]
+组成的总复形比较，带上 $Z$ 的微分。逐列用 $P_X\to X$ 和 $Z^j\to i(Z^j)$，两支比较箭皆为拟同构，因为投射分解有上界，内射分解有下界。先取有限粗截断再取并。因 $X$ 有界且逐项有限生成，第一项的直和正好是所需的直和。对 $Z=Y$ 同理。此时 $Y$ 有界，$\akHom_{\mathrm f}(P_X,Y)=\akHom(P_X,Y)$，再用 $P_Y\to Y$。这给出交换的比较图，故得到 (AK7)。
+
+按第 MX8 页，把 $P_Y$ 高于 $-a$ 次的项删掉，投影的锥完美。这些分母在靶端共尾，因为任意给定的有界投射复形到截断尾部及相邻平移的 Hom 最终为零。对箭复形取余极限，正好取掉有限支撑部分。由此
+\[
+   \Hom_{\akI}(\akch X,\akch Y[n])\simeq
+                        \Hom_{\akS}(X,Y[n]).
+\]
+经比较，$Y\to\akch Y$ 给出 $P_Y$ 的恒等类。由自然性，普通链映射及分母的逆均回到原来的箭，故这是 $\akch$ 给出的全忠实同构。
+\bt{此处不能把一开始的 $i_\oplus P_Y$ 改用直积总复形。两个 Hom 复形的差正是决定奇异态射的部分。}
+\akpart{7}{正合投射复形一侧的紧对象}
+\hd{第 7 步\quad 投射侧的表示公式}
+对右模有界复形 $Y$，取左投射分解 $Q\to DY$，逐项有限生成且有上界。写 $V=\Hom_A^\bullet(Q,A)$，取同伦投射分解 $pV\to V$，各项投射。令
+\[
+              \akdh Y=\akcn(pV\to V)\in\akP .
+\]
+可将 $pV$ 构造成半自由复形。先用移位自由模映到 $V$ 的各次闭元，随后对当前箭的锥的全部闭元添自由生成元消去对应类。每一步的商是自由模的移位的和，故取并后仍同伦投射，且锥正合。取全部闭元时可函子化。也可以用同伦投射提升的唯一性，$p$ 在同伦范畴是包含的右伴随，$\akdh$ 是到正合子范畴的左伴随作用于 $V$。
+
+对任意 $P\in\akP$，有
+\[
+ \Hom_{\akP}(\akdh Y,P)=H^0\akHom(V,P)\simeq H^0(P\otimes_A DY).           \tag{AK8}
+\]
+第一式由 $\akHom(pV,P)$ 正合。第二式中，$\akHom(V,P)$ 是 $P\otimes_A Q$ 的直积总复形。可选 $Q\to DY$ 逐项满。张量其有上界的正合核后，直积总复形正合。对一个闭元从核的最高次分量开始逐步取原像，因每个 $P^j$ 平坦，每一步所剩的该列分量在核的方向上是边界。所取全部原像允许有无限支撑，故确实给出同一个原像。
+
+右侧对 $Y$ 的有界拟同构不变，对有界内射复形取零。由此及 Yoneda 引理，$\akdh$ 诱导协变三角函子 $\akC\to\akP$。这里 $D$ 先反向一次，再对左投射分解作对偶时又反向一次。
+\bt{在不要求有限维的 $P$ 上，$H^0\akHom(P,Y)$ 等于 (AK8) 右端的 $k$-对偶。反方向不擅自用二次对偶。}
+\akpart{8}{两个紧生成元与两个商}
+\hd{第 8 步\quad 验证投射侧}
+令 $Q_X\to DX,Q_Y\to DY$ 为左投射分解，$V_Y=\akHom_A(Q_Y,A)$。由 (AK8)，$\Hom_{\akP}(\akdh X,\akdh Y[n])$ 为
+\[
+      \akcn\left(pV_Y\otimes_A DX\to V_Y\otimes_A DX\right)
+\]
+的第 $n$ 次上同调。将左项换成 $pV_Y\otimes_A Q_X$，因 $pV_Y$ 半自由得到拟同构。再与 $V_Y\otimes_A Q_X$ 比较，因 $Q_X$ 有上界且逐项投射仍为拟同构。所得锥为
+\[
+      \akcn\left(\akHom_{\mathrm f}(Q_Y,Q_X)\to\akHom(Q_Y,DX)\right).
+\]
+同第 AK6 页，右端可换为 $\akHom(Q_Y,Q_X)$。按 (AK7)，得到 $\Hom_{\aksg(A)}(DY,DX[n])=\Hom_{\akC}(X,Y[n])$。在 $X=Y$ 时，$V_Y\to\akdh Y$ 给出的类对应 $Q_Y\to DY$，即恒等类。因此 $\akdh$ 全忠实。
+
+\hd{第 9 步\quad 生成性}
+由 (AK6)、(AK8)，这两个函子的值都是紧对象。令 $S=A/\rad A$。若 $\Hom(\akch S,I[n])=0$ 对所有 $n$ 成立，由组成列对任意有限生成模都成立。因此 $I$ 的每个闭元模对所有有限生成模的一次 Ext 消失，故内射，$I$ 可缩。同理若 $P\otimes_A DS$ 正合，则 $P$ 每一闭元模与所有左单模的一次 Tor 消失，故投射。最后一条也可用任意维模的投射盖及根基幂零验证。
+
+因此这两个像的厚闭包分别是全部紧对象。奇异范畴的幂等元分裂，所以像本身已是厚的，得到
+\[
+                 \akch:\akS\simeq\akI^c,\qquad \akdh:\akC\simeq\akP^c .
+\]
+\bt{末段分别用 \href{https://stacks.math.columbia.edu/tag/09SM}{Stacks Project，命题 13.37.6} 与 \href{https://www.kurims.kyoto-u.ac.jp/EMIS/journals/DMJDMV/vol-16/32.pdf\#page=5}{X.-W. Chen，推论 2.4}。本页 $Q_X$ 表示左投射分解，与第 AK5 页的锥不同。}
+\akpart{9}{逐项有限生成恰好对应 Hom 有限}
+\hd{第 10 步\quad 换去无限直和}
+恢复 $\akHF(A^\op)$ 和 (AK1)。取 $Q_X=\akcn(P_X\to X)$ 如第 AK5 页，令 $TX\to i(TX)$ 是有下界的内射分解。则
+\[
+    \boxed{\quad \akch X\simeq
+               \akcn\left(TP_X\longrightarrow i(TX)\right)[1].\quad}     \tag{AK9}
+\]
+右端为逐项有限生成的正合内射复形。为验证公式，在到任意 $I\in\akI$ 的 Hom 中，右端可由 $(TQ_X)[1]$ 代替，因为 $TX\to i(TX)$ 的锥是有下界的正合复形。再用
+\[
+           0\to TQ_X\to Q_X\otimes_A E\to Q_X\to0
+\]
+及 (AK4)。虽不要求此列逐项分裂，取到 $I$ 的 Hom 后仍逐项正合。长正合列给出
+\[
+    H^0\akHom((TQ_X)[1],I)\simeq H^0\akHom(Q_X,I)
+                                      \simeq H^0\akHom(X,I).
+\]
+由 (AK6) 及 Yoneda 引理，得到 (AK9)。可对有界复形及链映射用上述双复形模型，比较同构对 $X$ 自然。
+
+\hd{第 11 步\quad 反向与单个检验对象}
+若只知道 $\akch S$ 可以用逐项有限生成的正合内射复形表示，则 (AK6) 表明 $\Hom_{\akS}(S,S[n])$ 对所有 $n$ 都有限维。用组成列、截断及长正合列得到 $\akHF(A^\op)$。故有三条件等价
+\begin{enumerate}
+ \item 右模奇异范畴的 Hom 全部有限维。
+ \item $\akI$ 的每个紧对象都可用逐项有限生成的正合内射复形表示。
+ \item $\akch S$ 可以这样表示。
+\end{enumerate}
+\bt{没有断言逐项有限生成的正合复形一律紧。本页只从紧对象出发询问有限生成的表示。第 MX21 页说明其 Hom 判据只用一个平移次数也足够。}
+\akpart{10}{同一全忠实函子的两种紧对象公式}
+\hd{第 12 步\quad 从紧对象出发}
+仍只假设 $\akHF(A^\op)$。取 $X,Y\in\akB$ 以及任意 $P\in\akP$。有自然同构
+\[
+ \boxed{\begin{aligned}
+ \Hom_{\akI}(\akch X,\Phi P)&\simeq\Hom_{\akP}(\akdh\mu X,P),\\
+ \Hom_{\akI}(\Phi P,\akch Y)&\simeq D\Hom_{\akP}((\akdh\theta Y)[1],P).
+ \end{aligned}}                                                       \tag{AK10}
+\]
+先由 (AK6) 及 $\Phi P=TP[1]$，左上为
+\[
+  H^1\akHom(X,P\otimes_A K)
+       =H^1(P\otimes_A\akHom(X,K))
+       =H^1(P\otimes_A D(X\otimes_A DK)).
+\]
+第一步张量移出用 $P$ 逐项投射且 $X$ 有界逐项有限生成。最后一步是有限维右模到 $K$ 的 Hom 的对偶公式。由 (AK8) 及 $\mu X=(X\otimes_A DK)[-1]$ 得到第一式。
+
+\hd{第 13 步\quad 指向紧对象}
+由 (AK5) 和 (AK9)，第二式左边可写成
+\[
+ \begin{aligned}
+     H^0\akHom(P,\akch Y)
+       &\simeq H^2\akHom(P,TP_Y)\\
+       &\simeq H^2\akHom(P,TY)\\
+       &\simeq D H^{-2}(P\otimes_A D(TY)).
+ \end{aligned}
+\]
+第一步用 $i(TY)$ 有下界且逐项内射，故从正合 $P$ 到它的箭均零伦。第二步用 $TP_Y\to TY$ 的锥正合且有上界，故从逐项投射复形到该锥的箭均零伦。第三步逐项取对偶。由 (AK8) 和 $\theta Y=TY[1]$ 得第二式。
+
+\bt{各式对有界链映射自然，且通过两个商，因此也对商中箭自然。右下式把 $D$ 放在外面，即使 $P$ 的各项无限生成也成立。}
+
+\akpart{11}{两侧都有 Hom 有限性时的第一支等价}
+\hd{第 14 步\quad 从大的等价限制到紧对象}
+再假设 $\akHF(A)$。由第 AK4 页，$\Phi,\Psi$ 互逆。对任意 $X\in\akS$，(AK10) 第一式和 Yoneda 引理给出
+\[
+                   \Psi\akch X\simeq\akdh\mu X .
+\]
+由于 $\Psi$ 给出紧对象的等价，$\mu$ 是三角等价。把 (AK10) 第二式的 $P$ 换成 $\Psi\akch X$，则
+\[
+             \Hom_{\akS}(X,Y)\simeq
+                  D\Hom_{\akC}(\theta Y[1],\mu X).
+\]
+两侧有限维，取对偶得 (AK2)。此时还要分别验证 $\theta$ 是等价和逆函子的公式。
+
+\hd{第 15 步\quad 在另一方向识别逆}
+用下标 $l$ 指将 $A$ 换成 $A^\op$ 的相应构造，设
+\[
+           \bar\mu=D\mu_lD,\qquad\bar\theta=D\theta_lD
+                         \quad\text{从 }\akC\text{ 到 }\akS .
+\]
+其中 $\bar\mu Y=\Hom_{A^\op}(D K_l,Y)[1]$，$\bar\theta Y=UY[-1]$，见第 AK4 页。对任意 $I\in\akI$，由 (AK8)
+\[
+ \begin{aligned}
+    \Hom_{\akP}(\akdh Y,\Psi I)
+      &\simeq H^{-1}(UI\otimes_A DY)\\
+      &\simeq H^{-1}\akHom(\Hom_{A^\op}(D K_l,Y),I)\\
+      &\simeq \Hom_{\akI}(\akch\bar\mu Y,I).
+ \end{aligned}
+\]
+第二式对 $I^j=DA$ 是 $D K_l\otimes_A DY=D\Hom_{A^\op}(D K_l,Y)$，由自然性移到任意内射直和项。$\Hom_{A^\op}(D K_l,-)$ 正合，因为 $D K_l$ 右投射。因此
+\[
+                 \Phi\akdh Y\simeq\akch\bar\mu Y,\qquad
+                                 \bar\mu\simeq\mu^{-1}.
+\]
+\bt{一般的 $I$ 可以有无穷维项。第二式对无穷直和仍成立，用的是 $Y$ 及 $D K_l$ 的有限生成性。}
+\akpart{12}{第二支等价与 Serre 对偶}
+\hd{第 16 步\quad 两次取对偶}
+在对立代数上写出 (AK2)，经 $D$ 换回。对 $V,W\in\akC$ 有
+\[
+             D\Hom_{\akC}(V,W)\simeq
+                      \Hom_{\akS}(\bar\mu W[1],\bar\theta V).
+\]
+事实上 $\Hom_{\akC}(V,W)=\Hom_{\akS_l}(DW,DV)$，用 (AK2) 得 $\Hom_{\akC_l}(\theta_l DV,(\mu_l DW)[-1])$。对偶反转箭和平移，正好是上式。
+
+因此对任意 $X,Y\in\akS$，
+\[
+ \begin{aligned}
+   \Hom_{\akS}(X,Y)
+      &\simeq D\Hom_{\akC}(\theta Y,\mu X[-1])\\
+      &\simeq \Hom_{\akS}(\bar\mu\mu X,\bar\theta\theta Y)\\
+      &\simeq \Hom_{\akS}(X,\bar\theta\theta Y).
+ \end{aligned}
+\]
+由 Yoneda 引理有 $\bar\theta\theta\simeq1$。对立代数上重复后用 $D$ 即得 $\theta\bar\theta\simeq1$。于是 $\theta$ 也给出三角等价。
+
+\hd{第 17 步\quad 两个 Serre 函子}
+定义右 Serre 函子 $\mathbb S$ 的配对为
+$D\Hom(X,Y)\simeq\Hom(Y,\mathbb S X)$。前一页的公式等价于
+\[
+  \boxed{\qquad
+    \mathbb S_{\akS}=\bar\theta\mu[-1],\qquad
+    \mathbb S_{\akC}=\mu\bar\theta[-1].
+       \qquad}                                                         \tag{AK11}
+\]
+第一式直接从 (AK2) 得到。第二式可将第一式沿 $\mu$ 传递，或用本页第一式。定理二证毕。\qedm
+
+对于自入射 $A$，第 AK14 页给出 $\theta=1,\ \mu=-\otimes_A DA$，两边都取同一个商。故 (AK11) 给出的平移是 $[-1]$，与稳定范畴中的合痕方向相同。
+\bt{这里使用的是左右两侧奇异范畴的 Hom 有限性。若只知一侧，则 (AK10) 仍成立，不能直接把 $P$ 换成 $\Psi\akch X$。}
+\akpart{13}{如何从保紧性返回另一侧的有限性}
+\hd{第 18 步\quad 等价、保紧与像}
+证明定理一剩余各项。仍只给定 $\akHF(A^\op)$。等价当然保紧。若 $\Phi$ 保紧，因其全忠实，$\akP^c$ 的 Hom 有限维。由第 AK8 页即得 $\akHF(A)$，这证明 $(3)\Rightarrow(1)$。
+
+$\Phi$ 为等价时显然满足 (4)、(5)。反过来，$\Phi$ 有右伴随 $\akrp$，因它保余积且 $\akP$ 紧生成。由 (AK5)，第 (5) 项就是 $(\im\Phi)^\perp=0$。对任意 $I\in\akI$，余单位
+\[
+                         \Phi\akrp I\longrightarrow I
+\]
+的锥属于 $(\im\Phi)^\perp$，因为 $\Phi$ 全忠实。因此 (5) 推出 (2)。若有 (4)，该正交类的每个对象都同紧生成元及其一切平移正交，必为零。故 (4) 推出 (5)。这就证明了定理一。\qedm
+
+\hd{第 19 步\quad 两种正交}
+因 $\Phi$ 还保积，也有左伴随 $\aklp$。对 $X\in\akS$，由 (AK10) 得
+\[
+  \begin{aligned}
+    \aklp\akch X&\simeq\akdh\mu X,\\
+    \Hom_{\akP}(P,\akrp\akch X)&\simeq
+                          D\Hom_{\akP}((\akdh\theta X)[1],P).
+  \end{aligned}
+\]
+分别使右边对所有 $P$ 取零，即得
+\[
+    {}^\perp(\im\Phi)\cap\akI^c=\akch(\ker\mu),\qquad
+    (\im\Phi)^\perp\cap\akI^c=\akch(\ker\theta).                          \tag{AK12}
+\]
+还可只检验 $\akrp$ 是否保余积。这等价于 $\Phi$ 是否保紧，因前者可用 $\akP$ 的紧生成元取 Hom 检验，后者直接由伴随得到。
+\bt{伴随存在性用 \href{https://www.math.uni-bielefeld.de/~hkrause/HomTheRep.pdf\#page=129}{Krause，Homological Theory of Representations，定理 3.4.16、3.4.17 及引理 3.4.18}。这里的正交均对一切平移取。}
+\akpart{14}{右自内射维数有限时的两支函子}
+\hd{第 20 步\quad 有限余分解}
+从这里起假设 $r=\idim A_A<\infty$。由第 MX3 页得到 (AK1)。因 $E_A\simeq K_A\oplus A_A$，有 $\idim E_A\le r$。以下构造
+\[
+          0\to E\to V^0\to V^1\to\cdots\to V^r\to0,\qquad
+                              V^j\in\add(A\otimes_k DA).
+\]
+对 $F\in\akE$，自然单射 $F\to\Hom_k(A,F)$ 由 $x\mapsto(a\mapsto xa)$ 给出，左侧由求值分裂。中项为 $F\otimes_k DA$，此处 $F$ 只取左模。余核仍在 $\akE$，因为取余核是正合函子，对 $A\otimes W$ 给出 $A\otimes(\Hom_k(A,W)/W)$。故迭代到第 $r$ 步得右内射的 $F'\in\akE$。这样的双模必在 $\add(A\otimes DA)$ 中。事实上 $A\otimes F'\to F'$ 乘法的核右内射，因为该列右分裂。由 (AK1) 所用的滤过及伴随，$\akE$ 到任何右内射双模的一次双模 Ext 为零，故乘法分裂。
+
+\hd{第 21 步\quad 在商里删去中项}
+以上余分解左分裂，因此对任意 $X\in\akB$，$X\otimes_A E\in\thick DA$。由 (AK1) 在 $\akC$ 内得到 $X\simeq\theta X$。取 $k$-对偶得到 $DE$ 在 $\add(A\otimes DA)$ 中的有限分解，两因子的顺序在对偶后交换。故 $X\aklt_A DE\in\thick DA$。再对
+\[
+                      0\to DA\to DE\to DK\to0
+\]
+作导出张量，得到 $\mu X\simeq \nu X$，其中 $\nu X=X\aklt_A DA$。这里 $\pd {}_A DA=r$，故 $\nu$ 保持有界性，且它将 $\thick A$ 等价地送到 $\thick DA$。
+\bt{由于 $\thick A\subseteq\thick DA$，$\theta$ 为两次 Verdier 商之间的自然商。$\mu$ 是由 $\nu$ 诱导的另一支函子。}
+\akpart{15}{左右正交与一个具体的非零紧对象}
+\hd{第 22 步\quad 左正交}
+记 $\mathcal U=\thick A,\ \mathcal J=\thick DA$，均在 $\akB$ 中。对 $V\in\mathcal U,\ X\in\akB$，有
+\[
+       D\Hom_{\akB}(X,V)=\Hom_{\akB}(V,\nu X),\qquad
+       D\Hom_{\akB}(V,X)=\Hom_{\akB}(X,\nu V).
+\]
+第一式可用 $X$ 的有上界投射分解，第二式用 $V$ 的有界投射复形。第一个公式给出 $\ker\nu={}^{\perp}_{\akB}\mathcal U$。又 $\nu$ 诱导
+\[
+          \Hom_{\akB}(X,V)\xrightarrow{\sim}\Hom_{\akB}(\nu X,\nu V).
+\]
+这由两式复合即得，也可逐项用投射到内射的等价计算。若 $\nu X\in\mathcal J$，则有同构 $\nu X\to\nu V$，可提成 $X\to V$。其锥在 $\ker\nu$ 内。由左正交，商函子在 $\ker\nu$ 上全忠实，因此 $\ker\mu\simeq\ker\nu$。
+
+\hd{第 23 步\quad 右正交}
+由第 AK14 页，$\ker\theta=\mathcal J/\mathcal U$，它消失当且仅当 $DA$ 为完美右复形，即 $\ell<\infty$。合用 (AK12) 便是定理三中的 (AK3)。
+
+当 $\ell=\infty$ 时，$\akch(DA)\ne0$。由 (AK1) 施于 $DA$ 所得短正合列及上页有限余分解，$\idim T(DA)_A\le r+1$。所以 (AK9) 中可用有限的 $i(T(DA))$，得到有上界的非可缩正合内射复形。每项有限生成，且任意逐项投射复形到它的箭均零伦。定理三证毕。\qedm
+\bt{还得到右正交内的紧对象，恰好是可以用有上界的正合内射复形表示的紧对象。正向把 $DA$ 的构造用于 $\mathcal J$ 的任一对象，反向用有上界的正合靶。}
+\akpart{16}{第二个全忠实函子及其与第一支的配对}
+\hd{第 24 步\quad 逐项 Nakayama 函子}
+保持 $r<\infty$。取 $\mathcal N P=P\otimes_A DA$，此处使用逐项张量。因 $DA$ 的左投射维数有限，它将正合投射复形送到正合内射复形。逐项用投射模到内射模的等价，得到另一支全忠实三角函子
+\[
+                        \mathcal N:\akP\to\akI .
+\]
+其像正好是全正合的内射复形，即正合内射复形 $I$ 中使 $\akHom(DA,I)$ 正合者。因为逐项 $\Hom_{A^\op}(DA,-)$ 是上述等价的逆。对有限直和项验证后推广到任意直和即可。因此
+\[
+          \im\mathcal N=(\akch DA)^\perp .
+\]
+
+对任意 $X\in\akB$ 和 $P\in\akP$，有
+\[
+ \begin{aligned}
+  \Hom_{\akI}(\akch X,\mathcal N P)
+        &\simeq H^0\akHom(X,P\otimes_A DA)\\
+        &\simeq H^0(P\otimes_A DX)
+         \simeq\Hom_{\akP}(\akdh\theta X,P).
+ \end{aligned}
+\]
+用到 (AK6)、(AK8) 及 $\theta$ 为自然商。$\mathcal N$ 保积和余积，其左伴随记为 $Q$，故 $Q\akch X=\akdh\theta X$。由 (AK10)
+\[
+ \boxed{\quad
+   \Hom_{\akI}(\Phi P,\akch X)\simeq
+                     D\Hom_{\akI}(\akch X,(\mathcal N P)[-1]).
+       \quad}                                                         \tag{AK13}
+\]
+\bt{此式中的 $P$ 可以有任意大的项，$\akch X$ 必须紧。左端的对偶不一定等于右端取对偶前的空间。此差别在下一页确有作用。}
+\akpart{17}{若左右不对称，两个像有多大}
+\hd{第 25 步\quad 只用一个投射复形}
+令 $S=A/\rad A$，取紧生成元 $P_0=\akdh S\in\akP$。仍假设 $r<\infty$。若 $\ell=\infty$，则对每个整数 $j$ 有
+\[
+ \begin{aligned}
+       \dim_k\Hom_{\akI}(\akch S,(\mathcal N P_0)[j])&=\aleph_0 ,\\
+       \Hom_{\akI}(\Phi P_0,(\akch S)[j])&\simeq k^{\mathbb N}
+                                                \quad\text{作为向量空间}.
+ \end{aligned}                                                        \tag{AK14}
+\]
+第二式右端是直积，未指定基。第一式由第 AK16 页等于 $\Hom_{\akC}(S,S[j])$ 的维数。对偶后用第 MX21 页于对立代数，得到可数无穷维。第二式用 (AK13)，第一行中的次数取 $-j-1$。
+
+尤其 $\mathcal N P_0,\Phi P_0$ 都不紧。前者不能表示为逐项有限生成的正合内射复形，否则 (AK6) 使第一式有限。后者的非紧性也可由 $\Phi$ 全忠实及 $P_0$ 的自态射空间无限维得出。
+
+\hd{普通 Gorenstein 对称性的等价条件}
+对所有 $r<\infty$ 的有限维代数，下面每一项单独作全称断言，都等价于普通 Gorenstein 对称猜想。
+\begin{enumerate}
+  \item $\Phi$ 保紧，或等价地，$\Phi P_0$ 紧。
+  \item $\mathcal N P_0$ 紧。
+  \item 任一逐项有限生成、有上界的正合内射复形可缩。
+  \item $\akch(DA)$ 是零对象。
+\end{enumerate}
+反向用 (AK14) 及第 AK15 页。正向由定理一，且此时 $DA$ 完美，故 $\im\mathcal N=\akI$。定理一第 (5) 项也给出上面的 (3)。取对立代数即可覆盖另一侧有限的情形。
+\bt{与只比较两种维数是否有限相比，这里能给出具体的生成元、非零对象和每个整数次数上的态射空间。}
+\akpart{18}{紧对象之间哪些箭变为零}
+\hd{第 26 步\quad 由零箭识别两个本质像}
+继续设 $r<\infty$。对 $\akS$ 中的箭记
+\[
+      \mathfrak a=\{f:\mu f=0\},\qquad
+      \mathfrak b=\{f:\theta f=0\}.
+\]
+这是关于态射的条件。只检验变为零的对象一般要弱得多。
+
+\hd{定理四}
+\[
+   \boxed{\qquad\mathfrak a=\mathfrak b
+                      \quad\Longleftrightarrow\quad
+                        \im\Phi=\im\mathcal N .\qquad}                   \tag{AK15}
+\]
+若 $\akS$ 有 Serre 自等价，则上式两边都成立。此时 $\mu$ 诱导 $\akC$ 的自等价，且 $\Phi$ 的本质像恰是全正合内射复形。仍然不把全正合与正合预先等同。
+
+\hd{一个解释}
+由第 AK13、AK16 页，$\aklp\akch=\akdh\mu$、$Q\akch=\akdh\theta$，其中 $\aklp\dashv\Phi$、$Q\dashv\mathcal N$。因此若两像相同，对紧对象之间的箭 $f$ 和任意 $P\in\akP$，$\Hom_{\akI}(\akch f,\Phi P)$ 与 $\Hom_{\akI}(\akch f,\mathcal N P)$ 同时对全部 $P$ 为零。由 Yoneda 引理得 $\mathfrak a=\mathfrak b$。
+
+反过来需要从紧对象上的信息推出全部对象上的信息。下面给出具体引理，避免假设商的核由核内的紧对象生成。后者在一般局部化问题中是独立的条件。
+
+\hd{引理}
+设 $L:\mathcal D\to\mathcal D'$ 是两个紧生成三角范畴间保余积及紧对象的三角函子。对 $Z\in\mathcal D$，若 $LZ=0$，则每支从紧对象到 $Z$ 的箭都经一支紧对象间被 $L$ 杀掉的箭分解。若 $L$ 有全忠实右伴随，反向也成立。
+\bt{引理中 $L$ 的右伴随全忠实用于保证紧对象的像生成目标。下一页同时给出所需的过渡公式。}
+\akpart{19}{从紧对象的态射推广到全部对象}
+\hd{第 27 步\quad 引理的证明}
+取 $\mathcal D$ 的紧对象小骨架 $\mathcal T$。对 $B\in\mathcal T$，定义协变加性函子 $F(C)=\Hom(LB,LC)$。令 $h_Z=\Hom(-,Z)|_{\mathcal T}$，有自然的复合箭
+\[
+            h_Z\otimes_{\mathcal T}F\longrightarrow\Hom(LB,LZ).          \tag{AK16}
+\]
+这里的张量积是平衡加性函子张量积。协变上同调函子 $F$ 是协变可表函子的滤过余极限。具体地，取 $(C,x\in F(C))$，从它到 $(C',x')$ 的箭是 $u:C'\to C$，使 $F(u)x'=x$。直和给出共同后继。两支平行箭之差补成三角，由 $F$ 的正合列把 $x'$ 提到该差箭的纤维，得到等化它们的后继。由 Yoneda 取余极限即得 $F$。
+
+因此 $-\otimes_{\mathcal T}F$ 正合。式 (AK16) 两端均为关于 $Z$ 的上同调函子，均保余积，且在紧对象上同构。由紧生成，(AK16) 对所有 $Z$ 同构。同理 $h_Z$ 是沿所有 $C\to Z$ 的逆变可表函子的滤过余极限，所以左边为
+\[
+                     \varinjlim_{(C\to Z)}\Hom(LB,LC).
+\]
+若 $LZ=0$，在 $f:B\to Z$ 处取 $1_{LB}$，它在某个后继已经为零。这正是所求的分解。若每个 $f$ 都有这种分解，则此余极限为零。若 $L$ 有全忠实右伴随，紧对象的像生成目标，故 $LZ=0$。引理证毕。
+
+\hd{第 28 步\quad 用于两个左伴随}
+若 $\mathfrak a=\mathfrak b$，引理给出 $\ker\aklp=\ker Q$。有全忠实右伴随时，它的像是左伴随的核的右正交类，可由单位三角直接验证。故两像相同，证明 (AK15)。
+\bt{此时 $\aklp$ 和 $Q$ 都给出同一个商到 $\akP$ 的等价，故两者只差 $\akP$ 的一个自等价。限制到紧对象，就得到 $\mu$ 与 $\theta$ 也只差 $\akC$ 的一个自等价。}
+\akpart{20}{用 Serre 对偶比较两个零箭理想}
+\hd{第 29 步\quad 先识别自然商的核}
+若 $\akS$ 有 Serre 自等价 $\mathbb S$，则它保持 $\ker\theta$。事实上此核恰由满足以下条件的对象 $Y$ 组成
+\[
+               \forall X\in\akS,\qquad
+               \Hom_{\akS}(X,Y[n])=0\quad(n\gg0).
+\]
+用模的平移表示 $Y$。由第 MX16 页，模之间的左侧在 $n\ge0$ 时是 $\Ext^{n+1}_{A^\op}(X,TY)$。对所有单模 $X$ 最终为零恰当 $TY$ 有限内射维数，即 $\theta Y=0$。反向从模推广到它们的平移即可。由 $\theta$ 是 Verdier 商，$\theta f=0$ 恰当 $f$ 经核内某对象分解，故 $\mathbb S$ 也保持 $\mathfrak b$。
+
+\hd{第 30 步\quad 将对偶延到非紧对象}
+给定 $X\in\akS$，合成后取 Serre 迹给出
+\[
+          \Hom_{\akI}(I,\akch\mathbb S X)
+                        \longrightarrow D\Hom_{\akI}(\akch X,I).
+\]
+两端对变量 $I$ 都将直和变为直积，且均为上同调函子。在紧对象上同构，故在整个 $\akI$ 上同构。将 $I$ 换成 $\Phi P$，用 (AK10) 即得
+\[
+     D\Hom_{\akP}(\akdh\mu X,P)\simeq
+                         D\Hom_{\akP}((\akdh\theta\mathbb S X)[1],P).
+\]
+该式对 $X$ 自然。对 $\akS$ 中的箭 $f$，问两边诱导的映射是否对所有 $P$ 都为零，因 $D$ 忠实，得到
+\[
+          \mu f=0\quad\Longleftrightarrow\quad\theta\mathbb S f=0
+                        \quad\Longleftrightarrow\quad\theta f=0 .
+\]
+这证明定理四。\qedm
+
+\bt{不能用二次对偶强行消去最后一个 Hom 公式中的 $D$。第 AK17 页说明这种操作可能失败。这里先比较态射理想，再用第 AK19 页的引理。}
+\akpart{21}{反向也成立，单侧还只需一次包含}
+\hd{定理五}
+设 $r<\infty$。在 $\akB$ 中记 $\mathcal U=\thick A,\ \mathcal J=\thick DA,\ \mathcal K=\ker\nu$，记 $\pi:\akB\to\akS$。左 Serre 函子 $F$ 只要求有自然对偶
+\[
+                 \Hom(FY,X)\simeq D\Hom(X,Y)
+\]
+以及与平移相容，不要求本质满。此时
+\[
+ \boxed{\begin{aligned}
+ \akS\text{ 有左 Serre 函子}
+     &\iff\im\Phi\subseteq\im\mathcal N\\
+     &\iff\ker\theta\subseteq\ker\mu\\
+     &\iff \nu(DA)\in\mathcal J .
+ \end{aligned}}                                                       \tag{AK17}
+\]
+并且
+\[
+ \boxed{\begin{aligned}
+ \akS\text{ 有 Serre 自等价}
+     &\iff\im\Phi=\im\mathcal N\\
+     &\iff\ker\theta=\ker\mu\\
+     &\iff \nu(DA)\in\mathcal J,\qquad\mathcal K\subseteq\mathcal J .
+ \end{aligned}}                                                       \tag{AK18}
+\]
+因此在本问题内，(AK15) 的两个零箭理想相等，也等价于它们包含的恒等箭相同。
+
+\hd{第 31 步\quad 直接可见的方向}
+第 AK16 页给出 $\im\mathcal N=(\akch DA)^\perp$，故第一组中的包含恰当 $\mu(\pi DA)=0$，见 (AK12)。而 $\ker\theta=\thick_{\akS}\pi DA$，这证明 (AK17) 后三项等价。由第 AK15 页，$\ker\mu=\pi\mathcal K$，故 (AK18) 最后两项等价。两像相同推出两核相同也可直接用 (AK15)。
+
+\bt{接下来证明左 Serre 函子的必要性和充分性，再从核相同得到本质满。(AK18) 不声称其任一项已等价于 $\ell<\infty$。}
+\akpart{22}{负次数的计算与左 Serre 的必要条件}
+\hd{第 32 步\quad 只对一个变量取截断}
+取 $V,X\in\akB$。若
+\[
+      \Hom_{\akB}(V,X)=\Hom_{\akB}(V[1],X)=0 ,
+\]
+则有同构
+\[
+       \boxed{\quad D\Hom_{\akS}(\pi V[1],\pi X)
+                                      \simeq\Hom_{\akB}(X,\nu V).\quad} \tag{AK19}
+\]
+取 $X$ 的有上界投射分解，从 $-a$ 次起保留往上的部分 $P_a$，补成
+\[
+                    P_a\to X\to X_a\to P_a[1].
+\]
+所给消失条件恰使 $\Hom(V[1],X_a)\to\Hom(V,P_a)$ 为同构。取对偶并用第 AK15 页，得到 $\Hom(P_a,\nu V)$。当 $a$ 足够大，这一项自然等于 $\Hom(X,\nu V)$，因为 $X_a$ 的上同调上界趋于负无穷，$\nu V$ 固定有界。对靶分母取余极限再取对偶即得 (AK19)。用函子性的投射分解，公式对保持上述消失条件的有界复形及链映射自然。对拟同构取逆便也对导出箭自然。
+
+\hd{第 33 步\quad 用两种充分远的 Hom 识别核}
+于是
+\[
+ \begin{aligned}
+  \ker\theta&=\{Z:\ \forall X,\ \Hom_{\akS}(X,Z[n])=0\ (n\gg0)\},\\
+  \ker\mu&=\{Z:\ \forall X,\ \Hom_{\akS}(Z,X[-n])=0\ (n\gg0)\}.
+ \end{aligned}
+\]
+第一式已在第 AK20 页证明。第二式在 (AK19) 中用 $V=Z'[n-1]$，其中 $Z=\pi Z'$。令 $X$ 遍历单模，$\Hom(X,\nu Z'[n-1])$ 最终同时为零恰当 $\nu Z'\in\mathcal J$，由极小内射分解即知。
+
+若有左 Serre 函子 $F$，它全忠实，因为两次对偶恢复有限维 Hom。对 $Z\in\ker\theta$，由对偶 $FZ\in\ker\mu$。将第二式的靶取成 $FX$，由全忠实性知 $Z\in\ker\mu$。
+\bt{此处没有用 $F$ 可逆。若它可逆，同一公式立即给出两个核相等。}
+\akpart{23}{单次有界性使一个左伴随保有界}
+\hd{第 34 步\quad 双模及其两侧的振幅}
+设 $\nu(DA)\in\mathcal J$。令
+\[
+     W=\rh_A(DA,A),\qquad L=-\aklt_A W .
+\]
+在 $W$ 中对左 $A$-模取导出 Hom。因 $\pd {}_A DA=r$，可以把 $DA$ 的双模投射分解在第 $r$ 次合痕处截断，得逐项左投射的有界双模复形 $P$。因此 $W=\akHom_A(P,A)$ 逐项右投射，且有双模同构
+\[
+                     DW\simeq DA\otimes_A P\simeq\nu(DA).
+\]
+所以 $W$ 在左侧也完美。故 $L$ 保持 $\akB$，并保持 $\mathcal U$，有诱导函子 $\bar L:\akS\to\akS$。它在有界导出范畴上有统一振幅界。尤其当 $Z_a$ 的上同调上界趋于负无穷时，$LZ_a$ 也如此。
+
+\hd{第 35 步\quad 单位可逆}
+由逐项有限投射双对偶和张量与 Hom 的伴随，得到
+\[
+              L\dashv\nu,\qquad \nu L\simeq 1_{\akB}.
+\]
+具体而言，$\rh_{A^\op}(W,Y)=Y\aklt_A DA$。而单位来自双模箭
+\[
+         A\longrightarrow W\aklt_A DA\simeq\rh_A(DA,DA).
+\]
+右端上同调只在零次非零，因 $DA$ 左内射。零次即右乘给出的普通双中心化，故单位可逆。于是每个 $X\in\akB$ 都有三角
+\[
+                    L\nu X\to X\to K_X\to (L\nu X)[1],
+                         \qquad K_X\in\mathcal K .                       \tag{AK20}
+\]
+因此 $\nu$ 给出 $\akB/\mathcal K\simeq\akB$。还有 $X\mapsto K_X$ 是包含 $\mathcal K\to\akB$ 的左伴随，因为 $\Hom(LY,\mathcal K)=0$，故为三角函子。
+\bt{左侧有限投射维数保证 $W$ 右完美，额外条件 $\nu(DA)\in\mathcal J$ 才保证左完美。两个方向分别用于保留完美复形与保留有界复形。}
+\akpart{24}{在商上得到左 Serre 函子}
+\hd{第 36 步\quad 先改换要作对偶的对象}
+取 $X,Y\in\akB$。用第 AK22 页的办法对 $Y$ 作截断，得到 $Y\to Y_a$。现在取
+\[
+                             V=L Y_a .
+\]
+当 $a$ 足够大，$V$ 的上同调上界低于 $X$ 的下界，故 (AK19) 的两个消失条件同时满足。由 (AK19)、$L$ 保持 $\mathcal U$、$\nu L\simeq1$ 得
+\[
+ \begin{aligned}
+   D\Hom_{\akS}((\bar L\pi Y)[1],\pi X)
+     &\simeq D\Hom_{\akS}((\pi L Y_a)[1],\pi X)\\
+     &\simeq \Hom_{\akB}(X,\nu L Y_a)\\
+     &\simeq \Hom_{\akB}(X,Y_a).
+ \end{aligned}
+\]
+这里对 $X$ 再取截断时，所需界可以依赖已选定的 $a$。没有把两种截断用同一个上界。
+
+\hd{第 37 步\quad 取余极限}
+随 $a$ 改变，上面三步都与 $Y_a\to Y_{a+1}$ 相容。第一项不变，最后一项的余极限是 $\Hom_{\akS}(\pi X,\pi Y)$。得到
+\[
+   \boxed{\qquad\Hom_{\akS}((\bar L\pi Y)[1],\pi X)
+                             \simeq D\Hom_{\akS}(\pi X,\pi Y).\qquad}    \tag{AK21}
+\]
+取对偶时使用 $\akHF(A^\op)$。对一支给定的有界链映射，两端可同时选取充分大的 $a$。上述公式都自然，故取余极限后仍自然。对拟同构取逆，再对锥完美的箭取逆，即得对全部商中态射的自然性。因此 $\bar L[1]$ 是左 Serre 函子，(AK17) 证毕。
+
+\bt{若只固定一个截断，通常只能计算充分远处的 Hom。先用 $Y_a$ 改换第一个变量，再保持 $a$ 固定计算第二个变量，才得到无次数限制的对偶。}
+\akpart{25}{由两核相等推出本质满}
+\hd{第 38 步\quad 核内的对偶}
+最后假设 $\ker\theta=\ker\mu$。于是 $\nu(DA)\in\mathcal J$ 且 $\mathcal K\subseteq\mathcal J$。由第 AK23 页，$\mathcal K$ 是 $\akB$ 的三角函子的本质像，且该函子在 $\mathcal K$ 上为恒等。它有强生成元，因为 $S$ 强生成 $\akB$。确实对有界复形逐项取根基幂，得到长度至多 $\operatorname{LL}(A)$ 的滤过，每层为半单模复形，因而是有限个 $S$ 的平移的直和项。施 $X\mapsto K_X$ 即得。
+
+又 $\mathcal K$ 是幂等完备的厚子范畴，且任意两个对象之间所有平移次数上的 Hom 总维数有限，因为靶位于 $\mathcal J$。故 $\mathcal K$ 及其对立范畴均满足
+\href{https://arxiv.org/pdf/math/0204218\#page=2}{Bondal--Van den Bergh，定理 1.3} 的可表性条件。由对偶 Hom 函子的可表性，它有左右 Serre 函子，两者互逆。
+
+\hd{第 39 步\quad 从核回到整个商}
+设 $\mathcal V=\pi\mathcal K=\ker\theta$，由第 AK15 页 $\pi$ 在 $\mathcal K$ 上全忠实。若 $K'\in\mathcal K$，则 $\nu L K'=K'\in\mathcal J$，故 $\pi L K'\in\ker\mu=\mathcal V$。于是 (AK21) 的左 Serre 函子限制到 $\mathcal V$ 上仍为左 Serre 函子。由上段和可表对象的唯一性，此限制本质满。因此
+\[
+                      \mathcal V\subseteq\im\bar L .
+\]
+对任意 $X$，(AK20) 在商中的第一项和第三项都在 $\im\bar L$ 中。$\bar L$ 全忠实，故像对锥封闭，遂有 $\pi X\in\im\bar L$。由此得到 Serre 自等价，(AK18) 证毕。\qedm
+\bt{这是从两个核相等返回 Serre 自等价的证明。若只知道 $\nu(DA)\in\mathcal J$，第 38 步没有理由断言 $\mathcal K$ 具有有限的总 Hom。}
+\akpart{26}{加一个对偶数因子就能检验普通对称性}
+\hd{定理六}
+记 $\mathrm{Ser}(R)$ 表示有限生成右模的奇异范畴 Hom 有限且有 Serre 自等价。设 $r(A)<\infty$，令
+$H=k[\epsilon]/(\epsilon^2)$。有
+\[
+       \boxed{\quad
+         \mathrm{Ser}(A\otimes_k H)
+              \quad\Longleftrightarrow\quad \ell(A)<\infty
+              \quad\Longleftrightarrow\quad \mathrm{Ser}(A\otimes_k A).
+           \quad}                                                       \tag{AK22}
+\]
+两个张量积的右模奇异范畴无条件已有有限维 Hom。因而对所有右自内射维数有限的代数，要求其中任一张量积的右模奇异范畴有 Serre 自等价，恰为普通 Gorenstein 对称猜想。
+
+\hd{第 40 步\quad 只用对偶数时的短证}
+$H$ 对称，$r(A\otimes H)<\infty$ 由 $\pd {}_A DA<\infty$ 直接取外张量得到。若 $\ell(A)<\infty$，同理两侧均有限，用定理二即可。
+
+反向设 $\mathrm{Ser}(A\otimes H)$。第 AK21 页给出
+$\nu_{A\otimes H}(D(A\otimes H))\in\thick D(A\otimes H)$。沿 $A$ 限制得 $\nu_A(DA)\in\thick DA$，因为左侧就是 $\nu_A(DA)\otimes H$，且限制保持内射。若 $0\ne K'\in\ker\nu_A$，令 $S_H=H/(\epsilon)$，则
+\[
+                  \nu_{A\otimes H}(K'\otimes S_H)=0 .
+\]
+再由 (AK18)，$K'\otimes S_H$ 必有有限内射维数。沿 $H$ 限制后，它是 $S_H$ 的有限个平移的和，至少一项非零。可是 $S_H$ 的内射维数无限，由乘 $\epsilon$ 的周期分解即知。矛盾。
+
+故 $\ker\nu_A=0$。已知 $\nu_A(DA)\in\thick DA$，第 AK15 页将此对象的同构提起，就得 $DA\in\thick A$，即 $\ell(A)<\infty$。
+\bt{这里不要求 $A$ 的奇异范畴先有 Serre 函子。只张量普通代数和给定的复形，未假设某个外张量子范畴保持逆变有限。}
+\akpart{27}{两个不同的因子}
+\hd{第 41 步\quad 两侧假设相同的精确公式}
+令 $A,B$ 非零且 $r(A),r(B)<\infty$。则
+\[
+ \boxed{\quad \mathrm{Ser}(A\otimes B)\iff
+  \begin{cases}
+      \mathrm{Ser}(A),\quad\mathrm{Ser}(B),\\
+      \min\{\ell(A),\operatorname{gl.dim} B\}<\infty,\\
+      \min\{\ell(B),\operatorname{gl.dim} A\}<\infty .
+  \end{cases}\quad}                                                    \tag{AK23}
+\]
+先设左端成立。两个因子的 $\nu_A(DA),\nu_B(DB)$ 都非零。以第一个为例，$r(A)<\infty$，故 $A$ 有有限的右内射分解。若 $\nu_A(DA)=0$，则 $\nu_A$ 在 $\thick DA$ 上为零，然而 $\nu_A A=DA\ne0$。对外积有
+\[
+           \nu_{A\otimes B}(U\otimes V)=(\nu_A U)\otimes(\nu_B V).
+\]
+可用 $DA,DB$ 的有限左投射分解验算。故由 (AK18) 对 $U=DA,V=DB$ 应用限制，得两个因子的 $\nu( D(-))$ 都有有限内射维数。
+
+若 $0\ne K'\in\ker\nu_A$，则 $K'\otimes V$ 对所有 $V\in\Db(\akmd B)$ 均在乘积的核中。由 (AK18) 取非零 $V$ 后向 $A$ 限制知 $K'$ 具有有限内射维数。对 $V$ 遍历单模并沿 $B$ 限制，得到 $B$ 整体维数有限。故 $\mathrm{Ser}(A)$ 成立，且若 $B$ 整体维数无限，必有 $\ker\nu_A=0$，于是 $\ell(A)<\infty$。交换因子即得全部必要条件。
+
+\hd{第 42 步\quad 两因子整体维数均无限时}
+右端给出两个因子两侧自内射维数都有限。把有限的投射分解作外张量，乘积仍然两侧有限，定理二给出结论。特别地 $B=A$ 时得到 (AK22) 另一半，整体维数有限时直接成立。
+\bt{按任一因子限制时，另一因子只是有界向量空间复形，可用其上同调的直和代替。非零性保证至少保留一个平移。}
+\akpart{28}{一个因子整体维数有限时}
+\hd{第 43 步\quad 限制能检测有限内射维数}
+设 $B$ 整体维数有限。对 $Z\in\Db(\akmd (A\otimes B))$，
+\[
+        Z\in\thick D(A\otimes B)\quad\Longleftrightarrow\quad
+                  Z|_A\in\thick DA .
+\]
+正向由限制保内射。逆向用 $B$ 的有限双模投射分解，因为 $B^e$ 的单模为外张量积，$B^e$ 也有有限整体维数。将此分解与 $Z$ 在 $B$ 上张量，得到 $Z$ 属于由 $Z|_A\otimes B$ 生成的厚子范畴。后者中每项都有有限内射维数，因为 $B_B$ 有有限内射维数。由此得到等式。
+
+\hd{第 44 步\quad 限制对核的作用}
+令 $R=A\otimes B$。$\nu_R$ 可分解为先在 $A$ 侧导出张量 $DA$，再在 $B$ 侧导出张量 $DB$。第二步是自等价，因为 $B$ 有限整体维数。具体地，其逆用 $\rh_{B^\op}(DB,-)$，单位与余单位忘掉 $A$ 作用后可逆，故在保留 $A$ 作用时也可逆。于是
+\[
+                 \nu_R Z=0\quad\Longleftrightarrow\quad
+                           \nu_A(Z|_A)=0 .
+\]
+若 $\mathrm{Ser}(A)$ 成立，(AK18) 给出 $Z|_A\in\thick DA$，由第 43 步得 $Z\in\thick DR$。又 $\nu_R(DR)=\nu_A(DA)\otimes\nu_B(DB)$，两个因子均有有限内射维数，故它也有有限内射维数。用 (AK18) 得 $\mathrm{Ser}(R)$。这就证明 (AK23)。\qedm
+
+\hd{若只要求左 Serre 函子}
+在 $r(A),r(B)<\infty$ 下，由 (AK17) 和上页非零性，对乘积只要求有左 Serre 函子，等价于两因子的右模奇异范畴都具有左 Serre 函子。这里没有 (AK23) 的后两个条件。
+\bt{后两个条件恰好来自 $\ker\nu$ 中的对象能与另一因子的任意模张量。只检验 $\nu(DR)$ 的有限内射维数无法读到这个差别。}
+\akpart{29}{连接到完整稳定 AR 的普通模条件}
+\hd{全称命题的范围}
+令 $\ST$ 表示一般加性稳定等价保持非投射单模同构类数。$\GSC$ 是所有有限维代数的左右自内射维数同时有限或同时无限。两者均固定代数闭域。这里使用长稿第 IN7、IN9--IN13 页的归约，以下两页只证明所需的拼合。
+
+令 $\mathcal V$ 为满足下述条件的连通基本非半单代数 $R$。取有限维左 $R$-模，$\mathcal P$ 为投射内射模。要求存在 $X_1,\ldots,X_m$，满足
+\begin{enumerate}
+ \item $\dim_k(\Hom_R(X_i,X_j)/[\mathcal P](X_i,X_j))=\delta_{ij}$，方括号表示经 $\mathcal P$ 分解的箭。
+ \item 每个单模 $S$ 都可补一个投射内射项 $P_S$，使 $S\oplus P_S$ 有以 $X_i$ 为层的有限滤过。
+ \item $m$ 不超过不可分解投射内射模的同构类数。
+\end{enumerate}
+最后一项等价于第 IN12 页的内射包条件，允许给各 $X_i$ 补投射内射项。把各自内射包的投射部分合并为 $Q$，给第 $i$ 项补其余部分和指定的互异项 $I_i$。补项在商中为零，又可沿滤过逐层补入。
+
+\hd{定理七\quad 对同一个 Serre 条件改变量化范围}
+\[
+ \boxed{\begin{aligned}
+ \ST&\iff \forall R\in\mathcal V,\quad\mathrm{Ser}(R),\\
+ \ST\lor\GSC&\iff \forall R\in\mathcal V,\quad
+                  r(R)<\infty\ \Longrightarrow\ \mathrm{Ser}(R),\\
+ \GSC&\iff \forall R,\quad
+                  r(R)<\infty\ \Longrightarrow\ \mathrm{Ser}(R).
+ \end{aligned}}                                                       \tag{AK24}
+\]
+最后一行还可仅对 $R=A\otimes H$ 检验。
+\bt{三行共用的 $\mathrm{Ser}$ 指右模奇异范畴的 Hom 有限性及 Serre 自等价。普通加性、Morita 型两种计数的全称等价使用长稿第 L、X、IN 章的研究归约。}
+\akpart{30}{在连接代数上保留两份奇异范畴}
+\hd{第 45 步\quad 调用计数归约之处}
+第 IN7、IN12--IN13 页给出 $\ST$ 成立时 $\mathcal V$ 中每个代数自入射。若 $\ST$ 不成立，第 IN9--IN11 页从任意非零基本代数 $C$ 构造一个 $R\in\mathcal V$，形状为
+\[
+ R=\begin{pmatrix} C&M\\0&T\end{pmatrix},\qquad
+    M=(C\otimes_k gT)^{\oplus 2},\qquad T\text{ 自入射},
+\]
+其中 $g$ 为 $T$ 的指定幂等元。并有 $r(R)=\max(1,r(C))$。这一步负责把两种计数不等的稳定等价送到一个普通代数上。
+
+\hd{第 46 步\quad 右模奇异范畴分裂}
+写 $c,t$ 为两个对角幂等元。限制与诱导两方向为
+\[
+     N\longmapsto(Nc,Nt),\qquad
+       (X,Y)\longmapsto (X\otimes_C cR)\oplus(Y\otimes_T tR).
+\]
+它们正合且保投射。诱导再限制多出 $X\otimes_C M$，这是右 $T$-投射模。限制再诱导有乘法满射到 $N$，核为 $(0,Nc\otimes_C M)$，由第 IN11 页的两分量计算即得，仍为右 $R$-投射模。对有界复形逐项应用，得到
+\[
+          \boxed{\quad\aksg(R^\op)\simeq
+                   \aksg(C^\op)\times\aksg(T^\op).\quad}               \tag{AK25}
+\]
+$T$ 自入射，有 $\mathrm{Ser}(T)$。对直积中的一支 Serre 自等价，将第一因子的对象送到其像后，第二因子的分量必为零，因为与第二因子任意对象取 Hom 均为零。逆函子同理。反向直接取两支函子的直积。于是
+\[
+                      \mathrm{Ser}(R)\iff\mathrm{Ser}(C).
+\]
+\bt{加入自入射代数使原奇异范畴成为直因子。只有在保留的第二个因子为零时，这个投影才给出与原奇异范畴的等价。}
+\akpart{31}{同一判据离两个猜想还有多远}
+\hd{第 47 步\quad 完整稳定 AR}
+若 $\ST$ 成立，$\mathcal V$ 中只有自入射代数，故 (AK24) 的前两行右侧都成立。若 $\ST$ 不成立，在上页取
+\[
+              C=k\langle x,y\rangle/(x,y)^2 .
+\]
+对唯一单模 $S$，$\Omega S=S^2$。投射覆盖给出的稳定自同态矩阵从第 $j$ 步到下一步是 $f\mapsto f\otimes1_2$。确实单模到自身经投射分解的箭均为零，而合痕在此处是根基的两份标量作用。由\href{https://arxiv.org/abs/2511.15387}{奇异范畴的稳定化公式}，$S$ 在奇异范畴的自态射空间是这些矩阵空间的余极限，维数无限。故 $\mathrm{Ser}(C)$ 不成立，(AK25) 否定第一行右侧。
+
+\hd{第 48 步\quad 再加上右自内射维数有限}
+若 $\GSC$ 成立，则右自内射维数有限已使两侧均有限，定理二给出 $\mathrm{Ser}$。反之，若 $\GSC$ 不成立，取右侧有限、左侧无限的基本代数 $A$，必要时先取对立代数。由 (AK22)，
+\[
+          C=A\otimes k[\epsilon]/(\epsilon^2)
+\]
+满足 $r(C)<\infty$，其右模奇异范畴 Hom 有限，却没有 Serre 自等价。这就证明第三行的反向。若还假定 $\neg\ST$，则第 AK30 页给出 $R\in\mathcal V$，仍有 $r(R)<\infty$，$\mathrm{Ser}(R)$ 仍不成立，得到第二行的反向。\qedm
+
+\hd{不能省略的逻辑区别}
+第一行使用了 Hom 无限维的一个例子。第二行中的所有输入已知 Hom 有限，真正检验的是 Serre 函子。若采用普通对称性的反例，第二行的左侧才可化为 $\ST$。这些等价本身尚不能证明 $\ST\iff\GSC$。
+\bt{第 S 章还给出，对无半单块的上述 $C$，从 $C$ 出发的加性稳定等价保持计数。因此仅在同一只 $C$ 上比较两种性质会遗漏全称问题所需的转换。}
+\end{document}

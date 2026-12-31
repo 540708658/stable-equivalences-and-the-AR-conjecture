@@ -1,0 +1,546 @@
+\IfFileExists{C:/Windows/Fonts/simsun.ttc}{\PassOptionsToClass{fontset=windows}{ctexart}}{\PassOptionsToClass{fontset=fandol}{ctexart}}
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+\usepackage[left=22.5mm,right=22.5mm,top=23.7mm,bottom=22.5mm,headsep=7mm,headheight=17pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,booktabs,tabularx,enumitem,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{17304A}\definecolor{teal}{HTML}{00675C}\definecolor{rulegray}{HTML}{C1D1D9}
+\hypersetup{colorlinks=true,bookmarksopen=true,bookmarksopenlevel=0,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={稳定等价的 AR 猜想与 Gorenstein 对称猜想}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}稳定等价的 AR 猜想与同调猜想}\fancyhead[R]{\small\color{teal}主文\quad 稳定等价与自内射维数}
+\fancyfoot[C]{\small\color{ink}\thepage}\renewcommand{\headrulewidth}{.4pt}
+\linespread{1.55}\setlength{\parindent}{0pt}\setlength{\parskip}{.72em}\setlength{\emergencystretch}{2em}\raggedbottom
+\setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=2em,topsep=.25em,itemsep=.25em,parsep=0pt}
+\newcommand{\sect}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\bfseries\color{teal}#1}\hspace{.72em}{\LARGE\bfseries\color{ink}#2}\par\vspace{.3em}}
+\newcommand{\hd}[1]{\par\smallskip{\bfseries\color{ink}#1}\quad}
+\newcommand{\bt}[1]{\par\vfill{\color{rulegray}\hrule height .6pt}\vspace{.45em}{\small #1\par}}
+\newcommand{\qedm}{\hfill$\square$}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\md}{\mbox{-}\mathrm{mod}}
+\newcommand{\pr}{\mbox{-}\mathrm{proj}}
+\newcommand{\smd}[1]{\underline{#1\md}}
+\newcommand{\stgr}[1]{\underline{#1\mbox{-}\mathrm{grmod}}}
+\newcommand{\X}{\mathcal X}\newcommand{\Y}{\mathcal Y}\newcommand{\C}{\mathcal C}
+\newcommand{\U}{\mathcal U}\newcommand{\W}{\mathcal W}
+\newcommand{\HR}{\mathcal H}\newcommand{\TA}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\FF}{\mathbb F}
+\newcommand{\Db}{\mathrm D^b}\newcommand{\Kb}{\mathrm K^b}
+\DeclareMathOperator{\Ext}{Ext}\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\pd}{pd}\DeclareMathOperator{\idim}{id}
+\DeclareMathOperator{\domdim}{domdim}\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Tor}{Tor}\DeclareMathOperator{\add}{add}\DeclareMathOperator{\Filt}{Filt}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\thick}{thick}\DeclareMathOperator{\per}{per}
+\newcommand{\ST}{\mathsf{StAR}}\newcommand{\GSC}{\mathsf{GSC}}
+\newcommand{\cx}[1]{\textup{#1}}
+\newcommand{\arrowp}[2]{\underline{\textup{(#1)}\Rightarrow\textup{(#2)}}}
+\newcommand{\Gr}{\mathrm G}
+\newcommand{\Ga}{\mathsf G}
+\newcommand{\Rf}{\mathsf P}
+\newcommand{\Gfam}{\mathfrak G}
+\newcommand{\Tf}{\mathsf T}
+\newcommand{\ud}{\underline{\End}}
+\newcommand{\rh}{\mathbf R\!\Hom}
+\newcommand{\stpart}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\DX}{\mathcal D}
+\newcommand{\scrF}{\mathscr F}
+\newcommand{\Cat}{\mathcal C}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\Gsym}{\operatorname{Sym}}
+\newcommand{\resAR}{\mathsf{StAR}_{\rm res}}
+\newcommand{\perpAR}{\mathsf{StAR}_{\perp}}
+\newcommand{\ufhom}{\underline{\Hom}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\ftpart}[2]{\newpage\sect{F#1}{#2}}
+
+\newcommand{\GP}{\operatorname{Gproj}}
+\newcommand{\okX}{\mathcal R}
+\newcommand{\Cond}{\mathsf{Exist}}
+\newcommand{\minAR}{\mathsf{StAR}_{\rm min}}
+\newcommand{\graAR}{\mathsf{StAR}_{\rm Gp}}
+\newcommand{\rtpart}[2]{\newpage\sect{R#1}{#2}}
+\newcommand{\Syz}{\mathcal S}
+\newcommand{\fC}{\mathcal H}
+\newcommand{\ffinj}{\mathcal I_{\rm f}}
+\newcommand{\lvl}{\mathsf L}
+\newcommand{\tocjump}[2]{\hyperlink{sec#1.1}{#2}}
+\newcommand{\gotop}{\hyperlink{introFR.0}{\small\color{teal}稳定等价的 AR 猜想与同调猜想}}
+\fancyhead[L]{\gotop}
+\begin{document}
+\fontsize{12pt}{16pt}\selectfont
+\newpage
+\pagenumbering{arabic}\renewcommand{\thepage}{FR\arabic{page}}
+\fancyhead[R]{\small\color{teal}从 Frobenius 部分恢复普通代数扩张}
+\pdfbookmark[0]{从 Frobenius 部分恢复 Morita 型稳定等价}{introFR}
+\newcommand{\frpart}[2]{\newpage\sect{FR#1}{#2}}
+\newcommand{\frE}{\mathcal E}
+\newcommand{\frD}{\mathcal D}
+\newcommand{\frK}{\mathcal K}
+\newcommand{\frF}{\mathfrak F}
+\newcommand{\frA}{\mathsf A}
+\newcommand{\frN}{\mathsf N}
+\newcommand{\frB}{\mathsf B}
+\newcommand{\frL}{\mathsf L}
+\newcommand{\frU}{\mathsf U}
+\newcommand{\frP}{\mathsf P}
+\newcommand{\frV}{\mathsf V}
+\newcommand{\frT}{\mathsf T}
+\newcommand{\frcb}{\mathsf c}
+\newcommand{\frlt}{\otimes^{\mathbf L}}
+\newcommand{\frM}{\mathsf M}
+\newcommand{\frtop}{\operatorname{top}}
+\newcommand{\frsoc}{\operatorname{soc}}
+\newcommand{\frFD}{\operatorname{Findim}}
+\begin{center}
+ {\LARGE\bfseries\color{ink}从 Frobenius 部分恢复 Morita 型稳定等价}\\[6pt]
+ {\large\color{teal}一个双模公式和保持投射对偶的核的等价}\\[4pt]
+ {\small 研究稿\quad 2026 年 12 月 15 日}
+\end{center}
+
+设 $S$ 是代数闭域 $k$ 上的有限维代数，无半单直积因子。记 $n(S)$ 为单模种数，$s(S)$ 为非投射单模种数。取所有满足 $\nu^i P$ 对每个 $i\ge0$ 都投射的不可分解投射左模，其中 $\nu=D\Hom_S(-,S)$。以 $e$ 表示它们的幂等元之和。置
+\[
+                     B=eSe,\qquad\frF(S)=B.
+\]
+允许 $e=0$。$B$ 称为 $S$ 的 Frobenius 部分。
+
+\hd{定理一}
+以 $\frE(S)$ 表示第 FR2 页定义的代数扩张范畴。它的同构类记录以 $S$ 为固定目标的 Morita 型稳定等价双模，去掉投射双模直和项，并允许对源作 Morita 等价。取角是等价
+\[
+             \boxed{\quad\frE(S)\ \longrightarrow\ \frE(B),
+                       \qquad T\longmapsto eTe .\quad}                  \tag{FR1}
+\]
+反向给定 $W\in\frE(B)$，令 $P$ 为 $W$ 中 $B$ 的双模补，则
+\[
+         T=S\oplus(Se\otimes_B P\otimes_B eS),\qquad
+         s(T)-s(S)=n(W)-n(B).
+\]
+乘法见第 FR6 页。甚至允许在扩张之间取不要求可逆的代数同态。
+
+\bt{定理只涉及普通 Morita 型，未声称给定的加性稳定等价函子可以提升。第 FR13--FR15 页讨论同调维数。第 FR16--FR20 页证明整数分次可不改次数地提升，并检验两个分次伴随。}
+\frpart{2}{记住一个端点的普通扩张}
+\hd{定义}
+$\frE(S)$ 的对象为同单位代数包含 $S\subseteq T$，满足以下三条。
+\begin{enumerate}
+ \item $T$ 有限维且无半单块。作为 $S$-双模，包含分裂，余项为投射双模。
+ \item 乘法 $\mu:T\otimes_S T\to T$ 在 $T$-双模上分裂，核为投射双模。
+ \item $\,{}_S T_T$ 与 $\,{}_T T_S$ 均无非零投射双模直和项。
+\end{enumerate}
+态射为固定 $S$ 的含幺代数同态。$\frE(0)$ 只含零代数及其恒等箭。前两条说明限制与诱导由 Morita 型稳定等价双模给出，第三条称为约化。
+
+\hd{第 1 步\quad 两侧伴随}
+写 $\frU:T\md\to S\md$ 为限制，$\frL=T\otimes_S-$。总有 $\frL\dashv\frU$。对上述对象还有 $\frU\dashv\frL$，这是
+\href{https://arxiv.org/pdf/1412.7301\#page=8}{Hu--Xi，引理 3.1(1)}。因此两者都保投射、内射，且在投射模上与 Nakayama 函子交换。例如
+\[
+ \begin{aligned}
+ \Hom_T(Y,\nu_T\frL P)&=D\Hom_T(\frL P,Y)\\
+          &=D\Hom_S(P,\frU Y)=\Hom_T(Y,\frL\nu_S P).
+ \end{aligned}
+\]
+对 $\frU$ 同理。两个复合都含恒等为函子直和项。
+
+\hd{无半单块的用途}
+若正则双模有非零投射直和项，它由中心幂等元给出。对应块的所有单模经此项张量都是投射模，故该块半单。这个判据也使任一 Morita 型稳定等价双模对去掉投射双模项后仍满足两个分解。
+\bt{这里的约化用普通双模直和分解。等价函子在稳定商上同构，并不自动给出约化双模同构。}
+\frpart{3}{为什么这些扩张记下了整个双模}
+\hd{第 2 步\quad 固定目标 $S$}
+取无半单块的源 $A$，令 $F:A\md\to S\md$、$G:S\md\to A\md$ 来自一对约化双模。二者互为左右伴随。$GS$ 是投射生成元，因为 $A$ 是 $GFA$ 的直和项。故
+\[
+              T=\End_A(GS)^\op,\qquad H=\Hom_A(GS,-)
+\]
+给出从 $A$ 到 $T$ 的 Morita 等价。作用于 $S$ 的右乘给出 $S\to T$，由 $G$ 忠实知为单射。由 $G\dashv F$，$H$ 再限制到 $S$ 就是 $F$。由伴随唯一性，$HG$ 是诱导。两种同构均在普通模上成立。
+
+所以 $T$ 与 $T\otimes_S T$ 在相应双模范畴各为正则双模加投射双模，由两个复合函子在正则模上取值得到。由 Morita 等价，约化性不变。单位和余单位在稳定商上可逆，故可把上述两处分解调成第 FR2 页要求的结构箭。确实，将单位接正则项投影所得的中心元，在每个块上都是单位。否则该块中心局部，幂零元不可能在这个块的非投射单模上可逆。对余单位用正则项包含同理。
+
+\hd{第 3 步\quad 逆向}
+两个输入 $(A,F)$、$(A',F')$ 视为相同，当存在普通 Morita 等价 $H_0:A\md\to A'\md$ 使 $F'\!H_0\simeq F$。由伴随唯一性，$H_0G\simeq G'$，故在 $S$ 处得到固定 $S$ 的端环同构。由 $F$ 本身即可恢复上述扩张到同构。
+
+反之取 $T\in\frE(S)$，用 $A=T,\ F=\frU,\ G=\frL$，则 $\End_T(\frL S)^\op=T$，并且恢复原包含。因此第 FR1 页所说的同构类对应是双射。
+\bt{允许预合成源端的 Morita 自等价。固定目标的代数自同构没有在此另外取商。}
+\frpart{4}{定位两个投射双模的支撑}
+\hd{第 4 步\quad 全部不离开投射模的轨道}
+对 $S$ 的投射模取 $\nu$，得到全部内射模。故永远投射的不可分解项必在圈上，且
+\[
+                          \add Se=\add D(eS).
+\]
+这使 $B=eSe$ 自入射。每个圈上 $P_i$ 向 $\nu P_i$ 有非零根基箭，用 $P_i$ 的顶到 $\nu P_i$ 的底即可，因 $S$ 无投射内射单模。取 $e$ 分量保持该箭非零且为根基箭，所以 $B$ 无半单块。这里用 $e(-):\add Se\to B\pr$ 是等价，直接在 $Se$ 的端环上检验。
+
+取 $T\in\frE(S)$。由第 1 步，$\frL$ 和 $\frU$ 均把上述轨道送到相应的加性闭包。若 $P$ 在 $T$ 的圈上，则 $P\mid\frL\frU P$ 且 $\frU P\in\add Se$。故
+\[
+       \add Te=\add D(eT),\qquad eTe=W
+                 \text{ 是 } T\text{ 的 Frobenius 部分到 Morita 等价}.
+\]
+特别地 $W$ 自入射且无半单块。
+
+\hd{第 5 步\quad 两侧都要算}
+写 $T=S\oplus V$，$T\otimes_S T=T\oplus K$。由
+\href{https://arxiv.org/pdf/1412.7301\#page=8}{Hu--Xi，引理 3.1(2)}，
+$\add\nu_S V=\add V$，且 $\add\nu_T K=\add K$，按左模理解。取对立代数再用一次。故
+\[
+       V\in\add(Se\otimes_k eS),\qquad
+       K\in\add(Te\otimes_k eT).
+\]
+因为底域代数闭，每个不可分解的投射双模是左右不可分解投射模的外张量，故两次单边控制足够。
+\bt{若 $e=0$，则 $V=0$，扩张只有恒等。下文取 $e\ne0$。}
+\frpart{5}{把每个扩张写成角上的双模数据}
+\hd{第 6 步\quad 恢复投射项}
+令 $P=eVe$，则 $W=B\oplus P$，$P$ 是投射 $B$-双模。乘法给出
+\[
+       Se\otimes_B P\otimes_B eS\xrightarrow{\sim}V,
+                   \qquad x\otimes u\otimes y\mapsto xuy .             \tag{FR2}
+\]
+确实在 $V=Se\otimes_k eS$ 上这是两次单位同构，取有限和及直和项即可。相同论证给出
+$K=Te\otimes_W eKe\otimes_W eT$，其中 $eKe$ 是投射 $W$-双模。
+
+\hd{第 7 步\quad 角上的乘法核}
+从 (FR2) 及 $T=S\oplus V$ 得乘法同构
+\[
+            Te=Se\otimes_B W,\qquad eT=W\otimes_B eS .
+\]
+于是
+\[
+   e(T\otimes_S T)e=eT\otimes_S Te
+         \simeq W\otimes_B eS\otimes_S Se\otimes_B W
+         \simeq W\otimes_B W.
+\]
+在最后一步用 $eS\otimes_S Se=B$。通过这个同构，原乘法的角就是 $\mu_0:W\otimes_B W\to W$。原双模截面取角仍为双模截面。所以 $eKe=\ker\mu_0$，$B\subset W$ 已满足第 FR2 页前两条。
+
+\hd{剩下的约化问题}
+只在 $T$ 上知道没有投射双模项时，通常不能任意取角后断言同样成立。本题将用 $Te$ 和 $eT$ 两边的投射内射性，并且要知道 $W$-单模怎样还原为 $T$-单模。详见第 FR8--FR10 页。
+\bt{第 6 步已经确定全部乘法。任意两项 $xuy,x'vy'$ 的积只需在 $W$ 中先计算 $u(yx')v$，因为 $yx'\in B$。}
+\frpart{6}{从任意一个角上的扩张开始}
+\hd{第 8 步\quad 反向构造}
+此处只需 $\add Se=\add D(eS)$。取 $W\in\frE(B)$，写 $W=B\oplus P$。$W$ 自入射，因为限制、诱导双伴随，$W=\frL B$ 为内射模。令
+\[
+     T=S\oplus(Se\otimes_B P\otimes_B eS),\qquad
+              [x,u,y]=x\otimes u\otimes y .
+\]
+用原来的 $S$ 乘法及其两侧作用。两支新元素相乘时置 $w=u(yx')v\in W$，并规定
+\[
+              [x,u,y][x',v,y']=x w_B y'+[x,w_P,y'] .                  \tag{FR3}
+\]
+下标表示双模分解中的投影。因其双线性，乘法良定义，且与 $S$ 作用相容。三个新元素的两种括法都是把中间的 $u(yx')v(y'x'')z$ 在 $W$ 中算完再分两项，故乘法结合。
+
+有 $eTe=W$，第 FR5 页的两个单边乘法同构成立，并且 $T/TeT=S/SeS$。最后一式由 (FR3) 取旧分量再模去 $SeS$ 得到。$T/S$ 按构造为投射 $S$-双模。
+
+\hd{第 9 步\quad 在新代数上验证内射性}
+$Se\to\Hom_B(eS,B)$ 经乘法为同构。因对 $Z\in\add D(eS)$，$Z\to\Hom_B(eS,eZ)$ 均为同构，在 $D(eS)$ 上用对偶即可。于是有乘法同构
+\[
+       \Hom_W(eT,W)=\Hom_B(eS,W)
+          \simeq\Hom_B(eS,B)\otimes_B W=Te .
+\]
+中间用 $W$ 左 $B$-投射。$W$ 自入射，故 $\add Te=\add D(eT)$。对立侧同样成立。
+\bt{乘法 (FR3) 和下页的核公式也给出《不能用有限投射维数模逼近的单模》第 JP18 页的扩大定理。那里只需存在性。}
+\frpart{7}{先证明乘法分裂，再检验半单块}
+\hd{第 10 步\quad 乘法核}
+记 $K_0=\ker(W\otimes_B W\to W)$。自然箭
+\[
+ \boxed{\qquad Te\otimes_W K_0\otimes_W eT
+                     \xrightarrow{\sim}\ker(T\otimes_S T\to T)\qquad}  \tag{FR4}
+\]
+为同构。这支箭把 $t\otimes(\sum u_i\otimes v_i)\otimes t'$ 送到 $\sum t u_i\otimes v_i t'$。只检验同构时，忘掉右侧部分作用。将第二个张量因子模掉旧代数，可在左 $W$ 右 $B$ 及左 $T$ 右 $S$ 上分别识别
+\[
+        K_0\simeq W\otimes_B P,\qquad
+        K\simeq T\otimes_S(T/S).
+\]
+这是因为旧的直和项经乘法同构到正则模。用 $eT=W\otimes_B eS$ 后，(FR4) 的源和靶均变成 $Te\otimes_B P\otimes_B eS$，所给箭为恒等。只须代入 $1\otimes u-u\otimes1$。
+
+所以 $K\in\add(Te\otimes_k eT)$，为投射内射双模，乘法在双模上分裂。诱导和限制均保投射。限制还保内射，因其左伴随诱导正合。
+
+\hd{第 11 步\quad 排除新半单块}
+若 $T$ 有半单块，当 $e$ 在此块上的投影非零时，$W$ 也有半单块，矛盾。若为零，则该块的单模通过 $T/TeT=S/SeS$ 限制为 $S$-单模。它同时投射内射，迫使 $S$ 有半单块，仍矛盾。
+
+此处用到投射内射单模对应孤立块。事实上它和其他不可分解投射之间双向都没有非零箭，否则相应箭必分裂。
+\bt{到这里，正向的 $B\subset W$ 和反向的 $S\subset T$ 各自只剩第 FR2 页的第三条要验证。}
+\frpart{8}{约化性为什么能从角提升}
+\hd{第 12 步\quad 先限制到两侧正则模}
+保留第 FR6 页假定 $W\in\frE(B)$。设 $\,{}_S T_T$ 有非零投射双模直和项 $Q$。则
+\[
+       Q\otimes_T T_S\mid\,{}_S T_S,\qquad
+               {}_T T\otimes_S Q\mid\,{}_T(T\otimes_S T)_T .
+\]
+这两项在相应双模上都投射，因为 $T$ 在 $S$ 上两侧投射。又两边正则双模均无投射项。故第一项落在 $\add(Se\otimes_k eS)$，第二项落在 $\add(Te\otimes_k eT)$。
+
+第一项给出 $\,{}_S Q\in\add Se$。第二项给出 $Q_T\in\add eT$，因 $T=S\oplus(T/S)$ 在 $S$ 上分裂，所以只看右 $T$-模时 $Q$ 为 $T\otimes_S Q$ 的直和项。于是
+\[
+            Q\in\add(Se\otimes_k eT).
+\]
+取两边的 $e$，得到 $eQe$ 是 $\,{}_B W_W$ 的非零投射双模直和项，矛盾。非零性由 $Q$ 所在的加性闭包直接得到，或用 (FR2) 的混合版本。对立侧同样成立。
+
+\hd{小结}
+反向构造已得到 $T\in\frE(S)$。若 $e$ 只取一些完整轨道，这个结论也成立，且
+\[
+              eTe=W,\qquad T/TeT=S/SeS .
+\]
+因此对任一选定的 Frobenius 角，可以扩大指定的 Morita 型稳定等价，并且自动得到约化的扩张。全体轨道的假设只在从任一给定扩张恢复它时需要。
+\bt{这里从原双模在两边的张量直和项反推支撑。只由左侧投射内射无法得到 $Q_T\in\add eT$。}
+\frpart{9}{单模限制就是中间扩张}
+\hd{第 13 步\quad 一般的中间扩张}
+对 $S$ 和 $e$，定义
+\[
+    \frcb_S(X)=\im\big(Se\otimes_B X\to\Hom_B(eS,X)\big),
+             \qquad x\otimes v\mapsto(y\mapsto (yx)v).
+\]
+有 $e\frcb_S(X)=X$。其顶只在 $e$ 上，因为左边由 $Se$ 生成。底也只在 $e$ 上，因为右边任何被 $e$ 杀掉的子模都为零，由伴随即得。因而 $X$ 为单模时 $\frcb_S(X)$ 是单模，任何非零真子模和相应商都会在 $e$ 上非零。反过来每个未被 $e$ 杀掉的单模都这样得到，用左右伴随的满射和单射即可。又有
+\[
+                 \frcb_S(B)=Se
+\]
+由第 FR6 页乘法同构。
+
+\hd{第 14 步\quad 比较两个扩张}
+对第 FR5 页或第 FR6 页的数据，$V$ 为左 $W$-模。由 $Te=Se\otimes_B W$ 和 $eT=W\otimes_B eS$，限制到 $S$ 后有自然同构
+\[
+       \boxed{\quad
+              \frU\frcb_T(V)=\frcb_S(V|_B).
+                     \quad}                                           \tag{FR5}
+\]
+事实上两侧定义中源与靶分别同构，中间箭相同，在 $x\otimes v$ 处只需代入 $y\in eS$ 计算。另一类单模由同一商 $S/SeS$ 给出，限制后逐个不变。
+
+故不仅计数差可还原，给定扩张在每个单模上的普通值也由角上的限制还原。旧部分所对应的单模均非投射，因为各投射覆盖在相应的 $\add Se,\add Te$ 中，故若为单模则同时内射。
+\bt{在 $eS(1-e)Se$ 杀掉 $V|_B$ 时，右端的中间扩张恰为在 $1-e$ 上补零所得的模。一般不能直接补零。}
+\frpart{10}{约化性为什么能降到角}
+\hd{第 15 步\quad 从一个单模的普通像检测}
+回到 $T\in\frE(S)$，$e$ 取全部圈，$W=eTe$。若 $\,{}_B W_W$ 有非零投射双模直和项，则存在一个 $W$-单模 $V$ 使 $V|_B$ 有非零投射项 $P$。确实任取该双模项右顶中出现的单模所对应的左单模，张量后即可。
+
+令 $Z=\frcb_T(V)$，它是 $T$-单模。由 (FR5)，$\frU Z$ 有直和项
+\[
+                  P'=\frcb_S(P)\in\add Se,\qquad P'\ne0.
+\]
+取 $Z$ 的投射覆盖 $T f\to Z$，可取 $f$ 为 $e$ 中的一个本原幂等元。将 $P'\to\frU Z$ 沿此覆盖作 $S$-线性提升 $h:P'\to T f$。由乘法有 $S$-$T$ 双模箭
+\[
+          P'\otimes_k fT\longrightarrow T,\qquad x\otimes y\mapsto h(x)y .
+\]
+它在右顶上单。为看清非基本情形，对每个左 $T$-单模作右张量，只有 $Z$ 给非零源，$fZ$ 在代数闭域上一维，诱导箭就是刚才的包含到标量。
+
+因源和靶均右投射，右顶上的单射可提升为右模分裂单射。$P'$ 和 $fT$ 在各自一侧投射内射，故源也是投射内射双模。于是得到 $\,{}_S T_T$ 的非零投射双模直和项，矛盾。取对立代数，另一侧也得约化性。
+
+\hd{结论}
+正向取角已得到 $W\in\frE(B)$。此处必须用全部圈的支撑结论，才能在任一原始扩张上使用 (FR5)。
+\bt{降到角和从角提升的论证不对称。前者通过一个单模像提起投射双模，后者用两个复合确定投射双模的位置。}
+\frpart{11}{态射、复合与确定的目标}
+\hd{第 16 步\quad 验证全忠实}
+每个 $T\in\frE(S)$ 由 $S$ 与 $W=eTe$ 生成，见 (FR2)。若 $T'\in\frE(S)$，记 $W'=eT'e$，则每支固定 $B$ 的含幺代数同态 $h:W\to W'$ 唯一延拓为固定 $S$ 的代数同态 $\widetilde h:T\to T'$。在 $S$ 上取恒等，在 (FR2) 中规定
+\[
+                 \widetilde h([x,u,y])=x h(u)y .
+\]
+因为 $h$ 是 $B$-双线性的，此式良定义。由 (FR3) 及 $h$ 保持乘法得延拓保持乘法。其唯一性还保证相容于复合。这就给出
+\[
+       \Hom_{\frE(S)}(T,T')\xrightarrow{\sim}
+                     \Hom_{\frE(B)}(W,W').
+\]
+不同的补空间给出的对象由延拓恒等箭得到典范同构。第 FR6--FR8 页给出本质满，(FR1) 得证。\qedm
+
+\hd{第 17 步\quad 计数差}
+由第 FR9 页，所有未被 $e$ 杀掉的单模数分别为 $n(B)$ 和 $n(W)$。其余由公共商得到。它们在两侧的投射性一致，因为 $\frU$ 正合保投射，且 $X$ 是 $\frL\frU X$ 的直和项。因此
+\[
+                   s(T)-s(S)=n(T)-n(S)=n(W)-n(B).
+\]
+若 $\Delta_{\frM}(S)$ 记录所有 Morita 型稳定等价源相对目标 $S$ 的非投射单模数差，第 FR3 页即给出
+\[
+                 \Delta_{\frM}(S)=\Delta_{\frM}(\frF(S)).
+\]
+\bt{若输入带半单块，定义 $\Delta_{\frM}$ 时可先删去，见长稿第 E1 页。(FR1) 比这条集合等式多记下每一份普通代数和固定底代数的同态。}
+\frpart{12}{相对自同构与中心}
+\hd{第 18 步\quad 逐点固定底代数}
+对 $T\in\frE(S)$ 和 $W=eTe$，记 $\operatorname{Aut}_S T$ 为逐点固定 $S$ 的代数自同构。第 FR11 页的公式给出
+\[
+                  \operatorname{Aut}_S T
+                          \xrightarrow{\sim}\operatorname{Aut}_B W .
+\]
+这甚至是仿射群概形的同构。事实上基变换到任一交换 $k$-代数后，(FR2) 与 (FR3) 仍成立，同一延拓公式给出自然互逆。这个推论只用已知的分解，不要求在新底环上重新证明投射项的支撑。
+
+\hd{第 19 步\quad 中心化子}
+记 $Z_T(S)=\{x\in T:xs=sx\ (s\in S)\}$。有
+\[
+            Z_T(S)\simeq Z(S)\times_{Z(B)} Z_W(B)
+               \quad\text{作为向量空间},
+\]
+这里右边第二支到 $Z(B)$ 的线性箭为双模投影 $W\to B$，第一支为取角。确实 (FR2) 中第二项与 $S$ 交换的子空间等于其在 $e$ 角中与 $B$ 交换的部分。理由是
+\[
+ \Hom_{S^e}(S,Se\otimes_B P\otimes_B eS)
+                      \xrightarrow{\sim}\Hom_{B^e}(B,P).
+\]
+对 $P=B\otimes_k B$，左边的靶双模在 $\add D((e\otimes e^\op)S^e)$ 中，故取角对这些 Hom 为同构，由第 FR6 页的余诱导论证。其余取直和项。
+
+若 $x\in Z_T(S)$，则 $x\in Z(T)$ 恰当 $exe\in Z(W)$。因为 $T$ 由 $S,W$ 生成。因此把上式中 $Z_W(B)$ 换成 $Z(W)$，即给出 $Z(T)$ 的向量空间公式。
+\bt{投影 $W\to B$ 未必保乘法。上述纤维积没有被当成代数纤维积。第 FR16 页将分别说明共轭的存在性及幺幂性。}
+\frpart{13}{所有被同一幂等元杀掉的上同调}
+\hd{第 20 步\quad 约定}
+取 $T\in\frE(S)$。用 $\frD(S)$ 表示有限生成左模的有上界导出范畴。定义
+\[
+          \frD_0(S)=\{X\in\frD(S): eH^j(X)=0\quad\forall j\}.
+\]
+$T$ 端也取同一个 $e$，它给出 $T$ 的 Frobenius 部分。正合函子 $\frL,\frU$ 逐项作用于复形，仍互为两个方向的伴随。由第 FR5 页，$e\frL X=W\otimes_B eX$。$W$ 右 $B$-投射，故 $\frL,\frU$ 保持上述两个子范畴。
+
+\hd{第 21 步\quad 复合的余项自行消失}
+两支复合分别为
+\[
+      \frU\frL X\simeq X\oplus(V\otimes_S X),\qquad
+      \frL\frU Y\simeq Y\oplus(K\otimes_T Y).
+\]
+对 $\frD_0(S)$ 的对象，$V\otimes_S X$ 是零对象，因为 $V\in\add(Se\otimes_k eS)$，$eX$ 已经正合。同理 $K\otimes_T Y=0$ 对 $\frD_0(T)$ 的对象成立。故
+\[
+         \boxed{\quad \frD_0(S)\simeq\frD_0(T) .\quad}                  \tag{FR6}
+\]
+该等价在标准 $t$-结构下正合。在心上，它对应公共商 $S/SeS=T/TeT$ 上的恒等函子。上述计算同样适用于有界导出范畴。
+
+\hd{高次扩张}
+对任意两个公共商模 $X,Y$，限制本身给出所有次数的同构
+\[
+            \Ext_T^j(X,Y)\xrightarrow{\sim}\Ext_S^j(X,Y).
+\]
+这里两边的 Ext 都在整个代数上计算，无需把商映射假设为同调满射。
+\bt{上同调被 $e$ 杀掉已足够。没有用到每个复形都可在原模范畴中逐项由商模表示。}
+\frpart{14}{投射对偶的核与逐个对象的检测次数}
+\hd{第 22 步\quad 收缩到同一个角之外}
+现在改用右模，写 $\frD^r(S)=\mathrm D^-(\mathrm{mod}\,S)$。右侧上一页的条件为 $H^j(X)e=0$。定义
+\[
+    \frK_S=\{X\in\frD^r(S):\rh_S(X,S)=0\}.
+\]
+若 $X\in\frK_S$，则 $\rh_S(X,D(Se))=0$，因为 $D(Se)\in\add eS$。这个导出 Hom 的上同调正是各 $H^j(X)e$ 的对偶，故 $\frK_S$ 落在上一页的右模子范畴内。两正合函子 $\frL,\frU$ 均有正合保投射的右伴随，所以由 (FR6) 得到
+\[
+               \boxed{\quad\frK_S\simeq\frK_T .\quad}                  \tag{FR7}
+\]
+以上无需任何一侧自内射维数有限。
+
+\hd{第 23 步\quad 两个上界都保持}
+对非零 $X\in\frK_S$，置
+\[
+  a(X)=\sup\{i:H^i X\ne0\},\quad
+  b_S(X)=\sup\{i:\Hom_{\frD^r(S)}(S/\rad S,X[i])\ne0\}.
+\]
+后式可将第一变量换为所有有限生成右模取上确界，用组成列及长正合列即可。因 $\frU\frL X\simeq X$ 且限制忠实，$a(\frL X)=a(X)$。又由右伴随
+\[
+        \Hom_{\frD^r(T)}(Y,\frL X[i])=
+                 \Hom_{\frD^r(S)}(\frU Y,X[i])
+\]
+以及每个模都是某个 $\frU Y$ 的直和项，得 $b_T(\frL X)=b_S(X)$。于是
+\[
+     \gamma(T)=\gamma(S),\qquad
+        \gamma(S)=\sup_{0\ne X\in\frK_S}\big(b_S(X)-a(X)\big).
+\]
+\bt{空上确界为 $-\infty$。取对立代数即得左侧完全相同的结论。核等价还保持有界对象、具体复形的全部上同调次数及其在公共商上的模结构。}
+\frpart{15}{有限维数模的逼近也能双向搬运}
+\hd{第 24 步\quad 六个数及各模的维数}
+回到左模。两个正合函子保投射和内射，且两个复合都含恒等。故对 $\frF_1=\frU,\frL$ 以及相应的任意模 $X$，
+\[
+             \pd(\frF_1 X)=\pd X,\qquad
+                              \idim(\frF_1 X)=\idim X.
+\]
+对无限生成模也成立，两个伴随由有限生成投射双模给出，双模同构逐项仍成立。于是 $\ell,r$ 和两侧大小有限维数都不变。这里 $\ell(S)=\idim({}_S S)$、$r(S)=\idim(S_S)$，用诱导送正则模到正则模即可。
+
+\hd{第 25 步\quad 单个对象是否有逼近}
+令 $\X$ 为有限生成且投射维数有限的模类。若 $X$ 有右 $\X$-逼近，$\frF_1 X$ 也有，直接对该箭用 $\frF_1$。事实上用左伴随搬回测试对象仍在 $\X$ 中。反之若 $\frF_1 X$ 有相应逼近，再用另一方向的函子即得包含 $X$ 为直和项的对象有逼近。接到该项的投影即可。左逼近亦同。把 $\X$ 换成有限内射维数模类或任一固定的维数上界，仍成立。
+
+\hd{第 26 步\quad 普通单模上的计算}
+因此在比较两端没有相应逼近的单模数时，公共商的单模逐个抵消。取 $\epsilon_S(Y)$ 为 $Y$ 没有右 $\X$-逼近的指示数，$b_0(S)$ 为相应的单模数。由 (FR5)
+\[
+   b_0(T)-b_0(S)=
+      \sum_{V\ {\rm simple}\ W}\epsilon_S\big(\frcb_S(V|_B)\big)
+        -\sum_{Z\ {\rm simple}\ B}\epsilon_S\big(\frcb_S(Z)\big).
+\]
+\bt{这里没有把单模像当成单模。计数在两种不同的普通模族上进行。无穷投射维数及无穷内射维数的单模数同理。}
+\frpart{16}{约化扩张上的相对自同构全是内的}
+\hd{第 27 步\quad 先消去双模投射项}
+若 $h\in\operatorname{Aut}_S T$，以 $\,{}_h T$ 表示把左作用改为沿 $h$ 限制的 $T$-双模。由于 $h$ 固定 $S$，有
+\[
+        {}_h T\oplus{}_h K
+                  \simeq {}_h T\otimes_S T
+                  \simeq T\otimes_S T
+                  \simeq T\oplus K .
+\]
+中间同构在首因子施 $h^{-1}$，在第二因子取恒等。两个正则项都没有投射直和项，另两项均投射，所以 $\,{}_h T\simeq T$。在 $1$ 上取值，得 $h$ 是由某个 $u\in Z_T(S)^\times$ 诱导的共轭。因此对代数闭域上的点，
+\[
+        \operatorname{Aut}_S T=Z_T(S)^\times/Z(T)^\times .
+\]
+
+\hd{第 28 步\quad 不能留下非平凡的环面}
+若 $p$ 是 $S$ 的本原中心幂等元，$pT$ 是不可分解的 $S$-$T$ 双模。否则作为 $S$-双模，$pT=pS\oplus pV$ 只有一个非投射不可分解项，所以某个非零 $S$-$T$ 直和项 $Q$ 限制到 $S$-$S$ 投射。这样 $Q\otimes_S T$ 是投射 $S$-$T$ 双模，又因乘法分裂，
+\[
+                Q=Q\otimes_T T\mid Q\otimes_T(T\otimes_S T)
+                      \simeq Q\otimes_S T ,
+\]
+违反约化性。交换两侧，对 $T$ 中每个本原中心幂等元 $q$，$Tq$ 也是不可分解的 $S$-$T$ 双模。因此两种分解通过 $pTq$ 逐项一致，且配对的 $p=q$。
+
+所以 $Z_T(S)$ 为局部代数的直积，每块模根基为 $k$，标量均在 $Z(T)$ 中。相对自同构群由 $1+\rad Z_T(S)$ 共轭给出，是连通幺幂群。
+\bt{这里对代数群取约化结构。由于 $p=q$，扩张还逐块对应原来的中心分块，尤其保持连通性。}
+\frpart{17}{底代数的连通自同构都能延拓}
+\hd{第 29 步\quad 先在恒等的开邻域内比较}
+对 $a\in(\operatorname{Aut}S)^\circ$，取 $T$-双模
+\[
+                 M_a=T\otimes_S({}_a T_T),
+\]
+第二因子的左 $S$ 作用沿 $a$ 扭转。它们构成代数向量丛。确实 $T_S$ 是有限秩自由模的直和项，对取值为 $a$ 的第二因子作张量，给出一个平凡丛上逐点幂等的像。左 $T$ 作用通过同一个直和项表示。
+
+在 $a=1$ 处取 $M_1=T\oplus K$。因 $K$ 为投射内射双模，可在一个开邻域把此分解延拓为
+\[
+                      M_a=N_a\oplus K .
+\]
+具体地，从 $K$ 到纤维的箭可在局部延拓为正则族，从自由双模上的箭延拓后再限制到直和项即可。对反向箭取对偶同理。复合在 $1$ 可逆，缩小邻域再乘复合之逆，即得分裂。
+
+在 $N_a$ 上取一个局部截面，在 $1$ 处为 $1_T$。缩小开集后由它生成的左右两支 $T\to N_a$ 仍为同构，故 $N_a\simeq{}_h T$，其中 $h$ 是 $T$ 的代数自同构。
+
+\hd{第 30 步\quad 把限制调到完全相等}
+把上式两边只看成 $S$-$T$ 双模。由 $T=S\oplus V$，$M_a$ 是 $\,{}_a T_T$ 加投射双模。$K$ 限制后仍投射，而 $N_a$ 和 $\,{}_a T_T$ 都无投射项，前者用右侧按 $h^{-1}$ 扭转看出。由消去得
+\[
+                 {}_{h|_S}T_T\simeq {}_a T_T .
+\]
+从而用一个内自同构调整 $h$ 后，$h|_S=a$。可延拓的 $a$ 构成含开邻域的子群，故包含整个单位分支。
+\bt{这一论证在普通双模范畴中完成。它给出每个自同构的延拓，尚须把整个伸缩群同时延拓。}
+\frpart{18}{整个环面一起提升，不乘额外次数}
+\hd{第 31 步\quad 正特征下检查切空间}
+设 $\partial:T\to T$ 是在 $S$ 上为零的导子。取乘法双模截面在 $1$ 的值 $\sum x_i\otimes y_i$。因 $\partial$ 在 $S$ 上为零，$\partial\otimes1$ 可在平衡张量上用。把它作用于
+\[
+           \sum t x_i\otimes y_i=\sum x_i\otimes y_i t
+\]
+再相乘，得 $\partial(t)=u t-t u$，$u=\sum\partial(x_i)y_i\in Z_T(S)$。由第 FR16 页可减去各块的标量使 $u$ 幂零。因左右乘交换，$\partial$ 本身幂零。
+
+\hd{第 32 步\quad 一个或多个整数分次}
+对任意环面 $D_0$ 的作用 $\lambda:D_0\to\operatorname{Aut} S$，取
+\[
+       H=\{(a,h)\in D_0\times\operatorname{Aut}T:\ h|_S=\lambda(a)\}.
+\]
+在约化单位分支上投影到 $D_0$ 仍满，因为第 FR17 页给出满性，而有限多个分支之像不能用低维子集盖住环面。其核在点上是连通幺幂群。故该单位分支可解。由
+\href{https://www.jmilne.org/math/Books/iAG2022.pdf\#page=355}{Milne，定理 16.33(d)}，极大环面 $D_1$ 满射到 $D_0$。
+
+此满射在点上无核。切空间的核也为零，因为 $D_1$ 的切向作用在 $T$ 上可对角化，与第 31 步的幂零性合用即得。由环面同态的整数矩阵标准形，该满射是同构，排除了正特征的不可分等源。取逆得到作用的提升。
+
+两支提升的图都是极大环面，故共轭。可将共轭元乘一个图中的元素使其投影为一，故两者由某个固定 $S$ 的内自同构共轭。
+\bt{特别地，任意整数分次或有限秩自由阿贝尔群分次都能延拓，保持原有的次数。只在点上检验单射并不足以排除 Frobenius 同态。}
+\frpart{19}{提升后两个复合的恒等项都在零次}
+\hd{第 33 步\quad 同时分裂}
+设 $S\subseteq T$ 有上页所得的相容整数分次。两个分裂
+\[
+              S\to T,\qquad T\otimes_S T\to T
+\]
+的结构箭齐次且次数均为零。各取一个普通左逆、右逆，再只保留零次分量。得到的仍然是相应双模箭，因为两边的结构乘法齐次，且复合的零次分量就是恒等箭。因此这两列在分次双模上同样分裂。余项作为普通双模投射，故在分次范畴也投射，沿任一齐次满射提升后取所需次数分量即可。
+
+\hd{第 34 步\quad 伴随的另一个方向}
+限制 $\frU$ 与诱导 $\frL$ 有分次伴随 $\frL\dashv\frU$，分次稳定商上相互为逆。限制的右伴随是分次余诱导。它在普通模上同构于诱导，但直接规定这个同构为零次还需要理由。
+
+写 $p:T\to S$ 为第 33 步所得的零次双模投影。它给出双模箭
+\[
+          \alpha:T\longrightarrow\Hom_S({}_S T,{}_S S),
+                    \qquad t\longmapsto (x\mapsto p(xt)).
+\]
+该箭齐次零次。对每个左 $S$-模张量后，它对应 $\frU\dashv\operatorname{Coind}$ 下的投影 $\frU\frL\to1$，因而在稳定范畴上可逆。下一页证明 $\alpha$ 已经在普通双模上可逆。因此分次余诱导和诱导确实同构，第二个伴随也成立。
+
+\hd{为什么这件事与计数有关}
+分次稳定等价的两个复合若留下整体换度，矩阵消元中就会多出单项式。以上操作把恒等项放在原始分次本身，免去由稳定同构猜移位。
+\bt{在 $\Hom_S$ 上按箭的次数分次。余诱导的值也是所有次数的和，态射取零次。}
+\frpart{20}{普通投影为何给出 Frobenius 同构}
+\hd{第 35 步\quad 从稳定可逆到实际可逆}
+由第 FR2 页的普通双伴随，可取一个不指定次数的同构
+\[
+           T\simeq\Hom_S({}_S T,{}_S S)
+\]
+为 $T$-$S$ 双模同构。把 $\alpha$ 与其逆复合，得到 $T$-$S$ 双模自同态 $v$。按第 FR16 页及交换左右的版本，$T$ 每块在这两个作用下不可分解，各块的自同态环局部。
+
+若某一块上 $v$ 不可逆，在该块上必幂零。取这一块中非投射的 $S$-单模 $X$。因 $X\mid\frU\frL X$，$\frL X$ 非投射。$v\otimes_S X$ 在这个非零稳定对象上既幂零又可逆，矛盾。故 $\alpha$ 为同构，作为零次同构，其逆也齐次零次。\qedm
+
+\hd{结论}
+任一个 $T\in\frE(S)$，只要选定 $S$ 的整数分次，就有兼容该分次的约化双模实现。对任意两个提升，$T$ 上每个代数群特征标的伸缩权相同，因为两支提升共轭。这个结论在正特征也比较整数权，并非只比较模特征的值。
+
+\hd{两个问题间还差什么}
+若 $S$ 右自内射维数有限，则按《投射对偶的核与右 Serre 函子》，$\gamma(S)=-\infty$ 检验左自内射维数有限。此处第 FR14 页证明核与每个上界都不会因更换 $T$ 改变。第 FR11 页又把更换 $T$ 后的计数全部放在 $B\subseteq W$ 上。
+
+因此若要用这类扩张从普通不对称性得到计数失败，仍须从给定的同调失败构造一份角上的扩张，使 $n(W)\ne n(B)$。只延拓已有分次或更换提升的选择不会完成这一步。
+\bt{本章未断言某一类代数的外自同构特征标必为零，也没有把稳定等价两端的自同构群整体认作相同。}
+\end{document}

@@ -1,0 +1,445 @@
+\documentclass[UTF8,12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=16pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{navy}{HTML}{142F49}\definecolor{sea}{HTML}{006A63}\definecolor{mid}{HTML}{546979}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={两套单模系之间的拆分与稳定 AR 猜想},bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}稳定 AR 猜想\quad\color{mid}混合族与取角}
+\fancyhead[R]{\small\color{sea}\rightmark}
+\fancyfoot[L]{\small\color{mid}研究札记\enspace / \enspace 2026 年 12 月 15 日}
+\fancyfoot[R]{\small\color{navy}\thepage\enspace / \enspace 16}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}\linespread{1.23}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\hd}[1]{\par\smallskip{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\pg}[3]{\clearpage\markright{#2}\pdfbookmark[1]{#3}{s#1}{\Large\bfseries\color{sea}\ifnum#1<10 0\fi#1}\quad{\LARGE\bfseries\color{navy}#3}\par\smallskip}
+\newcommand{\bt}[1]{\par\vfill{\color{sea!45}\hrule height .6pt}\smallskip{\small\color{mid}#1\par}}
+\newcommand{\B}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{sea!6}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\md}{\text{-}\mathrm{mod}}
+\newcommand{\sm}[1]{\underline{#1\md}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Q}{\mathbb Q}
+\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\add}{add}
+
+\DeclareMathOperator{\Filt}{Filt}\DeclareMathOperator{\Ann}{Ann}\DeclareMathOperator{\topm}{top}
+\DeclareMathOperator{\End}{End}\DeclareMathOperator{\domd}{domdim}\DeclareMathOperator{\gld}{gl.dim}
+\DeclareMathOperator{\fd}{findim}\DeclareMathOperator{\FD}{Findim}\DeclareMathOperator{\inj}{id}\DeclareMathOperator{\pd}{pd}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Ker}{ker}
+\newcommand{\E}{\mathcal E}\newcommand{\V}{\mathcal V}\newcommand{\PP}{\mathcal P}
+\newcommand{\U}{\mathcal U}\newcommand{\X}{\mathcal X}\newcommand{\Y}{\mathcal Y}
+\newcommand{\AR}{\mathsf{StAR}}\newcommand{\StM}{\mathsf{StAR}_{\mathrm{M,si}}}
+\newcommand{\dimk}{\dim_k}\newcommand{\rr}{\mathfrak r}\newcommand{\jj}{\mathfrak j}
+\newcommand{\sHom}{\underline{\Hom}}\newcommand{\sEnd}{\underline{\End}}
+\newcommand{\D}{D_k}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\fin}{\hfill$\square$}\newcommand{\st}[1]{\par{\bfseries\color{navy}#1}\quad}
+\newcommand{\imod}[1]{#1\text{-}\mathrm{inj}}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\begin{document}
+
+
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\Zz}{\mathcal Z}
+\newcommand{\Ww}{\mathcal W}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nn}{\mathbb Z_{\ge0}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\sg}{\sigma}
+\newcommand{\one}[1]{\mathbf e_{#1}}
+\newcommand{\cx}{C_{\X}}
+\newcommand{\ct}{C_{\T}}
+\newcommand{\cz}{C_{\Zz}}
+\newcommand{\pX}{p_{\X}}
+\newcommand{\pT}{p_{\T}}
+\newcommand{\mX}{m_{\X}}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\mZ}{m_{\Zz}}
+\newcommand{\mS}{m_{\Ss}}
+\newcommand{\pS}{p_{\Ss}}
+\newcommand{\cs}{C_{\Ss}}
+\newcommand{\Om}{\Omega}
+\newcommand{\mi}{\mathcal I}
+\newcommand{\ma}{\mathcal A}
+\newcommand{\gph}{\mathcal G}
+
+\pg{1}{主要结果}{把一对单模系拆成两步}
+取代数闭域 $k$，基本有限维自入射 $k$-代数 $B$ 无半单直积因子。只用有限维左模。设 $\T=(T_a)_{a=1}^m$ 与 $\X=(X_i)_{i=1}^n$ 是 $\sm B$ 中两个 simple-minded system，简称 sms。\textbf{两边都可以不是普通单模。}
+
+每个对象 $Y$ 都有最短三角滤过。用 $\mT(Y)$ 记录每个 $T_a$ 作为层的次数，$\mX(Y)$ 同理。令
+\[
+               D_{ai}=\mT(X_i)_a,\qquad L_{ia}=\mX(T_a)_i .
+\]
+把 $\X$ 分成 $I,H$ 两组，把 $\T$ 分成 $J,C$ 两组。要求 $\X_I$ 与 $\T_C$ 间双向稳定 Hom 都为零。考虑混合族
+\[
+                   \Zz=\X_I\cup\T_C .
+\]
+\hd{定理 K\quad 两边交替取滤过}
+\B{若非负整数矩阵 $D_{JH}L_{HJ}$ 幂零，则 $\Zz$ 是 sms。第 7 页给出一个使逆命题成立的条件，且所有数据都能从原来的两套模算出。}
+
+\hd{定理 L\quad 最小反例的限制}
+采用合作者的 simple-image 工作前提 (SI)。若存在基数不同的两套 sms，取所有这种对中较小端的最小值 $n_0$。在同一稳定范畴内，从一套基数 $n_0$ 的 sms 出发，每一步只要求与上一步有一个公共成员，或施一个三角自等价。则\textbf{每一步都保持基数}。所以无法由这些步骤到达较大端。
+
+特别地，对极小的一对，任何 $I,C$ 都非空的上述正交混合，$D_{JH}L_{HJ}$ 必有有向圈。第 9--11 页还给出取角、再补全一部分的限制。第 13--14 页给出算例，第 15 页再用变异排除一种局部情形。
+\bt{第 2--9 页和第 12 页的滤过及矩阵结果独立于 (SI)。从这些结果到一般加性稳定 AR 猜想的逻辑关系见第 10 页。全文不假定稳定等价可提升到导出等价。}
+
+\pg{2}{预备}{三角里丢失的层}
+写 $h(Y,Z)=\dimk\sHom_B(Y,Z)$，$\Sigma=\Om^{-1}$。sms 是满足 $h(X_i,X_j)=\delta_{ij}$ 并且其扩张与直和项闭包为整个稳定范畴的有限族。取无投射直和项代表。记 $\Ss$ 为普通单模系。
+
+\hd{所使用的滤过事实}
+下列事实见《AR-test》第 2--5 页与《AR-action》第 2 页。对任意 sms $\X$，从 $Y$ 每次取非零稳定箭 $Y\to X_i$，把 $Y$ 换成纤维，必到达零。每次恰好减一层。使用次数 $\mX(Y)$ 与选择无关，从左侧非零箭 $X_i\to Y$ 取锥得到相同次数。这个向量在直和上可加。对 $\Ss$，$\mS(Y)$ 是无投射项代表的普通组成向量。
+
+对三角 $\Delta=(V\to Y\xrightarrow v W\to\Sigma V)$，定义
+\[
+ r_Z(\Delta)=\dimk\Ker\big(\sHom_B(W,Z)\xrightarrow{-\circ v}
+                                     \sHom_B(Y,Z)\big),\quad
+ r_{\X}=(r_{X_i})_i .
+\]
+设 $\cx$ 第 $i$ 列为 $\one i+\mX(\Om X_i)$，对任意加性函数 $f$ 写 $\partial f=f(Y)-f(V)-f(W)$。有
+\[
+               \partial \mX=-\cx\,r_{\X}.                           \tag{1}
+\]
+若 $W=X_i$ 且 $v\ne0$，则 $r_\X=0$。对 $\Ss$，$\cs$ 就是普通投射 Cartan 矩阵，按投射的顶作列。Nakayama 函子 $\nu=\D B\otimes_B-$ 置换每个 sms，记 $\sg_\X$ 为 $\nu^{-1}$ 在 $\X$ 上的置换矩阵。
+
+\hd{一个经常用到的下界}
+有 $\mX(Y)_i\ge h(Y,X_i)$ 以及 $\mX(Y)_i\ge h(X_i,Y)$。沿滤过逐层应用两个 Hom 正合列，每一层增加的维数至多为该层到 $X_i$ 或反方向的 Hom 维数即可。非零 $Y$ 至少有一支非零箭到某个 $X_i$，亦有一支非零箭从某个 $X_i$ 来。
+\bt{这里与后面都把三角范畴中的对象按同构类计。以 $T_a$ 为下标时是第二套 sms 的成员，并未把它固定成 $B$ 的普通单模。}
+
+
+\pg{3}{投射因子化}{先在普通单模系上计算}
+定义 $\pS(Y,Z)=\dimk\PP_B(Y,Z)$，其中两端均取无投射项代表，$\PP_B$ 表示经投射模分解的态射空间。若任一端是单模，则 $\pS(Y,Z)=0$。确实，入射单模经内射包延拓、满到单模的箭经投射覆盖提升，非零投射因子化在这两种情形下都会分裂出投射项。
+
+\hd{引理 1}
+对固定 $Z$ 和第 2 页的任意三角，有
+\[
+ \partial\pS(-,Z)=r_Z-\mS(Z)\tr r_\Ss,\qquad
+ \pS(Y,Z)=\pS(Z,\nu Y).                                              \tag{2}
+\]
+\textbf{证明。} 取无投射项的 $V,W$。由 $\Ext_B^1(W,V)\simeq\sHom_B(W,\Sigma V)$，三角可由短正合列
+\[
+                  0\to V\to Y\oplus P\to W\to0
+\]
+实现，其中 $P$ 投射。$V\to P$ 的像在根基中，因为 $V$ 无投射项。因而从 $P$ 到单模 $S$ 的任一箭延为在 $Y$ 上为零的箭后都来自 $W\to S$。反之从 $W$ 到 $S$ 的箭若限制到 $Y$ 后稳定为零，就已是零限制。由满射得 $\dimk\Hom_B(P,S)=r_S$。
+
+对短正合列施 $\Hom_B(-,Z)$。从 $\Hom_B(V,Z)$ 到 $\Ext_B^1(W,Z)$ 的箭杀掉投射因子化，因为投射也内射。因此与稳定 Hom 长正合列相减，得到
+\[
+ \dimk\PP_B(Y\oplus P,Z)=\pS(V,Z)+\pS(W,Z)+r_Z.
+\]
+扣去 $\dimk\Hom_B(P,Z)=\mS(Z)\tr r_\Ss$ 即得第一式。
+
+第二式也可直接核算。取内射包 $i:Y\to Q$ 和投射覆盖 $q:Q'\to Y$。从 $\Hom_B(Q,Z)$ 到 $\Hom_B(Q',Z)$ 的预合成 $iq$ 的秩是 $\pS(Y,Z)$。对偶后为从 $\Hom_B(Z,\nu Q')$ 到 $\Hom_B(Z,\nu Q)$ 的后合成 $\nu(iq)$，秩为 $\pS(Z,\nu Y)$。\fin
+\bt{最后一步使用 $\nu q$ 是投射满射、$\nu i$ 是单射。式 (2) 已把任意三角中补入投射模的代价写成稳定范畴内可读的数。}
+
+\pg{4}{两张整数表}{把计算搬到任意单模系}
+对一列对象 $\Y=(Y_j)$，写 $\mX(\Y)$ 为以 $\mX(Y_j)$ 作列的矩阵，$\pS(\Y,\Ww)$ 的行按靶、列按源。单个对象作靶时该表为行。置
+\[
+ D_0=\mS(\X),\quad L_0=\mX(\Ss),\quad U_0=\pS(\X,\X),\quad
+ H_0=\begin{pmatrix}-U_0&D_0\tr\\ D_0&-\cs\end{pmatrix}.
+\]
+《AR-test》定理 H 给出 $H_0$ 整数可逆、逆矩阵前 $n$ 行是 $[\,\cx\ \ L_0\,]$，以及
+\[
+                 \mX(Y)=L_0\mS(Y)-\cx\,\pS(Y,\X).
+\]
+为确定其余各行，用 (2) 得 $U_0\tr=\sg_\X U_0$，$\cs\tr=\sg_\Ss^{-1}\cs$。由 $\nu$ 等变性 $\sg_\Ss D_0=D_0\sg_\X$，从而
+\[
+ H_0\tr=\begin{pmatrix}\sg_\X&0\\0&1\end{pmatrix}H_0
+                     \begin{pmatrix}1&0\\0&\sg_\Ss^{-1}\end{pmatrix}.
+\]
+取逆后比较右上块及左上块得
+\[
+ H_0^{-1}=\begin{pmatrix}\cx&L_0\\L_0\tr&V_0\end{pmatrix},
+                      \qquad \cx\tr=\cx\sg_\X^{-1}.                 \tag{3}
+\]
+
+\hd{一个整数列和一个整数}
+定义 $q(Y)$ 和 $\pX(Y,Z)$ 如下。
+\[
+ \binom{\mX(Y)}{q(Y)}
+     =H_0^{-1}\binom{-\pS(Y,\X)}{\mS(Y)},                            \tag{4}
+\]
+\[
+ \boxed{\ \pX(Y,Z)=\pS(Y,Z)+\mS(Z)\tr q(Y)
+                                  -\pS(\X,Z)\mX(Y).\ }             \tag{5}
+\]
+将 $Y=X_i$ 代入 (4)，给出 $q(X_i)=0$，由此 $\pX(X_i,Z)=0$。取 $Z\in\Ss$ 得 $\pX(Y,\Ss)=q(Y)$，特别有 $\pX(\Ss,\Ss)=V_0$。
+\bt{(4) 的上半与下半一起用，才会使 (5) 在换滤过时有正确的修正项。下一页证明这些整数非负，并给出不再引用普通模的算法。}
+
+\pg{5}{内在描述}{只沿一条最短滤过求和}
+\hd{引理 2}
+固定 $Z$，对任意三角有
+\[
+             \partial\pX(-,Z)=r_Z-\mX(Z)\tr r_\X .                   \tag{6}
+\]
+因而 $\pX(Y,Z)$ 等于沿 $Y$ 的任一最短 $\X$-滤过逐步累加 $r_Z$ 所得的\textbf{非负整数}。它只依赖稳定三角范畴、$\X$ 和两个对象。还满足
+\[
+            \pX(Y,Z)=\pX(Z,\nu Y),\qquad
+            \pX(Y,X_i)=\pX(X_i,Y)=0 .
+\]
+
+\textbf{证明。} 对 (4) 取 $\partial$。由 (1)、(2)，右侧括号内的变化为
+\[
+        \binom{D_0\tr r_\Ss-r_\X}{-\cs r_\Ss}
+           =H_0\binom0{r_\Ss}-\binom{r_\X}0 .
+\]
+因此 $\partial q=r_\Ss-L_0\tr r_\X$。将它和 (1)、(2) 代入 (5)，$r_\Ss$ 消去，$r_\X$ 前面的负系数是
+\[
+         \mS(Z)\tr L_0\tr-\pS(\X,Z)\cx=\mX(Z)\tr .
+\]
+这里使用 $\pS(\X,Z)\tr=\sg_\X\pS(Z,\X)$ 和 (3)。这就证明了 (6)。沿最短滤过，每步 $r_\X=0$，各层 $X_i$ 对 (5) 贡献零，因而得到求和公式。特别地 $\pX(Y,X_i)=0$。
+
+最后记 $b(Y)=(-\pS(Y,\X)\tr,\mS(Y)\tr)\tr$，
+$E=\operatorname{diag}(\sg_\X,1)$，$F=\operatorname{diag}(1,\sg_\Ss^{-1})$。式 (5) 的后两项为
+$b(Z)\tr E\tr H_0^{-1} b(Y)$。由 $H_0\tr=E H_0 F$ 和
+$b(\nu Y)=F E^{-1} b(Y)$，转置该标量即得
+$b(\nu Y)\tr E\tr H_0^{-1} b(Z)$。结合 (2) 得所求对称性。\fin
+\bt{若 $\X$ 是三角等价下另一代数的单模像，沿滤过的描述立即说明 $\pX$ 正是另一端的投射因子化维数。这里不需先给出这样的代数。}
+
+
+\pg{6}{任意两套 sms}{整数逆矩阵不要求两端预先实现}
+恢复第 1 页的 $\T,\X$。记 $U=\pT(\X,\X)$，$V=\pX(\T,\T)$。
+\hd{推论 3}
+\[
+ \begin{pmatrix}-U&D\tr\\D&-\ct\end{pmatrix}^{-1}
+      =\begin{pmatrix}\cx&L\\L\tr&V\end{pmatrix},\qquad
+                     n-m=\rk U-\rk V .                             \tag{7}
+\]
+秩可以在任一域上取。此式在两端已由模范畴实现时见另一项目《QH-AR-pairing》§§9--11。这里证明对同一个稳定范畴内任意两套 sms 都成立。
+
+\textbf{证明。} 由 (1)、(6) 可得以下两式。第一式沿 $Y$ 的最短 $\T$-滤过对 (1) 求和即得。
+\[
+ \begin{aligned}
+   \mX(Y)&=L\mT(Y)-\cx\,\pT(Y,\X),\\
+   \pX(Y,Z)&=\pT(Y,Z)+\mT(Z)\tr\pX(Y,\T)
+                              -\pT(\X,Z)\mX(Y).                    
+ \end{aligned}\tag{8}
+\]
+第二式具体做法是沿最短 $\X$-滤过比较两边。每一层两边为零，每步 $r_\X=0$，由 (6) 右侧的两项 $r_\T$ 抵消，两边的变化都是 $r_Z$。
+
+第一式取 $Y=\X$ 得 $LD=1+\cx U$。对第一式计算 $\partial$，再用 (1)、(6) 抵消 $r_\X$，得 $(L\ct-\cx D\tr)r_\T=0$。取 $\Om T_a\to0\to T_a\to$，有 $r_\T=\one a$，故 $L\ct=\cx D\tr$。第二式取 $Y=\T,\ Z=\X$ 得 $UL=D\tr V$。交换 $\X,\T$ 后又得 $DL=1+\ct V$ 和 $VD=L\tr U$。转置 $DL=1+\ct V$，用 $V\tr=\sg_\T V$ 及 $\ct\tr=\ct\sg_\T^{-1}$，得到 $L\tr D\tr=1+V\ct$。逐块相乘得到 (7)。
+
+由这些式子，$D:\Ker U\to\Ker V$ 和 $L:\Ker V\to\Ker U$ 互逆，得到秩等式。\fin
+\bt{特别是 $L$ 和 $V$ 都是非负矩阵。第 4--5 页的普通模用于第一次证明 (6)，此后式 (8) 可以在任意两套 sms 之间反复使用。}
+
+\pg{7}{交替取滤过}{什么时候幂零也是必要条件}
+用第 1 页的分组。画一张有向二部图，顶点为暂时未选入 $\Zz$ 的 $X_h$ 和 $T_j$，即 $h\in H,\ j\in J$。从 $X_h$ 向 $T_j$ 画 $D_{jh}$ 支箭，反向画 $L_{hj}$ 支。令 $A=D_{JH}$，$B'=L_{HJ}$。
+
+\hd{定理 K 的充分性}
+图无有向圈等价于 $AB'$ 幂零，因为矩阵幂恰好数偶长度有向路。若图无圈，按终点起倒序归纳。一个已无出箭的 $X_h$ 用最短 $\T$-滤过时只用已生成的 $T_a$，所以已由 $\Zz$ 生成。一个已无出箭的 $T_j$ 则用最短 $\X$-滤过。如此可以生成全部标号。由假设，$\Zz$ 正交，因而是 sms。\fin
+
+\hd{必要性中的修正项}
+设 $\Zz$ 已是 sms。令 $M=\mZ(\T_J)$，$N=\mZ(\X_H)$，以 $E_I,E_C$ 记相应标准基列的嵌入矩阵。由 (8)，
+\[
+ \begin{aligned}
+ M&=E_I L_{IJ}+NB'-\cz E_C V_{CJ},\\
+ N&=E_C D_{CH}+MA-\cz E_I U_{IH}.                                  
+ \end{aligned}\tag{9}
+\]
+给 $X_h$ 作标记的条件是 $U_{Ih}\ne0$，给 $T_j$ 作标记的条件是 $V_{Cj}\ne0$。\textbf{每个有向圈必经过一个带标记的顶点。}
+
+确实，每个 $T_j$ 必有非零箭到 $\Zz$ 中某个成员。因为 $j\notin C$，目标只能属于 $\X_I$，故 $L_{Ij}$ 非零。同样每个 $D_{Ch}$ 非零。对无标记顶点，(9) 给出的列和就至少比任何出箭所指的列和大一。故没有全无标记的圈。\fin
+
+\B{若 $U_{IH}=0$ 且 $V_{CJ}=0$，则 $\Zz$ 是 sms 当且仅当 $D_{JH}L_{HJ}$ 幂零。}
+\bt{矩阵乘积允许非零。若所有顶点都无标记，可沿无圈图从终点回代，逐列精确恢复 (9) 中的所有次数。}
+
+\pg{8}{寻找可以交换的组}{从双向 Hom 图开始}
+另画一张无向二部图 $\gph$，顶点为全部 $X_i$ 与 $T_a$。任一方向有非零稳定 Hom 就连边。若两边有公共成员，仍把它画成两个顶点。由第 2 页，每个顶点至少在一条边上。每条边都满足 $D_{ai}L_{ia}>0$。
+
+\hd{推论 4\quad 只需搜索整块}
+要寻找第 7 页的\textbf{无圈}混合，只需把 $\gph$ 的若干连通分支合在一起，取其中的 $X$ 标号为 $I$、$T$ 标号为 $J$，取其余的 $T$ 标号为 $C$。
+
+\textbf{证明。} $I,C$ 之间有边会破坏正交，$H,J$ 之间有边会在第 7 页形成二圈。因此边只能位于 $I,J$ 之间或 $H,C$ 之间。反过来，整块选择自动满足正交，再检查幂零即可。\fin
+
+\hd{一个更快的充分条件}
+在 $\gph$ 的连通分支之间画有向图。若 $D_{ai}>0$，就从 $X_i$ 所在分支指向 $T_a$ 所在分支。把强连通分支缩成点，按每支箭从先到后的次序排列。对任意前缀取其中的 $I,J$，则 $D_{JH}=0$。因此每个前缀都给出一套 sms。从空前缀到全体，就是从 $\T$ 逐块换成 $\X$。若强连通分支至少两个，相邻两套总有公共成员。
+
+同理可以换用 $L$ 的方向。也可以只用 $D$ 中一部分箭，先找若干分组，再用第 7 页验算。特别是即使 $D$ 的有向图强连通，仍可能成立 $D_{JH}L_{HJ}=0$，见第 13 页。
+
+\hd{不必只测试无圈情形}
+若只问 $\Zz$ 是否为 sms，正交以后可直接用《AR-test》的有限算法。候选还必须满足 $J$ 中每个顶点与 $I$ 有边、$H$ 中每个顶点与 $C$ 有边。事实上上页证明给出了两个方向都存在的要求，两个方向所用成员可以不同。
+\bt{这三个图分别使用稳定 Hom、单向重数、双向交替重数。第 7 页的标记用的是另一组数，即第 5 页的滤过修正项。}
+
+
+\pg{9}{取角}{公共单模可以确切地删去}
+本页令 $\T=\Ss$。设 $C$ 是若干个普通单模的标号，且对 $\nu$ 封闭，$J$ 是补集，$e=\sum_{j\in J}e_j$，$R=eBe$。假设 $J$ 非空。$R$ 仍自入射，因为 $\add Be=\add\D(eB)$。它没有投射单模，因为每个 $Be_j$ 的单底均在 $e$ 上，且位于根基中，取角后仍成立。
+
+\hd{命题 5}
+包含 $\Ss_C$ 的 sms 与 $R$ 上的 sms 一一对应。正向删去 $\Ss_C$ 后作用 $e(-)$，反向对每个成员 $Z$ 取
+\[
+ c(Z)=\im\big(Be\otimes_R Z\longrightarrow\Hom_R(eB,Z)\big),
+ \qquad b\otimes z\longmapsto[y\mapsto(yb)z],
+\]
+再加上 $\Ss_C$。若删去的正是两套 sms 的交集，这一交集由第 2 页自动对 $\nu$ 封闭。
+
+\textbf{证明。} 其余成员的顶、底都在 $J$ 上，因为涉及普通单模时投射因子化为零。此类模恰为 $c$ 的像。它们由 $Be$ 生成、由 $\D(eB)$ 余生成，从而自然诱导箭满、余诱导箭单。反向 $ec(Z)=Z$，且 $c$ 全忠实，$c(Re_j)=Be_j$。在这类模之间，任何经投射分解的箭都可经 $\add Be$ 分解，只需将投射模到靶的箭沿靶的投射覆盖提升。因此稳定正交双向保留。
+
+从 $S_j$ 出发，取第 2 页的最短滤过。每步以实际箭到层商，若层商在 $\Ss_C$ 中，箭已满。否则补以该层商的投射覆盖作满射，只用 $\add Be$。取普通核继续，保留已有的投射项。最后剩一个投射模 $Q$，它嵌入 $S_j\oplus P$，其中 $P\in\add Be$ 是各步补项之和。该嵌入分裂。故 $Q$ 可从 $P$ 中消掉，余下的 $S_j$ 加补项有普通滤过。作用 $e(-)$ 就得角上的生成。
+
+反向对角上各单模同样补投射取普通滤过。$c$ 保持单射和满射，短正合列在中间可能出现的同调被 $e$ 杀掉，插入其组成列即可。又 $c$ 将角上单模送到对应的 $S_j$，因其顶底均在 $J$ 上。故得生成。\fin
+\bt{中间扩张的普通模论细节另见《AR-Vd》第 4--5 页。这里须保证前向每一步都不用 $C$ 上的投射覆盖。}
+
+\pg{10}{稳定 AR 的逻辑关系}{公共成员给出较小的一对}
+\hd{工作前提 (SI)}
+对任一如第 1 页的 $B$，每个 sms 都是从另一自入射代数来的 Morita 型稳定等价下全部非投射单模的像。此为此前采用的 simple-image 前提。取基本代表、去半单因子。下文只需把 sms 当作另一稳定模范畴在三角等价下的普通单模系。
+
+在该前提下，一般加性稳定 AR 猜想等价于同一稳定范畴内任两套 sms 基数相等。一般问题可归约到自入射代数，自入射代数之间的稳定等价保留 sms，故 sms 计数推出一般计数。反向由 (SI) 得到。相关文献见第 16 页。若只研究三角等价，保留 sms 直接来自定义。
+
+\hd{定理 L 的证明}
+假设存在基数不同的两套 sms。让 $n_0$ 为所有这样的对中\textbf{较小}基数的最小值，范围包含所有第 1 页的代数。若一套大小为 $n_0$ 的 sms 与另一套大小不同的 sms 有公共成员，则两者交集有 $c>0$ 个元素。用 (SI) 将第一套置为普通单模。交集由 $\nu$ 置换，故可以应用第 9 页。
+
+若公共成员已穷尽一套 sms，另一套的额外成员与生成族双向正交，不可能非零。否则在取角后得到大小为 $n_0-c$ 和另一基数减 $c$ 的两套 sms，违反最小性。因此邻接一步保持 $n_0$。三角自等价当然保持基数。逐步归纳就得到第 1 页的结论。\fin
+
+\hd{具体怎样拆}
+若 $\X_I\cup\T_C$ 是 sms 且 $I,C$ 非空，就可作两步
+\[
+       \T\ \longrightarrow\ \X_I\cup\T_C\ \longrightarrow\ \X.
+\]
+把 $\T$ 置为普通单模，第一步删 $C$，只需比较 $|J|$ 与 $|I|$。再把 $\X$ 置为普通单模，第二步删 $I$，只需比较 $|C|$ 与 $|H|$。这是两个确切的角问题。即使原来有多于指定的公共项，只要所删部分对 $\nu$ 封闭就可如此处理。
+\bt{若混合族与两端有重复标号，指定部分未必对 $\nu$ 封闭。此时分别删掉完整交集即可。对第 1 页所关心的极小反例两端没有公共项，指定部分恰为交集。}
+
+
+\pg{11}{更小的补全问题}{只保留一个 Nakayama 轨道}
+设已在定理 L 的极小对中取一端为普通单模 $\Ss$，另一端为 $\X$。可以任取哪一端为普通单模。在 (SI) 下，这只改变给定稳定范畴的实现。允许先对 $\X$ 施任意三角自等价，特别允许任意次正、负合痕。
+
+\hd{推论 6}
+选 $\X$ 中一个 $\nu$ 轨道 $\mathcal O$。令 $J$ 是其中所有成员的普通顶与底的标号并集，$e=\sum_{j\in J}e_j$。若 $J$ 是真子集，则 $e\mathcal O$ 在 $R=eBe$ 上是对 $\nu_R$ 封闭的稳定正交族，而且\textbf{不能补全为任何 sms}。
+
+\textbf{证明。} $J$ 对 $\nu$ 封闭，故第 9 页的取角和中间扩张给出正交性。取角与 $\nu$ 相容，可由 $\D B$ 的张量表达看出。具体地，$B$ 基本自入射，故为 Frobenius 代数，$\nu$ 可由自同构扭转实现。共轭该自同构使之逐个置换选定的原始幂等元，因 $J$ 封闭即固定 $e$。于是 $e(\D B)e=\D(eBe)$ 的扭转给出所需相容性。
+
+若能补全，按第 9 页提升，加上 $\Ss_{J^c}$。所得 sms 同时与 $\Ss$、$\X$ 有公共成员，违反定理 L。\fin
+
+\hd{两个可检验的推论}
+由 Guo--Liu--Ye--Zhang 的表示有限补全定理，$R$ 必为表示无限型。分块使用该定理即可。如果 $e\mathcal O$ 是角上的普通单模的一部分经过同一三角自等价的像，也会立刻补全，故一并排除。
+
+若 $B$ 弱对称、所有删去一个顶点的非空角都表示有限、$\nu$ 固定 $\X$ 的每个成员，则对每个 $i,a$ 和每个 $s\in\ZZ$，
+\[
+ b_{s,a}+b_{s-1,a}\ge1,\qquad b_{s,a}=h(\Om^s X_i,S_a),
+\]
+这里“弱对称”指 $\nu$ 固定普通单模的同构类。确实，$\Om^sX_i$ 的底是 $\Om^{s-1}X_i$ 的顶。若两项同为零，就在删去 $a$ 的角上补全这一成员。单顶点情形由顶非零直接得出。
+\bt{所用补全定理为 \href{https://arxiv.org/pdf/2006.14289\#page=11}{Guo--Liu--Ye--Zhang，\textit{On simple-minded systems over representation-finite self-injective algebras}，定理 3.10}。}
+
+\pg{12}{逐次计算}{每次删去公共部分后如何更新矩阵}
+若 $\T=\Ss$ 且 $\X_I,\T_C$ 双向正交，令 $J=C^c$ 对 $\nu$ 封闭。取角后的候选族恰为 $e\X_I$。它的组成表为 $D_{JI}$，投射因子化表为 $U_{II}$，角代数的 Cartan 矩阵是 $(\ct)_{JJ}$。故第 9 页与《AR-test》给出
+\[
+  \Zz\text{ 是 sms}\ \Longleftrightarrow\
+     e\X_I\text{ 通过角上的有限滤过检验}.
+\]
+用的是原矩阵的主子矩阵
+\[
+             P=\begin{pmatrix}-U_{II}&D_{JI}\tr\\
+                                 D_{JI}&-(\ct)_{JJ}\end{pmatrix}.
+\]
+这允许先在较小的整数矩阵上验算。若两端是任意 sms，已知 $\Zz$ 是 sms 时也有如下纯矩阵结论。
+
+\hd{命题 7\quad 成功的一步和其余部分}
+令 $H_*$ 是 (7) 左侧取逆前的矩阵，按 $(I,J),(H,C)$ 重排为
+$\left(\begin{smallmatrix}P&Q\\R&W\end{smallmatrix}\right)$。若 $\Zz$ 是 sms，则 $P$ 整数可逆，且
+\[
+       (W-RP^{-1}Q)^{-1}
+           =\begin{pmatrix}(\cx)_{HH}&L_{HC}\\L_{HC}\tr&V_{CC}\end{pmatrix}. \tag{10}
+\]
+\textbf{证明。} 对 $\T,\Zz$ 使用 (7)。因 $\pT(\T,-)=\pT(-,\T)=0$，并且 $\mT(\T_C)$ 是相应的标准列，将标号排成 $I,J,C_{\Zz},C_{\T}$ 后得到
+\[
+ \begin{pmatrix}
+     P&0&A\\
+     0&0&1\\
+     A'&1&-(\ct)_{CC}
+ \end{pmatrix}
+\]
+其中 $A,A'$ 不需具体给出。沿两个单位块消元，得到 $|\det P|=1$。再对原 $H_*$ 用分块求逆和 (7)，即得 (10)。\fin
+\bt{连续消元时，下一张表中要用的是修正过的 $W-RP^{-1}Q$。一般不能把所有步骤都当作在最初的 $W$ 上独立进行。}
+
+
+\pg{13}{两个具体计算}{支撑图强连通仍可交换}
+取有向四圈，关系为所有长度五的路等于零。以 $1,2,3,4$ 顺次编号，$M(i,l)$ 表示顶为 $S_i$、长为 $l$ 的单列模。记 $S_i=M(i,1)$。这给出连通对称 Nakayama 代数。
+
+\hd{例 1\quad 一边强连通，另一边能拆}
+取 $\T=\Ss$，$\X$ 按顶依次取长度 $2,4,2,4$。由《AR-Shift》第 3--4 页的非交叉分拆计算，$\X$ 是 sms。实际两张表为
+\[
+ D=\begin{pmatrix}
+ 1&1&0&1\\1&1&0&1\\0&1&1&1\\0&1&1&1
+ \end{pmatrix},\qquad
+ L=\begin{pmatrix}
+ 1&1&0&0\\1&1&0&0\\0&0&1&1\\0&0&1&1
+ \end{pmatrix}.
+\]
+第 8 页的 $\gph$ 有两块，标号为 $\{1,2\}$ 和 $\{3,4\}$。用 $D$ 在两块间画箭，两个方向都有。取 $I=J=\{1,2\}$，则 $L_{HJ}=0$。所以 $\{X_1,X_2,S_3,S_4\}$ 是 sms。这里 $D$ 与 $L$ 的秩均为二。
+
+\hd{例 2\quad 逆命题确实需要条件}
+仍按顶排序，取 $\T$ 与 $\X$ 长度分别为 $(1,3,1,3)$、$(3,1,3,1)$。它们分别对应只配对 $\{2,4\}$ 和只配对 $\{1,3\}$ 的分拆。取 $I=J=\{2,4\}$，于是 $\Zz=\Ss$ 当然生成。然而 (4)--(5) 算出
+\[
+ D_{JH}=L_{HJ}=\begin{pmatrix}1&1\\1&1\end{pmatrix},\quad
+ U_{IH}=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad V_{CJ}=1_2 .
+\]
+乘积的各项都是二，绝不幂零。四个顶点都有标记，(9) 的消去项不能忽略。
+\bt{两个例子都没有公共成员，且原来的两端都与普通单模系有明确关系。第二例是在同一稳定范畴里直接把两套非普通 sms 进行比较。}
+
+\pg{14}{连通例子}{同一对的两种混合给出相反答案}
+以完全图 $K_4$ 为底图，取每条边的两个方向为箭。只让反向成对的二重乘积非零，在每个顶点 $i$ 从它出发又回到它的二重乘积全等于 $z_i$。所有三重根基乘积为零。以各 $z_i$ 系数之和作对称型，就得到连通对称代数。
+
+配对 $f=(1\,2)(3\,4)$。令 $Y_i$ 是在 $i$ 与 $f(i)$ 上各一维、箭 $i\to f(i)$ 作恒等、其余箭均为零的模。取
+\[
+       \T=(Y_1,Y_2,S_3,S_4),\qquad
+       \X=(S_1,S_2,Y_3,Y_4).
+\]
+$Y_i$ 之间的非可逆箭只有同一对内的顶到底箭。这些箭经投射模分解，具体地把 $Y_{f(i)}$ 嵌入 $P_i$，再投到 $Y_i$ 即得。两套都稳定正交，且按第 9 页取角后均为两点有向圈、Loewy 长度三上的全体长二模，正是普通单模的合痕。故两套均为 sms。
+
+\hd{第一种混合}
+选 $X_1,X_2,T_3,T_4$，得到普通单模系。因而即使原两端没有同一个成员，也能用两次有公共成员的步骤连接。
+
+\hd{第二种混合}
+选 $T_1,T_2,X_3,X_4$，得到全部 $Y_i$，仍然正交。令 $F$ 为 $f$ 的置换矩阵，$R$ 为两个对角块为零、非对角块全为一的四阶矩阵。相对普通单模系，候选的组成表为 $1+F$，投射因子化表为 $F$，代数的 Cartan 矩阵为 $1+F+F^2+R$。消去左上块 $-F$ 后，剩下 $F-R$，而
+\[
+                  \big|\det(F-R)\big|=3 .
+\]
+《AR-test》定理 H 排除生成。一次失败的混合不能用来推断两套 sms 之间不存在别的连接方法。
+\bt{整数行列式是在 $\ZZ$ 中检验。即使输入系数的特征为三，判定条件仍为整数行列式的绝对值等于一。}
+
+\pg{15}{用变异寻找公共项}{一个成员何时就能排除极小性}
+回到第 11 页的极小对。设 $Y$ 属于另一端，允许预先作任意次合痕。令 $U$ 是一组对 $\nu$ 封闭的普通单模标号，$a\notin U$。若
+\[
+ \topm Y=S_a,\qquad
+ \operatorname{supp}(\rad Y)\subseteq U,\qquad
+ \operatorname{supp}(\topm\Om Y)\cap U=\varnothing ,                  \tag{11}
+\]
+就能导出矛盾。也可对右模使用对偶条件。
+
+\hd{证明}
+写 $f$ 为 $U$ 外的幂等元之和，$P_a\to S_a$ 为投射覆盖。设 $K=\Ker(P_a\to Y)$。由第二个条件 $Bf\rad P_a\subseteq K$，由第三个条件 $K=BfK$。故两者相等。于是
+\[
+         \Om S_a=\rad P_a\twoheadrightarrow\rad Y
+\]
+是到只支撑在 $U$ 上的模的泛商。它也是到 $\Ss_U$ 的三角扩张闭包的极小左逼近。确实该闭包正是这些模的稳定像，因普通扩张与组成列双向给出。且从 $\rad P_a$ 到这类模的投射因子化一律为零，任何这样的箭都会经 $P_a$ 分解，而 $a\notin U$。泛商的满性就给出极小性。
+
+按 Dugas 的左变异公式，保留 $\Ss_U$，对其余每个 $S_b$ 把 $\Om S_b$ 到上述闭包的极小左逼近取纤维，所得仍为 sms。对 $a$ 这就是 $\Om Y$。该变异与普通单模系共享 $\Ss_U$，又与另一端的一次合痕共享 $\Om Y$，违反定理 L。若 $U$ 为空，$Y=S_a$ 直接矛盾。\fin
+
+\hd{特别地}
+设 $B$ 弱对称，$Y$ 长二、顶 $S_a$ 底 $S_b$ 且 $a\ne b$。由《AR-test》第 7 页，$Y$ 的轨道开，故 $\dimk\Ext^1_B(S_a,S_b)=1$。否则让不同箭的标量自由变化，就会得到同一维数向量上无穷多个通过该点邻域的非同构长二模。若 $b$ 无自环，对 $0\to S_b\to Y\to S_a\to0$ 施 $\Hom_B(-,S_b)$ 得 $\Ext^1_B(Y,S_b)=0$。取 $U=\{b\}$ 即得矛盾。对偶地 $a$ 也必须有自环。
+\bt{变异公式见 \href{https://arxiv.org/pdf/1207.7338\#page=7}{A. Dugas，定义 4.1 与定理 4.2}。一个顶点有自环指相应单模与自身的一阶扩张非零。}
+
+\pg{16}{验证与来源}{哪些步骤可直接在原输入上做}
+\hd{数值核对}
+配套 \texttt{check\_cuts.py} 与 \texttt{sms\_test.py} 放在同一目录后，以 Python 运行前者即可。程序使用整数、分数和素域消元。先在普通模上求每对对象的 Hom 及其投射因子化维数，再按 (4)--(5) 计算任意两套 sms 间的表。用另一条算法沿最短滤过逐步累加 $r_Z$，比较 (6) 的结果。用原始模的核和商独立检验混合族是否生成。
+
+特征零、二、三的三次计算结果相同。第 13 页选出的四套 sms 中，对两两不交的每一对按脚本固定的方向枚举，得到 47 种正交混合，3 种生成，2 种通过幂零判据。另以四对顶点的例子验证乘积非零而平方为零的情形，并检查三种非对称 Cartan 矩阵。
+
+\hd{与两个项目的关系}
+另一项目《QH-AR-pairing》§§9--11 在两端已有模范畴实现时得到分块逆矩阵。这里第 3--6 页给出以最短三角滤过直接恢复整张表的方法。第 9 页用到同调项目里加上投射项再取普通滤过的思路，但需要检查哪些投射项可以使用。
+
+用于第 10 页的三项依据如下。
+\begin{itemize}\setlength{\itemsep}{.32em}
+ \item 一般加性问题到自入射问题的归约见
+ \href{https://doi.org/10.1080/00927872.1990.12098256}{Martínez-Villa，\textit{Properties that are left invariant under stable equivalence}}，亦见 \href{https://www.wemath.cn/~ccxi/Papers/Articles/xz3online.pdf\#page=5}{Xi--Zhang，§2}。
+ \item 自入射端的稳定等价保留 sms，见
+ \href{https://arxiv.org/pdf/1009.1427\#page=7}{Koenig--Liu，\textit{Simple-minded systems in stable module categories}，定理 3.2}。
+ \item (SI) 的语义参见
+ \href{https://arxiv.org/pdf/1305.2576\#page=4}{Chan--Koenig--Liu，§2.2}。这里将一般情形作为此前采用的工作前提。表示有限情形有该文的实现定理。
+\end{itemize}
+
+\hd{尚未得到的推论}
+本稿没有证明任意两套 sms 都能由公共成员和三角自等价连接。第 7、11、15 页给出的是验证某一对能够连接的方法，以及极小反例在每次平移和允许的变异后还必须满足的限制。
+\bt{第 1 页所说的单模系均指 simple-minded system。普通单模系总指一组普通非投射单模的同构类代表。}
+
+
+\end{document}

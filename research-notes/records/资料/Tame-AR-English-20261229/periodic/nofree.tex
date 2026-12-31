@@ -1,0 +1,236 @@
+\section{Comparison in the absence of free summands}\label{per:nofree-section}
+	We first give a numerical observation which also applies when there is no rigid orbit of simple modules.
+	Throughout the observation we assume only that the two realizations have the additive stable data in Proposition~\ref{f:stable} and that all their simple modules in the stable category are fixed by $\tau^2$ up to isomorphism.
+
+\subsection{A pairing on the Nakayama orbits}
+	For objects $U,V$ of the stable category put
+	\[
+		\chi_4(U,V)=\sum_{j=0}^3(-1)^j h(U,\Sigma^j V).
+	\]
+	For each $\nu$-orbit of simple modules let $S_a$ be one member, $\ell_a$ its orbit length, and $S[a]=\bigoplus_{j=0}^{\ell_a-1}\nu^j S_a$.
+	Consider the matrix
+	\[
+		L_{ab}=\chi_4(S_a,S[b]).
+	\]
+	Let $\Delta=\operatorname{diag}(\ell_a)$.
+	Write $L[e]$ for the principal submatrix on the indices $a$ for which $v_2(\ell_a)=e$, where $v_2$ denotes the $2$-adic valuation.
+
+	\begin{lemma}\label{per:folded-four}
+		If $\Sigma^4 V\cong V$, then $\chi_4(-,V)$ is additive on triangles.
+		The corresponding assertion holds in the other variable.
+		We have
+		\begin{equation}\label{per:L}
+			L_{ab}=Q^-_{ab}-Q^{\rm orb}_{ab},\qquad
+			\Delta L=-(\Delta L)^t,
+		\end{equation}
+		where $Q^-_{ab}$ counts the arrows from the entire orbit $b$ to $S_a$.
+		The rank of $L$ over $\Q$ and the ranks of $L[e]$ over $\mathbb F_2$ for every $e\geq0$ are the same for the two realizations.
+	\end{lemma}
+
+	\begin{proof}
+		Apply stable Hom to a triangle and use $4n$ consecutive shifts in the resulting long exact sequence.
+		The alternating sum is the difference of two end ranks, up to a sign.
+		These ranks are bounded independently of $n$ if the fixed argument is isomorphic to its fourth suspension.
+		The dimensions in the alternating sum repeat every four shifts, so division by $n$ gives additivity.
+		This argument uses only periodicity of objects.
+
+		Since $\Sigma^4 S_a\cong\nu^2 S_a$, we have $\Sigma^4 S[a]\cong S[a]$.
+		Serre duality and $\Ser=\Omega\nu$ give
+		\[
+			h(S_a,\Sigma^2 S[b])=h(S[b],\Sigma\nu^{-1} S_a),\qquad
+			h(S_a,\Sigma^3 S[b])=h(S[b],\nu^{-1} S_a).
+		\]
+		The last term cancels the term of degree zero and the first is $Q^-_{ab}$.
+		This proves the first equality in \eqref{per:L}.
+		The second follows by counting each arrow once when summing over both orbits.
+
+		Transport the simple modules of the second realization to the first stable category and write $S'_i,\ell'_i,S'[i],L'$ for the corresponding representatives, orbit lengths, orbit sums and matrix.
+		All the entries of $L'$ can be read in this category by Proposition~\ref{f:stable}.
+		Let $C$ be the matrix whose columns are the ordinary multiplicities of the simple modules of the first realization in the representatives without projective summands of all the transported objects.
+		There is one column for each simple module of the second realization before passing to orbits.
+		The matrix $C$ intertwines the permutations induced by $\nu$ because the Nakayama functor of the first algebra is exact and preserves modules without projective summands.
+		If $K,K'$ are the matrices whose columns are the characteristic vectors of the respective orbits, there are integral matrices $U,V$ such that
+		\begin{equation}\label{per:orbit-substitution}
+			K^t C=U(K')^t,\qquad CK'=K V,\qquad
+			\ell'_i U_{ai}=\ell_a V_{ai}.
+		\end{equation}
+		The first two equalities follow by constancy on orbits and the last by multiplying by $K^t$ and $K'$.
+
+		We claim that
+		\begin{equation}\label{per:substitution}
+			L'=U^t L V.
+		\end{equation}
+		For the first argument use additivity with $S'[j]$ fixed and invariance under moving the first argument by $\nu$.
+		The composition series gives the factor $U^t$.
+		To evaluate $\chi_4(S_a,S'[j])$, let $n$ be a common multiple of all orbit lengths in both systems.
+		The function
+		\[
+			Y\longmapsto\sum_{r=0}^{n-1}\chi_4(S_a,\nu^r Y)
+				=\frac{n}{\ell_a}\chi_4(S[a],Y)
+		\]
+		is additive on triangles and invariant under $\nu$.
+		Evaluating it on $S'_j$ and using its composition series gives
+		\[
+			\frac{n}{\ell'_j}\chi_4(S_a,S'[j])
+			=\sum_b\frac{n}{\ell_b}L_{ab}U_{bj}
+			=\frac{n}{\ell'_j}\sum_b L_{ab}V_{bj}.
+		\]
+		This proves \eqref{per:substitution}.
+		The same calculation in the second realization gives a substitution in the opposite direction, so the two rational ranks agree.
+
+		Now suppose $v_2(\ell'_i)=v_2(\ell'_j)=e$.
+		If $U_{ai}L_{ab}V_{bj}$ is odd, equations \eqref{per:L} and \eqref{per:orbit-substitution} imply
+		\[
+			v_2(\ell_a)\leq e\leq v_2(\ell_b)\leq v_2(\ell_a).
+		\]
+		Hence all valuations are equal and $U_{ai}\equiv V_{ai}\pmod 2$ on this block.
+		Thus modulo two the principal submatrix $L'[e]$ is obtained from $L[e]$ by the same substitution in both arguments.
+		Interchanging the realizations proves the assertion on their ranks.
+	\end{proof}
+
+\subsection{Comparing the two choices of tubes}
+	We return to the assumptions of Theorem~\ref{per:rigid-count}.
+
+	\begin{lemma}\label{per:even-rank}
+		Assume that a choice of tubes for a rigid orbit of simple modules has $f=0$.
+		If in some realization all the orbits of simple modules are rigid, then for this choice $a=0$.
+	\end{lemma}
+
+	\begin{proof}
+		For this choice the function
+		\[
+			Z\longmapsto \sum_i b_i(Z)\pmod 2
+		\]
+		is additive on triangles by Lemma~\ref{np:parity}.
+		It vanishes on all the vertices of the graph.
+		In fact it is zero on the selected tubes and the orthogonal subcategory.
+		When a mouth of a vertex is visible its full orbit has restrictions orthogonal for $\Phi$, by the observation following Lemma~\ref{per:unit-neighbor}.
+		Any rank one summand of this restriction would be free, so the restriction is a sum of rank two summands.
+		As there is one completion point per direction, its total rank is even.
+		If in one realization all orbits of simple modules are rigid, the function vanishes there on all objects by composition series.
+		It therefore vanishes in both realizations since the object values are preserved by the additive equivalence.
+		In particular no simple module of the realization giving the choice is a unit.
+	\end{proof}
+
+	\begin{proposition}\label{per:free-comparison}
+		Suppose that each realization admits a rigid orbit of simple modules for which there is no free rank one restriction summand.
+		Then the numbers of simple modules in the two realizations are equal.
+		The orbits need not have maximum length.
+	\end{proposition}
+
+	\begin{proof}
+		We distinguish the two choices by subscripts $U,V$.
+		For each of them we have $f=0$, and Lemma~\ref{per:no-free} gives
+		\begin{equation}\label{per:comparison-count}
+			\rho=2d,\qquad b=2a,\qquad 2s=3d+a,\qquad c=z=0.
+		\end{equation}
+		All the $2d_U$ tubes of rank two of the first choice form a finite compatible family closed under shifts.
+		Compute the vectors of their mouths for the second choice.
+		Lemma~\ref{per:mouth-bound} gives $2d_U\leq\rho_V=2d_V$.
+		This uses the lemma also for tubes in the orthogonal subcategory of the second choice.
+		Interchanging the choices gives
+		\[
+			d_U=d_V=d.
+		\]
+		In these comparisons either family of tubes and its family $\mathcal F$ can be taken to the other realization by Proposition~\ref{t:additive}.
+		Whenever simple modules are used, we calculate the vectors in their own realization.
+
+		If all orbits of simple modules in either realization are rigid, Lemma~\ref{per:even-rank} gives $a_U=a_V=0$.
+
+		We describe the directions of the arrows involving the chosen simple orbit $\mathcal O$ when $d$ is even.
+		Label the directions cyclically in suspension order, with one of the tubes containing a member of $\mathcal O$ in direction zero.
+		There are two $\nu$-orbits of directions, distinguished by parity.
+		For a visible simple module $S$ the number of arrows from $S$ to $\mathcal O$ and the number from $\mathcal O$ to $S$ are, respectively,
+		\begin{equation}\label{per:directions-arrows}
+			\frac{2q}{d}\sum_{i\ {\rm even}} b_i(S)
+			\quad\text{and}\quad
+			\frac{2q}{d}\sum_{i\ {\rm odd}} b_i(S).
+		\end{equation}
+		Indeed, for $P\in\mathcal O$, the degree one term $h(S,\Sigma P)$ equals $h(\tau^{-1}P,S)$ by Serre duality.
+		The degree two term $h(S,\Sigma^2 P)$ equals $h(\Sigma\tau^{-1}P,S)$, and the sum over $P$ counts the reverse arrows as in \eqref{per:L}.
+		The mouths $\tau^{-1}P$ occur in the even directions and the mouths $\Sigma\tau^{-1}P$ in the odd directions.
+		The other mouths of these tubes have value zero on $S$ since $h(P,S)=0$ and $h(\Sigma P,S)=h(S,\nu P)=0$.
+		The formula follows by summing over the $2q/d$ tubes in each direction.
+
+		\smallskip
+		\noindent\emph{Both choices have $d=2q$.}
+		Let $\mathcal X$ be the vertex of the first choice.
+		For the coordinates of the second choice, the vector $w_{\mathcal X}$ of \eqref{per:parity} is either zero or the all-one vector modulo two.
+		Indeed it is formed from one vector of squared length two for each of the $d$ tubes of $\mathcal X$, by Lemma~\ref{per:mouth-bound}.
+		There are $2d$ occurrences of coordinates and all are mouth coordinates since $f_V=0$.
+		Their multiplicities are invariant under the permutation of positions by suspension, which is transitive on the $d$ directions.
+		Each direction has two occurrences, either at the same coordinate in every direction or at different coordinates in every direction.
+
+		For every simple unit $S$ of the first choice, \eqref{per:total-rank} gives $h(S,\mathcal X)=1$.
+		Thus by \eqref{per:parity} the vector $\beta_0(S)$ for the second choice has odd squared length.
+		By Proposition~\ref{per:outside-multiplicity}, its outside part has squared length one.
+		Applying \eqref{per:outside-positions} to all the simple modules of the first realization yields
+		\[
+			2a_U\leq b_V=2a_V.
+		\]
+		The reverse inequality follows by interchange.
+		Equation \eqref{per:comparison-count} gives equality of the two numbers of simple modules.
+
+		\smallskip
+		\noindent\emph{A choice with $d=q$.}
+		Here the assignment before Lemma~\ref{per:assigned} partitions the directions into singletons for the units and pairs for the simple modules of total rank two, since $c=0$.
+		If $d$ is odd, transitivity of $\nu$ and odd cardinality force $a=d$.
+		For $d=2m$ the two $\nu$-orbits of directions each have $m$ members.
+		Hence $a$ is $0,m$ or $2m$.
+		We show how to distinguish these possibilities.
+
+		If $a=2m$, there are two orbits of simple units, say $\mathcal P$ and $\mathcal R$, of length $m$.
+		Each has an internal arrow at every member by Lemma~\ref{per:no-free}.
+		Equation \eqref{per:directions-arrows} gives arrows $\mathcal P\to\mathcal O\to\mathcal R$ after ordering the two orbits suitably, with no reverse arrows.
+		So $L\ne0$.
+		Moreover the entry of $\widehat Q$ from $\mathcal P$ to $\mathcal O$ is $\sqrt{2}$ and the diagonal entry at $\mathcal P$ is one.
+		If there were an arrow from $\mathcal P$ to $\mathcal R$, the row at $\mathcal P$ would have squared length at least four.
+		By Lemma~\ref{per:arrow-bound} this would be equality, and the row would be orthogonal to all other rows since $4I-\widehat Q\widehat Q^t$ is positive semidefinite.
+		This is impossible since the row at $\mathcal R$ has a positive diagonal entry.
+		On the other hand there is an arrow from $\mathcal R$ to $\mathcal P$ by strong connectedness, since these three orbits exhaust the simple modules.
+		The two orbits of units have equal lengths and the row at $\mathcal R$ already has a diagonal one, so the entry from $\mathcal R$ to $\mathcal P$ is exactly one.
+		It follows that $L[v_2(m)]$ has positive rank modulo two.
+
+		If $a=m$, the other $\nu$-orbit of directions is partitioned into pairs.
+		The action on these pairs is transitive, so $m$ is even and there is one ordinary orbit of length $m/2$ corresponding to the pairs.
+		The three lengths $2m,m,m/2$ have different $2$-adic valuations and $L$ has zero diagonal.
+		Thus all the $L[e]$ vanish.
+		Equation \eqref{per:directions-arrows} still gives $L\ne0$ from the arrows between the orbit of units and $\mathcal O$.
+
+		If $a=0$ and some pair meets both orbits of directions, all pairs do, and they give one ordinary orbit.
+		Each of its members has two arrows in each direction with $\mathcal O$ by \eqref{per:directions-arrows}.
+		So $L=0$.
+		If no pair meets both orbits of directions then all the ordinary orbits are rigid by Lemma~\ref{per:assigned}.
+		In this last case we have already proved $a_U=a_V=0$.
+		Consequently, when both choices have $d=q$, Lemma~\ref{per:folded-four} and these tests give $a_U=a_V$.
+
+		\smallskip
+		\noindent\emph{The two different choices of orbit length.}
+		Let $d=2q$ for the first choice and let the second orbit have length $d$.
+		The power $\nu^q$ fixes every mouth of the first vertex $\mathcal X$.
+		In the mouth coordinates of the second choice it acts in each direction by one positive and one negative sign, by the mouth calculation of Proposition~\ref{per:common-period}.
+		Indeed it interchanges the two tubes and its square fixes their mouths, independently of maximality.
+		All $d$ vectors used to form $w_{\mathcal X}$ are fixed by this power, hence use only the positive coordinate in each direction.
+		As above there are two occurrences in each direction.
+		It follows that $w_{\mathcal X}=0$ modulo two, and \eqref{per:parity} gives $a_U=0$.
+
+		Conversely, in the $2d$ mouth coordinates of the first choice, one mouth from each of the $2d$ tubes of the second vertex gives an orthogonal basis over $\Q$ by Lemma~\ref{per:mouth-bound}.
+		The power $\nu^q$ interchanges the tubes in pairs, hence permutes these basis vectors up to signs without fixed positions.
+		It has trace zero.
+		In the original mouth differences of the first choice it fixes all the first differences and acts by a sign on each second difference.
+		Trace zero forces it to interchange the mouths in every second tube.
+		No such tube can contain a simple module, as then both mouths would be simple, contrary to Proposition~\ref{t:mesh}.
+
+		Therefore the first realization has only simple modules of total rank two besides the original orbit of length $q$.
+		Every mouth of every second tube is used once by Proposition~\ref{per:simple-count} and $c_U=0$.
+		If a simple module uses two directions of different parities, its orbit length is $2q$.
+		Indeed, preservation of its two directions requires a power of $\nu$ divisible by $q$.
+		The power $\nu^q$ changes both mouths and $\nu^{2q}$ restores them, determining the simple module by uniqueness of use.
+		This orbit exhausts the remaining $2q$ simple modules by \eqref{per:comparison-count}.
+		It gives one arrow in each direction per member with the original orbit by \eqref{per:directions-arrows}, so $L=0$.
+		Otherwise each simple module outside the original orbit is supported on a single parity of directions.
+		Its restriction is fixed by $\tau$ and the general term with an odd shift of a member of its orbit vanishes by disjointness of the directions.
+		The other general term vanishes by acyclicity as in the proof of Lemma~\ref{per:assigned}, so every ordinary orbit is rigid.
+		In either case the tests for a choice with orbit length $d$ force $a_V=0$.
+		This completes the proof by \eqref{per:comparison-count}.
+	\end{proof}

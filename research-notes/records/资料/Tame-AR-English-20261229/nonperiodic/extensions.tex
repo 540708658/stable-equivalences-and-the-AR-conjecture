@@ -1,0 +1,333 @@
+\section[Extensions of restriction functors]{Extensions of direct summands of the restriction functors}\label{np:extension-section}
+	We give some facts about the restriction functors which apply also to the periodic case.
+	In this section we use only the hypotheses of Propositions~\ref{t:epsilon} and~\ref{t:restrictions} and Theorems~\ref{t:order} and~\ref{t:lattices}.
+	In particular we take a nonempty compatible family complete in its directions and closed under shifts, with nonzero orthogonal subcategory.
+	We use $\mathcal A^+$ for the category of restriction functors $M_X$ and their direct summands, including the representables $M_R$ with $R\in\mathcal W$.
+	Write $\mathcal A$ for its full subcategory without nonzero representable summands and
+	\[
+		\mathcal B(P,T)=\Nat(P,T)/\Phi(P,T),\qquad
+		\phi(P,T)=\dim_k\Phi(P,T).
+	\]
+	All functors in $\mathcal A^+$ have finite-dimensional values.
+	We call $P,T$ orthogonal with respect to $\Phi$ if $\Phi(P,T)=\Phi(T,P)=0$.
+	We refer to the orbit under $\langle\Sigma,\tau\rangle$ as the full orbit, to distinguish it from the $\nu$-orbit.
+
+	For a rank one summand $P$ with partner $\bar P=\tau P$ put
+	$\ell_P(L)=m_P(L)-m_{\bar P}(L)$, where $m_P(L)$ is the multiplicity as a direct summand.
+	The restriction coordinate vector $\lambda(L)$ uses one of the two orders for each pair and includes also the multiplicities of the unpaired rank one summands.
+	In particular $(\lambda(P),\lambda(L))=\ell_P(L)$.
+	We write
+	\begin{equation}\label{np:arrow-number}
+		A(P,T)=\phi(T,\Sigma P)=\phi(\Omega T,P)=\phi(P,\tau T).
+	\end{equation}
+	The last equality follows from the duality on $\Phi$.
+	The order of the two arguments is that of the submodule and the quotient in an extension.
+	When $A(P,T)>0$ we draw an arrow $T\to P$.
+
+\subsection{Long exact sequences}
+	\begin{lemma}\label{np:connecting-morphism}
+		Let $P,T\in\mathcal A^+$ and $\eta\in\Phi(\Omega T,P)$.
+		There are an object $C\in\mathcal A^+$ and a pointwise exact sequence
+		\begin{equation}\label{np:connecting-sequence}
+			\cdots\to\Omega T\xrightarrow{\eta}P\xrightarrow{i}C
+			\xrightarrow{q}T\xrightarrow{\eta'}\Sigma P\to\cdots,
+			\qquad \eta'=\pm\Sigma\eta ,
+		\end{equation}
+		continued in both directions by shifts.
+		At every completion point $z$ the corresponding sequence of vector spaces over the fraction field is short exact at the three terms
+		\[
+			0\longrightarrow P_z\longrightarrow C_z\longrightarrow T_z\longrightarrow0.
+		\]
+		For each $L\in\mathcal A^+$ the following sequences are exact in the middle.
+		\[
+			\Phi(T,L)\to\Phi(C,L)\to\Phi(P,L),\qquad
+			\Phi(L,P)\to\Phi(L,C)\to\Phi(L,T).
+		\]
+	\end{lemma}
+	\begin{proof}
+		Choose objects $X,Y$ without summands in the chosen tubes such that $M_X=P\oplus P_0$ and $M_Y=T\oplus T_0$.
+		Extend $\eta$ by zero to a morphism $\Omega M_Y\to M_X$.
+		By Proposition~\ref{t:restrictions} it is induced by a morphism $f\colon\Omega Y\to X$ in $I$.
+		Take a triangle
+		\[
+			\Omega Y\xrightarrow{f}X\xrightarrow{u}Z\xrightarrow{v}Y\to\Sigma X .
+		\]
+		The morphism $f$ and all its shifts are zero on evaluation at the chosen tubes, and have zero general rank.
+		Thus the mouth values as well as the general ranks are additive on the three middle terms.
+		By the correction terms of~\eqref{t:homlayers}, $Z$ has no summand in the chosen tubes.
+
+		Restrict the long exact sequence to $\mathcal W$.
+		The projection $M_X\to P_0$ factors through $M_X/\Im M_f$.
+		Extend the resulting map from this subfunctor of $M_Z$ to $M_Z$ by injectivity of $P_0$.
+		This splits off $P_0$ and the extension is zero on the image of $P$.
+		In its kernel take the inverse image of $0\oplus T_0\subseteq T\oplus T_0$ under $M_v$.
+		The map from this inverse image to $T_0$ is pointwise surjective.
+		Dualizing pointwise and using injectivity of the pointwise dual of $T_0$ gives a section.
+		The choice of the inverse image ensures that the component of this section going to $T$ is zero.
+		Removing these two split parts and their shifts gives~\eqref{np:connecting-sequence}.
+
+		On the general fibers $u$ is injective and $v$ is surjective, with image of the former equal to the kernel of the latter.
+		The ranks of the induced maps at each completion point are the corresponding general ranks by Theorem~\ref{t:order}.
+		Hence the short exact sequences over the fraction fields remain exact after the two split parts are removed.
+
+		To prove exactness for $\Phi$, first use the original triangle and $L=M_V$ with $V$ having no chosen tube summand.
+		A morphism in $\Phi(M_Z,M_V)$ is induced by some $a\colon Z\to V$ in $I$.
+		If $M_{au}=0$, then $au\in J(X,V)$ by Proposition~\ref{t:restrictions}.
+		The map $J(Z,V)\to J(X,V)$ is surjective.
+		Indeed its dual is the map on general images induced by $\Ser u$ in the second variable, which is injective.
+		Subtracting a morphism in $J(Z,V)$, we may assume that $au=0$.
+		Then $a=bv$ for some $b\colon Y\to V$, and $b$ is in $I$ because $v$ is generically surjective.
+		Passing to summands of $L$ and removing the split parts gives the first sequence.
+		The second follows by the duality on $\Phi$.
+	\end{proof}
+
+	The long sequences used here remain exact on applying $\Nat(-,L)$ or $\Nat(L,-)$.
+	For the second assertion, apply pointwise duality first and use the injectivity of the dual functor, as in Proposition~\ref{t:restrictions}.
+
+\subsection{The two lattice indices}
+	We recall how the relative indices of Theorem~\ref{t:lattices} will be used.
+	For any finite set of objects, choose lattices in their vector spaces at each completion point.
+	Write $\delta(P,T)$ for the local index $\delta_{\mathcal W}(P,T)$ of Section~\ref{sec:codim}, relative to the full matrix lattice from $P$ to $T$.
+	We subtract the dimension of the morphism lattice modulo a common smaller lattice from the dimension of the full lattice modulo the same smaller lattice.
+	This definition also applies when neither lattice contains the other.
+	We have
+	\begin{equation}\label{np:index-sum}
+		\delta(P,T)+\delta(T,P)
+		=\sum_z \rk_z(P)\rk_z(T)-(\lambda(P),\lambda(T)).
+	\end{equation}
+	Here $\rk_z(P)=n_z(P)$ is the dimension over the fraction field at $z$.
+	We take it and the restriction coordinates to be zero on representables.
+	Thus~\eqref{t:Deltaeq} gives~\eqref{np:index-sum} also for members of $\mathcal A^+$.
+	A change of the lattice for $P$ changes $\delta(P,T)$ and $\delta(T,P)$ by opposite amounts, as follows by taking determinants on the two rectangular matrix spaces.
+	We may therefore adapt the lattices to a short exact sequence in one variable, keeping the other variable fixed.
+	When an isomorphism class occurs in both variables, these choices may be made independently.
+
+	\begin{proposition}\label{np:extensions}
+		Let $P,T$ be paired rank one summands, possibly isomorphic, such that
+		$\Phi(P\oplus T,P\oplus T)=0$ and $A(P,T)>0$.
+		Then $T\not\cong\bar P$, $A(P,T)=1$, and for any $L\in\mathcal A^+$ orthogonal to $P$ and $T$ with respect to $\Phi$,
+		\begin{equation}\label{np:matching}
+			A(L,T)+A(P,L)=\ell_P(L)+\ell_T(L).
+		\end{equation}
+		In particular no other arrow in such a family starts at $T$ or ends at $P$.
+		The middle term $C$ of~\eqref{np:connecting-sequence} for a nonzero $\eta$ is either an indecomposable of rank two or the sum of two partners.
+		It satisfies $\tau C\cong C$ and $\Phi(C,C)=0$.
+	\end{proposition}
+	\begin{proof}
+		Take $0\ne\eta\in\Phi(\Omega T,P)$.
+		By Lemma~\ref{np:connecting-morphism}, $C$ is orthogonal to every $L$ in the statement.
+		Taking $L=P,T$ first and then $L=C$, we obtain $\Phi(C,C)=0$.
+		In particular $C$ has no nonzero representable summand.
+
+		Put
+		\[
+			t_L=\dim_k\Nat(P,L)\eta,\qquad
+			s_L=\dim_k\eta'\Nat(L,T).
+		\]
+		Apply the two Hom functors to~\eqref{np:connecting-sequence}.
+		At the three terms under consideration all the relevant $\Phi$ spaces vanish.
+		This gives the exact sequences
+		\[
+			\begin{aligned}
+				0&\to\mathcal B(T,L)\to\mathcal B(C,L)\to\mathcal B(P,L)\to k^{t_L}\to0,\\
+				0&\to\mathcal B(L,P)\to\mathcal B(L,C)\to\mathcal B(L,T)\to k^{s_L}\to0.
+			\end{aligned}
+		\]
+		The first maps are injective since the preceding maps factor through $\Phi$.
+
+		Choose a splitting of the fraction space sequence at every $z$ and temporarily use the direct sum of the lattices for $P,T$ as the lattice for $C$.
+		The full matrix lattices in each of the two rows then form a short exact sequence.
+		Comparing with the displayed sequences, we get
+		\[
+			\begin{aligned}
+				\delta(C,L)-\delta(P,L)-\delta(T,L)&=t_L,\\
+				\delta(L,C)-\delta(L,P)-\delta(L,T)&=s_L .
+			\end{aligned}
+		\]
+		For this comparison we can multiply the full short exact sequence at each point by a sufficiently high power of the local parameter so that all three smaller lattices belong to the morphism lattices.
+		Factoring out these smaller lattices reduces the calculation to the alternating sum of finite dimensions.
+		Add the equalities and use~\eqref{np:index-sum} and the additivity of the fraction ranks.
+		We obtain
+		\begin{equation}\label{np:extension-index}
+			(\lambda(P)+\lambda(T)-\lambda(C),\lambda(L))=t_L+s_L .
+		\end{equation}
+
+		The identity maps give $t_P\ge1$ and $s_T\ge1$.
+		Taking $L=P,T,C$ in~\eqref{np:extension-index} gives
+		\[
+			\|\lambda(C)\|^2
+			=\|\lambda(P)+\lambda(T)\|^2-(t_P+s_P+t_T+s_T)-(t_C+s_C).
+		\]
+		The two endpoints cannot be partners.
+		If they are distinct the first term on the right is two, and if they are isomorphic it is four and the first parentheses contribute at least four.
+		Therefore $\lambda(C)=0$.
+		Since $C$ has total rank two, Theorem~\ref{t:lattices} gives the asserted alternatives for $C$ and $\tau C\cong C$.
+
+		By duality and $\tau C\cong C$, we now have $\Phi(\Omega C,L)=\Phi(L,\Sigma C)=0$.
+		The next terms of the long exact sequences show that
+		\[
+			\Nat(P,L)\eta=\Phi(\Omega T,L),\qquad
+			\eta'\Nat(L,T)=\Phi(L,\Sigma P).
+		\]
+		Indeed each member of the ideal on the right maps to zero at the next term, and the reverse inclusion follows from $\eta,\eta'\in\Phi$.
+		This proves~\eqref{np:matching}.
+		For $P\not\cong T$, substitution of $P,T$ gives $A(P,T)=1$ and $A(P,P)=A(T,T)=0$.
+		For $P\cong T$ it gives $2A(P,P)=2$.
+		For any other indecomposable $L$ the right hand side of~\eqref{np:matching} is nonpositive.
+		Hence both terms on the left vanish and $L$ cannot be a partner of either endpoint.
+	\end{proof}
+
+\subsection{Shifts of the endpoints}
+	We will use the following consequence for a finite set $\mathcal G$ of pairwise nonisomorphic indecomposables in $\mathcal A^+$.
+	Suppose that $\mathcal G$ is closed under $\nu$, and that $\Phi(P,T)=0$ for $P,T\in\mathcal G$ whenever one of them is nonrepresentable.
+	We assume that the nonrepresentables in $\mathcal G$ are of rank two or are paired of rank one.
+	By Proposition~\ref{t:paired} the latter condition is automatic under the hypotheses there.
+
+	\begin{proposition}\label{np:relative-arrows}
+		Let $T\to P$ be an arrow between rank one members of $\mathcal G$.
+		Then the following assertions hold.
+		\begin{enumerate}
+			\item The middle term $C$ in Proposition~\ref{np:extensions} is determined up to isomorphism by the ordered pair $(P,T)$.
+			It has finite full orbit.
+			The middle terms for all such arrows and their shifts are mutually orthogonal with respect to $\Phi$ and are orthogonal to all shifts of $\mathcal G$ with respect to $\Phi$.
+			Here shifts include powers of $\tau$.
+			\item For $N\in\mathcal G$ we have
+			\begin{equation}\label{np:shifted-index}
+				A(T,\nu N)-A(N,P)=\ell_P(\Sigma N)+\ell_T(\Sigma N).
+			\end{equation}
+			\item The $\nu$-orbits of $P$ and $T$ have the same length $q$.
+			The pairs $\{P,\bar P\}$ and $\{T,\bar T\}$ have period $2q$ under $\Sigma$.
+			The full orbit of either endpoint consists of four $\nu$-orbits, represented by its shifts by $0,1,2,3$.
+			\item If $T\cong\nu^aP$, then $3a\equiv1\pmod q$.
+			Among the four $\nu$-orbits in the full orbit of $P$, only the orbit of $P$ occurs in $\mathcal G$.
+			All shifts of this orbit are orthogonal with respect to $\Phi$ to all shifts of the remaining orbits in $\mathcal G$.
+		\end{enumerate}
+	\end{proposition}
+	\begin{proof}
+		By Lemma~\ref{np:connecting-morphism}, first testing against the endpoints and then against another middle term, all the middle terms are mutually orthogonal with respect to $\Phi$, and orthogonal to $\mathcal G$.
+		For the same pair any two nonzero connecting morphisms are proportional by Proposition~\ref{np:extensions}.
+		Hence $i\colon P\to C$ and $i'\colon P\to C'$ have the same kernel.
+		By injectivity there are maps $h\colon C\to C'$ and $h'\colon C'\to C$ such that $hi=i'$ and $h'i'=i$.
+		If $C,C'$ have no common indecomposable summand, the image of $h'h$ in $\mathcal B(C,C)$ belongs to the radical.
+		Its powers converge to zero in every matrix lattice.
+		Indeed the quotient by sufficiently high powers of the central parameter is finite dimensional and its radical is nilpotent.
+		But $(h'h)^n i=i$ for all $n$, contrary to injectivity of $i$ on the fraction spaces of $P$.
+		By the alternatives for the middle term, a common summand implies $C\cong C'$.
+		Thus there are only finitely many middle terms up to isomorphism, and the set of these terms is closed under $\nu$.
+		Since $\tau C\cong C$ and $\Sigma^2=\tau^{-1}\nu$, each full orbit is finite.
+		To see the orthogonality for shifts, move powers of $\tau$ to the middle term and use its $\tau$-invariance.
+		The duality $\phi(X,Y)=\phi(Y,\Ser X)$ with $\Ser=\Sigma\tau$ gives the vanishing for a relative shift by one.
+		The other shifts follow by $\Sigma^2=\tau^{-1}\nu$ and closure under $\nu$.
+
+		Now suppose only that $\Phi(C,L)=\Phi(L,C)=0$.
+		As in the proof of Proposition~\ref{np:extensions} we obtain
+		\[
+			\begin{aligned}
+				0&\to\mathcal B(T,L)\to\mathcal B(C,L)\to\Nat(P,L)\to\Phi(\Omega T,L)\to0,\\
+				0&\to\mathcal B(L,P)\to\mathcal B(L,C)\to\Nat(L,T)\to\Phi(L,\Sigma P)\to0.
+			\end{aligned}
+		\]
+		For example precomposition with $q$ annihilates $\Phi(T,L)$ and has no larger kernel, by surjectivity on fraction spaces.
+		The surjection at the other end of the first row uses $\Phi(\Omega C,L)=0$.
+		Projecting the third terms to $\mathcal B$ may destroy exactness.
+		The difference of the dimensions of the cokernel and the middle homology of the first three terms in $\mathcal B$ is $\phi(\Omega T,L)-\phi(P,L)$ in the first row and $\phi(L,\Sigma P)-\phi(L,T)$ in the second row.
+		This follows by factoring out the images of the middle terms and then projecting.
+		Consequently the same comparison with the split lattices gives
+		\begin{equation}\label{np:general-index}
+			\ell_P(L)+\ell_T(L)
+			=A(L,T)+A(P,L)-\phi(P,L)-\phi(L,T).
+		\end{equation}
+		Take $L=\Sigma N$ with $N\in\mathcal G$.
+		Then $A(P,\Sigma N)=\phi(N,P)=0$ and $\phi(\Sigma N,T)=\phi(T,\nu N)=0$.
+		Also
+		\[
+			A(\Sigma N,T)=\phi(T,\Sigma^2 N)
+			=\phi(\tau T,\nu N)=\phi(\nu N,\Sigma\tau^2 T)=A(T,\nu N).
+		\]
+		This proves~\eqref{np:shifted-index}.
+
+		The uniqueness of the arrow starting at $T$ and of the arrow ending at $P$, applied to all their $\nu$-translates, gives the equality of the two orbit lengths.
+		By Proposition~\ref{np:extensions}, $\bar P$ does not belong to $\mathcal G$.
+		Let $l$ be the period of $\{P,\bar P\}$ under $\Sigma$.
+		It is finite since $\Sigma^4P\cong\nu^2P$.
+		If $l$ is odd, then $\Sigma^{2l}P\cong P$ and hence $\nu^lP\cong\bar P$, a contradiction.
+		Thus $l$ is even.
+		On pairs $\nu$ acts by $\Sigma^2$, and $\nu^j P$ cannot be $\bar P$.
+		Consequently $l/2=q$.
+		The two members of each pair and the $2q$ pairs give $4q$ objects.
+		They all belong to the full orbit, and the four $\nu$-orbits indicated exhaust it since $\tau=\Omega^2\nu$ and $\Sigma^4P\cong\nu^2P$.
+		The same argument applies to $T$.
+
+		Suppose now that $T\cong\nu^aP$.
+		For $N=\nu^iP$ the right hand side of~\eqref{np:shifted-index} is zero by the even period of the pair.
+		The two terms on the left are respectively the indicators of $i\equiv 2a-1$ and $i\equiv-a$ modulo $q$.
+		This gives $3a\equiv1\pmod q$, including the case $q=1$.
+		The shifts by one and by two have a nonzero $\Phi$ with the original orbit, since $\phi(T,\Sigma P)=\phi(P,\tau T)=1$.
+		The shift by three is a shift by minus one up to a power of $\nu$, so the same holds in the reverse direction.
+		None of these shifted orbits can occur in $\mathcal G$.
+
+		More generally, for two $\nu$-orbits in $\mathcal G$ of which at least one is nonrepresentable, orthogonality with respect to $\Phi$ for all their relative shifts is equivalent to the absence of arrows between them in either direction.
+		Move the shifts to the nonrepresentable, on which $\Sigma^4$ agrees with $\nu^2$ on isomorphism classes.
+		The shifts by zero and by minus one give zero by hypothesis and duality, and shifts by one and two give the two arrow numbers by~\eqref{np:arrow-number}.
+		In the present case every vertex of the original $\nu$-orbit has one incoming and one outgoing arrow within the orbit.
+		Proposition~\ref{np:extensions} excludes all other arrows at those vertices, proving the last assertion.
+	\end{proof}
+
+\subsection{Maps which are surjective on the fraction spaces}
+	We also record the construction of a long exact sequence beginning with a map between arbitrary summands.
+	In this construction the ranks of a summand at the different points over a direction need not be equal.
+
+	\begin{lemma}\label{np:realization-fractional}
+		Let $q\colon C\to X$ in $\mathcal A$ be surjective on every fraction space.
+		There are $K\in\mathcal A^+$ and a pointwise long exact sequence
+		\begin{equation}\label{np:fractional-sequence}
+			\cdots\to\Omega C\to\Omega X\xrightarrow{\eta}K
+			\xrightarrow{i}C\xrightarrow{q}X\to\Sigma K\to\cdots
+		\end{equation}
+		obtained by continuing with the shifts of these maps, up to signs.
+		For each $z$ we have $0\to K_z\to C_z\to X_z\to0$ exact on fraction spaces, and $\eta\in\Phi(\Omega X,K)$.
+		The dual assertion holds for maps in $\mathcal A$ which are injective on every fraction space.
+	\end{lemma}
+	\begin{proof}
+		Take visible objects $Y,Z$ such that $M_Y=X\oplus X'$ and $M_Z=C\oplus X'\oplus C'$.
+		For the second choice we may add $Y$ to a visible object whose restriction contains $C$.
+		Zero objects are allowed in these choices.
+		Put
+		\[
+			q_0=\begin{pmatrix}q&0&0\\0&1&0\end{pmatrix}\colon M_Z\to M_Y .
+		\]
+		Work in the endomorphism ring of $M_Z\oplus M_Y$ and take the central parameter $c$ of Theorem~\ref{t:order}, with image $w$ in the quotient by $\Phi$.
+		We use that $c$ belongs to the radical and annihilates $\Phi$ on both sides.
+		Choose a right inverse of $q_0$ on the fraction spaces.
+		Multiplying by $w^D$ for sufficiently large $D$ puts it in the morphism lattice.
+		For a lift $b$ to the natural transformations, $q_0b-c^D$ belongs to $\Phi$.
+		Thus
+		\[
+			q_0bc=c^{D+1},\qquad q_0+c^{D+1}u=q_0(1+bcu)
+		\]
+		for any $u\colon M_Z\to M_Y$.
+		The last factor is invertible.
+		By the density assertion of Lemma~\ref{t:density}, after a sufficiently large number of mouth evaluations on $Y$, we obtain an actual stable morphism from $Z$ whose restriction is $q_0$ up to an automorphism of the source.
+		Indeed we need only prescribe the image modulo $c^{D+1}$, which gives an open subspace of finite codimension.
+		The maps in $\Phi$ can already be lifted before evaluation.
+
+		Take a triangle for this morphism and restrict it to $\mathcal W$.
+		Use the isomorphism on restrictions induced by the evaluations on the target and change the isomorphism on the source to obtain $q_0$ as the given map.
+		First remove the identity on $X'$ and its shifts.
+		In the restriction of the fiber take the inverse image of $0\oplus C'$ under the map to $C\oplus C'$.
+		Its map to $C'$ is pointwise surjective.
+		Using the injectivity of the pointwise dual of $C'$ gives a section with image mapping into $0\oplus C'$.
+		Remove this split part and its shifts to obtain~\eqref{np:fractional-sequence}.
+
+		At general mouths the actual map and its preceding shift are surjective by the agreement of the general ranks with the ranks at the completion points.
+		Therefore the map from the fiber is injective there, with image the kernel.
+		The same holds on the fraction spaces.
+		In applying the rank comparison we can omit any chosen tube summands of the fiber since they have zero restriction and zero general ranks.
+		Removing the split parts gives the assertion for the three fraction spaces.
+		In particular $\eta$ has zero fraction ranks, so it belongs to $\Phi$.
+		For the dual assertion take $M_Z=C\oplus C'$ and $M_Y=X\oplus C'\oplus X'$.
+		Extend the given injection on fraction spaces to $q_0\colon M_Z\to M_Y$ by the identity on $C'$ and a zero component in $X'$.
+		Lift $w^D$ times a left inverse on the fraction spaces to a map $b$.
+		Then $cbq_0=c^{D+1}$ and $q_0+c^{D+1}u=(1+ucb)q_0$.
+		We can now absorb the change in the target and remove the split part belonging to $X'$ using its injectivity.
+	\end{proof}

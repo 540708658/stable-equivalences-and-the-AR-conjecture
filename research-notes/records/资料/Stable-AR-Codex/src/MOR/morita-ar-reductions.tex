@@ -1,0 +1,673 @@
+\IfFileExists{simsun.ttc}{\PassOptionsToClass{fontset=windows}{ctexart}}{\PassOptionsToClass{fontset=fandol}{ctexart}}
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=23mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,enumitem,xcolor,fancyhdr,hyperref}
+\definecolor{inkblue}{HTML}{183F5A}
+\hypersetup{colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,pdftitle={从正分次自入射代数到有向代数的普通平凡扩张}}
+\ctexset{section={format=\Large\bfseries\color{inkblue}}}
+\setlist{nosep,topsep=.4em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Morita 型稳定等价与非投射单模数}\fancyhead[R]{\small 循环覆盖与 Nakayama 扭曲}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}\setlength{\parskip}{.25em}\setlength{\emergencystretch}{2em}\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 从正分次自入射代数到有向代数的普通平凡扩张}\\[5pt]
+{\large Morita 型稳定等价与非投射单模数}
+\end{center}
+设 $s(R)$ 为有限维基本代数 $R$ 的单模同构类数。底域取代数闭域，去掉半单直因子。
+对自入射代数，这样只剩非投射单模。\textbf{第 1、2 节证明}，下列两个命题等价：
+一侧为零次半单的非负分次自入射代数的 Morita 型稳定等价保持单模数；
+对任意无有向圈的有限维束缚箭图代数 $\Lambda$，凡与普通平凡扩张
+$T(\Lambda)=\Lambda\ltimes D_k\Lambda$ Morita 型稳定等价的自入射代数 $C$
+均满足 $s(C)=s(\Lambda)$。原来的代数可以不对称。这里给出归约的证明，
+以及若干可以闭合的情形；任意有向 $\Lambda$ 的最后一个计数等式尚未得到证明。
+
+第 3 节给出另一侧确实不存在正分次的二面体型例子。第 4--6 节给出无分次的
+ADR 归约，并把单侧问题写成有限整体维数代数上的整数等式。第 7 节算出一个
+$16$ 顶点检验例，第 8 节说明张量积保留的相对稳定等价。
+
+\section{单边正分次问题的循环覆盖约化}
+
+设底域 $k$ 代数闭。稳定等价两侧的代数均有限维、基本且无半单直因子。称 $\Gamma$ 为有向代数，如果其普通箭图不含有向圈。写 $D_k=\operatorname{Hom}_k(-,k)$。对 $\sigma\in\operatorname{Aut}_k(\Gamma)$，记 $\Gamma_\sigma$ 为通常左作用、右作用 $x\cdot a=x\sigma(a)$ 的双模，置
+\[
+ T_\sigma(\Gamma)=\Gamma\ltimes D_k(\Gamma_\sigma).
+\]
+乘法为 $(a,f)(b,g)=(ab,ag+fb)$。$T_1(\Gamma)$ 即普通平凡扩张。
+
+\paragraph{约化定理。}
+下列两个断言等价。
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item 对任一自入射代数 $A$，若 $A$ 有非负分次且 $A_0$ 半单，则任一与 $A$ Morita 型稳定等价的 $B$ 均满足 $s(B)=s(A)$。
+\item 对任一有限维基本有向代数 $\Gamma$、任一 $\sigma\in\operatorname{Aut}_k(\Gamma)$，若 $C$ 与 $T_\sigma(\Gamma)$ Morita 型稳定等价，则 $s(C)=s(\Gamma)$。
+\end{enumerate}
+把断言 \textup{(1)} 中的 $A$ 限为对称代数，等价地可在断言 \textup{(2)} 中限取 $\sigma=1$。两条等价命题均允许稳定等价的另一侧任意。
+
+\paragraph{统一右投射模的底所在的次数。}
+先证明 \textup{(2)} 推出 \textup{(1)}。由稳定等价的块分解定理可逐块处理 \cite{liu}。设 $A$ 连通，取零次完备正交本原幂等元 $e_i$，记右投射模 $e_iA$ 的一维底位于 $e_iA_{d_i}e_{\pi i}$，其中 $\pi$ 是 Nakayama 置换。取线性形式 $\tau$，在每条底线上非零，在各行只取上述次数、上述角空间的分量，并在底的一个齐次补上置零。任何非零右理想都交右底。各底线的右单模类型两两不同，故任何非零右理想均不包含于 $\ker\tau$，所以 $\tau$ 是 Frobenius 形式。令 $\tau(xy)=\tau(y\eta(x))$ 定义 Nakayama 自同构 $\eta$。
+
+由 $\tau(e_i y)=\tau(y e_{\pi i})$ 得 $\eta(e_i)=e_{\pi i}$。若 $x\in e_iA_r e_j$，则 $\tau(xy)$ 只读取 $y\in e_j A_{d_i-r}e_{\pi i}$。利用非退化性，在等式右边逐次检验 $y$ 的各次分量即得
+\[
+ \eta(x)\in e_{\pi i}A_{r+d_j-d_i}e_{\pi j}.
+\]
+令 $h$ 为 $\pi$ 的阶，$D_i=\sum_{u=0}^{h-1}d_{\pi^ui}$。在每个非零角空间 $e_iAe_j$ 上，$\eta^h$ 把有限次数支集整体平移 $D_j-D_i$。故 $D_i=D_j$，连通性给出公共值 $d>0$。对非零角齐次元 $x$ 置
+\[
+ \deg' x=\sum_{u=0}^{h-1}\deg\eta^u(x).
+\]
+此定义在各个 $e_i A_r e_j$ 上为常数，对非零乘积可加。$\eta$ 保持根基，故根中各齐次角分量的新次数为正。$\eta$ 把第 $i$ 条底线送到第 $\pi i$ 条底线，所以所有底的新次数均为 $d$。若 $x$ 是非零齐次角元，齐次右理想 $xA$ 含非零底元，存在齐次 $y$ 使 $xy$ 为该底元。由 $\deg' y\ge0$ 知 $\deg' x\le d$。以下均取此分次，故 $A=A_0\oplus\cdots\oplus A_d$，且每个 $e_iA_d$ 非零。
+
+在对称情形也可直接取原分次。事实上 $A$ 与 $D_kA$ 作为未分次双模同构，且 $\operatorname{End}_{A^e}(A)=Z(A)$ 局部。一个双模同构的齐次分量中必有可逆分量，否则将各分量与原同构的逆复合再求和，会把恒等元写成局部环中非单位元之和。这个齐次同构给出齐次对称迹，其次数正是 $d=\max\{r:A_r\ne0\}$，且所有底都在 $A_d$。
+
+\paragraph{等价双模在有限覆盖上的张量积。}
+Rouquier 的分次传递定理给 $B$ 和等价双模赋予相容的整数分次 \cite[定理~6.1]{rouquier}。设 $G=\mathbb Z/d\mathbb Z$，写 $R_{\bar r}=\bigoplus_{j\equiv r\ (\mathrm{mod}\ d)}R_j$。定义覆盖代数 $\widehat R$ 及其层幂等元 $\epsilon_a$，使
+\[
+ \epsilon_a\widehat R\epsilon_b=R_{a-b}\qquad (a,b\in G)
+\]
+且乘法为矩阵乘法。对 $G$-分次 $(R,S)$-双模 $M$，置
+$\epsilon_a\widehat M\epsilon_b=M_{a-b}$，两侧作用也取矩阵乘法。对可复合双模 \({}_RM_S,{}_SN_T\) 有层保持同构
+\[
+ \widehat M\otimes_{\widehat S}\widehat N
+      \longrightarrow \widehat{M\otimes_S N},
+ \qquad m_{a,b}\otimes n_{b,c}\longmapsto (m\otimes n)_{a,c}.
+\]
+在 $(a,c)$ 角上，定义域是 $\bigoplus_b M_{a-b}\otimes_k N_{b-c}$ 模去经过各齐次 $s\in S$ 的平衡关系，恰好是右端的 $a-c$ 次分量。
+
+设移位约定为 $(X\langle u\rangle)_j=X_{j-u}$，并令 $e_{i,b}=\epsilon_b e_i$。对分次 $(R,S)$-投射双模的标准直和项有
+\[
+ \widehat{(Re_i\otimes_k f_jS)\langle u\rangle}
+ \ \cong\
+ \bigoplus_{b\in G}\widehat R e_{i,b+\bar u}
+             \otimes_k f_{j,b}\widehat S .
+\]
+在 $(a,c)$ 角上，右端的第 $b$ 项就是
+$R_{a-b-\bar u}e_i\otimes_k f_jS_{b-c}$。一侧投射性也由同一层分解保持。遗忘分次后两次复合的非投射双模直和项分别为 $A,B$，故在整数分次中分别为 $A\langle p\rangle,B\langle q\rangle$，其余直和项都是齐次移位的投射双模。对三个等价双模的复合使用结合律，给出等价双模的非投射部分在内部移位 $p$ 和 $q$ 后同构。有限非空次数支集迫使 $p=q$，将逆双模移位 $-p$ 即可同时使 $p=q=0$。这就把两次复合的 Morita 型稳定等价恒等式提升到 $\widehat A,\widehat B$。
+
+由于 $\operatorname{rad}R$ 齐次，覆盖的根基由 $(\operatorname{rad}R)_{a-b}$ 构成。该理想幂零，商代数为 $\prod_{a\in G} k^{s(R)}$，故 $s(\widehat R)=d\,s(R)$。覆盖中 $e_{i,a}$ 的投射模仍有非零根基，因为原代数第 $i$ 个投射模的每个齐次根元素在适当层出现。
+
+\paragraph{覆盖代数的乘法。}
+用 $0,\ldots,d-1$ 表示 $G$。从第 $b$ 层到第 $a$ 层的角空间分为 $A_{a-b}$ 和 $A_{a-b+d}$，这里下标为通常整数，支集之外取零。令
+\[
+ \Gamma_{ab}=A_{a-b},\qquad X_{ab}=A_{a-b+d}.
+\]
+于是 $\widehat A=\Gamma\ltimes X$。两项 $X$ 相乘所要求的次数为 $a-c+2d>d$，故 $X^2=0$。$\Gamma$ 的对角为半单代数，根中每个非零角都严格升层，故 $\Gamma$ 有向。每个 $e_{i,a}X$ 均含来自 $e_iA_d$ 的非零元。应用 Chen 的引理~2.3、2.5 可知，这个自入射的平方零扩张有
+\[
+ X\simeq D_k(\Gamma_\sigma)
+\]
+作为 $\Gamma$-双模同构，其中 $\sigma$ 是 $\Gamma$ 的某个自同构。\href{https://arxiv.org/pdf/0903.3295}{X.-W. Chen，关于正分次自入射代数与平凡扩张的引理}。
+在对称情形，令 $\lambda$ 为 $d$ 次齐次对称迹，取
+\[
+ X\longrightarrow D_k\Gamma,\qquad
+ x\longmapsto\bigl[g\longmapsto\sum_a\lambda((gx)_{aa})\bigr].
+\]
+对称性给出双模性，$\Gamma_{ab}=A_{a-b}$ 与 $X_{ba}=A_{b-a+d}$ 的配对逐角完美，故此映射是同构。由断言 \textup{(2)} 得
+$d\,s(B)=s(\widehat B)=s(\Gamma)=s(\widehat A)=d\,s(A)$。
+
+\paragraph{反向构造。}
+现证明 \textup{(1)} 推出 \textup{(2)}。在 $\Gamma$ 的有限无圈箭图上，设 $H(i)$ 为以 $i$ 为终点的最长有向路的长度。将 $\sigma$ 作内自同构调整后可令其置换基本幂等元，这只会把 $\Gamma_\sigma$ 换为同构双模。所得顶点置换保持箭的重数，因而保持 $H$。赋予每个非零 $e_j\Gamma e_i$ 次数 $H(j)-H(i)$。来自 $i$ 到 $j$ 的非零根角元满足 $H(j)>H(i)$，各关系因端点相同而在此分次下齐次。$\sigma$ 保持此分次，故 $\Gamma_\sigma$ 是分次双模。取整数 $L>\max_i H(i)-\min_i H(i)$，令 $\Gamma_\sigma$ 的 $r$ 次分量的对偶处在 $L-r$ 次。双模乘法使 $T_\sigma(\Gamma)$ 成为非负分次代数，其零次部分为 $k^{s(\Gamma)}$。应用断言 \textup{(1)} 即可。$\sigma=1$ 时 $T_1(\Gamma)$ 对称，亦得对称版本的逆向蕴含。
+
+\paragraph{可以闭合的情形。}
+若 $A$ 对称，且上面得到的 $\Gamma$ 的各个块都分片遗传，则 $T_1(\Gamma)$ 各块上的 Morita 型稳定等价可提升为导出等价 \cite[定理~6.18]{rouquier}，遂有 $s(B)=s(A)$。此处只检验 $A$，允许 $\Gamma$ 的箭图为野型。对任意有向 $\Gamma$，标准分次 $T_1(\Gamma)_0=\Gamma$, $T_1(\Gamma)_1=D_k\Gamma$ 给出的分次 Cartan 矩阵为 $C_\Gamma+tC_\Gamma^{\mathsf T}$。按顶点的拓扑序排列后 $C_\Gamma$ 为单位三角矩阵，所以行列式的常数项为 $1$。对于任意与 $T_1(\Gamma)$ Morita 型稳定等价的 $C$，记传递分次下 $v=\min\deg \det C_C(t)$。两侧齐次对称迹的次数都为 $1$，利用互反公式和分次 Cartan 行列式只差 Laurent 单位的性质 \cite[引理~6.5]{rouquier}，比较行列式支集两个端点之和得到
+\[
+             s(C)=s(\Gamma)+2v .
+\]
+因此这种等价总保持简单模数的奇偶性，包括普通 Cartan 矩阵奇异的情形。要以此证明计数相等，仍需证明 $v=0$。
+
+另一个只检验 $A$ 的充分条件是，对称情形的 $\Gamma$ 与某个 gentle 代数 $\Lambda$ 导出等价。Rickard 的平凡扩张定理给出 $T_1(\Gamma)$ 与 $T_1(\Lambda)$ 的导出等价，见 \cite[定理~6.16]{rouquier}。Schroll 证明 $T_1(\Lambda)$ 为 Brauer 图代数，Antipov 与 Zvonareva 证明了自入射特殊双列代数一侧的稳定等价单模计数。将这两个结论应用于 $\widehat B$ 和 $T_1(\Lambda)$ 的复合稳定等价，得到 $d\,s(B)=s(\Lambda)=s(\Gamma)=d\,s(A)$。\href{https://arxiv.org/abs/1405.6419}{Schroll 的平凡扩张定理}，\href{https://arxiv.org/abs/1711.05021}{Antipov--Zvonareva 的计数定理}。
+
+\section{用 Nakayama 自同构把扭曲平凡扩张化为普通平凡扩张}
+
+沿用上一节的底域与直因子约定。本节的张量函子作用于有限维\emph{右模}，移位为 $(X\langle a\rangle)_j=X_{j-a}$。我们证明如下加强的约化。
+
+\paragraph{定理。}
+设 $U=T_\sigma(\Gamma)$，其中 $\Gamma$ 是有限维基本有向代数，$\sigma\in\operatorname{Aut}_k(\Gamma)$。若 $U$ 与 $V$ Morita 型稳定等价，则存在一个对称代数 $V^\star$，满足
+\[
+          T_1(\Gamma)\ \text{与}\ V^\star\ \text{Morita 型稳定等价},
+          \qquad s(V^\star)=s(V).
+\]
+所以要证明单边正分次自入射代数的计数猜想，只须证明普通平凡扩张 $T_1(\Gamma)$ 一侧的猜想，其中 $\Gamma$ 遍历有向代数。反向蕴含由上一节的高度分次给出。
+
+\paragraph{把两侧的 Frobenius 形式置于一次。}
+给 $U$ 以标准分次 $U_0=\Gamma$，$U_1=D_k(\Gamma_\sigma)$。形式 $\tau_U(a,f)=f(1)$ 是一次齐次 Frobenius 形式。其 Nakayama 自同构 $\eta_U$ 由 $\tau_U(xy)=\tau_U(y\eta_U(x))$ 定义，保持各次分量。逐块处理 $U,V$，在每对相应的非半单块上取约化的不可分解等价双模 \({}_UM_V\)。由 Rouquier 定理~6.1 选择 $V,M$ 的相容分次。
+
+设 $f_i$ 是 $V$ 的零次本原幂等元，$S_i$ 为 $f_iV$ 的零次顶。记 $\operatorname{soc}(f_iV)\simeq S_{\pi i}\langle d_i\rangle$。右模的 Nakayama 函子 $\nu_V=-\otimes_VD_kV$ 把 $f_iV$ 送到 $D_k(Vf_i)$。后者的底为 $S_i$，故其顶为 $S_{\pi^{-1}i}\langle-d_{\pi^{-1}i}\rangle$，即 $\nu_V(S_i)$。若 $\pi$ 的一条轨道 $O$ 有长 $h$，则对 $i\in O$，
+\[
+       \nu_V^h(S_i)\simeq S_i\Big\langle-\sum_{j\in O}d_j\Big\rangle .
+\]
+分次稳定范畴的 Serre 函子为 $\Omega\nu$，所以分次稳定等价与 $\nu$ 交换。在 $U$ 侧，$\nu_U$ 是按 $\eta_U$ 扭曲右作用再内部移位 $-1$。取 $S_i$ 在 $U$ 侧的去投射不可分解代表 $Y$。由上式，$Y$ 按 $\eta_U^h$ 扭曲再移位 $-h$，与 $Y\langle-\sum_{j\in O}d_j\rangle$ 稳定同构。两者均无投射直和项，故实际分次同构。扭曲保持 $Y$ 的有限非空次数支集，比较最小次数得 $\sum_{j\in O}d_j=h$。
+
+于是可逐轨道选整数 $u_i$ 使 $u_{\pi i}-u_i=1-d_i$。对 $x\in f_iV_r f_j$ 置 $\deg' x=r+u_j-u_i$，对 $m\in Mf_j$ 的齐次元置 $\deg' m=\deg m+u_j$。右 $V$-模 $X$ 的各 $Xf_j$ 也作相同移位。这给出与移位交换的分次模范畴等价，保持给定张量函子，且 $f_iV$ 的底现均在一次。在各条底线上取非零值并在一次部分的一个补上及其他次数上取零，得到一次齐次 Frobenius 形式 $\tau_V$。其 Nakayama 自同构 $\eta_V$ 亦保持次数。
+
+\paragraph{在等价双模上提升两个自同构。}
+约化不可分解双模给出的未分次张量函子有同一个左、右伴随双模，见 \href{https://web.math.ucsb.edu/~asdugas/Research/MoritaSE.pdf}{Dugas--Martínez-Villa，推论 3.1}。将这两个伴随双模对偶化，即得未分次 $(U,V)$-双模同构
+\[
+ D_kU\otimes_U M \simeq M\otimes_V D_kV .
+\]
+由 Frobenius 形式将 $D_kR$ 识别为 $R_{\eta_R}$，其中 $R=U,V$，上式便给出一个可逆线性映射
+\[
+ \phi:M\longrightarrow M,\qquad
+ \phi(a m b)=\eta_U(a)\phi(m)\eta_V(b).
+\]
+把 $\phi$ 视为两种作用之间的双模同构。两个自同构均保持次数，所以 $\phi$ 的各齐次分量仍是相应的双模映射。因 $M$ 不可分解，用其局部自同态环可知至少一个齐次分量可逆。源与靶有相同的有限非空次数支集，此可逆分量必为零次。以下用它作为 $\phi$。
+
+\paragraph{扭曲乘法与双模。}
+对每个 $R=U,V$ 保留分次空间，在齐次元上定义
+\[
+       x\star y=x\,\eta_R^{|x|}(y).
+\]
+因 $\eta_R$ 保持次数，此乘法结合，记所得代数为 $R^\star$。由 $\tau_R\eta_R=\tau_R$，若 $|x|+|y|=1$，则
+\[
+ \tau_R(x\star y)
+ =\tau_R(\eta_R^{|x|}(y)\eta_R(x))
+ =\tau_R(y\eta_R^{1-|x|}(x))
+ =\tau_R(y\star x).
+\]
+在其余总次数两边皆零；各互补次数的 Frobenius 配对只预合成了一个可逆线性映射，故仍非退化。于是 $R^\star$ 对称。原根基 $J$ 在扭曲下仍是幂零理想，因为 $\eta_R(J)=J$ 且 $J^{\star n}\subseteq J^n$。对基本代数，$R/J=k^{s(R)}$ 集中于零次，因此 $s(R^\star)=s(R)$。对每个零次本原幂等元 $e_i$，有 $e_i\star J=e_iJ\ne0$，所以扭曲后也没有半单直因子。在 $U^\star$ 一侧，零次部分还是 $\Gamma$，一次理想平方零，齐次对称迹把它识别为 $D_k\Gamma$，故 $U^\star\simeq T_1(\Gamma)$。
+
+对任意分次右 $R$-模 $X$，令 $X^\star$ 的作用为 $x\star a=x\eta_R^{|x|}(a)$。用 $\eta_R^{-1}$ 作逆运算，得分次模范畴间的正合等价，保留投射对象。对 $M^\star=M$ 赋予两侧作用
+\[
+ a\star m=a\phi^{|a|}(m),\qquad m\star b=m\eta_V^{|m|}(b).
+\]
+$\phi$ 的双边半线性保证这些作用使 $M^\star$ 成为 $(U^\star,V^\star)$-双模。对任一分次右 $U$-模 $X$ 有自然同构
+\[
+ X^\star\otimes_{U^\star}M^\star
+      \longrightarrow (X\otimes_U M)^\star,\qquad
+ x\otimes m\longmapsto x\otimes\phi^{|x|}(m).
+\]
+例如平衡关系的左边映为 $x\eta_U^{|x|}(a)\otimes\phi^{|x|+|a|}(m)$，这等于 $x\otimes\phi^{|x|}(a\phi^{|a|}(m))$。逆映射在齐次纯张量上以 $\phi^{-|x|}$ 代替 $\phi^{|x|}$。故 $F=-\otimes_{U^\star}M^\star$ 在分次模上正合、保投射，且诱导分次稳定等价。
+
+\paragraph{从分次稳定等价到普通 Morita 型稳定等价。}
+作为右模，$M^\star=F(U^\star)$ 投射。每个右 $U^\star$-单模 $S$ 可置于零次，分次正合性给出 $\operatorname{Tor}_1^{U^\star}(S,M^\star)=0$，可用一个分次投射分解计算后遗忘分次。对所有单模成立即知左模 $M^\star$ 投射。令 $N=\operatorname{Hom}_{V^\star}(M^\star,V^\star)$ 取全分次 Hom。因为两侧都对称，遗忘分次后 $N\simeq D_kM^\star$，所以 $N$ 的两侧均投射。实际右伴随 $G=-\otimes_{V^\star}N$ 遂在分次和普通稳定范畴上分别给出三角伴随。
+
+在分次稳定范畴，$F$ 是等价，故单位和余单位在每个分次对象上都是同构。对两侧每个置于零次的单模遗忘分次，单位和余单位就是普通伴随的单位和余单位，仍为稳定同构。对三角函子间的自然变换，其为同构的对象组成厚子范畴。普通稳定范畴由所有单模借助组成列生成，故 $F,G$ 在普通稳定范畴也互为逆等价。最后应用自入射代数上正合张量函子的稳定等价判据，即得普通 Morita 型稳定等价，见 \href{https://web.math.ucsb.edu/~asdugas/Research/MoritaSE.pdf}{Dugas--Martínez-Villa，引言所述 Rickard 判据及定理 2.7}。
+
+与上一节的循环覆盖合用，这个定理把分片遗传、或与 gentle 代数导出等价的 $\Gamma$ 所给出的充分条件推广到非对称的 $A$，且仍只需检验 $A$。证明没有使用 Nakayama 自同构具有有限阶，也适用于正特征。
+
+\paragraph{不要求正分次的一个推论。}
+若自入射 $R$ 仅有一套整数分次以及次数 $d\ne0$ 的齐次 Frobenius 形式 $\tau$，则
+它与任意 Morita 型稳定等价伙伴的单模计数问题也可化为一对对称代数的单模计数问题。
+取反分次后可设 $d>0$。在第 1 节的模 $d$ 覆盖上以整数 $a,b=0,\ldots,d-1$ 标层，并令
+\[
+ (\epsilon_a\widehat R_n\epsilon_b)=R_{a-b+nd}.
+\]
+整数 $n$ 对矩阵乘法可加。函数 $(x_{ab})\mapsto\sum_a\tau(x_{aa})$
+是一次齐次 Frobenius 形式：一个 $(a,b)$ 角中的 $R_{a-b+nd}$
+与 $(b,a)$ 角中的 $R_{b-a+(1-n)d}$ 完美配对。原等价双模和逆双模也可按同一公式
+给覆盖赋整数分次，或在得到覆盖的普通稳定等价后重新应用 Rouquier 定理 6.1。
+上面关于一次齐次形式的证明仅在识别 $U^\star=T_1(\Gamma)$ 时才使用 $U$ 集中在零、一次；
+故可直接在这对覆盖上作同步扭曲，所得两个对称代数的单模数分别为 $d\,s(R)$
+与 $d$ 倍的伙伴单模数。这个论证还需要一个非零齐次 Frobenius 次数。
+
+\section{单边正分次与负次数的实际消去}
+
+在特征二的代数闭域上取二面体型的两个对称基本代数
+$A=D(2B)^{4,1}$ 与 $B=D(2A)^{4,1}$。两者都有两个顶点。
+Bogdanić 给出 $A,B$ 之间的分次倾斜复形，并分类了这两个代数的分次
+（\href{https://arxiv.org/pdf/1001.1643}{第 4.2 节及命题 4.4、4.6、4.7}）。
+这对代数导出等价，因两者对称，也 Morita 型稳定等价。
+
+具体地，在 $B$ 上令箭 $\alpha,\beta,\gamma$ 的次数分别为
+$(d_1,d_2,d_3)=(8,8,-12)$，则 $d=d_1+d_2+d_3=4$。
+Bogdanić 的计算方向是从 $B$ 到 $A$，所得 $A$ 的四支箭
+$(\alpha,\beta,\gamma,\eta)$ 的次数为
+\[
+ (d_1,-d_1-d_3,4d+d_3,d)=(8,4,4,4).
+\]
+因此 $A_0=k^2$ 且所有箭的次数严格为正。取逆分次等价，就从这个正分次得到
+$B$ 上的上述混合分次。$B$ 中的二步圈 $\beta\gamma$ 次数为 $-4$，
+改变顶点移位也保持闭路的总次数。更强地，引用的分次分类证明
+$B$ 没有非平凡的非负分次。因此，单边正分次的假设不能推出另一边也存在
+零次半单的正分次。
+
+令 $S=1+t^4+t^8+t^{12}$，$U=S+t^{16}$。
+按上述文献第 4.2 节的两个投射模的分次组成因子，行、列依次按顶点 $0,1$ 排列，得到
+\[
+ C_B(t)=
+ \begin{pmatrix}
+ (1+t^8)(1+t^{-4})S & t^8(1+t^8)S\\
+ t^{-12}(1+t^8)S & U
+ \end{pmatrix}.
+\]
+将行列式除以公共因子 $(1+t^8)S$，余下的是
+\[
+ (1+t^{-4})U-t^{-4}(1+t^8)S
+ =(U-t^4S)+t^{-4}(U-S)=1+t^{12}.
+\]
+故 $\det C_B(t)=(1+t^8)(1+t^{12})S$ 的最低次数是零。
+该计算展示了在某个对角元中出现 $t^{-4}$ 时，行列式的负次项如何相消。
+
+\section{无分次时保持单模数之差的构造}
+
+设 \(A,B\) 是分裂基本自入射代数，\(F:A\text{-}\mathrm{mod}\to B\text{-}\mathrm{mod}\) 与
+\(G:B\text{-}\mathrm{mod}\to A\text{-}\mathrm{mod}\) 是给出 Morita 型稳定等价的张量函子。
+记 \(J=J(A)\)，取 \(L\) 使得 \(J^L=0\)。在 \(\bigoplus_{i=1}^{L}A/J^i\) 的不可分解直和项中，每个同构类只保留一份，所得基本模写成 \(A\oplus X\)。
+设 \(X=\bigoplus_{j=1}^mX_j\)。对每个 \(j\)，删去 \(F(X_j)\) 的投射直和项，所得模记作 \(Y_j\)，置 \(Y=\bigoplus_{j=1}^mY_j\)。
+定义
+\[
+ \Gamma_A=\operatorname{End}_A(A\oplus X)^{\mathrm{op}},\qquad
+ \Gamma_B=\operatorname{End}_B(B\oplus Y)^{\mathrm{op}} .
+\]
+则 \(\Gamma_A,\Gamma_B\) Morita 型稳定等价，且
+\[
+ \operatorname{gl.dim}\Gamma_A=\operatorname{gl.dim}\Gamma_B<\infty,
+ \qquad s(\Gamma_A)-s(\Gamma_B)=s(A)-s(B).
+\]
+
+\paragraph{证明。}
+代数 \(\Gamma_A\) 是 ADR 代数。Dlab--Ringel 的拟遗传性定理给出
+\(\operatorname{gl.dim}\Gamma_A<\infty\)（见 \href{https://arxiv.org/abs/1506.07923}{Conde 对 ADR 代数的论述}）。
+由于 \(G(B)\) 投射且 \(B\) 是 \(FG(B)\) 的直和项，\(B\in\operatorname{add}F(A)\)；
+反过来 \(F(A)\) 本身是投射模。故
+\(\operatorname{add}F(A\oplus X)=\operatorname{add}(B\oplus Y)\)。
+将 \href{https://arxiv.org/pdf/1012.2170#page=2}{Chen--Pan--Xi 定理 1.1（取 $\Phi=\{0\}$，即 Liu--Xi 的定理）}应用于 \(A\oplus X\)，
+再取基本代表及对立代数，即得 \(\Gamma_A,\Gamma_B\) 的 Morita 型稳定等价。
+
+记给出该等价的函子为 \(H:\Gamma_A\text{-}\mathrm{mod}\to\Gamma_B\text{-}\mathrm{mod}\) 及
+\(K:\Gamma_B\text{-}\mathrm{mod}\to\Gamma_A\text{-}\mathrm{mod}\)。
+两者正合且保持投射模。对每个 \(\Gamma_B\)-模 \(Z\)，因 \(Z\) 是 \(HK(Z)\) 的直和项，有
+\[
+  \operatorname{pd}_{\Gamma_B}Z
+  \leq\operatorname{pd}_{\Gamma_B}HK(Z)
+  \leq\operatorname{pd}_{\Gamma_A}K(Z)
+  \leq\operatorname{gl.dim}\Gamma_A .
+\]
+交换两边即得整体维数相等。最后，稳定等价在无投射直和项的不可分解模的同构类间给出双射，
+故 \(Y_1,\ldots,Y_m\) 都不可分解且两两不同构。
+两个生成模分别有 \(s(A)+m\) 和 \(s(B)+m\) 个不可分解直和项，各自与对应自同态代数的不可分解投射模一一对应。
+这就给出单模数之差的等式。\hfill\(\square\)
+
+因此，若能证明有限整体维数的 Morita 型稳定等价对中，只要一边是这种 ADR 代数，就保持单模数，便得到无分次自入射情形。拟遗传性本身在 Morita 型稳定等价下可以失效，\href{https://doi.org/10.1090/S0002-9947-05-03775-X}{Liu--Xi} 给出了两边整体维数均为四的例子。要继续使用拟遗传结构，需要从配对的生成模中取得两边都适用的额外信息。
+
+\paragraph{共同长度函数的障碍。}
+设 \(A=B=k[x]/(x^3)\)，取双模 \(\Omega^1_{A\otimes_k A^{\mathrm{op}}}(A)\) 诱导的 Morita 型稳定自等价 \(\Omega\)。
+写 \(L_i=A/(x^i)\)，\(i=1,2\)。投射覆盖 \(A\to L_i\) 的核为 \((x^i)\cong L_{3-i}\)，
+故稳定对应交换 \(L_1,L_2\)。另一方面，映射 \(L_1\to L_2,\ 1\mapsto x\) 是真嵌入。
+若对配对的稳定同构类赋予一个共同取值，且每边的真子模都必须取严格较小的值，
+则 \(A\) 侧给出 \(d(L_1)<d(L_2)\)，\(B\) 侧经上述对应给出 \(d(L_2)<d(L_1)\)。
+故不能用这种共同长度证明同时添加子模的过程终止。该例本身只有两个非投射不可分解模，同时添加的过程当然有限。
+
+\paragraph{两边已经相同的商代数。}
+设 $e\in\Gamma_A$、$f\in\Gamma_B$ 分别投影到生成模中的 $A$、$B$。则
+\[
+ \Gamma_A/\Gamma_A e\Gamma_A \ \cong\
+ \operatorname{End}_{\underline{A\text{-}\mathrm{mod}}}(X)^{\mathrm{op}}
+ \ \cong\
+ \operatorname{End}_{\underline{B\text{-}\mathrm{mod}}}(Y)^{\mathrm{op}}
+ \ \cong\ \Gamma_B/\Gamma_B f\Gamma_B .
+\]
+第一和第三个同构来自商去所有经过投射模的映射，中间同构来自给定的稳定等价。
+这说明两个商代数连同乘法已经完全确定。用导出范畴的分解拼回两组投射顶点时会遇到具体的核。
+例如取 $A=k[x]/(x^2)$，$S=A/(x)$，$\Gamma=\operatorname{End}_A(A\oplus S)^{\mathrm{op}}$，
+$e$ 投影到 $A$，则乘法
+$\Gamma e\otimes_{e\Gamma e}e\Gamma\to\Gamma e\Gamma$
+在 $(S,S)$ 角上有一维核。确实，$S\to A,\ 1\mapsto x$ 与商映射 $A\to S$
+对应于 $k\otimes_A k$ 的非零生成元，复合却为零。因此这个幂等理想一般不满足分层理想的乘法同构条件。
+
+\section{单侧正分次时的行列式等式}
+
+以下设 $k$ 代数闭，$A,B$ 是连通、非半单的分裂基本自入射 $k$-代数。
+取有限维左模，约定 $(V\langle a\rangle)_j=V_{j-a}$。取 $A$ 的非负分次，
+其中 $A_0$ 半单。依 Rouquier 定理 6.1，把分次传到 $B$ 及实现等价的双模。
+对 $R=A,B$，在零次取本原幂等元 $e_i^R$，写
+\[
+ C_R(t)_{ij}=\sum_{a\in\mathbb Z}\dim_k(e_i^R R_a e_j^R)t^a,\qquad
+ d_R(t)=\det C_R(t).
+\]
+分次环面固定分裂半单商，在不动点子代数中提升幂等元即可作此选择。
+由 $C_A(0)=I$，有 $d_A(t)\ne0$ 且最低次为零。分次稳定 Grothendieck 群
+是 $C_R(t)$ 在 $\mathbb Z[t,t^{-1}]$ 上的余核，等价保持余核和第零
+Fitting 理想，故
+\[
+ d_B(t)=\varepsilon t^m d_A(t),\qquad \varepsilon\in\{1,-1\},\qquad
+ m=\min\deg_t d_B(t).
+ \tag{1}
+\]
+这也是 Rouquier 引理 6.5。$B$ 的分次可以含负权，正性没有从 $A$ 自动传递。
+\par\smallskip\noindent
+\href{https://arxiv.org/pdf/1008.1971#page=24}{R. Rouquier，定理 6.1、引理 6.5 及备注 6.7。}
+
+\paragraph{单模数与次数的关系。}
+写 $P_i=Re_i^R$，以 $\nu_R$ 表示分次 Nakayama 函子。
+存在置换 $\pi_R$ 与整数 $\ell_i$ 使
+$\nu_R P_i=D(e_i^R R)\simeq P_{\pi_R i}\langle-\ell_i\rangle$。
+逐一比较顶点分量并取行列式，得到
+\[
+ d_R(t)=\operatorname{sgn}(\pi_R)t^{\sum_i\ell_i}d_R(t^{-1}).
+\]
+为比较两边的平均值，取两置换的阶的公倍数 $h$，写
+$\nu_R^h P_i\simeq P_i\langle a_i\rangle$。若 $\operatorname{Hom}(P_i,P_j)\ne0$，
+其齐次次数集非空有限，且在平移 $a_i-a_j$ 后不变，故 $a_i=a_j$。
+沿连通分量得公共值 $a_R=-h\sum_i\ell_i/s(R)$。正合函子 $\nu_R^h$
+把每一个单模平移 $a_R$，故对每一非零分次模，把最低组成因子次数增加 $a_R$。
+稳定范畴的 Serre 函子是 $\Omega_R\nu_R$，所以分次稳定等价保持 $\nu_R$。
+取 $A$ 的一个非投射单模，比较其像的无投射直和项代表在 $\nu_B^h$ 下的最低次，
+得 $a_A=a_B$。记 $\delta=-a_A/h$。由于 $A$ 的非单不可分解投射模的 socle 在正次根基内，
+$\delta>0$。由上式，$d_R$ 的最高次与最低次之和为 $\delta s(R)$。再用 (1)，即得
+\[
+               2m=\delta\,[s(B)-s(A)].
+ \tag{2}
+\]
+
+\paragraph{如何在有限整体维数代数上算出 $m$。}
+令 $X_1,\ldots,X_p$ 是 $P_i^A/J(A)^jP_i^A$ 中所有两两不同构的非投射项，
+$X=\bigoplus_jX_j$。它们各自有商分次。令 $F=M\otimes_A-$ 是上述分次张量函子，
+取 $Y_j$ 为 $FX_j$ 的无投射直和项代表，取 $Y=\bigoplus_jY_j$。定义
+\[
+ \Gamma_A=\operatorname{End}_A(A\oplus X)^{\mathrm{op}},\qquad
+ \Gamma_B=\operatorname{End}_B(B\oplus Y)^{\mathrm{op}} .
+\]
+两者都带有由齐次 Hom 空间给出的分次。我们将证明
+\[
+ \frac{\det C_{\Gamma_B}(t)}{\det C_{\Gamma_A}(t)}
+         =\frac{d_B(t)}{d_A(t)}.
+ \tag{3}
+\]
+等式 (3) 对任意配对的有限组可分次非投射不可分解模都成立。
+在上述截断投射模的选择下，$\Gamma_A$ 拟遗传，第 6 节证明其任意分次的
+Cartan 行列式都是 $1$。第 4 节给出 $\Gamma_B$ 的有限整体维数。特别地，
+\[
+     \det C_{\Gamma_B}(t)=\varepsilon t^m,\qquad
+     s(A)=s(B)\ \Longleftrightarrow\ m=0.
+ \tag{4}
+\]
+
+\paragraph{证明 (3)。}
+令 $G$ 是 $F$ 的分次右伴随，其双模可取 $\operatorname{Hom}_B^\bullet(M,B)$。
+自入射性保证该双模在两侧投射。这个右伴随是分次稳定逆，并且
+\[
+ GF \simeq \operatorname{Id}\oplus(P\otimes_A-)
+\]
+作为分次张量函子，其中 $P$ 是分次投射 $A$-双模。说明双模层次的理由如下。
+在以两侧投射双模为 $1$-态射、以双模映射模掉经过投射双模的映射为
+$2$-态射的范畴中，张量积保持该理想。原 Morita 型逆双模给出逆元，故与右伴随
+分次同构至投射双模直和项。具体地，把已知未分次的两次复合分解提升到分次：
+对角双模和各个不可分解投射双模均已可分次，分次 Krull--Schmidt 定理只允许
+它们改变内部平移。对角双模的移位为零，因为复合在分次稳定范畴是恒等，
+而一个非投射分次单模没有非零的内部平移周期。
+对所选右伴随也可先忘掉分次，由伴随的唯一性在同一个双模商范畴中得出未分次的分解，
+再按上述办法提升。此处不要求 $A,B$ 对称。
+
+对齐次 Hom 记 $[U,V]_R=\sum_h\dim_k\operatorname{Hom}^h_R(U,V)t^h$，
+其中 $f\in\operatorname{Hom}^h_R(U,V)$ 意指 $f(U_i)\subseteq V_{i+h}$。
+若列表由 $(P_i^A)$ 和 $(X_j)$ 组成，其两两 Hom 的矩阵为
+\[
+ C_{\Gamma_A}(t)=
+ \begin{pmatrix}C_A & D\\ L&H\end{pmatrix},
+ \quad D_{ij}=[P_i^A,X_j]_A,\quad L_{ji}=[X_j,P_i^A]_A,\quad
+ H_{jr}=[X_j,X_r]_A .
+\]
+此处与下文矩阵均在同一变量 $t$ 取值。用 $\mathsf F,\mathsf G$ 表示
+$F,G$ 在分次模维数向量上的矩阵，用 $\mathsf G_p$ 表示 $G$ 在投射基上的矩阵。
+将 $P$ 分解为 $(Ae_u\otimes_k e_v A)\langle b\rangle$，把各项的 $t^b$
+按 $(u,v)$ 汇总，得矩阵 $U$。于是
+\[
+ \mathsf G C_B=C_A\mathsf G_p,\qquad
+ \mathsf G\mathsf F=I+C_AU .
+\]
+第一个等式的两端均为 $G(P_i^B)$ 的维数向量。第二个等式中，第 $(u,v)$ 类双模
+把模 $Z$ 送到 $P_u^A\langle b\rangle\otimes_k e_vZ$。
+在 $B$ 侧先保留 $FX_j$ 中的投射直和项。
+对列表 $(P_i^B),(FX_j)$，正合性、分次伴随和 $GF$ 分解给出 Hom 矩阵
+\[
+ \begin{pmatrix}
+ C_B&\mathsf F D\\ L\mathsf G_p&H+LUD
+ \end{pmatrix}.
+\]
+例如右下角第 $(j,r)$ 项是 $[X_j,GFX_r]_A$，投射双模贡献恰为 $(LUD)_{jr}$。
+在 $\mathbb Q(t)$ 上 $C_A,C_B$ 都可逆，故
+\[
+ \begin{aligned}
+ \mathsf G_p C_B^{-1}\mathsf F
+   &= C_A^{-1}\mathsf G\mathsf F=C_A^{-1}+U,\\
+ H+LUD-L\mathsf G_p C_B^{-1}\mathsf F D &=H-LC_A^{-1}D .
+ \end{aligned}
+\]
+最后逐个写 $FX_j=Y_j\oplus Q_j$，其中 $Q_j$ 是移位投射模的直和。
+从第 $j$ 个模所在的列中减去 $Q_j$ 所贡献的投射列，再从对应行中减去投射行，
+就得到列表 $(P_i^B),(Y_j)$ 的矩阵。若某投射项的平移为 $a$，列系数是 $t^a$，
+行系数是 $t^{-a}$，这些行列变换保持行列式。对两侧取块行列式即得 (3)。
+
+特别地，只要所构造的 $\Gamma_B$ 拟遗传，第 6 节的消元就给出 $m=0$。
+这项条件检验的是特定生成模的自同态代数；它无须在 $B$ 上另找一套正分次。
+由于有限整体维数仅给出 Laurent 单位，这个推论不能直接用于任意 $\Gamma_B$。
+
+
+\section{有限整体维数辅助代数的分次行列式}
+
+设 $R=\bigoplus_{m\in\mathbb Z}R_m$ 是代数闭域 $k$ 上分裂基本的有限维代数。
+取零次的完备正交本原幂等元 $e_1,\ldots,e_n$，置
+\[
+ C(t)_{ij}=\sum_{m\in\mathbb Z}\dim_k(e_iR_m e_j)t^m,\qquad C=C(1).
+\]
+假设 $R$ 的整体维数有限。每个集中在零次的左单模都有有限的分次投射分解
+（逐次取分次投射盖，忘掉分次后仍是极小投射分解）。
+把各项的投射重数及移位取交替和，得到 $C(t)$ 在
+$\mathbb Z[t,t^{-1}]$ 上的逆矩阵。这也可由 \href{https://doi.org/10.1017/S0013091500019878}{Saorín 定理 1.7} 得到。因此存在 $\epsilon\in\{1,-1\}$ 及
+$v\in\mathbb Z$，使得 $\det C(t)=\epsilon t^v$。
+
+\paragraph{指数作为自同构群的特征标。}
+令 $H$ 为逐个固定 $e_1,\ldots,e_n$ 的 $k$-代数自同构群。
+因 $C^{-1}$ 的元素都是整数，下式定义代数群特征标
+\[
+ \omega_R:H\longrightarrow\mathbb G_m,\qquad
+ g\longmapsto\prod_{i,j=1}^n
+ \det\nolimits_k(g|_{e_iRe_j})^{(C^{-1})_{ji}} .
+\]
+设 $\lambda:\mathbb G_m\to H$ 是给定分次的单参数子群，按
+$\lambda(a)x=a^m x$ 作用于 $R_m$。则
+\[
+ \omega_R(\lambda(a))=a^v,\qquad
+ v=\operatorname{tr}\big(C^{-1}C'(1)\big).
+\]
+事实上，$\lambda$ 在 $e_iRe_j$ 上的行列式的权为
+$C'_{ij}(1)=\sum_m m\dim_k(e_iR_me_j)$。另一方面，对整数 Laurent
+多项式 $\det C(t)=\epsilon t^v$ 取形式导数，再代入 $t=1$，
+Jacobi 公式给出上述整数等式。因此正特征下也得到整数 $v$ 的确切值。
+
+若 $g\in H$ 是由 $u\in R^\times$ 给出的内自同构，则
+$u=\sum_i u_i$，其中 $u_i=e_iue_i$ 在局部代数 $e_iRe_i$ 的剩余域中像为
+$a_i\in k^\times$。在 $e_iRe_j$ 上，$x\mapsto u_i x u_j^{-1}$
+是标量 $a_i/a_j$ 与幺幂变换的复合，因为左、右乘以各自的幺幂因子彼此交换。
+故 $\omega_R(g)$ 中 $a_i$ 的指数为
+\[
+ \sum_j C_{ij}(C^{-1})_{ji}-\sum_j(C^{-1})_{ij}C_{ji}
+ =(CC^{-1})_{ii}-(C^{-1}C)_{ii}=0 .
+\]
+由此，若 $\lambda$ 在 $H/(H\cap\operatorname{Inn}(R))$ 中的像被所有代数群特征标湮没，则 $v=0$。
+
+\paragraph{拟遗传情形。}
+若 $R$ 还是拟遗传代数，则对任意上述 $\mathbb Z$-分次都有 $\det C(t)=1$。
+事实上，将遗传链细化为逐个删去本原幂等元，并据此重排 $e_i$。
+同一顶点的本原幂等元彼此共轭，因而它们生成同一双边理想。
+故第一步可取齐次幂等元 $e=e_n$，且 $I=ReR$ 是齐次遗传理想，
+$eRe=ke$。乘法是分次同构
+\[
+ Re\otimes_k eR\xrightarrow{\ \sim\ }I,\qquad x\otimes y\longmapsto xy .
+\]
+为证单射，遗传理想 $I$ 作为左模是投射模，故上述满射的核是
+$(Re)^{\dim_k eR}$ 的直和项。若核非零，必含 $Re$ 直和项。
+但左乘 $e$ 后所得映射是 $ke\otimes_k eR\to eR$ 的同构，故核为零。
+设 $\bar C(t)$ 是 $R/I$ 的分次 Cartan 矩阵，令 $u$ 为 $C(t)$
+末列删去末项所得列，$w$ 为末行删去末项所得行。逐块取上述同构的分次维数得
+\[
+ C(t)=
+ \begin{pmatrix}\bar C(t)+uw&u\\ w&1\end{pmatrix},
+ \qquad \det C(t)=\det\bar C(t).
+\]
+对遗传链归纳即得 $\det C(t)=1$。这个论证允许箭的次数取正、零或负值。
+
+\paragraph{有限循环覆盖的检验能力。}
+将分次对整数 $N\ge1$ 取模，相应覆盖的普通 Cartan 矩阵以
+$(i,r)$ 为行、$(j,s)$ 为列，其中 $r,s\in\mathbb Z/N$，该元素为
+$\sum_{m\equiv r-s\bmod N}\dim_k e_iR_me_j$。
+在 $\mathbb C$ 上对循环坐标作 Fourier 分解，可得这个整数矩阵的行列式为
+\[
+ \prod_{\zeta^N=1}\det C(\zeta)=\epsilon^N(-1)^{(N-1)v}.
+\]
+因此即使能证明每个有限循环覆盖的普通 Cartan 行列式都为 $1$，
+从这些行列式也仅能推出 $\epsilon=1$ 且 $v$ 为偶数。要用有限整体维数辅助代数
+解决单边正分次的问题，还须控制相应特征标在传递来的单参数子群上的整数权。
+
+\section{一个超出分片遗传情形的计算}
+
+取线性定向的四顶点箭图 $\vec A_4$，置 $H=k\vec A_4$，$\Lambda=H\otimes_k H$。
+其有向箭图为 $4\times4$ 方格，每个小方格有交换关系。$T(\Lambda)$ 有 $16$ 个单模。
+在标准的零、一次分次下，写 $U$ 为主对角线及其上方均为 $1$ 的 $4\times4$ 矩阵，
+$V=U\otimes U$。选择相应的顶点顺序，
+\[
+ C_{T(\Lambda)}(t)=V+tV^{\mathsf T},\qquad
+ \det C_{T(\Lambda)}(t)=(1+t)(1+t^5)^3 .
+\]
+事实上，若 $\zeta$ 是五次本原复单位根，$U^{-1}U^{\mathsf T}$ 的特征值为
+$-\zeta^j$，$1\le j\le4$；直接计算其特征多项式为
+$z^4-z^3+z^2-z+1$ 即可。$V^{-1}V^{\mathsf T}$ 的特征值遂为
+$\zeta^{i+j}$。其中 $1$ 有四重，各非平凡五次单位根均有三重。
+所得等式是整系数多项式恒等式，因而可用于任意底域特征。
+
+这里不能直接应用分片遗传的导出提升定理。设 $\mathbb S_\Lambda$ 是
+$D^b(\Lambda\text{-}\mathrm{mod})$ 的 Serre 函子。Dynkin 型 $A_4$ 的
+$\mathbb S_H^5\simeq[3]$，张量积给出 $\mathbb S_\Lambda^5\simeq[6]$。
+若此导出范畴来自遗传阿贝尔范畴 $\mathcal H$，则其每个不可分解对象都是
+$\mathcal H$ 中对象的平移。对不可分解 $X\in\mathcal H$ 写
+$\mathbb S X=Y[a]$。由
+$\operatorname{Hom}(Y,\mathbb S X[-a])\cong D_k\operatorname{Hom}(X,Y[a])$
+以及左端含 $\mathrm{id}_Y$，知 $a\in\{0,1\}$。迭代五次，累计平移至多
+为 $5$，与 $[6]$ 矛盾。
+\href{https://doi.org/10.1016/j.laa.2014.01.035}{关于 Dynkin 路代数张量积的分数 Calabi--Yau 维数。}
+
+对任一与 $T(\Lambda)$ Morita 型稳定等价的自入射 $C$，传递上述零、一次分次后，
+现有计算给出
+\[
+ \det C_C(t)=\pm t^v(1+t)(1+t^5)^3,\qquad s(C)=16+2v .
+\]
+因此检验某种一般方法时，可具体问它如何在此处强制 $v=0$。
+只专门化 $t=1$ 会得到 $\lvert\det C_C(1)\rvert=16$，这一等式中已经没有 $v$。
+若 $v$ 为奇数，把第 5 节的 ADR 构造应用于 $T(\Lambda),C$，
+再对辅助代数 $\Gamma_C$ 取模二分次覆盖，所得有限整体维数代数的普通 Cartan
+行列式将为 $-1$。这里第 5 节的块行列式证明只要求 $d_A(t)\ne0$；
+$T(\Lambda)$ 的标准分次有 $d_A(0)=1$ 且齐次对称迹次数为 $1$，故该证明仍适用。
+覆盖的整体维数有限可由其单模的分次投射分解看出：把原整数分次的有限分解对二取模，再作用各层平移。
+偶数 $v$ 仍然需要其他信息。
+
+\paragraph{把缺少的一步放在固定的导出范畴中。}
+对一般有向 $\Lambda$，Happel 等价把 $\underline{\mathrm{grmod}}\,T(\Lambda)$
+识别为 $\mathcal D=D^b(\mathrm{mod}\,\Lambda)$；选取内部移位的一个方向，使其对应
+$L=\mathbb S_\Lambda[1]$。对 $C$ 的每个单模取一个分次，经过分次稳定等价并作此识别，
+得到 $X_1,\ldots,X_{s(C)}\in\mathcal D$。可分别把 $X_i$ 换成 $L^{n_i}X_i$。
+这给出一个具体的充分条件：若存在整数 $n_i$，使得
+\[
+ \operatorname{Hom}_{\mathcal D}(L^{n_i}X_i,L^{n_j}X_j[p])=0
+ \quad(i,j\text{ 任意},\ p<0),\qquad
+ \operatorname{thick}\{L^{n_i}X_i\mid i\}=\mathcal D,
+\]
+则 $s(C)=s(\Lambda)$。事实上，在同调次数零，不同单模之间的所有内部次数的稳定
+Hom 都为零，同一单模的稳定自同态为 $k$ 并集中在内部次数零；这一点对任意选择的
+$n_i$ 都成立。加入上列两个条件后，所选的 $L^{n_i}X_i$ 就是一组
+simple-minded collection。它们是一个有界 $t$-结构的有限长度心的全部单对象，
+所以它们的类构成 $K_0(\mathcal D)$ 的整基，而该群秩为 $s(\Lambda)$。
+\href{https://webusers.imj-prg.fr/~bernhard.keller/publ/triaorbit.pdf#page=18}{Keller，第 9.7 节}；
+\href{https://arxiv.org/abs/1203.5657}{König--Yang 关于 simple-minded collections 与心的对应}。
+
+现有的稳定等价保证 $\{L^rX_i:r\in\mathbb Z,\ 1\le i\le s(C)\}$ 厚生成
+$\mathcal D$，因为分次单模的全部内部平移通过组成列生成分次模范畴。尚需从每个
+$L$-轨道只选一个代表，同时保住生成性和负同调次数的消失。一般有向代数的导出范畴
+中有不可分解的多层上同调复形，遗传情形把不可分解对象写成单个模的平移的办法
+在此处没有给出这些 $n_i$。
+
+\section{与任意有限维代数作张量积}
+
+设 $A,B$ 是代数闭域 $k$ 上的有限维基本自入射代数，由双模
+\({}_BM_A,{}_AN_B\) 实现 Morita 型稳定等价。给定有限维 $k$-代数 $D$，
+张量后的复合双模满足
+\[
+ (N\otimes_kD)\otimes_{B\otimes_kD}(M\otimes_kD)
+ \cong (A\otimes_kD)\oplus(P\otimes_kD),
+\]
+其中 $P$ 为投射 $A$-双模。若 $D$ 是可分代数，则 $D$ 是投射
+$D$-双模，所以上式及互换 $A,B$ 的等式给出通常意义下的 Morita 型稳定等价。
+反之，若 $D$ 不可分且 $P\ne0$，则 $P\otimes_kD$ 限制到
+$D^e=D\otimes_kD^{\mathrm{op}}$ 后是 $\dim_kP$ 份 $D$ 的直和，
+因而不投射。由于 $(A\otimes_kD)^e$ 在 $D^e$ 上自由，
+这个余项作为 $(A\otimes_kD)$-双模也不投射。这一计算仅检验给定的张量双模。
+就代数本身而言，Liu、Zhou 与 Zimmermann 另有张量后两者确实不再 Morita 型稳定等价的例子。
+\href{https://doi.org/10.1090/proc/13448}{Liu--Zhou--Zimmermann，Proc. Amer. Math. Soc. 145 (2017)。}
+
+\paragraph{对任意 $D$ 成立的相对稳定等价。}
+令 $\mathcal E_D(A)$ 是有限维左 $(A\otimes_kD)$-模范畴，
+其正合列取限制到 $D$ 后分裂的短正合列。
+相对投射对象是 $A\otimes_kU$ 的直和项，其中 $U$ 遍历有限维左 $D$-模。
+这是因为诱导与限制伴随，且作用映射
+$A\otimes_kX\to X$ 有 $D$-线性截面 $x\mapsto 1\otimes x$。
+对偶地，相对内射对象是 $\operatorname{Hom}_k(A,k)\otimes_kU$ 的直和项。
+自入射性使这两类对象一致，故 $\mathcal E_D(A)$ 是 Frobenius 正合范畴。
+将态射按经过相对投射对象的态射取商，记所得三角范畴为
+$\underline{\mathcal E}_D(A)$。
+
+双模 $M,N$ 的张量函子保持 $D$-分裂正合列，因为其底层 $D$-模函子是
+有限份底层模函子的直和项。它们也保持相对投射对象。
+把 $P$ 分解为 $Ae_i\otimes_k e_jA$ 的直和，复合函子在 $X$ 上的附加项即为
+$Ae_i\otimes_k e_jX$ 的直和，而每一项都相对投射。故两个张量函子诱导互逆的三角等价
+\[
+ \underline{\mathcal E}_D(A)\simeq \underline{\mathcal E}_D(B).
+\]
+
+\paragraph{相对稳定 Grothendieck 群。}
+以 $S_i$ 记 $A$ 的本原幂等元 $e_i$ 所对应的左单模，以 $K_0^\oplus(D)$
+记有限维 $D$-模的分裂 Grothendieck 群，其基是不可分解模的同构类。
+有自然同构
+\[
+ K_0(\mathcal E_D(A))\cong G_0(A)\otimes_{\mathbb Z}K_0^\oplus(D),
+ \qquad
+ K_0(\underline{\mathcal E}_D(A))
+ \cong \operatorname{coker}(C_A)\otimes_{\mathbb Z}K_0^\oplus(D),
+\]
+其中 $C_A$ 是普通 Cartan 矩阵。为证第一个同构，取映射
+$[S_i]\otimes[U]\mapsto [S_i\otimes_kU]$。它有左逆
+$[X]\mapsto\sum_i [S_i]\otimes[e_iX]$，因为每个 $e_i$ 与 $D$ 的作用交换，
+可由 $D$-线性截面取 $e_i$ 分量。
+
+为证满射，对任意 $X$，用
+\href{https://arxiv.org/abs/0912.5001}{Iyama 定理及 Ringel 的证明}
+选取基本 $D$-模 $T$，使 $X|_D\in\operatorname{add}(T)$ 且
+$\Gamma=\operatorname{End}_D(T)^{\mathrm{op}}$ 的整体维数有限。
+在底层属于 $\operatorname{add}(T)$ 的对象上，$\operatorname{Hom}_D(T,-)$
+给出与底层为投射 $\Gamma$-模的 $(A\otimes_k\Gamma)$-模所成范畴的正合等价。
+后者包含所有投射 $(A\otimes_k\Gamma)$-模，且对扩张及满射的核封闭。
+每个有限维 $(A\otimes_k\Gamma)$-模的投射分解限制到 $\Gamma$ 后仍由投射模组成，
+故至迟在 $\operatorname{gl.dim}\Gamma$ 步后，分解所得的核在 $\Gamma$ 上投射。
+由 Quillen 的分解定理，此正合子范畴的 $K_0$ 等于 $G_0(A\otimes_k\Gamma)$。
+由于 $k$ 代数闭且 $\Gamma$ 的普通 Cartan 矩阵整可逆，
+这个群有整基 $[S_i\otimes_k Q_j]$，其中 $Q_j$ 遍及不可分解投射 $\Gamma$-模。
+通过上述等价取回这些基元素，得到 $[S_i\otimes_k T_j]$，
+其中 $T_j$ 为 $T$ 的不可分解直和项。这给出了 $[X]$ 所需的表达式。
+
+最后，若 $U$ 不可分解，则 $Ae_i\otimes_k U$ 的自同态代数是两个分裂局部代数的张量积，
+仍是局部代数。因此所有不可分解相对投射对象恰为这些 $Ae_i\otimes_k U$。
+它们的类生成 $\operatorname{im}(C_A)\otimes_{\mathbb Z}K_0^\oplus(D)$。
+把 $K_0(\mathcal E_D(A))$ 按相对投射类取商，即得第二个同构。
+这个计算表明，改变 $D$ 所给出的相对稳定 Grothendieck 群都是普通稳定
+Grothendieck 群的直和。
+
+
+\begin{thebibliography}{9}
+\bibitem{rouquier} R. Rouquier, \emph{Automorphismes, graduations et catégories triangulées},
+尤见 6.1、6.5、6.6、6.16、6.18。\href{https://arxiv.org/pdf/1008.1971}{作者版本}。
+\bibitem{liu} Y. Liu, \emph{Summands of Stable Equivalences of Morita Type},
+关于块对应、自入射性和对称性的传递。\href{https://doi.org/10.1080/00927870802160560}{期刊版本}。
+\bibitem{chen} X.-W. Chen, \emph{Graded self-injective algebras “are” trivial extensions},
+引理 2.3、2.5。\href{https://arxiv.org/pdf/0903.3295}{作者版本}。
+\bibitem{dmv} A. Dugas, R. Martínez-Villa, \emph{A note on stable equivalences of Morita type},
+关于约化双模的左右伴随及正合函子判据。\href{https://web.math.ucsb.edu/~asdugas/Research/MoritaSE.pdf}{作者版本}。
+\bibitem{bog} D. Bogdanić, \emph{Graded blocks of group algebras with dihedral defect groups},
+第 4 节。\href{https://arxiv.org/pdf/1001.1643}{作者版本}。
+\bibitem{cpx} H. Chen, S. Pan, C. Xi, \emph{Inductions and restrictions for stable equivalences of Morita type},
+定理 1.1。\href{https://arxiv.org/abs/1012.2170}{作者版本}。
+\bibitem{saorin} M. Saorín, \emph{Monoid gradings on algebras and the Cartan determinant conjecture},
+定理 1.7。\href{https://doi.org/10.1017/S0013091500019878}{期刊版本}。
+\bibitem{gentle} S. Schroll, \emph{Trivial extensions of gentle algebras and Brauer graph algebras}；
+M. Antipov, A. Zvonareva, \emph{On stably biserial algebras and the Auslander--Reiten conjecture for special biserial algebras}。
+\href{https://arxiv.org/abs/1405.6419}{Schroll 的论文}；
+\href{https://arxiv.org/abs/1711.05021}{Antipov--Zvonareva 的论文}。
+\bibitem{orbit} B. Keller, \emph{On triangulated orbit categories}；
+S. Koenig, D. Yang, \emph{Silting objects, simple-minded collections, $t$-structures and co-$t$-structures for finite-dimensional algebras}。
+\href{https://webusers.imj-prg.fr/~bernhard.keller/publ/triaorbit.pdf}{Keller 的论文}；
+\href{https://arxiv.org/abs/1203.5657}{Koenig--Yang 的论文}。
+\end{thebibliography}
+\end{document}

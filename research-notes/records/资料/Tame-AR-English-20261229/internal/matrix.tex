@@ -1,0 +1,219 @@
+\section{The case of matrix factors}\label{int:matrix}
+
+	We consider the second case of Proposition~\ref{int:long-types}.
+	We will also use the argument when the two paths with the same endpoints are only known to be proportional modulo $J^3$.
+	Suppose that the vertices are $(a,i)$, where $a\in\Z/h\Z$ and $i=0,1$, with precisely the arrows
+	\[
+		x^a_{ij}:(a,i)\longrightarrow(a+1,j)\qquad (i,j=0,1).
+	\]
+	We call the two vertices with first index $a$ the pair $a$.
+	In path subscripts $i,j,k$ range over $\{0,1\}$.
+	Assume that, for fixed endpoints, the two products of consecutive arrows are nonzero and proportional in $J^2/J^3$.
+	Let $b$ be the maximum length of a nonzero path.
+	We assume $b\geq4$, since $J^4=0$ was treated in Corollary~\ref{int:all-short}.
+	We write $P^a_{ij}(d)$ for the path of length $d$ from $(a,i)$ to $(a+d,j)$ with all intermediate second indices zero.
+
+\subsection{Normalizing the products}
+
+	\begin{lemma}\label{int:matrix-basis}
+		We have $J^b=Z$ and
+		\[
+			\pi(a,i)=(a+b,\rho_a(i))
+		\]
+		for permutations $\rho_a$ of $\{0,1\}$.
+		For $1\leq d<b$, the images of the $P^a_{ij}(d)$ form a basis of $J^d/J^{d+1}$.
+		The arrows can be scaled so that the two products of length two with the same endpoints agree modulo $J^3$.
+	\end{lemma}
+
+	\begin{proof}
+		Changing one intermediate index multiplies a path modulo the next radical power by a nonzero scalar.
+		In a nonzero path of length $b$ we may therefore change the intermediate indices arbitrarily.
+		It lies in the socle, so its value under $\lambda$ is nonzero.
+		Moving its first arrow to the end under $\lambda$ gives a product of length $b$ with nonzero value, starting at the second vertex.
+		Since both possible second vertices can be used, we obtain a nonzero path of length $b$ starting at each of the two vertices of the next pair.
+		Iteration gives the assertion for all vertices.
+		It follows that $J^b=Z$ and that $\pi$ has the indicated form.
+		For a fixed starting vertex, each path of positive length less than $b$ occurs as a prefix of such a nonzero path by changing the intermediate indices.
+		Its class in the corresponding radical layer is therefore nonzero, proving the basis assertion.
+
+		Write the proportionalities as
+		\[
+			x^a_{i1}x^{a+1}_{1k}\equiv\lambda^a_{ik}x^a_{i0}x^{a+1}_{0k}
+			\pmod{J^3}.
+		\]
+		In a path of length three change the two intermediate indices from zero to one in the two possible orders.
+		All these paths are nonzero modulo $J^4$ since $b>3$.
+		Comparison gives
+		\[
+			\lambda^a_{i1}/\lambda^a_{i0}=\lambda^{a+1}_{1j}/\lambda^{a+1}_{0j}
+			\qquad (i,j=0,1).
+		\]
+		Multiplying each $x^a_{i1}$ by $(\lambda^a_{i0})^{-1}$ and keeping the $x^a_{i0}$ unchanged makes all the proportionalities equalities.
+	\end{proof}
+
+	\begin{proposition}\label{int:matrix-form}
+		Suppose that $A$ has no rigid orbit.
+		Either $s(A)=s(B)$ or, after choosing arrow representatives and making a change as in Lemma~\ref{int:socle-change}, the following assertions hold.
+		\begin{enumerate}
+			\item $h\mid b-3$ and $\gcd(h,3)=1$.
+			There are scalars $s_a\ne0$ such that
+			\begin{align}
+				\Delta^a_{ik}
+				&=x^a_{i1}x^{a+1}_{1k}-x^a_{i0}x^{a+1}_{0k}
+				=s_{a+1}\rho_a(i)k\,P^a_{ik}(b-1),\label{int:eq-matrix}\\
+				s_a&=\operatorname{sgn}(\rho_a)s_{a+1}.\label{int:eq-sign}
+			\end{align}
+			In $A/Z$ these relations and the vanishing of all paths of length $b$ give a presentation.
+			\item There is a $\Z/(b-3)\Z$-grading in which the arrows have degree one and the socle has degree three.
+			\item There are either two orbits of length $h$ or one orbit of length $2h$.
+			In the latter case $\operatorname{char}k=2$.
+			The respective folded Cartan matrices are
+			\[
+				\begin{pmatrix}b+1&b-1\\b-1&b+1\end{pmatrix}\quad\text{and}\quad [2b].
+			\]
+		\end{enumerate}
+	\end{proposition}
+
+	\begin{proof}
+		Use the scaling of Lemma~\ref{int:matrix-basis}.
+		Suppose inductively that $\Delta^a_{ik}\in J^d$ for all $a,i,k$, where $3\leq d\leq b-1$.
+		Unless $h\mid d-2$, the endpoints imply $\Delta^a_{ik}\in J^{d+1}$.
+		Otherwise write
+		\[
+			\Delta^a_{ik}\equiv c^a_{ik}P^a_{ik}(d)\pmod{J^{d+1}}.
+		\]
+		Replacing $x^a_{ij}$ by $x^a_{ij}+w^a_{ij}P^a_{ij}(d-1)$ increases $c^a_{ik}$ by
+		\begin{equation}\label{int:eq-matrix-change}
+			w^a_{i1}-w^a_{i0}+w^{a+1}_{1k}-w^{a+1}_{0k}.
+		\end{equation}
+		The product of two corrections lies in $J^{d+1}$.
+		In particular, both contributions in \eqref{int:eq-matrix-change} are to be included if an arrow occurs twice.
+
+		Taking successive differences in the two intermediate positions of a path of length three gives the exact equality
+		\[
+			\Delta^a_{i1}x^{a+2}_{1j}-\Delta^a_{i0}x^{a+2}_{0j}
+			=x^a_{i1}\Delta^{a+1}_{1j}-x^a_{i0}\Delta^{a+1}_{0j}.
+		\]
+		All paths of a given length and endpoints agree modulo the next radical power after the scaling.
+		Thus, if $d+1<b$, comparison in $J^{d+1}/J^{d+2}$ gives
+		\begin{equation}\label{int:eq-matrix-difference}
+			c^a_{i1}-c^a_{i0}=c^{a+1}_{1j}-c^{a+1}_{0j}
+			\qquad (i,j=0,1).
+		\end{equation}
+		Write $c^a_{ik}=t_a+B_ai+E_ak+s_aik$.
+		Then $s_a=0$ and $E_a=B_{a+1}$, so $w^a_{ij}=-t_aj-B_aij$ makes all coefficients zero.
+		If $d+1=b$, we can compare only for $j=\rho_a(i)$.
+		We get
+		\[
+			E_a=B_{a+1}+\rho_a(0)s_{a+1},\qquad
+			s_a=\operatorname{sgn}(\rho_a)s_{a+1}.
+		\]
+		The same choice of $w$ now leaves the coefficient $s_{a+1}\rho_a(i)k$.
+
+		In either case we may remove the remaining socle component of each difference by changing the product through the middle vertex with second index one.
+		Lemma~\ref{int:socle-change} applies since $J^b=Z$ and no arrow can have assigned length two, by the basis assertion of Lemma~\ref{int:matrix-basis}.
+		If $h\nmid b-3$ or some $s_a$ is zero, all differences are now zero.
+		Every path then has the degree given by its length, and $Z$ has degree $b$.
+		Theorem~\ref{f:degree} gives the equality of the numbers of simple modules.
+
+		Otherwise \eqref{int:eq-matrix} and \eqref{int:eq-sign} hold with every $s_a$ nonzero.
+		In the socle quotient, replacing an intermediate index in a word of length at least three does not change the word, since the correction has length at least $b$.
+		Hence the proposed relations reduce all paths to linear combinations of the basis paths of Lemma~\ref{int:matrix-basis} and the trivial paths.
+		This proves the presentation.
+		In the algebra itself such a replacement in a word of length three may give an additional socle term of length $b$.
+		For longer words the change is zero.
+		Giving the arrows degree one modulo $b-3$ therefore respects all the products, including \eqref{int:eq-matrix} and the full paths in the socle.
+
+		The permutation on the pairs is addition of $b$ modulo $h$.
+		An internal arrow joins consecutive pairs in the same orbit, so $\gcd(h,b)=1$.
+		Since $h\mid b-3$, this gives $\gcd(h,3)=1$.
+		After a full turn on the pairs, the two vertices are either fixed or interchanged, giving the two orbit structures in the statement.
+		In the latter case the product of all $\operatorname{sgn}(\rho_a)$ is $-1$, so \eqref{int:eq-sign} and $s_a\ne0$ force characteristic two.
+		Every projective has its top and socle in its own orbit and has one composition factor at each of the two vertices of the appropriate pair in layers $1,\dots,b-1$.
+		This gives both matrices.
+	\end{proof}
+
+\subsection{Bounds for the lengths of the orbits of labels}
+
+	Let $\mathcal X=(X_i)$ be the system of labels given by the images of the ordinary simple $B$-modules.
+	After a change of multiplication as in Lemma~\ref{int:socle-change}, use the system given by Proposition~\ref{f:socle}.
+	We use reduced representatives throughout.
+	The lengths of the orbits of labels are the lengths of the orbits of ordinary simple $B$-modules.
+
+	\begin{lemma}\label{int:matrix-upper}
+		In the remaining case of Proposition~\ref{int:matrix-form}, let $q$ be the common length of the vertex orbits of $A$.
+		Then $\nu^q X_i\cong X_i$ for all $i$.
+	\end{lemma}
+
+	\begin{proof}
+		Choose $\lambda$ to take value one on the path of length $b$ with intermediate indices zero from each vertex to its socle vertex, and zero on the other basis elements.
+		Every path of length $b$ to this vertex has the same value.
+		For an arrow $\alpha$, choose a path $v$ of length $b-1$ such that $\lambda(\alpha v)=1$.
+		Then $\lambda(v\sigma(\alpha))=1$.
+		The space of arrows with the endpoints of $\sigma(\alpha)$ is one-dimensional and all terms of higher length are killed by $v$.
+		The arrow with these endpoints completes $v$ to a path of length $b$ with value one.
+		Thus $\sigma$ acts on the arrows modulo $J^2$ by the permutation induced by $\pi$, with all coefficients one.
+
+		Let $\phi$ be the automorphism induced by $\sigma^q$ on $A/Z$.
+		It fixes the vertex idempotents and induces the identity on the arrow space.
+		Write
+		\[
+			\phi(x^a_{ij})=\sum_{1+lh<b}f^a_{ij,l}P^a_{ij}(1+lh),\qquad
+			f^a_{ij}(z)=\sum_{1+lh<b}f^a_{ij,l}z^l,
+			\qquad f^a_{ij,0}=1,
+		\]
+		where $l\geq0$.
+		Substitute these expressions in \eqref{int:eq-matrix} in the socle quotient.
+		The difference of the two original products of length two cancels the right hand side, since the images of paths of length $b-1$ are unchanged.
+		All other products have length at least three and depend only on length and endpoints.
+		The resulting equations are
+		\[
+			f^a_{i1} f^{a+1}_{1k}\equiv f^a_{i0} f^{a+1}_{0k}
+			\pmod {z^{1+(b-3)/h}} .
+		\]
+		In particular, when $h=1$ a possible last coefficient of length $b-1$ does not enter these equations.
+		Replacing every $f(z)$ by $f(cz)$, for $c\in k$, preserves all the equations and the truncation.
+		This gives automorphisms since each substitution acts as the identity on the first layer and fixes the idempotents.
+		We have thus joined the identity to $\phi$ by a family parametrized by the affine line.
+
+		By Lemma~\ref{f:open} each label has an open orbit in the variety of $A/Z$-modules with its dimension vector.
+		Twisting by any automorphism of $A/Z$ fixing the vertices carries an open orbit to an open orbit.
+		The inverse images of these orbits along the affine line are disjoint open sets covering the line, so only one occurs.
+		Hence twisting by $\sigma^q$ fixes the isomorphism class of each label, which proves the assertion.
+	\end{proof}
+
+	We give a common argument for passing from the radical of a label to the label itself.
+	For a projective $P$ put $\mathcal H(P)=\rad P/\soc P$.
+
+	\begin{lemma}\label{int:divisibility}
+		Suppose that an integer $d>0$ divides the length of each vertex orbit and the length of every finite $\nu$-orbit of indecomposable quotients of finite direct sums of the modules $\mathcal H(P_j)$.
+		Then $d$ divides every orbit length of $\mathcal X$.
+	\end{lemma}
+
+	\begin{proof}
+		For a reduced module $X$ every map $e_jJ\to XJ$ vanishes on $\soc P_j$.
+		Otherwise it is injective, since $\soc P_j$ is essential, and we can extend the inclusion $e_jJ\to P_j$ along $e_jJ\to X$ to a map $X\to P_j$.
+		Its image lies in $e_jJ$ since $X$ has no projective summand.
+		This would split off a nonzero summand of $X$ contained in $XJ$.
+		Thus each indecomposable summand of $XJ$ is a quotient as in the statement, by restricting the projective cover.
+
+		Let $e$ be the orbit length of $X_i$.
+		If $X_i$ is simple, the assertion follows at once.
+		Otherwise put $W=\Omega\top X_i$ and $L=X_iJ$.
+		The map $W\to L$ induced by the projective cover gives a triangle
+		\[
+			\Omega X_i\longrightarrow W\longrightarrow L\longrightarrow X_i .
+		\]
+		The first map is obtained from $X_i\to\top X_i$ by applying $\Omega$.
+		On applying $H(X_j,-)$ its dual is, up to the suspension isomorphism, the map $H(\top X_i,\nu X_j)\to H(X_i,\nu X_j)$.
+		The latter is zero by orthogonality, since the identity of a nonsimple indecomposable reduced module cannot factor stably through a semisimple module.
+		Equation~\eqref{f:ddefect} therefore gives
+		\begin{equation}\label{int:eq-cut}
+			d_{\mathcal X}(L)-d_{\mathcal X}(W)=e_i .
+		\end{equation}
+		Both $L$ and $W$ are preserved up to isomorphism by $\nu^e$.
+		Every summand thus has finite $\nu$-orbit, and its length $l$ is divisible by $d$, using also $\nu(\rad P_j)=\rad(\nu P_j)$.
+		The $\nu^e$-orbit has length $l/\gcd(l,e)$, divisible by $d/\gcd(d,e)$.
+		Along this orbit the multiplicities and the $i$-th coordinates of the relative composition vectors are constant by \eqref{f:cperm}.
+		Taking the $i$-th coordinate in \eqref{int:eq-cut} yields $d/\gcd(d,e)\mid1$.
+	\end{proof}

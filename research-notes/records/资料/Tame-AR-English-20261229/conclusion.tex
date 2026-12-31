@@ -1,0 +1,60 @@
+\section{Proofs of the main theorems}\label{sec:conclusion}
+	We now put the comparisons together.
+	In particular we specify which alternatives for the families of tubes have been used before any change of the simple modules.
+
+	\Needspace{4\baselineskip}\phantomsection\label{proof:thm:si}
+	\begin{proof}[Proof of Theorem~\ref{thm:si}]
+		Remove semisimple summands, take basic representatives and count the isolated objects as in Section~\ref{sec:stable}.
+		The remaining connected blocks correspond by Lemma~\ref{f:type}.
+		The representation-finite blocks give the same count by Theorem~\ref{f:finite}.
+		We may therefore assume that $A$ and $B$ are basic connected representation-infinite tame self-injective algebras.
+		In these blocks all simple modules are nonprojective.
+
+		If there is a nonperiodic indecomposable, the assertion follows from Theorem~\ref{np:comparison}.
+		We may assume that every indecomposable is periodic on both sides, since $\tau$ is preserved on objects by Proposition~\ref{f:stable}.
+		The compatibility of a family of tubes and its orthogonal subcategory are preserved under the given equivalence by Proposition~\ref{t:additive}.
+
+		Suppose first that there is no nonempty compatible family.
+		By Proposition~\ref{f:corner-tubes}, every nonzero proper corner on either side given by a union of Nakayama orbits is representation-finite.
+		Apply Theorem~\ref{int:finite-corners}.
+		This step requires no restriction on the $\tau$-periods of the ordinary simples.
+
+		Otherwise a nonempty maximal compatible family exists by the union argument in Section~\ref{sec:ideals}.
+		If one such family has zero orthogonal subcategory, Theorem~\ref{t:complete} gives the equality.
+		We are left with the case in which every maximal compatible family has nonzero orthogonal subcategory.
+		By Theorem~\ref{per:periodic-simples} the isomorphism classes of all ordinary simples on both sides are fixed by $\tau^2$.
+
+		When both algebras have a rigid orbit of ordinary simple modules, apply Theorem~\ref{per:rigid-count}.
+		If at least one has none, Theorem~\ref{int:reduction} and Propositions~\ref{cov:exclude-I} and~\ref{cov:exclude-II} give equality or reduce to two algebras having rigid orbits as in Corollary~\ref{cov:reduction-end}.
+		These replacements preserve the two numbers separately by Proposition~\ref{f:tilt}.
+		Their stable categories are additively equivalent to the original one, so they are realizations in the sense of Section~\ref{per:simple-section}.
+		In particular periodicity and the alternatives for maximal compatible families still hold by Propositions~\ref{f:stable} and~\ref{t:additive}.
+		Apply Theorem~\ref{per:rigid-count} to these realizations.
+		This exhausts the possibilities and proves the assertion after summing over the blocks.
+	\end{proof}
+
+	\Needspace{4\baselineskip}\phantomsection\label{proof:thm:main}
+	\begin{proof}[Proof of Theorem~\ref{thm:main}]
+		Take basic representatives without semisimple summands.
+		If $A$ itself is tame, its Frobenius part is tame or zero by Lemma~\ref{f:inherit}.
+		Thus we may start with the hypothesis on $\varLambda_A$ alone.
+		For clarity write $A_0,B_0$ for the two algebras obtained by separation of nodes in Proposition~\ref{g:separate}.
+		Then
+		\[
+			s(A)=s(A_0),\qquad s(B)=s(B_0),\qquad
+			\varLambda_{A_0}\cong f\varLambda_A f
+		\]
+		for an idempotent $f$.
+		In particular $\varLambda_{A_0}$ still satisfies the hypothesis.
+
+		For an additive equivalence, Theorem~\ref{g:reduction} gives an additive equivalence of the stable categories of $\varLambda_{A_0}$ and $\varLambda_{B_0}$ and the equality
+		\[
+			s(A)-s(B)=s(\varLambda_{A_0})-s(\varLambda_{B_0}).
+		\]
+		If either stable category is zero, both counts on the right are zero.
+		Otherwise apply Theorem~\ref{thm:si} to these self-injective algebras.
+		This proves (1).
+
+		For a $k$-linear equivalence, the two equivalences used for separation of the nodes are $k$-linear, and the equivalence of the Frobenius parts in Theorem~\ref{g:reduction} can also be taken $k$-linear.
+		The same difference formula and the $k$-linear instance of Theorem~\ref{thm:si} prove (2).
+	\end{proof}

@@ -1,0 +1,232 @@
+\section{Counting the factors supported on the orthogonal vertices}\label{np:socles-section}
+	We keep $C,\mathcal R,e,w$ and $G$ as in Section~\ref{np:trace-section}.
+	The symbols $S,T$ will often stand for visible simple modules of total general rank one.
+	Let $\mathcal S_0$ be the set of those whose mouth position is used just once.
+	It has $a-2d_0$ members, where $a=|N|$.
+	Let $g$ be the number of members of $\mathcal S_0$ at which an arrow of the ordinary quiver of $eCe$ starts.
+	This quiver is taken after passing to the corner, so a path through a vertex of $w$ may give an arrow.
+
+\subsection{Matching a simple top with a simple socle}
+	For $S\in\mathcal S_0$ denote by $L_S$ the largest quotient of $e_S C$ in which the top is the only visible composition factor.
+	Explicitly, $L_S=e_S C/e_S(\rad C)e C$.
+	The following permutation is defined using the quotient by the trace and the chosen mouths.
+
+	\begin{proposition}\label{np:top-socle}
+		There is a permutation $\rho$ of $\mathcal S_0$, commuting with $\nu$, with the following properties.
+		For $S\in\mathcal S_0$ and $T=\rho S$ there is an $A$-module $E_S$ with top $S$ and socle $T$ such that
+		\begin{equation}\label{np:matched-modules}
+			E_S/T\cong L_S,\qquad \rad E_S\cong R_T,\qquad
+			R_T/T\cong\rad L_S .
+		\end{equation}
+		If an arrow of $eCe$ starts at $S$, it is unique and ends at $T$.
+		In this case $E_S=e_SC\cong I_T^C$ has two visible factors.
+		Otherwise $E_S$ is a principal mouth object, no arrow of $eCe$ ends at $T$, and
+		\begin{equation}\label{np:no-outgoing}
+			I_T^C\cong R_T,\qquad M_{R_T}\cong\Omega M_S .
+		\end{equation}
+	\end{proposition}
+	\begin{proof}
+		Let $X$ be an indecomposable $C$-module with simple visible top $S$, with no hypothesis on its socle.
+		Set $b=[X:S]$.
+		The cover by $e_S C$ gives $d(X,X)\le\dim_k\End_C X\le b$.
+		The module is visible by additivity of the general ranks, so
+		\[
+			b^2+\sum_{\substack{e_i\le e\\S_i\ne S}}[X:S_i]
+			\le\|v(X)\|^2
+			\le\|v(X)\|^2+\|\lambda(M_X)\|^2
+			\le 2b .
+		\]
+		This gives at most two visible factors.
+		If there are two, equality holds throughout, $\lambda(M_X)=0$ and $\|v(X)\|^2=2b$.
+		The same proof works for a simple visible socle $T$ by embedding in $I_T^C$ and using $b=[X:T]$.
+		Applying the two bounds to the projectives and injectives of $C$ at visible vertices shows that every indecomposable projective and injective of $eCe$ has length at most two.
+		In particular $(\rad(eCe))^2=0$ and each vertex has at most one incoming and one outgoing arrow.
+
+		Suppose there is an arrow $S\to T$ in $eCe$.
+		The isolated vertices described after Lemma~\ref{np:two-visible} imply that $T\in\mathcal S_0$.
+		Put $P=e_S C$ and $I=I_T^C$.
+		Then $Pe,Ie$ are isomorphic to the same length two module with top $S$ and socle $T$.
+		Indeed $Pe$ is the indecomposable projective and $Ie$ the indecomposable injective at the indicated vertices of $eCe$.
+		The former embeds into the latter by the essentiality of its simple socle, and both have length two.
+		Their endomorphism algebras have dimension $b=1+[S=T]$.
+		The two $C$-modules $P,I$ have equal mouth columns and their restriction vectors vanish.
+		Consequently
+		\[
+			2b=Q(P,I)\le d(P,I)+d(I,P)\le2b ,
+		\]
+		where the last inequality follows from~\eqref{np:trace-formulas}.
+		Both spaces of maps in the corner are therefore attained by ordinary maps over $C$.
+		Lift two mutually inverse isomorphisms of the corner modules.
+		The composites restrict to the identity, so they are nonnilpotent in the respective local endomorphism rings and hence invertible.
+		This gives $P\cong I$, including the case of a loop.
+		Taking $E_S=P$ proves~\eqref{np:matched-modules}, since every nonzero submodule contains $T$ and every proper submodule is contained in the radical.
+
+		Now suppose no arrow starts at $S$.
+		Then $Y=L_S=e_S C$ has just one visible composition factor, and is a unit.
+		Its unique top quotient is detected on $e$, so~\eqref{np:trace-formulas} gives $\Phi(M_Y,M_*)=0$.
+		Projectivity over $C$ gives $\Phi(\Omega M_Y,M_*)=0$ by the same formulas.
+		If $Y$ is not simple then its socle is supported on $w$.
+		The value of $M_Y$ at some simple module in $\mathcal W$ is nonzero, so $M_Y$ cannot be the restriction of a visible simple module.
+		If $Y=S$, the position is used just once, and membership in $E_0$ would give an outgoing arrow in $eCe$ by the component of type $A_2$ described above.
+		Thus $M_Y$ belongs to neither $D_0$ nor $E_0$.
+		By Proposition~\ref{np:two-vanishings}, $M_Y\cong\Sigma M_T$ for some simple $T$ with $M_T\in N$.
+
+		Let $U$ be the unique mouth of the principal tube with $h(U,Y)=1$.
+		The map $Y\to S$ is detected on $U$ by exactness on $C$-modules.
+		The next evaluation therefore has zero general image to $S_*$ by~\eqref{np:mouth-differences}.
+		Thus $Y$ is the last positive term, and the disjointness argument in Proposition~\ref{np:two-vanishings} gives $Y^+\cong\Sigma T$.
+		We obtain an ordinary short exact sequence
+		\[
+			0\longrightarrow T\longrightarrow U\longrightarrow L_S\longrightarrow0 .
+		\]
+		The top of $U$ is $S$ since the position of $S$ is used just once.
+		The module $U$ has no socle factor in $\mathcal W$ by orthogonality.
+		If $L_S$ is not simple, its socle is supported on $w$, so the socle of $U$ is $T$.
+		If $L_S=S$, the same follows from indecomposability and length two.
+		Moreover $[\soc U:V]=h(V,U)=h(\Ser^{-1}U,V)$ for each simple module $V$.
+		Hence the position of $T$ is also used just once.
+		In this assertion $\Ser^{-1}U$ is a mouth of a principal tube if the rank exceeds one.
+		For rank one any homogeneous mouth of the direction has the same value on visible modules.
+		Thus $T\in\mathcal S_0$.
+
+		Put $R=\rad U$.
+		We have an exact sequence $0\to T\to R\to\rad L_S\to0$ whose last term is supported on $w$.
+		Lemma~\ref{np:trace-quotient} gives $R\in\mod C$.
+		We claim that $R$ is injective over $C$.
+		Let $V$ be a simple module and take $f\in I(V,\Sigma R)$.
+		The composite with $\Sigma R\to\Sigma U$ vanishes.
+		Indeed $f$ annihilates all maps from $\Ser^{-1}\Sigma U$ to $V$ since this object is in a chosen tube, and Serre duality detects the composite by precisely these maps.
+		The triangle for $0\to R\to U\to S\to0$ now shows that $f$ factors as
+		\[
+			V\longrightarrow S\longrightarrow\Sigma R.
+		\]
+		For $V\not\cong S$ the first map vanishes.
+		For $V\cong S$ the second map is invertible on general fibers since $U$ and all its shifts have zero general ranks.
+		Only the zero multiple belongs to $I$.
+		Thus $\Ext^1_C(V,R)=0$ for every $V$ by~\eqref{np:trace-formulas}, proving the claim.
+
+		It follows that $R=I_T^C=R_T$ up to isomorphism, since $T$ is the only visible factor in $R$.
+		There is no incoming arrow at $T$ in $eCe$.
+		Restricting the triangle for $R\to U\to S$ to $\mathcal W$ gives $M_{R_T}\cong\Omega M_S$.
+		Taking $E_S=U$ proves~\eqref{np:matched-modules} and~\eqref{np:no-outgoing} in the second case.
+
+		The targets in the first case are distinct by the bound on incoming arrows, and are disjoint from those in the second case.
+		In the second case $M_{R_T}\cong\Omega M_S$ and the distinctness of the restrictions in $N$ give distinct targets.
+		We have a permutation of $\mathcal S_0$.
+		It commutes with $\nu$, since the quiver of $eCe$ is preserved and in the second case the target is determined by $M_{L_S}\cong\Sigma M_T$.
+	\end{proof}
+
+\subsection{Consecutive syzygies among the restrictions}
+	\begin{lemma}\label{np:syzygy-pairs}
+		Let $X,Y$ be units in $\mathcal R$ with $M_Y\cong\Omega M_X$.
+		Then $X$ is a simple module in $\mathcal S_0$ without an outgoing arrow in $eCe$, and $Y=R_{\rho X}$ up to isomorphism.
+		Conversely each such $X$ gives one such $Y$.
+		In particular
+		\begin{equation}\label{np:syzygy-count}
+			h_0=|\{P\in G\mid\Omega P\in G\}|=a-2d_0-g .
+		\end{equation}
+	\end{lemma}
+	\begin{proof}
+		For a simple module $S_j$ at $w$, by duality and~\eqref{np:trace-hom} we have
+		\[
+			\phi(M_X,M_{S_j})=\phi(M_{S_j},\nu M_Y)=0 .
+		\]
+		Since $M_{S_j}$ is representable, the left side equals $h(X,S_j)$ by the dual Yoneda isomorphism.
+		Thus $X$ has no top factor supported on $w$.
+		Its unique visible factor must be its top, and the radical is supported on $w$.
+		The socle condition forces the radical to be zero, so $X$ is simple.
+		Further
+		\[
+			\dim_k\Ext^1_C(S_j,Y)=\phi(M_{S_j},\Sigma M_Y)=\phi(M_{S_j},M_X)=0.
+		\]
+		If $Y$ were a proper submodule of $R_{\soc Y}$, a simple submodule of the quotient would give a nonsplit extension of this kind.
+		Thus $Y$ is maximal at its socle.
+
+		Suppose the position of $X$ is used twice or some arrow of $eCe$ starts at $X$.
+		In the former case the partner of $M_X$ belongs to $N$.
+		In the latter, Proposition~\ref{np:top-socle} gives a nonsplit exact sequence in $\mod C$
+		\[
+			0\longrightarrow R_{\rho X}\longrightarrow E_X\longrightarrow X\longrightarrow0.
+		\]
+		The $\Phi$ term of~\eqref{np:trace-formulas} is zero since
+		$\phi(M_X,\Sigma M_{R_{\rho X}})=\phi(M_Y,M_{R_{\rho X}})=0$.
+		Hence $d(R_{\rho X},\tau X)>0$.
+		Lemma~\ref{np:partners} gives that $R_{\rho X}$ is simple with restriction $\tau M_X$.
+		In both cases $\tau M_X$ therefore occurs in $N$.
+		It follows that
+		\[
+			\phi(M_Y,M_{S_j})=\phi(M_{S_j},\tau M_X)=0
+			\qquad(e_j\le w).
+		\]
+		The argument for $X$ now shows that $Y$ too is simple.
+		This would give $M_X=\Sigma M_Y$ up to isomorphism with $M_X$ in $D_0$ or $E_0$, contrary to the disjointness in~\eqref{np:threshold}.
+		We conclude that $X\in\mathcal S_0$ has no outgoing arrow.
+		Now~\eqref{np:no-outgoing} and Lemma~\ref{np:socle-list} prove both the assertion about $Y$ and the converse.
+	\end{proof}
+
+\subsection{The contribution of each occurrence}
+	\begin{proposition}\label{np:actual-weight}
+		For the finite set $G$ put
+		\[
+			\begin{aligned}
+				x&=|G|,& m&=\sum_{P,T\in G}\phi(T,\Sigma P),\\
+				o&=\tfrac12|\{P\in G\mid\tau P\in G\}|,&
+				h_0&=|\{P\in G\mid\Omega P\in G\}|.
+			\end{aligned}
+		\]
+		Then
+		\begin{equation}\label{np:weight}
+			2s(A)-\sum_i r_i=2x-m-o-h_0 .
+		\end{equation}
+		Moreover every simple module in $\mathcal W$ occurs as the quotient of an inclusion of two units in $\mathcal R$ with the same socle.
+	\end{proposition}
+	\begin{proof}
+		For $e_j\le w$ put $c_j=\dim_k e_jCe$.
+		This is the number of visible factors of $Q_j$, so $c_j$ is one or two by Lemma~\ref{np:two-visible}.
+		Let $t$ be the number of vertices with $c_j=2$.
+		By Proposition~\ref{np:top-socle} the difference between $I_T^C$ and $R_T$ is at most a visible simple top.
+		The simple modules using two positions and the simple modules using a common position are isolated in $C$.
+		Hence
+		\[
+			\sum_{M_T\in N}[R_T/T:S_j]
+			=\sum_{M_T\in N}[I_T^C:S_j]
+			=\sum_{M_T\in N}\dim_k e_j C e_T=c_j .
+		\]
+		Choose a maximal chain of submodules from $T$ to $R_T$ for each $T$.
+		Every successive quotient is a simple module supported on $w$ and occurs with its actual multiplicity in the displayed sum.
+		In particular each $S_j$ at $w$ occurs, including when it occurs twice in the same chain.
+		The total number of strict inclusions in these chains is $z+t$.
+		Each incomparable pair contributes one further module outside the chosen chains by Lemma~\ref{np:socle-list}.
+		Thus
+		\begin{equation}\label{np:x-count}
+			x=a+z+t+D_{\mathrm{inc}} .
+		\end{equation}
+
+		After excluding the isolated simple modules using two positions there are $a+z$ indecomposable projectives of the exact category $\mathcal R$.
+		Among them $g+t$ have two visible factors, since $Q_j e=e_j C e$.
+		Every other one is a unit.
+		For each nonprojective unit $X$ the epimorphism from the sum of the $Q_j$ in~\eqref{np:exact-projectives} gives a nonsplit short exact sequence in $\mathcal R$ with last term $X$.
+		Here the projectives in the ordinary cover over $C$ have first been replaced by their quotients $Q_j$, so its kernel belongs to $\mathcal R$.
+		By Lemma~\ref{np:two-visible} all indecomposables with two visible factors are injective in $\mathcal R$, and the isolated simple modules give no extensions.
+		Hence $\Ext^1_C(X,Y)\ne0$ for some unit $Y$ in $\mathcal R$.
+		The converse holds by the definition of projectivity and closure under extensions.
+
+		For a fixed $X$ there is at most one such $Y$ and the corresponding space is one dimensional.
+		In fact if $d(Y,\tau X)>0$ then Lemma~\ref{np:partners} shows that $M_Y$ is the partner of $M_X$ and the value is one.
+		In this case $\phi(M_X,\Sigma M_Z)=\phi(M_Z,\tau M_X)=0$ for every unit $Z$ in $\mathcal R$.
+		If a $\Phi$ term is positive, uniqueness and dimension one follow from Proposition~\ref{np:extensions} applied to $G$.
+		Consequently, by~\eqref{np:trace-formulas},
+		\[
+			m+j_0=x-(a+z-g-t)=2t+D_{\mathrm{inc}}+g .
+		\]
+		Using~\eqref{np:partner-count}, \eqref{np:syzygy-count} and~\eqref{np:x-count} now gives
+		\[
+			\begin{aligned}
+				2x-m-o-h_0
+				&=2(a+z+t+D_{\mathrm{inc}})-(2t+D_{\mathrm{inc}}+g)\\
+				&\quad -(d_0+D_{\mathrm{inc}})-(a-2d_0-g)\\
+				&=a+d_0+2z=2s(A)-\sum_i r_i
+			\end{aligned}
+		\]
+		by~\eqref{np:ordinary-count}.
+	\end{proof}

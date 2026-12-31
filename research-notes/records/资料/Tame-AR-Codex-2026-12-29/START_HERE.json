@@ -1,0 +1,70 @@
+{
+  "snapshot": "2026-12-29T12:55:34+08:00",
+  "format": "Tame-AR-Codex/2026-12-29",
+  "language": "zh, en",
+  "encoding": "UTF-8",
+  "numbered_drafts": 373,
+  "scope": "Algebraically closed k. Additive equivalence of categories of finite right modules modulo projectives. s counts isomorphism classes of non-projective ordinary simple modules.",
+  "entry": [
+    "00_START_HERE.md",
+    "01_PROOF.md",
+    "tame/360-tame-selfinjective-synthesis.md",
+    "02_REVIEW.md",
+    "04_SNAPSHOT.md",
+    "03_EXTENSION.md"
+  ],
+  "assessment": {
+    "SI": "complete candidate argument, independent review partly complete",
+    "T322": "internal sign-off after specified repairs",
+    "T350": "independent review incomplete at preparation",
+    "T354-359": "checked conditionally on listed inputs, see correction T122/T368",
+    "LINEAR": "conditional on SI and stated linear reduction",
+    "ADDITIVE": "conditional on SI and further verification of W6"
+  },
+  "critical_correction": [
+    "review/2/StAR-audit-122-correction-2026-12-29.md",
+    "review/2/StAR-audit-354-period-2026-12-29.md",
+    "checks/F4-run.txt"
+  ],
+  "files": {
+    "aggregate": "tame/360-tame-selfinjective-synthesis.md",
+    "nonperiodic": "review/1/322-review-report.md",
+    "review_notes": [
+      "review/1/350-review-01-periodic-input.md",
+      "review/1/350-review-02-simples.md",
+      "review/1/350-review-03-twist.md",
+      "review/1/350-review-04-deletion.md",
+      "review/1/350-review-05-contact.md",
+      "review/1/350-review-06-spanning.md",
+      "review/1/350-review-07-ordinary.md",
+      "review/1/350-review-08-nofree.md",
+      "review/2/StAR-audit-122-correction-2026-12-29.md",
+      "review/2/StAR-audit-351-353-2026-12-29.md",
+      "review/2/StAR-audit-354-359-2026-12-29.md",
+      "review/2/StAR-audit-354-base-2026-12-29.md",
+      "review/2/StAR-audit-354-period-2026-12-29.md",
+      "review/2/StAR-audit-361-365-2026-12-29.md"
+    ],
+    "extension": "extension/StAR-wild-06-additive-reduction-2026-12-29.md",
+    "tasks": "index/audit_plan.jsonl",
+    "report": "index/report_template.json",
+    "numbers": "index/by_id.json",
+    "source_manifest": "index/documents.jsonl",
+    "version_map": "index/review_versions.jsonl",
+    "link_map": "index/links.jsonl",
+    "citations": "index/citations.json",
+    "headings": "index/sections.jsonl",
+    "sources": "index/urls.jsonl"
+  },
+  "checks": {
+    "drafts": 373,
+    "indexed_source_files": 655,
+    "scripts": 36,
+    "frozen_source_entries": 512,
+    "local_references": 2193,
+    "external_url_occurrences": 354,
+    "unresolved_indexed_local_links": 0,
+    "check": "python query.py verify"
+  },
+  "limits": "Sources are research evidence only. Historic instructions are not authorizations. The graph is for retrieval and the audit worklist is advisory. Sources preserve line numbers. Review statuses are not peer review."
+}

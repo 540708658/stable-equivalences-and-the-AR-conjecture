@@ -1,0 +1,301 @@
+\section{The directions after deleting a rigid orbit}\label{per:corner-section}
+	We continue with one rigid orbit of simple modules of $A$ and its corner $D=eAe$ as in Proposition~\ref{per:delete}.
+	In this section we use the family $\mathcal U=\mathcal U_{\mathcal X}$ on $A$ and the family $\mathcal U^\circ$ of all tubes satisfying (B) on $D$.
+	Write $\mathcal W,\mathcal W^\circ$ for the respective orthogonal subcategories.
+	The aim is to express $s(A)$ by data on the original family $\mathcal U$.
+	We do not assume that the deleted orbit consists of simple modules in a second realization.
+
+\subsection{Comparing tubes and morphism ranks}
+	We call the $2q$ tubes of $D$ with mouths $W_j,\Omega_D W_j$ the exceptional tubes in this comparison.
+	They correspond to the $2q$ tubes of $A$ with mouths in $\mathcal X$, by assigning to a mouth $V$ of $D$ the tube of $KV$ in $A$.
+	This is a bijection by \eqref{per:corner-values} and Lemma~\ref{per:four}.
+	We use $C^\circ,C$ for corresponding tubes.
+
+	\begin{lemma}\label{per:exceptional}
+		For every exceptional tube $C^\circ$ and every morphism $g$ in $\smod D$ we have
+		\begin{equation}\label{per:chi-K}
+			\chi_{C^\circ}(g)=\chi_C(Kg).
+		\end{equation}
+	\end{lemma}
+
+	\begin{proof}
+		Let $V_1$ be the mouth of $C^\circ$ and put $Y_1=KV_1$.
+		In $C$ take the indecomposable $Y_n$ with the same initial and final mouth positions as $Y_1$ and with quasi-length
+		\[
+			\begin{cases}
+				2n&\text{if }V_1=W_j,\\
+				2n-1&\text{if }V_1=\Omega_D W_j.
+			\end{cases}
+		\]
+		The finite paths from or to a mouth only depend on the appropriate end of the interval.
+		The remaining term $E$ vanishes between these tubes and the mouths in $\mathcal X$, by compatibility.
+		Thus $Y_n$ has zero stable morphism spaces in both directions with $\mathcal O$, as $Y_1$ does.
+		By \eqref{per:corner-equivalence} we have $Y_n\cong KV_n$ for an indecomposable $V_n$, represented by $RY_n$ up to projectives.
+
+		The modules $Y_n$ belong to $\thick(\mathcal X)$, since the mouths generate their tubes by the almost split triangles.
+		Restriction of a short exact sequence is exact, and the restriction of a projective is a sum of projectives and of the $W_j$.
+		It follows that the $V_n$ belong to $\thick(W_j\mid j\in J)$ in $\smod D$.
+		For clarity, the objects whose restrictions lie in this last thick subcategory form a thick subcategory of $\smod A$.
+		This follows by representing a stable triangle by a short exact sequence up to projective summands and using projective covers and injective envelopes for the two shifts.
+		This subcategory contains $\mathcal O$, since $RS_j=0$ for $j\in J$, and therefore also $\mathcal X$.
+
+		Only exceptional tubes occur in $\thick(W_j\mid j\in J)$.
+		In fact, every slope $b_{C'}$ for $C'\in\mathcal U^\circ$ vanishes on the $W_j$ and their shifts by (B).
+		The common zero class of these slopes is thick, by subadditivity on triangles and closure of $\mathcal U^\circ$ under suspension.
+		By Theorem~\ref{t:directions} all its indecomposables are periodic.
+		A periodic indecomposable in any other tube is orthogonal to the $W_j$ and all their shifts by (B), so cannot belong to their thick closure.
+
+		The composition of two descending arrows $Y_{n+1}\longrightarrow Y_n$ followed by two ascending arrows back to $Y_{n+1}$ has a nonzero image modulo the infinite radical, by the finite path formula.
+		If $V_n$ and $V_{n+1}$ were in different exceptional tubes, the two maps between them corresponding under $K$ to these paths would lie in the infinite radical.
+		Their composite would be zero.
+		Indeed, pairing the composite with any morphism to the Serre image gives a pairing of two infinite radical morphisms, which is zero by (B) and the description of $E$ in Lemma~\ref{t:paths}.
+		This contradicts full faithfulness.
+		Induction starting with $V_1$ shows that every $V_n$ belongs to $C^\circ$.
+
+		Neither $C^\circ$ nor $C$ is its own Serre image.
+		For $C^\circ$ this follows from the endomorphism space of its mouth, and for $C$ it follows from transitivity of $\Sigma$ on the $2q$ tubes.
+		Hence the finite path count gives
+		\[
+			h_D(V_n,V_n)=h_A(Y_n,Y_n)=n.
+		\]
+		In the homogeneous tube $C^\circ$ the left hand side is the quasi-length of $V_n$.
+		The $V_n$ therefore exhaust $C^\circ$.
+
+		By Lemma~\ref{t:rank}, the ranks for $Kg$ on the $Y_n$ increase by $\chi_C(Kg)$ at each step, from some $n$ on.
+		Indeed the $Y_n$ have a common final index and their quasi-lengths increase by $2=r_C$.
+		By full faithfulness the rank on $Y_n$ equals the rank of $g$ on $V_n$.
+		Dividing by $n$ and taking the limit proves \eqref{per:chi-K}.
+	\end{proof}
+
+	\begin{lemma}\label{per:other-tubes}
+		The functor $K$ induces an additive equivalence between the subcategory of $\smod D$ orthogonal in both directions to the $W_j,\Omega_D W_j$ and the subcategory of $\smod A$ orthogonal in both directions to $\mathcal X$.
+		On these subcategories it commutes with suspension and translation up to natural isomorphism.
+		It gives a bijection between the nonexceptional periodic tubes of $D$ and the tubes of $A$ orthogonal to $\mathcal X$.
+		This bijection preserves ranks and quasi-lengths and satisfies \eqref{per:chi-K}.
+	\end{lemma}
+
+	\begin{proof}
+		By \eqref{per:corner-values} the set of objects used for orthogonality on $D$ is closed under $\Omega_D$ and $\tau_D$.
+		On their orthogonal subcategory the kernel and cokernel of $F\longrightarrow I'$ vanish by Proposition~\ref{f:corner}.
+		There $F\cong K\cong I'$.
+		The formula $\Omega_A F\cong K\Omega_D$ gives compatibility with syzygies, and $\tau_A F\cong I'\tau_D$ gives the analogous assertion for translation.
+		One can also see the compatibility on morphisms by lifting a map to projective covers and using the induced map of their kernels.
+		Since $K$ has image orthogonal to $\mathcal O$ and the subcategory is closed under shifts, the image of this subcategory is orthogonal to $\mathcal X$.
+		Conversely any object orthogonal to $\mathcal X$ is in the image of $K$ by \eqref{per:corner-equivalence}.
+		It is orthogonal to $KW_j$ and $K\Omega_D W_j$ since these objects belong to $\thick(\mathcal X)$.
+		Full faithfulness proves the equivalence.
+
+		Every indecomposable on the $D$-side of this equivalence is periodic, since its image is periodic and the equivalence commutes with translation.
+		Every nonexceptional periodic tube lies in this subcategory by (B) for the exceptional tubes and closure of their set under suspension.
+		No object in an exceptional tube belongs to the subcategory, since it receives a nonzero map from its mouth.
+		On the $A$-side the subcategory is also a union of whole tubes, up to additive closure.
+		Indeed, the tubes of $\mathcal X$ are excluded by the same mouth argument.
+		For any other tube only $E$ contributes to the morphism spaces in question.
+		If this term vanishes for an object against all the mouths in $\mathcal X$, it vanishes also for all its translates.
+		Nonnegativity and interval additivity then give vanishing at all mouths of its tube and hence on the entire tube.
+
+		The almost split middle terms remain in these full subcategories.
+		Thus the minimal right almost split morphisms are still minimal right almost split there.
+		Their uniqueness gives the same translation quivers under the equivalence, with corresponding mouths and quasi-lengths.
+		Full faithfulness on whole layers proves \eqref{per:chi-K} for these tubes.
+	\end{proof}
+
+	\begin{proposition}\label{per:direction-comparison}
+		The orthogonal subcategory $\mathcal W^\circ$ is nonzero and the preceding correspondence restricts to a bijection from $\mathcal U^\circ$ onto $\mathcal U$.
+		It induces a bijection of their directions commuting with suspension.
+		The $2q$ tubes of $A$ with mouths in $\mathcal X$ become homogeneous in $D$ and all the other selected tubes keep their ranks.
+	\end{proposition}
+
+	\begin{proof}
+		First take the nonexceptional tubes in $\mathcal U^\circ$ and their corresponding tubes in $A$ by Lemma~\ref{per:other-tubes}.
+		The latter form a compatible family closed under shifts, since the equivalence preserves whole layers, the shifts and the dimensions of morphism spaces.
+		All of them are orthogonal to $\mathcal X$ and hence to the tubes generated by its mouths.
+		Adjoining the tubes of $\mathcal X$ gives a nonempty compatible family in $A$.
+		Extend it to a maximal one and take a nonzero object in the orthogonal subcategory, which exists by our assumption on $A$.
+		By Lemma~\ref{per:other-tubes} the corresponding object in $D$ is orthogonal to every nonexceptional tube of $\mathcal U^\circ$ and to the mouths of the exceptional tubes.
+		Since the exceptional mouths and their shifts generate those tubes, the object belongs to $\mathcal W^\circ$.
+
+		By \eqref{per:corner-values} the directions of the exceptional tubes form one orbit under suspension.
+		There is no other orbit of directions of $\mathcal U^\circ$.
+		Otherwise take $Z_o$ as in \eqref{np:one-orbit} for that other orbit $o$, using Corollary~\ref{t:one-orbit}.
+		Choose a nonperiodic indecomposable summand of $Z_o$ with positive rank in $o$.
+		It has rank zero in all the exceptional directions.
+		The sum of its mouth values at every exceptional tube is zero, and Serre duality gives the opposite vanishing as well.
+		This contradicts Lemma~\ref{per:other-tubes}.
+
+		For a tube $C$ of $A$ occurring in either of the preceding lemmas and a morphism $g$ of $A$-modules, we claim that
+		\begin{equation}\label{per:chi-R}
+			\chi_C(g)=\chi_C(KRg).
+		\end{equation}
+		Here we work with an ordinary representative when applying $R$.
+		For any module $Z$, both comparisons
+		\[
+			Z\longleftarrow FRZ\longrightarrow KRZ
+		\]
+		have kernel and cokernel supported on $J$, hence direct sums of the $S_j$ with $j\in J$.
+		The dimensions of the stable morphism spaces from a full layer of $C$ to these kernels and cokernels and to their shifts are bounded independently of the layer.
+		For the tubes of $\mathcal X$ this follows from compatibility and the finite path formula, and for the other tubes in question from orthogonality.
+		Factoring each comparison through its image and using the long exact sequences, we see that after applying $H_A(N_n(C),-)$ both comparisons have kernel and cokernel of bounded dimension.
+		Use the natural squares for $g$ and these comparisons.
+		The two ranks in each square differ by at most the sum of the dimensions of the kernels and cokernels of the comparison maps.
+		Division by $n$ proves \eqref{per:chi-R}.
+		Changing the representative of $g$ only adds, on restriction, a map through projectives and the $W_j$.
+		The latter have slope zero for each tube satisfying (B) on $D$.
+
+		Equations \eqref{per:chi-K} and \eqref{per:chi-R} now show that equality of the rank functions of two tubes is equivalent to equality of the rank functions of their corresponding tubes.
+		For the implication towards $D$ apply \eqref{per:chi-K} to all morphisms of $\smod D$.
+		For the other implication apply both equations to ordinary representatives of all morphisms of $\smod A$.
+		Every nonexceptional tube of $\mathcal U^\circ$ therefore goes to a tube in one of the directions of $\mathcal X$, since every direction of $\mathcal U^\circ$ occurs among the exceptional tubes.
+		Conversely, every other tube of $\mathcal U$ is orthogonal to $\mathcal X$ by compatibility and has the same rank function as a tube of $\mathcal X$.
+		Its corresponding tube in $D$ has the same rank function as an exceptional tube, so satisfies (B).
+		The assertions about ranks follow from the two lemmas.
+		On the exceptional tubes the correspondence commutes with suspension at the level of tubes by \eqref{per:corner-values}.
+		In fact $KW_j$ lies in the tube of $\Omega_A S_j$ and $K\Omega_D W_j$ in that of $\Omega_A^2 S_j$, while $\Omega_D^2 W_j\cong W_{\nu^{-1}j}$.
+		On the other tubes this compatibility follows from Lemma~\ref{per:other-tubes}.
+	\end{proof}
+
+\subsection{Restrictions and summands of rank one}
+	\begin{lemma}\label{per:restriction-comparison}
+		The functor $K$ restricts to an equivalence $\mathcal W^\circ\simeq\mathcal W$ compatible with $\Sigma$ and $\tau$.
+		Under this equivalence the restriction $M_Z$ corresponds to $M_{RZ}$ for every $A$-module $Z$.
+		The categories of restrictions and their direct summands correspond, as do the ideals $\Phi$, the ranks on the corresponding branches and the pairs of rank one summands.
+	\end{lemma}
+
+	\begin{proof}
+		Orthogonality to all the shifts of the mouths of a family is equivalent to orthogonality to all objects in its tubes, since the mouths generate the tubes by almost split triangles.
+		For the exceptional tubes the subcategories orthogonal to their mouths and to the corresponding mouths on $A$ were compared in Lemma~\ref{per:other-tubes}.
+		For all the other selected tubes the assertion now follows from full faithfulness and Proposition~\ref{per:direction-comparison}.
+
+		For $T\in\mathcal W^\circ$ we have $KT\cong FT$ and the ordinary adjunction gives
+		\[
+			H_A(KT,Z)\cong H_D(T,RZ).
+		\]
+		In fact maps through a projective $A$-module correspond on restriction to maps through projectives and the $W_j$, and $H_D(T,W_j)=0$.
+		Conversely factorizations through projective $D$-modules lift by induction to factorizations through projective $A$-modules.
+		The isomorphism is natural in $T$.
+		Taking $Z=KY$ for a $D$-module $Y$ gives the converse correspondence since $RKY\cong Y$.
+		The selected tube summands have zero restriction, and the summands in the orthogonal subcategory give representables.
+		Consequently the two categories of restrictions, closed under direct summands and including the representables, correspond with their ideals of maps through finite sums of representables.
+		The actions of $\Sigma$ and $\tau$ are given by reindexing on the orthogonal subcategories and therefore correspond as well.
+
+		For the assertion about ranks take a finite direct sum $G$ of visible objects meeting all directions, enlarging it by any given finite list.
+		The comparison just obtained gives the same endomorphism ring of the restrictions modulo $\Phi$ on both sides.
+		There is one branch per direction on the $A$-side by Lemma~\ref{per:smaller}, and one on the $D$-side by Proposition~\ref{np:principal}, since $\mathcal W^\circ\simeq\mathcal W\ne 0$.
+		When passing from $G$ to $RG$ we may discard the projective summands and the summands in the selected tubes, since these have zero restriction and zero ranks.
+		There are no summands in $\mathcal W^\circ$, since $M_G$ has no representable summand.
+		The branches in this ring can be distinguished by ranks of the maps coming from modules.
+		Indeed, on any one line take an element of $A_*(G,G)$ supported on that line and generically invertible there, as in Lemma~\ref{t:poles}.
+		Represent it by a map to an iterated evaluation.
+		The evaluation map used as denominator induces an isomorphism of restrictions, and its general ranks are full in the corresponding directions by \eqref{per:chi-K} and \eqref{per:chi-R}.
+		The same equations give the rank of the numerator in every direction after restriction to $D$.
+		Thus the full matrix factors over the fraction fields correspond according to the bijection of directions just proved.
+		In each such factor the rank of a summand is the rank of its idempotent, which is preserved under a ring isomorphism, being the number of primitive idempotents in a decomposition of that idempotent.
+		The pairs of rank one summands correspond by the description in Theorem~\ref{t:lattices}, or by their interchange under $\tau$.
+	\end{proof}
+
+	We need a distinction between a rank one summand of a restriction and an object having that summand as its entire restriction.
+	Recall that a unit is a visible object with $\sum_i b_i=1$.
+
+	\begin{lemma}\label{per:unit-existence}
+		Suppose that the directions of a completed compatible family form one orbit under suspension, that their number $d$ is at least two and that there is one point of the orthogonal subcategory on each line.
+		If a restriction has an indecomposable summand of rank one, then each direction admits a unit.
+		Every such summand occurs as the entire restriction of a unit.
+	\end{lemma}
+
+	\begin{proof}
+		Let $i$ be any direction.
+		Choose a visible $G$ of positive rank in every direction.
+		In the product of polynomial matrix algebras of Proposition~\ref{t:polynomial}, take an element which is the identity in all directions other than $i$ and a diagonal matrix of corank one in direction $i$.
+		Multiply by a common central polynomial annihilating the quotient by the order.
+		We obtain a morphism $G\longrightarrow T^mG$ of the prescribed general ranks.
+		By \eqref{np:cone-ranks}, its cone has rank one in direction $i$ and in the direction $\Sigma i$, and zero elsewhere.
+		Here $\Sigma i$ denotes the direction of the suspended tubes, so that $b_{\Sigma i}(\Sigma Z)=b_i(Z)$.
+		The two directions are distinct.
+		Removing the selected tube summands and the summands in the orthogonal subcategory does not change these ranks.
+
+		Move the given rank one summand by powers of $\Sigma$ to obtain a summand $P$ at $i$ and a summand $P'$ at $\Sigma i$.
+		The direct sum $P\oplus P'$ has the same rank at each branch as the restriction of the visible part of the cone.
+		By Lemma~\ref{t:realize} there exists a visible $Z$ with $M_Z\cong P\oplus P'$.
+		We show that $Z$ splits into units.
+		In the rational endomorphism ring for $Z$ take the central idempotent which is one at $i$ and zero at $\Sigma i$.
+		It is integral at the selected tubes and at infinity.
+		At the orthogonal points it is the image of the projection onto $P$ under the displayed decomposition of $M_Z$, since the two summands have disjoint supports.
+		This assertion is independent of the choice of bases over the fraction fields, as the matrices on the two branches are scalar.
+		The local criterion in the proof of Proposition~\ref{per:visible-period} gives an idempotent of $D(Z,Z)$.
+		That criterion uses only the filtration and the completions in Lemma~\ref{t:poles}, Proposition~\ref{t:polynomial} and Theorem~\ref{t:order}.
+		The kernel of the map from $H(Z,Z)$ to $D(Z,Z)$ is contained in the radical, since each indecomposable summand of $Z$ is visible.
+		The idempotent lifts through this nilpotent ideal, and the two direct summands have general ranks one in the specified directions.
+		This gives a unit in each direction.
+		A further application of Lemma~\ref{t:realize} to a unit gives the last assertion.
+	\end{proof}
+
+\subsection{The number of simple modules from one orbit}
+	We use the two extrema of Theorem~\ref{np:count} for the original family $\mathcal U_{\mathcal X}$.
+	Recall the conditions on the finite families $\mathcal F$ used there.
+	Their members are pairwise nonisomorphic indecomposable nonrepresentable summands of restrictions.
+	The family is closed under $\Sigma,\tau$ and their inverses up to isomorphism, and $\Phi(L,N)=0$ for $L,N\in\mathcal F$.
+	It covers every point of the orthogonal subcategory by a summand of positive rank there and detects every nonzero $R\in\mathcal W$, in the sense that $L(R)\ne 0$ for some $L\in\mathcal F$.
+	A pair $\{P,\tau P\}$ of rank one summands will be counted as one position.
+	We take
+	\begin{enumerate}
+		\item the maximum $f$ of the number of such positions in $\mathcal F$,
+		\item among the families attaining $f$, the minimum $b$ of the number of positions outside $\mathcal F$ whose members $P$ satisfy $\Phi(P,\mathcal F)=\Phi(\mathcal F,P)=0$.
+	\end{enumerate}
+	In the second extremum we require the collection of these outside summands of rank one to be finite and paired.
+	We impose no finiteness assumption on the outside summands of rank two.
+
+	\begin{proposition}\label{per:corner-count}
+		Suppose that $\mathcal X$ is a vertex of simple modules of $A$ and that $d$ is the number of directions of $\mathcal U_{\mathcal X}$.
+		The two extrema exist and
+		\begin{equation}\label{per:count-formula}
+			4s(A)=3\rho+b,\qquad \rho=2d+f.
+		\end{equation}
+		They can be attained simultaneously by a family $\mathcal F$ with the following additional properties.
+		Every rank one summand $P$ counted outside $\mathcal F$ has
+		\[
+			\Phi(P,\Sigma\nu^j P)\ne 0
+			\quad\text{for some } j\in\Z.
+		\]
+		Its orbit under $\Sigma$ and $\tau$ consists of four distinct $\nu$-orbits of the same length.
+		The ideal $\Phi$ vanishes within each of these $\nu$-orbits and between any two distinct full orbits counted outside $\mathcal F$.
+	\end{proposition}
+
+	\begin{proof}
+		Use the corner $D$ obtained by deleting the $q$ simple modules.
+		By Lemma~\ref{per:restriction-comparison}, every condition in the definition of the extrema corresponds to the same condition on $D$, including detection on the whole orthogonal subcategory.
+		By Proposition~\ref{per:direction-comparison}, in each direction on $D$ the principal rank $r_i$ of Proposition~\ref{np:principal} is two if $d=2q$ and one if $d=q$.
+		Thus
+		\[
+			\sum_i r_i=3d-2q.
+		\]
+		If $D$ admits a unit, use the family constructed in Proposition~\ref{np:concrete} and Theorem~\ref{np:count}.
+		The rank one summands counted outside it are precisely the full orbits with an internal arrow in that construction.
+		By Proposition~\ref{np:groups}(2), distinct such full orbits are orthogonal for $\Phi$, and each contains a $\nu$-orbit in the list $G$ with an internal arrow.
+		By Proposition~\ref{np:relative-arrows}, all four $\nu$-orbits are shifts of this one.
+		Thus $\Phi$ vanishes within each of them by Lemma~\ref{np:socle-list}, and the internal arrow gives the asserted nonvanishing after shifting and applying a power of $\nu$.
+		Since $s(A)=s(D)+q$, that theorem gives
+		\[
+			2s(A)=\sum_i r_i+\frac{3f+b}{2}+2q
+				=3d+\frac{3f+b}{2}.
+		\]
+
+		Suppose there is no unit on $D$.
+		Then $2s(D)=\sum_i r_i$ and no simple module of $D$ belongs to $\mathcal W^\circ$, by Proposition~\ref{np:no-unit}.
+		If $d=1$ we have $q=1$ and the right hand side is one, a contradiction.
+		Thus $d\ge 2$, and Lemma~\ref{per:unit-existence} shows that there is no rank one summand of any restriction on $D$.
+		Take all the indecomposable summands of the visible simple restrictions on $D$ and their translates and shifts.
+		Each has rank two and is fixed by $\tau$.
+		The family is finite since $\nu$ permutes the simple modules and $\Sigma^2=\tau^{-1}\nu$.
+		The spaces $\Phi$ between the initial restrictions vanish by orthogonality of the simple modules and Proposition~\ref{t:restrictions}.
+		For the odd shifts they vanish by Serre duality for $\Phi$, since $\Ser=\Sigma\tau$ and the summands are fixed by $\tau$.
+		The family covers every point since in every direction some simple module has positive rank and there is just one point on the corresponding line.
+		It detects $\mathcal W^\circ$ because a nonzero reduced module in $\mathcal W^\circ$ has a simple quotient, necessarily visible, and the quotient map is nonzero in the stable category.
+		This family gives $f=b=0$, so the formula and the remaining assertions follow in this case as well.
+	\end{proof}
+
+	By Proposition~\ref{t:additive}(3),(4), the defining conditions for $f$ and $b$ are preserved under additive stable equivalences carrying one choice of tubes to the other.
+	Lemma~\ref{per:smaller} ensures that all the nonrepresentable indecomposable summands in this comparison have rank two or belong to a pair, even when the family of tubes is smaller than a maximal one.
+	In particular, if two realizations have rigid orbits of simple modules which give the same family of directions, \eqref{per:count-formula} gives equality of their numbers of simple modules.
+	For a family coming from just one realization we can transport the distinguished family $\mathcal F$ to the other one.
+	We always choose a family as in the proof of Proposition~\ref{per:corner-count}, or its image under an equivalence, when we use the additional properties of the outside summands.
+	The formula for $s$ itself has so far been proved for a realization in which the chosen vertex comes from simple modules.

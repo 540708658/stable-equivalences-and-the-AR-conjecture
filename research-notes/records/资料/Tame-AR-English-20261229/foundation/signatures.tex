@@ -1,0 +1,178 @@
+\section{A common nonzero socle degree}\label{sec:degree}
+	For an integer $\kappa$ put
+	\[
+		\Gamma_\kappa=\Z^3,\qquad
+		(a,b,c)(u,v,w)=(a+u,b+v,c+w+\kappa av).
+	\]
+	Write $x=(1,0,0)$, $y=(0,1,0)$ and $h=(0,0,1)$ in this section.
+	Thus $h$ is central and $xy=h^\kappa yx$.
+	A grading by $\Z$ can be viewed as a grading supported on $\langle h\rangle$.
+
+	\begin{theorem}\label{f:degree}
+		Let $A$ be a basic self-injective algebra without semisimple summands.
+		Suppose that in each dimension the locus of indecomposable modules with orbit dimension $d_0$ has dimension at most $d_0+1$.
+		In particular $A$ may be a tame algebra or any of its finite group coverings as in Lemma~\ref{f:parameters}.
+		Suppose $A$ has a $\Gamma_\kappa$-grading with homogeneous radical and vertex idempotents of degree $1$.
+		If the socles of all $e_iA$ have the same degree $h^d$, $d\ne0$, then the permutations of $\nu$ on the ordinary simples and on any system of labels have the same cycle type.
+		In particular the two sets have the same cardinality.
+	\end{theorem}
+
+	The proof compares the signatures of two complex Hermitian matrices.
+	We use the dimensions of the morphism spaces as integers, also in positive characteristic.
+	At two parameters the matrices before multiplication by a scalar are restrictions of matrices on finite coverings to Nakayama fixed spaces.
+	The scalar has opposite signs at the two parameters.
+
+\subsection{Gradings of the labels}
+	First we show that each label has a $\Gamma_\kappa$-grading.
+	Project to the first two coordinates.
+	Every scaling of these degrees by a character of $\Z^2$ fixes each label up to isomorphism.
+	In fact the preimage of its open orbit from Lemma~\ref{f:open} is an open subgroup of the irreducible torus $(k^\times)^2$.
+
+	For a label $X$, choose an integral linear form $l$ nonzero on all nonzero sums of at most $\dim_k X+1$ degrees in the support of the algebra and their negatives.
+	Choose $c\in k^\times$ of finite order larger than all the absolute values of $l$ on this finite set.
+	Roots of unity of arbitrarily large order prime to the characteristic exist in $k$.
+	There is an invertible linear map $u$ with
+	\[
+		u(za)=c^{l(v)}u(z)a\qquad (a\text{ homogeneous of projected degree }v).
+	\]
+	Decompose $X$ into generalized eigenspaces of $u$.
+	Each nonzero homogeneous action takes a space at $\lambda$ into the space at $c^{l(v)}\lambda$.
+	Join these two spaces by an edge of weight $v$, with weight $-v$ for a reverse traversal.
+	The weight sum around a simple circuit is zero by the choices of $l,c$.
+	Assign degrees along a spanning forest.
+	This gives the required $\Z^2$-grading, also for loops and parallel edges.
+
+	In the variety with these graded vertex dimensions, the inverse image of the ordinary open orbit is one graded orbit.
+	Indeed, lifts differ by translations and the fixed nonempty finite support in $\Z^2$ admits no nonzero translational symmetry.
+	For a vector in degree $(r,s)$ multiply the action of a homogeneous element of degree $(a,b,w)$ by
+	\[
+		c^{\,w+\kappa rb}.
+	\]
+	The group law makes this a one-parameter action on the graded module variety, and it preserves the condition of annihilating the socle.
+	The same open orbit argument now applies.
+	Use the generalized eigenspaces in each degree $(r,s)$, with integral edge weights $w+\kappa rb$.
+	There are finitely many weights on the given support.
+	Choosing the order of $c$ as above and assigning the third coordinate along a forest proves the assertion.
+
+	Choose the gradings of the $Z_i$ in Section~\ref{sec:cartans} so that
+	\begin{equation}\label{f:aligned}
+		\widehat\nu Z_i\cong h^{-d} Z_{\nu i}.
+	\end{equation}
+	For the projectives this is Lemma~\ref{f:graded}.
+	For the labels start with one lift on each orbit and take the others successively using $h^d\widehat\nu$.
+	This functor preserves the degree distribution, as is seen on the graded simples and then on a graded composition series.
+	The remaining translation after a full turn preserves the finite nonempty support.
+	The group $\Gamma_\kappa$ is torsion-free, so this translation is trivial.
+
+\subsection{An integral matrix over the group ring}
+	Use rows indexed by targets and columns by sources for the following matrix.
+	Put
+	\[
+		\psi(Y)_j=\sum_{g\in\Gamma_\kappa}p_{\rm gr}(gZ_j,Y)g,\qquad
+		R_{ij}=\psi(Z_i)_j ,
+	\]
+	where $p_{\rm gr}$ counts degree preserving maps through graded projectives.
+	All sums are finite and $\psi(gY)=g\psi(Y)$.
+	The matrix $R$ has a left inverse over $\Z[\Gamma_\kappa]$.
+	Indeed, for a nonzero reduced graded $Y$, choose a nonzero homogeneous stable morphism $gX_i\to Y$ as in Lemma~\ref{f:graded-count}.
+	For the associated short exact sequence with middle term $Y\oplus Q$ and last term $Y'$ the graded form of \eqref{f:phidefect}, tested on all translates, gives
+	\[
+		\psi(Y)=g\psi(X_i)+\psi(Y')-\psi(Q).
+	\]
+	Induct on the relative length after forgetting degrees.
+	Thus every $\psi(Y)$ belongs to the left row span of $R$.
+	The ordinary simples placed in degree $1$ give the first standard rows.
+	The sequence $0\to X_i\to I(X_i)\to\widehat\Sigma X_i\to0$ in graded modules gives
+	$\psi(I(X_i))-\psi(X_i)-\psi(\widehat\Sigma X_i)$ equal to the standard row of that label, by the graded kernel calculation.
+	This proves the left inverse assertion without using a determinant over the group ring.
+
+	Let $*$ denote transpose and the involution $g\mapsto g^{-1}$, with conjugation of coefficients after extending to $\mathbb C$.
+	By graded Nakayama duality and \eqref{f:aligned},
+	\[
+		p_{\rm gr}(gZ_j,Z_i)=p_{\rm gr}(h^d g^{-1} Z_i,Z_{\nu j}).
+	\]
+	Applying $\widehat\nu$ simultaneously to both arguments and using centrality of $h$ gives
+	\begin{equation}\label{f:star}
+		R\Pi=\Pi R,\qquad R^*=h^{-d}R\Pi^{-1}.
+	\end{equation}
+
+\subsection{A signature independent of the parameter}
+	Fix an eigenvalue $\lambda=\exp(2\pi\mathrm i\alpha)$ of $\Pi$, with $\alpha\in\Q$.
+	Choose an orthonormal basis of its eigenspace respecting the two sets of indices, of dimensions $a$ and $b$ on the projective and label sides, respectively.
+	Let $M_\lambda$ be the restriction of $R$ to this space.
+	Compressing a left inverse gives a left inverse of $M_\lambda$ with finite support.
+	We have $M_\lambda^*=h^{-d}\lambda^{-1}M_\lambda$.
+
+	For $t=p/q\in\Q$ with $q>0$, without requiring lowest terms, and $|\xi|=|\eta|=1$, take the unitary representation on $\mathbb C^q$ given by
+	\[
+		\rho(h)=e^{2\pi\mathrm i t}1,\quad
+		\rho(x)e_j=\xi e^{2\pi\mathrm i\kappa tj}e_j,\quad
+		\rho(y)e_j=\eta e_{j+1}\qquad(j\in\Z/q\Z).
+	\]
+	It satisfies the defining relation.
+	By \eqref{f:star} the matrix
+	\[
+		B=e^{-\pi\mathrm i(dt+\alpha)}\rho(M_\lambda)
+	\]
+	is Hermitian and invertible.
+	The sums of the norms of the coefficient matrices of $M_\lambda$ and of its left inverse give bounds on the norms of $B$ and $B^{-1}$ independent of all the parameters.
+	Thus $0<\delta\le|\mu|\le C$ for every eigenvalue $\mu$, with fixed $\delta<C$.
+	The signature, the number of positive minus the number of negative eigenvalues, is independent of $\xi,\eta$ by connectedness.
+
+	We show that $q^{-1}\operatorname{sign}(B)$ is the restriction to $\Q$ of a constant function.
+	Use the convergent expansion
+	\[
+		\operatorname{sgn}(B)=
+		\sum_{j\ge0}4^{-j}\binom{2j}{j}\frac{B}{C}
+			\left(1-\frac{B^2}{C^2}\right)^j
+	\]
+	for the matrix sign.
+	Apply $q^{-1}\tr$ and average each term over $\xi,\eta$.
+	Only group elements with their first two coordinates zero remain.
+	For $h^r$ the normalized trace is $e^{2\pi\mathrm i rt}$, independent of $q$.
+	Each averaged term is therefore a trigonometric polynomial in $t$ of period two, independent of the choice of denominator.
+	Its frequencies are $O((j+1)^2)$, since the central coordinate of a product of at most $2j+1$ elements of a fixed finite set grows at most quadratically.
+	Its absolute value on $\Q$ is bounded by $(a+b)(1-\delta^2/C^2)^j$, hence the same holds on $\mathbb R$ and for every Fourier coefficient.
+	The differentiated series converges uniformly, by the bound $O((j+1)^4(1-\delta^2/C^2)^j)$.
+	The sum is a real $C^1$ function $f$ of period two, with
+	\[
+		q f(p/q)=\operatorname{sign}(B)\in\Z .
+	\]
+	For any real $t$ let $p=\lfloor qt\rfloor$ and let $q$ tend to infinity.
+	The integers $q(f((p+1)/q)-f(p/q))$ tend to $f'(t)$.
+	Thus $f'$ is integer valued and continuous, hence constant, and periodicity of $f$ gives $f'=0$.
+
+\subsection{The two fixed spaces}
+	\Needspace{4\baselineskip}\phantomsection\label{proof:f:degree}
+	\begin{proof}[Proof of Theorem~\ref{f:degree}]
+		Use the preceding calculation at $t=-\alpha/d$ and $t=(1-\alpha)/d$, with $\xi=\eta=1$.
+		For each of these values write $t=p/q$.
+		The representation factors through the finite group $G$ obtained by reducing the three coordinates modulo $q$.
+		Coarsen the gradings of the labels to $G$.
+		By Lemma~\ref{f:graded-count} the translates give a system on the covering.
+		Lemma~\ref{f:parameters} gives \eqref{f:dimensionbound} there.
+
+		Let $\rho_{\rm reg}(g)e_s=e_{sg^{-1}}$ on $\mathbb C^G$.
+		In the notation of Proposition~\ref{f:cartan} on the covering,
+		\[
+			\widetilde\Pi=\Pi\otimes\rho_{\rm reg}(h)^d,\qquad
+			\rho_{\rm reg}(R)=\widetilde M^t .
+		\]
+		Indeed, in row $(i,r)$ and column $(j,s)$ the required degree preserving maps are from $r^{-1}s Z_j$ to $Z_i$ in the coarsened grading.
+		The identity for $R$ follows by collecting the original degrees with this image in $G$.
+		The embedding $v\mapsto |G|^{-1/2}(\rho(s)v)_{s\in G}$ intertwines $\rho$ with a sum of regular representations.
+		The tensor product of its image with the chosen $\lambda$-space lies in the $\widetilde\Pi$-fixed space, since $\lambda e^{2\pi\mathrm i dt}=1$.
+		This subspace respects the two groups of indices and is invariant under the evaluated matrix and its inverse.
+
+		Before multiplication by the phase, $\rho(M_\lambda)$ is Hermitian here.
+		Its first principal block is positive semidefinite and the last principal block of its inverse is negative semidefinite.
+		In fact on the full fixed space these assertions follow from Proposition~\ref{f:relative}, applied first to ordinary simples and then to the lifted labels, using the blocks of $\widetilde M^t$ and $\widetilde M^{-t}$.
+		The assertions remain true on the indicated subspace.
+		A nonsingular Hermitian matrix with a nonnegative subspace of dimension $qa$ has positive index at least $qa$.
+		Apply the negative version to the inverse, which has the same inertia, to obtain negative index at least $qb$.
+		The two bounds exhaust the dimension.
+		The phases at the two parameters are $1$ and $-1$, so the constant function $f$ takes the values $a-b$ and $b-a$.
+		Hence $a=b$.
+		This holds for every eigenvalue of $\Pi$.
+		The two permutations now have equal traces of every power, so their cycle types agree.
+	\end{proof}

@@ -1,0 +1,161 @@
+\subsection{The incidence graph of the two permutations}
+
+	We first explain when the cycles of $f$ and $g$ give a grading as in Theorem~\ref{f:degree}.
+	In this argument suppose that the two arrows at each source lie in distinct $\sigma_0$-orbits.
+	Pass to the quiver modulo $\pi$ on vertices and $\sigma_0$ on arrows.
+	Continue to write $f,g$ for the induced permutations.
+	There are two arrows at each source in this quiver, and $fg^{-1}$ interchanges them.
+	Let $N$ be the number of vertices, $F$ the number of cycles of $f$, and $P$ the number of cycles of $g$.
+	A cycle $C$ of $f$ has length one or three.
+	For a cycle $C$ of $g$ let $w_C=L_\alpha/|C|$ for any arrow $\alpha$ above this cycle.
+	This is a positive integer since $g^{L_\alpha}\alpha=\sigma_0\alpha$ on the original arrows.
+
+	\begin{lemma}\label{int:incidence}
+		If the quiver is connected and
+		\begin{equation}\label{int:eq-incidence}
+			2+N-F-P>0,
+		\end{equation}
+		then there is a grading by a group $\Gamma_\kappa$ as in Theorem~\ref{f:degree} with a common nonzero central exponent for the socles.
+	\end{lemma}
+
+	\begin{proof}
+		As in Lemma~\ref{int:inactive}, form the connected bipartite graph with the $f$-cycles and $g$-cycles as vertices and the $2N$ arrow classes as edges.
+		We first find two integral functions $u,v$ on the edges with sum zero at each vertex.
+		For a cycle $C$, listing its edges in order under $f$ or $g$, respectively, write
+		\[
+			A_C=\sum_{i<j}u_i v_j .
+		\]
+		The zero sums imply that $A_C$ is independent of the first edge in this listing.
+		The functions will be chosen so that
+		\begin{equation}\label{int:eq-flow}
+			I=\sum_{C\text{ a cycle of } f} A_C-
+			\sum_{C\text{ a cycle of } g} A_C=1 .
+		\end{equation}
+
+		Give the incident half-edges at each vertex a cyclic order, using $f$ on one side and $g^{-1}$ on the other.
+		Let $\rho$ be the permutation given by these cyclic orders and $\iota$ the involution exchanging the two halves of every edge.
+		We call the cycles of $\rho\iota$ boundary cycles.
+		There are $N$ of them, since the square on the $f$-side acts as $fg^{-1}$, a product of $N$ transpositions.
+		Place the vector $(u_i,v_i)$ at the $f$-end of edge $i$ and its negative at the $g$-end.
+		For a vertex with incident vectors $a_i$ in the chosen order, consider $\sum_{i<j}\det(a_i,a_j)$.
+		This too is invariant under cyclic shifts if the sum of vectors is zero.
+		The total over all vertices equals $2I$.
+		Indeed, in forward order the sum is $2A_C+\sum_i u_i v_i$ by the two zero sums.
+		Reversing the order negates it, and the diagonal terms cancel between the two ends of every edge.
+
+		Contract the edges of a spanning tree one at a time.
+		To contract an edge put its two half-edges last at their respective vertices, delete them and concatenate the two remaining orders.
+		The number of boundary cycles is unchanged, since following $\rho\iota$ and skipping the two deleted half-edges gives precisely the new successor.
+		A zero sum assignment of vectors on the contracted graph lifts uniquely by taking at each former vertex the negative sum of the remaining vectors there for the missing half-edge.
+		The two missing vectors are opposite.
+		The deleted half-edge contributes zero to the determinant sum at each vertex, and the cross term on concatenating is the determinant of two opposite sums.
+		Thus the total determinant sum is preserved.
+
+		The final graph has one vertex and $l=2N-F-P+1$ loops.
+		There must be two loops with alternating ends in the cyclic order.
+		Otherwise, one can successively remove a loop with adjacent ends, since a noncrossing pairing always has an adjacent pair.
+		Such a removal decreases the boundary count by one, with the empty cyclic order counted as having one boundary.
+		This would give $N=l+1$, contrary to \eqref{int:eq-incidence}.
+		At the four alternating ends put $(1,0),(0,1),(-1,0),(0,-1)$, in that order, and put zero at the other ends.
+		The determinant sum is two.
+		Lifting through the tree contractions gives the integral functions satisfying \eqref{int:eq-flow}.
+
+		Choose $d>0$ divisible by three and by every $w_C$.
+		To each cycle assign an integer
+		\[
+			d_C=
+			\begin{cases}
+				d|C|/3 & \text{for an $f$-cycle},\\
+				d/w_C & \text{for a $g$-cycle}.
+			\end{cases}
+		\]
+		Put $\kappa=\sum_f d_C-\sum_g d_C$, where the sums run over the corresponding cycles.
+		By \eqref{int:eq-flow}, the prescribed edge sums $d_C-\kappa A_C$ have equal totals on the two sides.
+		As in Lemma~\ref{int:inactive}, solve for integers $z_i$ on the edges with these sums by successively removing leaves of a spanning tree.
+		Use the group law
+		\[
+			(u,v,z)(u',v',z')=(u+u',v+v',z+z'+\kappa uv')
+		\]
+		of $\Gamma_\kappa$ and give arrow $i$ degree $(u_i,v_i,z_i)$.
+		The ordered product around $C$ is $(0,0,\sum_{i\in C} z_i+\kappa A_C)=(0,0,d_C)$.
+		On the original arrows use the degrees of their classes.
+		The nonzero triples along $f$ and the full straight paths now have the common degree $(0,0,d)$.
+		As explained after \eqref{int:eq-paths}, these degrees give a grading of the entire algebra.
+	\end{proof}
+
+\subsection{Finite group gradings}
+
+	\begin{proposition}\label{int:finite-gradings}
+		Under the hypotheses of Section~\ref{int:bands} we have $s(A)=s(B)$ in each of the following cases.
+		\begin{enumerate}
+			\item The three orbits are as in Lemma~\ref{int:three-orbits}.
+			\item The two orbits are as in \eqref{int:eq-two}, with $a\geq3$ or with $a=2$ and $b\geq6$.
+			\item There is one vertex orbit and there are two arrow orbits, with $L=2w\geq6$.
+		\end{enumerate}
+	\end{proposition}
+
+	\begin{proof}
+		We give a finite group grading for which each connected component of the covering satisfies Lemma~\ref{int:incidence}.
+		The vertices in the covering are $(i,s)$ for a vertex $i$ and a group element $s$.
+		An arrow $\alpha:i\to j$ of degree $z_\alpha$ gives an arrow from $(i,s)$ to $(j,sz_\alpha)$ for each $s$.
+		All degrees will be constant on the $\sigma_0$-orbits and the full paths along $g$ and triples along $f$ will have degree one.
+		This gives a grading by \eqref{int:eq-paths}.
+		The lifted straight paths and turns have the same formulas and lengths, since every path has a unique lift at each starting point.
+		The basis of prefixes and socles lifts at each source by the description of the covering algebra in Section~\ref{sec:gradings}.
+		The lifted permutation on vertices is $(i,s)\mapsto(\pi i,s)$, and both the lifted $f^3$ and $g^{L_\alpha}$ act by $(\alpha,s)\mapsto(\sigma_0\alpha,s)$.
+		Thus taking the quotient by these permutations commutes with forming the covering.
+		The connected components are unchanged on passing to this quotient since each vertex is joined by a path to its image under the lifted permutation.
+
+		For (2) and (3) we use a finite group generated by two elements $R,S$ such that $R,S,RS$ have any prescribed orders $i,j,l\geq2$, respectively.
+		Here is a direct construction.
+		Choose a finite field of characteristic prime to $2ijl$ and pass to a finite extension containing primitive roots $\lambda,\mu,\zeta$ of orders $2i,2j,2l$.
+		Solve
+		\[
+			r+s=\mu+\mu^{-1},\qquad \lambda r+\lambda^{-1}s=\zeta+\zeta^{-1}.
+		\]
+		This is possible since $\lambda\ne\lambda^{-1}$.
+		Take the images of
+		\[
+			\begin{pmatrix}\lambda&0\\0&\lambda^{-1}\end{pmatrix},
+			\qquad
+			\begin{pmatrix}r&1\\rs-1&s\end{pmatrix}
+		\]
+		in the projective special linear group of this field.
+		The two matrices and their product have determinant one and distinct eigenvalues given by the prescribed roots and their inverses.
+		Their projective orders are therefore $i,j,l$.
+		This auxiliary field is independent of $k$.
+
+		For a connected component of the covering of the quotient quiver write $D$ for the number of vertices over each given base vertex.
+		The number is constant since the lifts of an arrow give a bijection between the two fibers in this component.
+		A cycle with product of order $e$ lifts to $D/e$ cycles of $e$ times its length, by right multiplication by the product in the fiber.
+		We compute $N,F,P$ of Lemma~\ref{int:incidence} in each component.
+
+		In (1) take the additive group $\Z/3\Z$, giving degree one to each internal arrow and zero to each of the other arrows.
+		The three fixed arrows of $f$ have order three in degree, the remaining $f$-cycle has total degree zero, and the six arrows of the $g$-cycle have total degree zero.
+		Hence all the specified socle paths have degree zero.
+		The internal arrows make the covering of the quotient connected and $D=3$.
+		Thus $N=9$, $F=3+3=6$ and $P=3$, giving $2+N-F-P=2$.
+
+		In (2) use the orders $3,b,a$ for $R,S,RS$ and take
+		\[
+			z_u=R,\qquad z_v=1,\qquad z_x=S^{-1},\qquad z_w=S .
+		\]
+		The $f$-triple products have degree one and the products on the two $g$-cycles have orders $a,b$.
+		The full straight paths have degree one.
+		We obtain
+		\[
+			N=2D,\qquad F=D/3+D,\qquad P=D/a+D/b,
+			\qquad 2+N-F-P=2+D(2/3-1/a-1/b)>0 .
+		\]
+		In (3) take the orders $3,3,w$ and give the two arrows degrees $R,S$.
+		Each $f$-triple has degree one and the two-step $g$-cycle has degree of order $w$.
+		Thus $N=D$, $F=2D/3$, $P=D/w$ and $2+N-F-P=2+D(1/3-1/w)>0$.
+
+		Let $G$ be the finite group used in any of the three cases.
+		By Lemma~\ref{int:bands-degree} and Proposition~\ref{f:lift}, every label has a graded lift.
+		By Lemma~\ref{f:graded-count} the translates of these lifts give a system of $|G|s(B)$ labels on the covering algebra.
+		The labels in each component form a system on it, since a nonzero map into an object of the component can only come from the same component.
+		The dimension bound of Lemma~\ref{f:parameters} holds on the covering and hence on each component.
+		Apply Lemma~\ref{int:incidence} and Theorem~\ref{f:degree} on each component.
+		Adding the equalities gives $|G|s(A)=|G|s(B)$, as required.
+	\end{proof}

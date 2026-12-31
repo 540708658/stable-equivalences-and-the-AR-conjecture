@@ -1,0 +1,475 @@
+\section{Components containing an edge}\label{per:neighbours-section}
+	We now return to the whole graph of rigid orbits, including the vertices which need not come from simple modules in either realization.
+	We shall show that at most one connected component contains an edge.
+	This will allow us to apply Corollary~\ref{per:common} when each realization has a vertex of simple modules with a neighbor.
+
+	We use the following notation for the rest of the proof.
+	The full orbit of an object or of a restriction summand is its orbit under $\Sigma$ and $\tau$.
+	For the nonrepresentable indecomposable summands under consideration, $\tau^2$ fixes isomorphism classes and $\tau$ fixes each rank two summand.
+	We write $\mathcal A^+$ for the category of restrictions with direct summands and representables included, $\mathcal B=\mathcal A^+/\Phi$ and $\phi(L,N)=\dim_k\Phi(L,N)$.
+	For a summand $L$, the vector $\lambda(L)$ has the multiplicity differences for the pairs of rank one summands as its coordinates.
+	It is zero on representables.
+	Thus $\lambda(\tau L)=-\lambda(L)$.
+	When a finite family is called orthogonal for $\Phi$, we mean that $\Phi(L,N)=0$ for all ordered pairs of its members, including the diagonal.
+	For two families the same phrase requires vanishing in both directions between them.
+
+\subsection{Units giving neighbors}
+	\begin{lemma}\label{per:other-vertex}
+		Suppose that $\mathcal X$ of orbit length $q$ has a neighbor.
+		Then $\mathcal U_{\mathcal X}$ has $2q$ directions and $\nu^q$ fixes each mouth of every rank two tube in this family.
+		The mouths of the other $2q$ rank two tubes form a vertex $\mathcal X'$.
+		Every neighbor of $\mathcal X$ is a neighbor of $\mathcal X'$.
+	\end{lemma}
+
+	\begin{proof}
+		Let $L$ belong to a neighbor of $\mathcal X$.
+		It is visible for $\mathcal U_{\mathcal X}$, since $h(\mathcal X,L)=1$, the vertices are disjoint and the mouths in other selected tubes are orthogonal to $\mathcal X$.
+		By \eqref{per:total-rank} we have $d=2q$ and $\sum_i b_i(L)=1$.
+		Thus $L$ is a unit.
+		The neighbor has the same orbit length $q$ by \eqref{per:edge-condition}, so $\nu^q L\cong L$.
+		The permutation $\nu$ moves two steps on the directions, since $\nu=\tau\Sigma^2$.
+		Therefore $\nu^q$ preserves every direction and each of the two rank two tubes in that direction, as it preserves the tubes with mouths in $\mathcal X$.
+		In the direction of $L$ exactly one mouth of each of these two tubes has value one on $L$.
+		Hence $\nu^q$ fixes both mouths of both tubes.
+		Moving $L$ by powers of $\Sigma$ gives the assertion in every direction.
+
+		Take a mouth of one of the other tubes of rank two.
+		Its $\nu$-orbit has length $q$, with the members in distinct directions, and suspension sends those directions to the complementary $q$ directions.
+		Between mouths of the chosen family the only nonzero morphisms are the identities and the almost vanishing morphisms to the Serre images, up to scalars.
+		This gives \eqref{per:rigidity} for the orbit.
+		In detail, the Serre image has direction in the complementary half, and for a map to a suspension to be almost vanishing the two members of the orbit would have to be translates of one another in the same tube.
+		There is just one member in each of the $q$ directions.
+		The full orbit thus gives the required vertex $\mathcal X'$.
+		Each $L$ in the given neighbor has $h(\mathcal X',L)=1$.
+		Both sets have cardinality $4q$ and the row sums are constant by transitivity under $\Sigma,\tau$.
+		Thus the matrix is a permutation matrix.
+	\end{proof}
+
+	We shall use a converse that does not require the existence of a neighbor in advance.
+	For a vertex $\mathcal X$ with $d=2q$, consider the following conditions on a rank one summand $P$ relative to $\mathcal U_{\mathcal X}$.
+	\begin{equation}\label{per:eligible}
+		\nu^qP\cong P,\qquad
+		\Phi(gP,g'P)=0\quad\text{for all }g,g'\in\langle\Sigma,\tau\rangle.
+	\end{equation}
+
+	\begin{lemma}\label{per:unit-neighbor}
+		Suppose that $d=2q$ and $\nu^q$ fixes every mouth in the selected tubes of rank two.
+		For each $P$ satisfying \eqref{per:eligible} there is a unit $L$ with $M_L\cong P$.
+		Every such $L$ lies in a neighbor of $\mathcal X$.
+		The mouth of value one can be chosen independently in the two rank two tubes of the direction of $L$.
+	\end{lemma}
+
+	\begin{proof}
+		The assertion on existence follows from Lemma~\ref{per:unit-existence}, since $2q\geq 2$.
+		By Proposition~\ref{np:evaluation}, evaluation at the mouths of one of the two tubes interchanges the two values on this tube, preserves the values on the other tube and leaves the restriction unchanged.
+		This gives all the stated choices.
+
+		The data of $L$ in Proposition~\ref{np:units} are fixed by $\nu^q$ and by $\tau^2$.
+		Thus $\nu^qL\cong L$ and $\tau^2L\cong L$.
+		The length of the $\nu$-orbit is $q$ since this is already the length of the orbit of the direction.
+		For visible objects $V,Z$ recall the formula
+		\begin{equation}\label{per:three}
+			h(V,Z)=d(V,Z)+d(Z,\Ser V)+\phi(M_V,M_Z).
+		\end{equation}
+		Here $\phi$ vanishes between all shifts of members of the orbit of $L$.
+		Distinct members of the orbit have disjoint supports in the directions, and the odd shifts have support in the other half of the directions.
+		Using $d(L,L)=1$ and $d(L,\tau L)=0$ from Proposition~\ref{np:units}, formula \eqref{per:three} gives \eqref{per:rigidity}.
+		The same computation applies after translating or suspending both arguments.
+		The resulting vertex has $4q$ members, each with total morphism dimension one from $\mathcal X$ by \eqref{per:total-rank}.
+		Transitivity gives \eqref{per:edge-condition}.
+	\end{proof}
+
+	For later use, if $\mathcal X$ has a neighbor, each direction admits a summand satisfying \eqref{per:eligible}.
+	Indeed the units in that neighbor supply such summands.
+	To see the vanishing for $\Phi$, the identity of a visible mouth has positive general rank, and any almost vanishing morphism between visible mouths vanishes on restriction to the orthogonal subcategory.
+	For the latter statement, any morphism to its source from an object of that subcategory is a nonretraction.
+	Now apply Proposition~\ref{t:restrictions} to \eqref{per:internal-H}.
+	The same argument shows that the restrictions of any finite set of visible mouths of compatible tubes, closed under $\Sigma$ and $\tau$, have all their indecomposable summands orthogonal for $\Phi$.
+
+\subsection{Two different components containing edges}
+	We recall two consequences of the calculations with restrictions.
+	First, at each completion point, any finite collection of positions of paired summands has a cyclic order.
+	To see this, use the bases in Theorem~\ref{t:lattices} and regard the two adjacent members of each pair as a single position.
+	Read the positions in the direction of the allowed constant entries.
+	Crossing the cut in this ordering costs one power of the local parameter.
+	For three distinct positions represented by $P,Q,L$, the order $P,Q,L$ is equivalent to
+	\begin{equation}\label{per:cyclic-order}
+		\mathcal B(Q,L)\mathcal B(P,Q)=\mathcal B(P,L).
+	\end{equation}
+	In fact the exponent of the product is the exponent for $\mathcal B(P,L)$ when the path passes through $Q$ in the indicated order and is one larger otherwise.
+	The equality is independent of which member of each pair is taken, by adjacency of the two positions before they are combined.
+	It follows that the order is independent of the enlargement of the family and is preserved by any functor acting on $\mathcal B$ by an equivalence.
+	In particular a power of $\nu$ which permutes a finite collection of positions at one point acts by a rotation.
+	If it fixes one position, then it fixes every position in this collection.
+	The same last assertion holds for a collection of at most two positions.
+	This argument does not require vanishing of $\Phi$ between different members of the collection.
+
+	Secondly, let $\mathcal D$ be a finite family of nonrepresentable indecomposable summands closed under $\Sigma,\tau$ and orthogonal for $\Phi$.
+	For a summand $L$, write the sequence of Lemma~\ref{np:change-approx} for the minimal left $\Phi$-approximation to $\add\mathcal D$ as
+	\begin{equation}\label{per:change}
+		\cdots\longrightarrow L\xrightarrow{a_L}C_L\xrightarrow{f_L}X_L
+			\xrightarrow{p_L}\Sigma L\xrightarrow{\pm\Sigma a_L}\Sigma C_L\longrightarrow\cdots .
+	\end{equation}
+	We use $v(L)=\lambda(C_L)-\lambda(X_L)$, with this dependence on $\mathcal D$ understood.
+	These choices are equivariant on isomorphism classes under $\Sigma$ and $\tau$.
+	If all the members of the full orbit of $L$ are orthogonal for $\Phi$, the same holds for all the $C_L,X_L$ and their shifts, and they are orthogonal for $\Phi$ to $\mathcal D$.
+	For the $X_L$ this follows from $\phi(X_L,X_N)\leq\phi(L,N)$ in Proposition~\ref{np:change} and from the approximation property.
+	In particular no $X_L$ in this assertion has a representable summand.
+	The inner product formula there gives
+	\begin{equation}\label{per:change-unit}
+		\|v(L)\|^2=\|\lambda(L)\|^2
+	\end{equation}
+	since the correction terms are bounded by $\phi$ between shifts of $L$.
+	No detection hypothesis on $\mathcal D$ is needed here.
+
+	\begin{lemma}\label{per:move-unit}
+		If $\mathcal X$ has a neighbor, then for each such $\mathcal D$ and each direction of $\mathcal U_{\mathcal X}$ there is a summand $P$ in that direction satisfying \eqref{per:eligible} whose full orbit is orthogonal for $\Phi$ to $\mathcal D$.
+	\end{lemma}
+
+	\begin{proof}
+		Choose $P_0$ satisfying \eqref{per:eligible} from an existing neighbor.
+		Use \eqref{per:change} with $L=P_0$.
+		By \eqref{per:change-unit} the integral vector $v(P_0)$ has exactly one nonzero coordinate, equal to $1$ or $-1$.
+		Since $\nu^q$ fixes $P_0$, it preserves $C_{P_0}$ and $X_{P_0}$ up to isomorphism and fixes this vector.
+		It must therefore fix the position of the nonzero coordinate and preserve its two members individually.
+		At least one of the two members occurs in $C_{P_0}$ or $X_{P_0}$.
+		This gives a summand $P$ satisfying \eqref{per:eligible} and the required orthogonality.
+		Its suspensions give such a summand in every direction.
+	\end{proof}
+
+	\begin{proposition}\label{per:separate}
+		Between two distinct connected components of the graph which both contain an edge, all morphism spaces in either direction are zero.
+	\end{proposition}
+
+	\begin{proof}
+		Suppose that the assertion fails for two components.
+		The orbit length is constant on each component.
+		Order the components so that their orbit lengths are $q\geq r$.
+		Choose vertices $\mathcal X,\mathcal Y$, respectively, with
+		\[
+			N=h(X,\mathcal Y)>0\qquad(X\in\mathcal X)
+		\]
+		as small as possible.
+		The value is independent of $X$ by transitivity.
+		Serre duality shows that a nonzero space in either direction suffices.
+		More precisely, $qN=r\,h(Y,\mathcal X)$ for $Y\in\mathcal Y$.
+
+		Use the directions of $\mathcal X$.
+		By Lemma~\ref{per:other-vertex} there are $2q$ directions, each with one tube having its mouths in $\mathcal X$ and a second one with mouths in $\mathcal X'$.
+		The vertices $\mathcal X$ and $\mathcal X'$ belong to the same component since they have a common neighbor.
+		Similarly $\mathcal Y$ and $\mathcal Y'$ belong to the other component.
+		The two families of directions are disjoint.
+		In fact a common direction would give the same family by transitivity and completion, and every mouth of a rank two tube in that family already belongs to $\mathcal X$ or $\mathcal X'$.
+		Each $Y\in\mathcal Y$ is visible for $\mathcal U_{\mathcal X}$ by the positivity of $h(Y,\mathcal X)$.
+		Moreover replacing $\mathcal X$ or $\mathcal Y$ by its primed vertex leaves the corresponding sums unchanged.
+		For example, for any object outside the tubes of $\mathcal U_{\mathcal Y}$ the sum from $\mathcal Y$ equals the sum of its general ranks in the directions of $\mathcal Y$, just as for $\mathcal Y'$.
+		The sums in the other order agree by Serre duality.
+		It follows that each member of $\mathcal Y'$ is visible as well and that for every rank two mouth $U$ of $\mathcal U_{\mathcal X}$,
+		\[
+			\sum_{Y\in\mathcal Y}h(U,Y)=N.
+		\]
+
+		Let $\mathcal D$ consist of the indecomposable summands of the restrictions of $\mathcal Y\cup\mathcal Y'$ to $\mathcal W_{\mathcal X}$.
+		This finite family is closed under $\Sigma,\tau$ and orthogonal for $\Phi$ by the observation following Lemma~\ref{per:unit-neighbor}.
+		Let $P$ satisfy \eqref{per:eligible} and have full orbit orthogonal for $\Phi$ to $\mathcal D$.
+		By Lemma~\ref{per:move-unit} such a $P$ exists in each direction.
+		For any unit $L$ with $M_L\cong P$ put
+		\[
+			a(L)=\sum_{Y\in\mathcal Y}\epsilon(L,Y).
+		\]
+		We claim that
+		\begin{equation}\label{per:descent}
+			h(L,\mathcal Y)=|a(L)|.
+		\end{equation}
+		Suppose that $d(L,Y)>0$ and $d(Y',\tau L)>0$ for some $Y,Y'\in\mathcal Y$.
+		Choose morphisms with nonzero general image.
+		Translating the first and composing with the second gives a morphism $Y'\longrightarrow\tau Y$ with nonzero general image, since the intermediate space is one-dimensional in the only possible direction.
+		Between members of $\mathcal Y$ the only maps with nonzero general image are the nonzero multiples of an identity.
+		Hence $Y'\cong\tau Y$, and $\tau L\cong\tau Y$ since the composite is invertible.
+		This is impossible, as $L$ belongs to a neighbor of $\mathcal X$ by Lemma~\ref{per:unit-neighbor}.
+		Thus at most one of $\sum_Y d(L,Y)$ and $\sum_Y d(Y,\tau L)$ is positive.
+		In \eqref{per:three} the last term vanishes, and $\sum_Y d(Y,\Ser L)=\sum_Y d(Y,\tau L)$ since $\Sigma$ permutes $\mathcal Y$.
+		This proves \eqref{per:descent}.
+
+		By \eqref{np:mouth-differences}, one evaluation at either rank two tube in the direction of $L$ subtracts $N$ from $a(L)$.
+		Its inverse adds $N$.
+		The restriction is unchanged and every resulting unit still belongs to a neighbor of $\mathcal X$.
+		We may therefore arrange $|a(L)|\leq N/2$.
+		If the value were positive, \eqref{per:descent} would contradict the minimality of $N$.
+		Hence we can take $a(L)=0$.
+
+		For this choice, all morphism spaces between the full orbit of $L$ and $\mathcal Y$ vanish by \eqref{per:descent} and Serre duality.
+		The unit $L$ lies outside the tubes of $\mathcal U_{\mathcal Y}$, since it is a mouth of rank two in the first component whereas the rank two mouths of $\mathcal U_{\mathcal Y}$ all belong to the second.
+		Thus the same vanishing holds with $\mathcal Y'$ in place of $\mathcal Y$, by the equality of the sums from the two vertices.
+		In particular $Q(L,Y)=0$ for every $Y\in\mathcal Y\cup\mathcal Y'$.
+		Apply one evaluation in the first tube and one inverse evaluation in the second.
+		The two changes of $a(L)$ cancel.
+		Both mouth differences have changed sign, and the restriction is unchanged.
+		The vectors $\alpha$ for these two choices of unit therefore have the same rank one coordinate and opposite entries at one of the two mouth coordinates in this direction.
+		Both are orthogonal to every $\alpha(Y)$.
+		Adding and subtracting the two integer equalities shows that, for all $Y\in\mathcal Y\cup\mathcal Y'$,
+		\begin{equation}\label{per:unused}
+			\ell_{\{P,\tau P\}}(Y)=0
+			\quad\text{and}\quad \gamma_i(Y)=0,
+		\end{equation}
+		where $\gamma_i$ is one fixed choice of $x_i$ or $y_i$ in the direction of $P$.
+		In particular at most one mouth coordinate per direction is used, by Lemma~\ref{per:move-unit}.
+
+		For each such $Y$, we have $d(Y,Y)=1$ and $d(Y,\tau Y)=0$ by the finite path and almost vanishing description in its own family.
+		Hence $\|\alpha(Y)\|^2=2$.
+		All coordinates have a direction, since every line under consideration has a single completion point.
+		The permutation $\nu^r$ fixes $\alpha(Y)$ and moves $2r$ steps on the $2q$ directions.
+		Every orbit of directions under this power has length $q/\gcd(q,r)$.
+		The vector has only two nonzero coordinates, so $q/\gcd(q,r)\leq 2$.
+		As $q\geq r$, we get $q=r$ or $q=2r$.
+		In either case $\nu^q$ fixes every $Y$ under consideration.
+
+		We show that all the restriction coordinates of these vectors are zero.
+		If a difference were nonzero, take the member $P$ occurring with larger multiplicity at that position.
+		At its point consider the finite set of positions from $\mathcal D$ together with those from the full orbit of a rank one summand supplied by an existing neighbor in the same direction.
+		The latter gives a position fixed by $\nu^q$.
+		By \eqref{per:cyclic-order} all the positions in the set are fixed by $\nu^q$.
+		As $\nu^qY\cong Y$ and the multiplicities at the chosen position are different, its two members cannot be interchanged.
+		Hence $\nu^qP\cong P$.
+		The full orbit of $P$ lies in $\mathcal D$ and so satisfies the vanishing conditions required for \eqref{per:unused}.
+		This contradicts the choice of $P$.
+
+		Take one mouth from each of the $4r$ rank two tubes of $\mathcal Y\cup\mathcal Y'$.
+		The resulting vectors $\alpha(Y)$ are nonzero and pairwise orthogonal.
+		Indeed the only nonzero maps between different mouths in the family are almost vanishing and have general rank zero, and no two of the chosen mouths are translates in the same tube.
+		By what we have proved, these vectors use at most one mouth coordinate per direction.
+		They are all fixed by $\nu^r$.
+		Projection onto one representative direction of each orbit under $\nu^r$ is injective on their span, since the entries in all other directions are determined by the entries in those representatives under the signed permutation.
+		Consequently
+		\[
+			4r\leq 2\gcd(q,r)\leq 2r,
+		\]
+		a contradiction.
+	\end{proof}
+
+\subsection{Detection by a component containing an edge}
+	Fix a vertex $\mathcal X$ with a neighbor, and use its family of tubes.
+	We first show that vanishing on all the rank one summands giving neighbors implies vanishing on much larger families of restrictions.
+
+	\begin{lemma}\label{per:two-occurrences}
+		Let $R\in\mathcal W_{\mathcal X}$ and suppose that $P(R)=0$ for all summands $P$ satisfying \eqref{per:eligible}.
+		Let $\mathcal D$ be a finite family of nonrepresentable indecomposable summands closed under $\Sigma,\tau$ and orthogonal for $\Phi$.
+		Then $L(R)=0$ for every $L\in\mathcal D$.
+	\end{lemma}
+
+	\begin{proof}
+		It is enough to treat the full orbit of one member of $\mathcal D$, so assume that $\mathcal D$ consists of one full orbit.
+		By Lemma~\ref{per:move-unit} choose $P$ satisfying \eqref{per:eligible} with its full orbit orthogonal for $\Phi$ to $\mathcal D$.
+		If $P\in\mathcal D$, all members of $\mathcal D$ satisfy \eqref{per:eligible} and the result follows.
+		Hence we can assume that neither $P$ nor $\tau P$ belongs to $\mathcal D$.
+
+		Each rank two member of $\mathcal D$ has two occurrences in the local matrix description, possibly on the same branch.
+		If the members have rank one, group each pair of partners together, again giving two occurrences.
+		In either case these objects of total rank two are fixed by $\tau$ and are permuted transitively by $\Sigma$.
+		Their supports cover all the points since $\Sigma$ is transitive on the directions.
+
+		At the point of $P$ use the bases of Theorem~\ref{t:lattices}.
+		Choose the cut so that the position of $P,\tau P$ comes first in the direction of the allowed constant entries.
+		Such a change of cut is obtained by rescaling the basis vectors passed by the cut by a power of the local parameter.
+		More explicitly, for positions ordered so that maps to later positions have arbitrary constant term, move an initial segment to the end by replacing each basis vector in that segment by its product with the parameter.
+		The exponents between the two segments then change from $0$ to $1$ and from $1$ to $0$ in the opposite direction.
+		One moves the two members of a pair together, and equality of two diagonal constants at the occurrences of a rank two summand is unchanged.
+
+		Let $T$ be the object of total rank two to which the first occurrence from $\mathcal D$ after the position of $P$ belongs.
+		Take a morphism $f\colon P\longrightarrow T$ which has as its column the basis vector at this occurrence if $T$ is indecomposable, and the column $(1,1)^t$ if $T$ is the sum of two partners.
+		In the first case the other occurrence has coefficient zero, including when it is on a different branch.
+		This gives a morphism of restrictions since the indicated entries belong to the lattices and $\Phi(P,T)=0$.
+		It is injective over the fraction fields.
+		For $L\in\mathcal D$ we claim that
+		\begin{equation}\label{per:saturated}
+			\begin{aligned}
+				\mathcal B(T,L) f&=\mathcal B(P,L),\\
+				\mathcal B(L,T)\cap f\Hom_{\rm frac}(L,P)&=f\mathcal B(L,P).
+			\end{aligned}
+		\end{equation}
+		Here $\Hom_{\rm frac}$ means the product of the spaces of linear maps over the fraction fields on the branches.
+
+		For the first equality, we only have to prescribe the column of a map out of $T$ at the chosen occurrence.
+		The constant entries at later occurrences are arbitrary.
+		If $T$ is indecomposable and $L=T$, the first diagonal entry can be chosen freely, since the equal constant on the other diagonal does not affect this column.
+		When both occurrences are on the same branch, the entry from the first to the second is allowed.
+		In the case of two partners the two diagonal constants are independent.
+		The entries of positive order are unrestricted in all cases.
+
+		For the second equality any matrix in the intersection has only the chosen row nonzero, or has two equal rows in the case of two partners.
+		The row of the corresponding map to $P$ is integral because the column of $f$ contains a unit.
+		No constant can occur from a later position.
+		In the indecomposable case the first diagonal constant, if present, has to equal the unused second one and is therefore zero.
+		In the case of partners, for each of the two source positions one of the two equal entries has forbidden constant term.
+		Again the common constant is zero.
+		These are precisely the conditions for membership in $\mathcal B(L,P)$, proving \eqref{per:saturated}.
+
+		Since all the relevant $\Phi$ spaces in \eqref{per:saturated} vanish, $f$ is a left $\add\mathcal D$-approximation in $\mathcal A^+$.
+		It is minimal by locality of the endomorphism ring for an indecomposable $T$, and in the other case because both diagonal entries of an endomorphism fixing $f$ have constant term one.
+		The approximation and both equalities in \eqref{per:saturated} remain valid on applying any power of $\Sigma$ or $\tau$, with all the terms moved together.
+
+		Apply Lemma~\ref{np:realization-fractional} to $f$.
+		There is a pointwise exact sequence
+		\[
+			\cdots\longrightarrow P\xrightarrow{f}T\xrightarrow{u}C
+			\xrightarrow{v}\Sigma P\xrightarrow{\Sigma f}\Sigma T
+			\longrightarrow\cdots
+		\]
+		which gives a short exact sequence $0\longrightarrow P\longrightarrow T\longrightarrow C\longrightarrow 0$ over the fraction fields.
+		In particular $v\in\Phi$.
+		For $L\in\mathcal D$ the map from $\mathcal A^+(L,C)$ to $\mathcal A^+(L,\Sigma P)$ is zero since its image lies in $\Phi(L,\Sigma P)$.
+		The long exact sequence thus gives
+		\[
+			\mathcal A^+(L,C)=\mathcal B(L,T)/f\mathcal B(L,P).
+		\]
+		The second equality in \eqref{per:saturated} implies that this quotient embeds into the space of maps over the fraction fields.
+		Consequently $\Phi(L,C)=0$.
+		The opposite vanishing follows by Serre duality and closure of $\mathcal D$ under the shifts.
+		The same assertions hold for every translate or suspension of $C$.
+
+		Write $P'\longrightarrow T'\longrightarrow C'\longrightarrow\Sigma P'$ for any such shift of the sequence.
+		Every map $\Sigma P\longrightarrow C'$ lifts to $T'$ because $\Phi(\Sigma P,\Sigma P')=0$.
+		It therefore factors through $\Sigma f$ by the approximation property.
+		This gives an injection
+		\[
+			\mathcal A^+(C,C')\longrightarrow\mathcal A^+(T,C').
+		\]
+		As $\Phi(T,C')=0$, we have $\Phi(C,C')=0$ for all these shifts.
+		In particular $C$ has no nonzero representable summand.
+		It has total rank $2-1=1$, so it is an indecomposable rank one summand.
+
+		Finally $\nu^q f$ is isomorphic to $f$ as a morphism by uniqueness of the minimal approximation and $\nu^qP\cong P$.
+		With these isomorphisms, the two maps following $f$ in the sequences for $C$ and $\nu^q C$ factor through each other by exactness on applying $\mathcal A^+(-,C)$ and $\mathcal A^+(-,\nu^q C)$.
+		The two composites of the resulting maps between $C$ and $\nu^q C$ are identities over the fraction fields, since $u$ and its translate are surjective there.
+		They are identities in $\mathcal A^+$ because the two $\Phi$ endomorphism spaces vanish.
+		Thus $\nu^q C\cong C$ and $C$ also satisfies \eqref{per:eligible}.
+		Evaluating the sequence at $R$ gives $T(R)=0$, since both $P(R)$ and $C(R)$ are zero.
+		The same holds after all shifts of the sequence, which exhausts $\mathcal D$.
+	\end{proof}
+
+	\begin{lemma}\label{per:detect-orbit}
+		Let $R$ satisfy the hypotheses of Lemma~\ref{per:two-occurrences}.
+		Let $P$ be any indecomposable nonrepresentable summand such that its $\nu$-orbit is finite and orthogonal for $\Phi$.
+		Then $P(R)=0$.
+	\end{lemma}
+
+	\begin{proof}
+		The full orbit of $P$ is finite since $\tau^2 P\cong P$ and $\Sigma^2=\tau^{-1}\nu$.
+		If $P$ has rank two, $\tau P\cong P$ and Serre duality for $\Phi$ gives orthogonality for $\Phi$ of its full orbit.
+		For a rank one $P$ this conclusion also holds if $\phi(P,\Sigma\nu^jP)=0$ for all $j$.
+		Indeed, the relative shifts need only be checked in degrees zero through three modulo the $\nu$-action.
+		The first and last are paired by Serre duality and so are the middle two.
+		In either case Lemma~\ref{per:two-occurrences} applies.
+
+		Otherwise choose $j$ with $\phi(P,\Sigma\nu^jP)>0$ and put $a=-j$.
+		For $T=\nu^aP$ take a nonzero $\eta\in\Phi(\Omega T,P)$, using simultaneous invariance under $\nu^{-j}$ and $\Omega$.
+		Propositions~\ref{np:extensions} and~\ref{np:relative-arrows} give a pointwise exact sequence
+		\[
+			\cdots\longrightarrow\Omega T\xrightarrow{\eta}P
+			\longrightarrow C\longrightarrow T\longrightarrow\Sigma P
+			\longrightarrow\cdots.
+		\]
+		Here $C$ has no representable summand, $\tau C\cong C$, and the indecomposable summands of all the shifts of $C$ form a finite family orthogonal for $\Phi$.
+		Finiteness also follows from uniqueness of the middle term for a fixed nonzero arrow up to scalar and finiteness of the $\nu$-orbits of the end terms.
+		By Lemma~\ref{per:two-occurrences} all these shifts vanish on $R$.
+		So $\eta$ and all its shifts are isomorphisms on evaluation at $R$.
+		On the other hand $\Phi$ is nilpotent on the finite full orbit of $P$ by Proposition~\ref{t:restrictions}.
+		Put $g=\Omega\nu^a$.
+		For large $n$ we have $\eta(g\eta)\cdots(g^{n-1}\eta)=0$ as a map $g^n P\longrightarrow P$.
+		Evaluation at $R$ shows that $P(R)=0$.
+	\end{proof}
+
+	\begin{proposition}\label{per:detect}
+		Let $\mathcal X$ have a neighbor and let $\mathcal X'$ be as in Lemma~\ref{per:other-vertex}.
+		If an object $R$ is orthogonal in both directions to $\mathcal X$, $\mathcal X'$ and every neighbor of $\mathcal X$, then $R=0$ in the stable category.
+	\end{proposition}
+
+	\begin{proof}
+		Assume $R$ is indecomposable and nonzero.
+		It cannot be visible for $\mathcal U_{\mathcal X}$ by \eqref{per:total-rank}.
+		It cannot lie in any of the rank two tubes of the family, since all their mouths belong to $\mathcal X$ or $\mathcal X'$.
+		If $R$ lies in a selected homogeneous tube, choose a unit $L$ in a neighbor of $\mathcal X$ with rank one in that direction.
+		Then $h(R,L)$ is the quasi-length of $R$ by \eqref{t:homlayers}, a contradiction.
+		Thus $R\in\mathcal W_{\mathcal X}$.
+		Lemma~\ref{per:unit-neighbor} shows that $P(R)=0$ for every $P$ satisfying \eqref{per:eligible}.
+		All these vanishings apply to every translate and shift of $R$ as well.
+
+		Work in a realization and denote by $e$ the sum of the primitive idempotents corresponding to the simple modules outside $\mathcal W_{\mathcal X}$.
+		As in Proposition~\ref{np:contact-period}, put $L_i=e_iA/e_i(\rad A)eA$ for $e_i$ occurring in $e$.
+		Use the quotients
+		\[
+			L_i/\rad^m L_i\qquad (m\geq 1),
+		\]
+		including $L_i$ itself for $m$ sufficiently large.
+		These quotients have finite $\nu$-orbits since $\nu$ permutes the $L_i$ and preserves their radical filtrations.
+		If $S_i$ is visible, every such quotient $Z$ is visible.
+		For any two of these visible quotients, the map $H(Z,Z')\longrightarrow D(Z,Z')$ is injective.
+		In fact, for different tops the morphism space is zero since the source is generated at a vertex absent in the target.
+		For the same top a nonzero morphism is a scalar multiple of the natural epimorphism, as in Proposition~\ref{np:contact-period}.
+		Thus the restriction summands have finite $\nu$-orbits orthogonal for $\Phi$.
+		By Lemma~\ref{per:detect-orbit} we have $H(R,Z)=0$, also with $R$ replaced by any shift.
+		If $S_i$ lies in a selected tube, $L_i=S_i$ and we have the same vanishing by orthogonality.
+
+		The kernel between successive quotients is a semisimple layer.
+		The long exact sequences give $H(R,S_j)=0$ for every composition factor $S_j$ in these layers, with the same conclusion for all shifts of $R$.
+		As in the proof of Proposition~\ref{np:contact-period}, these factors include every simple module in $\mathcal W_{\mathcal X}$ with $eAe_j\ne 0$.
+		For the others apply the changes of realization of Proposition~\ref{np:contacts}.
+		At each new realization the images of $R,\mathcal X,\mathcal X'$ and the neighbors satisfy the same hypotheses by Proposition~\ref{f:stable}.
+		We can repeat the argument with the radical layers in that realization.
+		Each of the remaining simple modules has undergone only suspensions up to the first time its index has $eAe_j\ne 0$.
+		Thus $H(R,S_j)=0$ for every original simple module.
+		This contradicts the existence of a simple quotient of a nonzero reduced representative of $R$.
+	\end{proof}
+
+	\begin{corollary}\label{per:unique}
+		At most one connected component of the graph contains an edge.
+		If each of two realizations has a vertex of simple modules with a neighbor, their numbers of simple modules are equal.
+	\end{corollary}
+
+	\begin{proof}
+		A member of another component containing an edge would be orthogonal to all the objects of the first component by Proposition~\ref{per:separate}.
+		This contradicts Proposition~\ref{per:detect} since all the vertices there belong to that component.
+		The last assertion follows from Corollary~\ref{per:common}.
+	\end{proof}
+
+\subsection{Odd sums in both directions}
+	\begin{proposition}\label{per:odd}
+		Let $\mathcal X,\mathcal Y$ be vertices of the graph.
+		If both $h(X,\mathcal Y)$ and $h(Y,\mathcal X)$ are odd for $X\in\mathcal X$ and $Y\in\mathcal Y$, then $\mathcal X$ and $\mathcal Y$ have the same orbit length and each has a neighbor.
+	\end{proposition}
+
+	\begin{proof}
+		Write $q=|\mathcal X|/4$ and $r=|\mathcal Y|/4$.
+		The vertices are distinct since the internal row sums are two.
+		The mouths of $\mathcal Y$ are visible for $\mathcal U_{\mathcal X}$.
+		Indeed a mouth in another selected tube or in the orthogonal subcategory would have sum zero, and the tubes of $\mathcal X$ already have both mouths in $\mathcal X$.
+		By \eqref{per:total-rank} we have $d=2q$ and $\sum_i b_i(Y)$ odd.
+		Now $\|\alpha(Y)\|^2=2$, and the two mouth coordinates at $i$ satisfy
+		\[
+			x_i(Y)+y_i(Y)\equiv b_i(Y)\pmod 2 .
+		\]
+		Hence exactly one mouth coordinate and one restriction coordinate are nonzero.
+		There is a unique direction of odd rank.
+		Since $\nu^rY\cong Y$, this direction is fixed by the permutation moving $2r$ steps on $2q$ directions.
+		Thus $q\mid r$.
+		The opposite argument gives $r\mid q$, whence $q=r$.
+
+		The power $\nu^q$ fixes each mouth in $\mathcal X$ and preserves the other rank two tube in each direction.
+		In the direction of odd rank it cannot interchange the two mouths of this second tube, since their values on $Y$ are unequal.
+		By suspension all the rank two mouths are fixed by $\nu^q$.
+		At the unique nonzero restriction coordinate of $Y$, choose the member $P$ of the pair occurring with larger multiplicity.
+		The equality $\nu^qY\cong Y$ implies that $\nu^q P\cong P$.
+		The full orbit of $P$ is orthogonal for $\Phi$ by the observation following Lemma~\ref{per:unit-neighbor}, applied to $\mathcal Y$.
+		Hence Lemma~\ref{per:unit-neighbor} gives a neighbor of $\mathcal X$.
+		Interchanging the vertices gives a neighbor of $\mathcal Y$.
+	\end{proof}
+
+	For two distinct rigid orbits $\mathcal O,\mathcal P$ of simple modules of the same realization and $X\in\mathcal O$, this test uses the sum
+	\[
+		h(X,\mathcal Y)=\sum_{Y\in\mathcal P}
+			\big(\dim_k\Ext_A^1(X,Y)+\dim_k\Ext_A^1(Y,X)\big),
+		\qquad \mathcal Y=\bigcup_{a=0}^3\Sigma^a\mathcal P.
+	\]
+	Indeed the terms of degrees zero and three vanish by orthogonality of the simple modules and Serre duality.
+	The term of degree two gives the reverse extension sum as in the proof of Lemma~\ref{per:four}.
+	The corresponding sum for a fixed $Y$ is obtained by interchanging the orbits.

@@ -1,0 +1,156 @@
+\section{Radicals of modules and ranks of stable maps}\label{sec:tame}
+	In this and the following sections $A$ is a connected representation-infinite tame self-injective algebra.
+	We work on one side at a time.
+	For a stable morphism $f$ write
+	\[
+		r_f(M)=\rk H(M,f),\qquad e(M)=h(M,M).
+	\]
+	The rank is taken over $k$.
+	Proposition~\ref{f:stable} allows us to compare these integers across an additive equivalence.
+
+\subsection{Two finiteness assertions}
+	\begin{lemma}\label{f:tame}
+		For any dimension bound there are only finitely many indecomposable modules $Y$ up to isomorphism below that bound with $\tau Y\not\cong Y$.
+		Moreover $\Fac J$, the category of quotients of finite direct sums of the right module $J=\rad A$, is representation-finite.
+	\end{lemma}
+	\begin{proof}
+		The first assertion is the homogeneity theorem of Crawley-Boevey \cite[Theorem D and Corollary E]{CBtame}.
+		The second follows from \cite[Proposition 5.2 and Remark 5.3]{CCWX}, using the opposite algebra for the right module convention.
+		We include an argument for the second assertion which uses only the definition of tameness and a theorem of Ringel.
+
+		Let $Y$ be indecomposable with $YJ^s=0$, where $s\ge1$, and put
+		\[
+			F_i=\Im\big(\Hom_A(P_iJ,Y)\longrightarrow\Hom_A(P_iJ^s,Y)\big).
+		\]
+		We claim that $\dim_k F_i\le4$.
+		If not, take $f_1,\ldots,f_5$ successively along the first five terms of a composition series of $F_i$ as a left $\End_A Y$-module.
+		In this basis every endomorphism acts on the successive quotients by the same residue scalar.
+		Lift the $f_j$ to maps $\widetilde f_j\colon P_iJ\to Y$.
+		For $(a,b)\in k^2$ put
+		\[
+			(v_1,v_2,v_3,v_4,v_5)=
+			\begin{pmatrix}1&0&1&1&1\\0&1&1&a&b\end{pmatrix}.
+		\]
+		Push out the projective cover sequence of $S_i^5$ by the five columns $v_j\widetilde f_j$.
+		We get
+		\[
+			0\longrightarrow Y^2\longrightarrow E_{a,b}\longrightarrow S_i^5\longrightarrow0.
+		\]
+		The module structure on a fixed vector space is polynomial in $a,b$, by taking lifts of the five top generators.
+		The submodule annihilated by $J^s$ is precisely $Y^2$, since the columns $v_j f_j$ are linearly independent.
+		Every morphism $E_{a,b}\to E_{a',b'}$ preserves this submodule.
+		Let $C\in\Mat_2(k)$ be its matrix there modulo $\rad\End_A Y$ in each entry and let $D\in\Mat_5(k)$ be its matrix on the quotient.
+		Multiply the $j$-th lifted generator by elements of $e_iJ^s$ and compare the coefficients of $f_j$.
+		We obtain $Cv_j=D_{jj}v'_j$ since the lower composition factors contribute only earlier $f_l$.
+		The first three columns force $C$ to be scalar.
+		For an isomorphism it is a nonzero scalar, whence $a=a'$ and $b=b'$.
+		For an idempotent it is zero or one.
+		If zero, the restriction to $Y^2$ is an idempotent in the radical, hence zero.
+		Since $Y^2$ contains the socle, the image of that idempotent must be zero.
+		Apply this argument to the complementary idempotent if $C=1$.
+		We have obtained a two-parameter family of pairwise nonisomorphic indecomposables of fixed dimension, contrary to tameness.
+		Indeed the isomorphism relation with any one-parameter family is constructible with fibers of size at most one over its parameter, and finitely many sets of dimension at most one cannot cover the plane.
+
+		If an indecomposable $Y\in\Fac J$ has Loewy length $s$, take a surjection $J^m\to Y$.
+		Restricting to the last nonzero layer gives
+		\[
+			\dim_k YJ^{s-1}\le4\sum_i\dim_k P_iJ^s/P_iJ^{s+1}.
+		\]
+		If $\Fac J$ were representation-infinite, apply \cite[Theorems 1 and 2(b)]{Ringel} to its vector space dual, which is closed under finite sums and submodules.
+		Dualizing back, there would be a nonzero full subcategory closed under finite sums in which every object is a quotient of an indecomposable in the subcategory.
+		Take $N$ there of largest Loewy length $s$.
+		The indecomposables surjecting onto $N^m$ have length $s$ in the Loewy filtration and unbounded last layers, a contradiction.
+	\end{proof}
+
+\subsection{The multiplicities in the radical}
+	Let $\mathcal D$ be a set of representatives of the indecomposables in $\Fac J$ and put
+	$\mathcal D_0=\mathcal D\setminus\{\rad P_i\}_i$ up to isomorphism.
+	No member of $\mathcal D$ is projective, since a surjection $J^m\to P$ to a nonzero projective would give a split embedding into $A^m$ with image in its radical.
+	For every reduced $M$ we have $MJ\in\add\mathcal D_0$.
+	It is a quotient of $P(M)J$, and an embedding $\rad P_i\to MJ$ would split in $M$ by the extension argument in Proposition~\ref{f:socle}.
+
+	We use the following pair of multiplicity vectors, called the state of $M$,
+	\[
+		x(M)=(t,u),\qquad
+		t_i=[\top M:S_i],\qquad u_Y=[MJ:Y]_{\oplus}\quad(Y\in\mathcal D_0).
+	\]
+	The subscript $\oplus$ denotes a direct summand multiplicity.
+
+	\begin{lemma}\label{f:coordinates}
+		Each coordinate of $x(M)$ is $r_f(M)$ for a fixed stable morphism $f$ independent of $M$.
+	\end{lemma}
+	\begin{proof}
+		For $t_i$ take $f=1_{S_i}$.
+		Put $S=\bigoplus_i S_i$.
+		For $Z\in\mathcal D$, let $T_Z(M)\subseteq H(Z,M)$ be the subspace killed by all postcompositions with maps $M\to S$.
+		It is the image of $\Hom_A(Z,MJ)$, since ordinary maps from $Z$ to $S$ survive in the stable category.
+		For $v\colon Z\to M$ the condition is equivalent to $v\alpha=0$ for all $\alpha\colon\Ser^{-1}S\to Z$.
+		Indeed, pair $pv$ with $\alpha$ and $v\alpha$ with $p\colon M\to S$ by Serre duality.
+		Taking a basis of the $\alpha$ shows that $T_Z$ is a kernel between finite sums of covariant representables.
+
+		For $Y\in\mathcal D_0$ let
+		\[
+			L_Y(M)=T_Y(M)\Big/\sum_{Z\in\mathcal D}
+			   T_Z(M)\rad_{\mathcal T_A}(Y,Z).
+		\]
+		The denominator is the image of the ordinary categorical radical from $Y$ to $MJ$ by decomposition of $MJ$.
+		If a map $Y\to MJ$ becomes zero upon passage to $H(Y,M)$, the composite to $M$ factors through a projective $P$.
+		The first factor lands in $PJ$ since $Y$ is reduced, and the second sends $PJ$ into $MJ$.
+		Thus the original map factors through $PJ$, which has no summand $Y$.
+		The kernel is already in the ordinary radical.
+		Hence $\dim_k L_Y(M)=[MJ:Y]_\oplus$.
+
+		The category of finitely presented covariant functors is abelian by weak cokernels, as in Section~\ref{sec:reduction}.
+		Thus $L_Y$ has a presentation $H(V,-)\to H(U,-)\to L_Y\to0$.
+		Complete the corresponding map to a triangle $W\xrightarrow{g}U\to V\to\Sigma W$.
+		Then $L_Y\cong\Im H(g,-)$, whose dimension is $r_{\Ser g}$ by duality.
+	\end{proof}
+
+\subsection{One step of the translation}
+	\begin{lemma}\label{f:bounded}
+		For any triangle $U\xrightarrow{f}V\xrightarrow{g}W\to\Sigma U$ we have
+		\begin{align*}
+			-2\sqrt{e(X)(e(U)+h(U,W))}
+			&\le r_f(X)-r_f(\tau^{-1}X)\\
+			&\le 2\sqrt{e(X)(e(V)+h(\Omega W,V))}.
+		\end{align*}
+	\end{lemma}
+	\begin{proof}
+		Put $L=\Omega V$.
+		Represent a member $\beta$ of $\Im H(X,f)$ by an exact sequence
+		$0\to L\xrightarrow{a}M\xrightarrow{q}X\to0$ with this connecting morphism.
+		The possible middle terms have dimension $n=\dim_k L+\dim_k X$ and, up to isomorphism, are covered by finitely many families with at most $n$ parameters, by tameness and direct sums.
+		For fixed $M$ and fixed stable $a$ the possible $\beta$ lie in one orbit under $\Aut_{\mathcal T_A} X$.
+		This follows by completing the identity maps on the first two terms of the triangles to an isomorphism.
+		For fixed $M,\beta$ the fiber in the stable first maps contains the orbit of $a$ under $\Aut_{\mathcal T_A}M$.
+		Its dimension is $\dim_k O$ for $O=H(M,M)a$, since units form an open subset.
+		Stable units lift to ordinary units on the reduced summand and one can use the identity on projective summands.
+		These are constructible incidence calculations.
+		The sequences are given by equations and rank conditions, and the connecting map can be recorded by extending to $I(L)$ and passing to the quotient.
+		Ordinary and stable morphism spaces admit bases on finitely many locally closed rank strata.
+
+		To estimate the difference $h(L,M)-\dim O$, consider
+		\[
+			H(L,M)\xrightarrow{q_*}H(L,X)
+				\xrightarrow{(\Omega f)^*}H(\Omega U,X).
+		\]
+		The first kernel has dimension at most $e(V)$ by exactness.
+		The second rank is $r_f(\tau^{-1}X)$ by Serre duality.
+		As $g\beta=0$, there is a map $b\colon M\to\Omega W$ with $ba=\Omega g$, choosing the sign in the rotation accordingly.
+		Every member of the second kernel is $z\Omega g$ for some $z\colon\Omega W\to X$.
+		If $\beta z=0$, then $z=qz'$ and $z\Omega g=qz'ba$ lies in $q_*O$.
+		Thus the image of this kernel modulo $q_*O$ has dimension at most $h(\Omega W,V)$, by the map $z\mapsto\beta z$.
+		We conclude that
+		\[
+			h(L,M)-\dim O\le e(V)+r_f(\tau^{-1}X)+h(\Omega W,V).
+		\]
+		Subtracting the lower bound on the fibers from the upper bound on the incidence space gives
+		\[
+			r_f(X)-r_f(\tau^{-1}X)\le n+e(X)+e(V)+h(\Omega W,V).
+		\]
+		Replace $X$ by $ap$ copies and the triangle by $bp$ copies, divide by $abp^2$ and let $p\to\infty$.
+		Minimizing over positive rational $a/b$ gives the upper bound, also when one of the two quadratic coefficients is zero.
+		In the opposite category the translation is $\tau^{-1}$, the cone of $f^{\op}$ is $\Omega W$ and $r^{\op}_{f^{\op}}(\Ser Z)=r_f(Z)$.
+		Apply the upper bound there to $\Ser\tau^{-1}X$.
+		This gives the lower bound since the opposite category is realized using the opposite algebra, again tame.
+	\end{proof}

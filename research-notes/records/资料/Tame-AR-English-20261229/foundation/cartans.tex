@@ -1,0 +1,199 @@
+\section{Composition multiplicities in the stable category}\label{sec:cartans}
+	We need the ordinary Cartan matrix of one algebra expressed in terms of the images of its simple modules in the other stable category.
+	We first give the construction for a family of objects in one category.
+	This will allow us to use it also after changing the multiplication in the socle or passing to a covering.
+
+\subsection{Composition vectors}
+	\begin{definition}\label{f:system}
+		A family $\mathcal X=(X_1,\ldots,X_m)$ of reduced modules will be called a system of labels if the following conditions hold.
+		\begin{enumerate}
+			\item $h(X_i,X_j)=\delta_{ij}$.
+			\item Starting with any nonzero object $Y$, one can reach zero in finitely many steps by replacing $Y$ by the cone of a nonzero morphism $X_i\to Y$.
+			\item The functor $\nu$ permutes the isomorphism classes of the $X_i$.
+		\end{enumerate}
+	\end{definition}
+	The simple modules give such a system.
+	One takes a simple submodule and then the quotient, which is still reduced since any projective summand of the quotient would split back.
+	By Proposition~\ref{f:stable} the images of the simple modules under an additive stable equivalence give such a system on the nonisolated part.
+	We reserve the term \emph{ordinary simple module} for a simple module of the algebra currently being used.
+
+	Let $P_A$ and $P$ be the permutation matrices of $\nu$ on the ordinary simples and on the labels, respectively.
+	Our convention for permutation matrices is $Pe_i=e_{\nu i}$, with $e_i$ also denoting a standard column when used in a vector or matrix formula.
+	Let $C_A$ have columns the composition vectors $d_A(P_i)$.
+	Write $\mathcal P_A(Y,Z)$ for the space of maps factoring through projectives and $p_A(Y,Z)$ for its dimension.
+	For all modules,
+	\begin{equation}\label{f:pdual}
+		p_A(Y,Z)=p_A(Z,\nu Y).
+	\end{equation}
+	In fact the left hand side is the rank of the map
+	\[
+		\Hom_A(I(Y),Z)\longrightarrow\Hom_A(P(Y),Z)
+	\]
+	induced by $P(Y)\to Y\to I(Y)$.
+	This follows by injectivity of projectives.
+	Taking its dual and using the Nakayama isomorphism on projectives gives the right hand side.
+
+	For the ordered family $Z_*=(P_1,\ldots,P_n,X_1,\ldots,X_m)$ set
+	\[
+		\Phi(Y)=\big(p_A(Z_{*,i},Y)\big)_i,\qquad
+		M=\big(\Phi(Z_{*,j})\big)_j,\qquad \Pi=\operatorname{diag}(P_A,P).
+	\]
+	The first $n$ entries of $\Phi(Y)$ are $d_A(Y)$.
+	Thus $M$ has upper left block $C_A$ and
+	\begin{equation}\label{f:transpose}
+		M^t=M\Pi=\Pi M .
+	\end{equation}
+
+	\begin{proposition}\label{f:cartan}
+		The matrix $M$ is unimodular.
+		Let $d(Y)=d_{\mathcal X}(Y)$ be the last $m$ entries of $M^{-1}\Phi(Y)$, and denote the lower right block of $M^{-1}$ by $-C^t$.
+		Then $d(Y)$ counts the successive labels in Definition~\ref{f:system}, independently of the choices.
+		Put
+		\[
+			t_i(Y)=h(Y,X_i),\qquad s_i(Y)=h(X_i,Y).
+		\]
+		We have
+		\begin{align}
+			C^t&=CP=PC,\qquad d(\nu Y)=P d(Y),\label{f:cperm}\\
+			d(\Omega Y)+d(Y)&=Ct(Y),\qquad
+			d(\Sigma Y)+d(Y)=C^ts(Y),\label{f:shiftd}\\
+			Ce_i&=e_i+d(\Omega X_i).\label{f:projectivecolumn}
+		\end{align}
+		In particular, if the labels are the images of the simple $B$-modules under an additive stable equivalence on the nonisolated part, then $C=C_B$ in this ordering.
+	\end{proposition}
+	\begin{proof}
+		Complete a morphism $f$ to a triangle
+		\[
+			\Omega N\xrightarrow{\alpha}L\xrightarrow{f}Y\xrightarrow{g}N
+			\xrightarrow{\delta}\Sigma L
+		\]
+		and put $\kappa_i=\dim_k\ker H(X_i,f)$.
+		There is an exact sequence $0\to L\to Y\oplus Q\to N\to0$ representing the triangle, with $Q$ projective.
+		Indeed pull back $I(L)\to\Sigma L$ along a representative of $\delta$, using $\Ext^1_A(N,L)\cong H(N,\Sigma L)$.
+		The end terms are reduced and the extra summands in the middle are projective.
+		Every map in $\mathcal P_A(U,N)$ lifts to a map in $\mathcal P_A(U,Y\oplus Q)$.
+		The kernel of this surjection consists of the composites with $L\to Y\oplus Q$ of the maps $U\to L$ killed by $H(U,f)$ modulo projectives.
+		Its dimension is $p_A(U,L)+\dim_k\ker H(U,f)$.
+		We get
+		\begin{equation}\label{f:phidefect}
+			\Phi(L)+\Phi(N)-\Phi(Y)=\Phi(Q)-\binom{0}{\kappa}.
+		\end{equation}
+
+		If $L=X_i$ and $f\ne0$, then $\kappa=0$.
+		By induction along a sequence in Definition~\ref{f:system}, $\Phi(Y)$ belongs to the column lattice of $M$ for every $Y$.
+		For $Y=S_a$ this column is the $a$-th standard column.
+		For the triangle $X_i\to0\to\Sigma X_i\to\Sigma X_i$, the last term in \eqref{f:phidefect} gives the $(n+i)$-th standard column up to sign.
+		Thus all standard columns belong to the lattice.
+
+		Multiplication by $M^{-1}$ gives
+		\begin{equation}\label{f:ddefect}
+			d(L)+d(N)-d(Y)=C^t\kappa .
+		\end{equation}
+		In particular, a step with a nonzero map from $X_i$ reduces $d(Y)$ by $e_i$.
+		This proves nonnegativity, independence and termination for \emph{every} choice of such maps.
+		Write $\ell(Y)=\sum_i d_i(Y)$.
+		Then $\ell(Y)=0$ precisely for a zero object in the stable category, and $d(Y)=e_i$ precisely for $Y\cong X_i$ in that category.
+
+		Formula \eqref{f:cperm} follows from \eqref{f:transpose} and $\Phi(\nu Y)=\Pi\Phi(Y)$.
+		Apply \eqref{f:ddefect} to the triangles with zero middle term.
+		Here $s(\Omega Y)=P^{-1}t(Y)$ by Serre duality.
+		This gives \eqref{f:shiftd}, and \eqref{f:projectivecolumn} follows on taking $Y=X_i$.
+		In particular $C$ is entrywise nonnegative.
+		For the simple modules of $B$, the procedure of taking cones computes ordinary composition multiplicities on reduced modules.
+		Proposition~\ref{f:stable} preserves these steps and $\Omega$ on objects.
+		Thus the $i$-th column in \eqref{f:projectivecolumn} is $d_B(e_iB)$.
+	\end{proof}
+
+	In the notation of the proof, we say that $f$ is a \emph{relative monomorphism} if $H(X_i,f)$ is injective for every $i$.
+	A \emph{relative epimorphism} $g$ is defined by injectivity of $H(g,X_i)$ for every $i$.
+	In a triangle as above either condition is equivalent to $\kappa=0$.
+	In fact, exactness and Serre duality give
+	\begin{align}
+		t(Y)+P\kappa&=t(L)+t(N)-\big(\rk H(\alpha,X_i)\big)_i,\label{f:topdefect}\\
+		s(Y)+\kappa&=s(L)+s(N)-\big(\rk H(X_i,\delta)\big)_i.\label{f:socdefect}
+	\end{align}
+	For the first equality one uses
+	$\rk H(\delta,X_i)=\rk H(X_{\nu^{-1}i},\alpha)=\kappa_{\nu^{-1}i}$.
+	In particular $s_i(Y),t_i(Y)\le d_i(Y)$ by taking a composition series relative to $\mathcal X$.
+	The formula \eqref{f:ddefect} gives $d(Y)\le d(L)+d(N)$ in every triangle.
+
+\subsection{Open orbits and the socle quotient}
+	\begin{lemma}\label{f:open}
+		Let $X_1,\ldots,X_m$ satisfy $h(X_i,X_j)=\delta_{ij}$ and suppose that $h(X_j,Y)>0$ for some $j$ whenever $Y$ is nonzero and reduced.
+		Each $X_i$ has an open orbit in the variety of $A/\soc A$-modules of its dimension vector.
+	\end{lemma}
+	\begin{proof}
+		For a fixed $U$, the dimension of $\Hom_A(U,Y)$ is upper semicontinuous, by the linear equations defining the space of morphisms.
+		The dimension $p_A(U,Y)$ is lower semicontinuous, since it is the rank of the map used in \eqref{f:pdual}, whose source and target are fixed sums of vertex spaces.
+		Thus $h(U,Y)$ is upper semicontinuous.
+		On a neighborhood of $X_i$ all $h(X_j,Y)$ are at most their values at $X_i$.
+		The hypothesis forces $h(X_i,Y)=1$ there, so both $\dim_k\Hom_A(X_i,Y)$ and $p_A(X_i,Y)$ are constant after shrinking the neighborhood.
+		The kernels defining $\Hom_A(X_i,Y)$ now form a vector bundle.
+		Extend the identity of $X_i$ to a local section and shrink once more so that the section is invertible.
+		This gives the assertion.
+	\end{proof}
+
+	\begin{proposition}\label{f:socle}
+		Let $A$ and $A'$ be basic self-injective algebras without semisimple summands, with the same socle quotient $R$ and the same permutation $\pi$ under a fixed isomorphism of the quotients.
+		A system $\mathcal X$ of labels over $A$, viewed as $R$-modules, is a system of labels over $A'$ with the same action of $\nu$, the same $d_{\mathcal X}$ on reduced modules and the same matrix $C$.
+		For every $i$ and every integer $j$, the reduced representatives of $\Omega^j X_i$ on the two sides are isomorphic as $R$-modules.
+		The numbers $h(Y,Z)$ and $p_A(Y,Z)$ agree with their counterparts over $A'$ if $Y,Z$ are reduced and one of them is such a shift of a label.
+	\end{proposition}
+	\begin{proof}
+		First let $X$ be any $R$-module with open orbit.
+		Use the same projective cover $P^R\to X$ over $R$ and lift it to the projective covers over $A$ and $A'$.
+		Write $L=\rad X$ and $W=\rad P^A$, where $P^A=P_A(X)$.
+		The radicals of the two covers are isomorphic over $R$.
+		In fact $\rad e_iA\cong D_k(Re_{\pi i})$, by dualizing the quotient of $Ae_{\pi i}$ by its socle.
+		The left and right socles of a Frobenius algebra agree, as follows from a Frobenius form since its Nakayama automorphism preserves the radical.
+
+		Every map $W\to L$ kills $\soc P^A$.
+		Otherwise on some summand $\rad P_i$ the map is injective, by essentiality of the simple socle.
+		Extend its inverse, followed by the inclusion in $P_i$, to a map $X\to P_i$.
+		Its image lies in $\rad P_i$ since $X$ is reduced.
+		This splits off a nonzero summand of $X$ contained in $\rad X$, which is impossible.
+		Consequently the natural projection of $W$ onto $\rad P^R$ induces an isomorphism
+		\[
+			\Hom_R(\rad P^R,L)\longrightarrow\Hom_R(W,L).
+		\]
+		The analogous assertion holds over $A'$.
+		We do not require an isomorphism of the two radicals to induce the identity on their quotients.
+
+		In the space on the left, the restriction of the cover $P^R\to X$ has open orbit under $\Aut_R(P^R)\times\Aut_R(L)$.
+		Indeed, for a surjective map $v\colon\rad P^R\to L$ the quotient $P^R/\ker v$ has structure matrices regular on each chart given by an invertible minor of $v$.
+		The condition $P^R/\ker v\cong X$ is open.
+		It defines one orbit, since an isomorphism of these quotients lifts to an isomorphism of their projective covers.
+		Automorphisms of $P^R$ lift to automorphisms of $P^A$, by lifting the map to the quotient and using the induced isomorphism on tops.
+		Thus the two restrictions of the covers to their radicals both have open orbits under $\Aut_R(W)\times\Aut_R(L)$ in the same irreducible space.
+		They are in the same orbit, and their kernels give isomorphic syzygies.
+		The dual argument over the opposite algebras gives the assertion for cosyzygies, since $k$-duality preserves the open orbit condition.
+
+		For any reduced $Y$,
+		\[
+			p_A(Y,X)=\dim_k\Hom_A(Y,P^A)-\dim_k\Hom_R(Y,\Omega_A X).
+		\]
+		The first term depends only on $\pi$, the top multiplicities of $X$ and the composition vector of $Y$, by injectivity of $P^A$.
+		The dual argument gives $p_A(X,Y)$.
+		Ordinary Hom spaces between reduced modules are computed over $R$, proving the two assertions on dimensions for an open orbit module $X$.
+
+		Apply Lemma~\ref{f:open} to the labels.
+		They remain orthogonal stable bricks detecting all nonzero objects on the new side.
+		The vectors $\Phi(Y)$ for reduced $Y$ and the matrix $M$ are unchanged, since the projective columns of $C_A$ are obtained from the projectives of $R$ by adjoining the simple socles.
+		Thus $d(Y)$ computed by the integer inverse is unchanged even before we prove condition (2) of Definition~\ref{f:system} on the new side.
+		At each nonzero object there is an available map from a label, and \eqref{f:phidefect} decreases the old length by one.
+		So the process terminates.
+		If $\nu_A X_i\cong X_j$, then
+		\[
+			p_{A'}(Y,\nu_{A'}X_i)=p_{A'}(X_i,Y)=p_A(X_i,Y)
+			=p_A(Y,X_j)=p_{A'}(Y,X_j)
+		\]
+		for every reduced $Y$.
+		The ordinary composition vectors of $\nu_{A'}X_i$ and $X_j$ agree as well.
+		Hence $d(\nu_{A'}X_i)=e_j$, giving the asserted permutation.
+		Finally, each simultaneous shift of the original labels again satisfies Lemma~\ref{f:open}.
+		Induction in both directions proves the remaining claims.
+	\end{proof}
+
+	The conclusion concerns modules and dimensions.
+	It gives no equality of the subspaces of maps through projectives in the two ordinary Hom spaces.
+	In particular, when a product of stable maps is needed after a change of the socle multiplication we shall calculate it in the new algebra.

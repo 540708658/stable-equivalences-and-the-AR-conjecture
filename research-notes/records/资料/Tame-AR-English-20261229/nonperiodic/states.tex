@@ -1,0 +1,353 @@
+\subsection{The state of a general syzygy}
+	We use the states and presentation spaces of Proposition~\ref{f:states}.
+	Write $J_A=\rad A$, $S=\bigoplus_j S_j$ and
+	\[
+		x_M=(t_M,u_M),\qquad
+		\top M=\bigoplus_j S_j^{\,t_M(j)},\qquad
+		MJ_A=\bigoplus_L L^{\,u_M(L)}.
+	\]
+	Here $L$ ranges over the indecomposable factors of finite sums of copies of $J_A$, omitting the $\rad P_j$.
+	In particular the dimension vector $\mathbf d_M$ is a linear function $\mathbf d(x_M)$ of $x_M$.
+	For $x=(t,u)$ let $P(t)=\bigoplus_jP_j^{\,t(j)}$, $R(u)=\bigoplus_L L^{\,u(L)}$ and
+	\[
+		\mathcal P(x)=\Hom_A(P(t)J_A,R(u)).
+	\]
+	Recall that $x$ is feasible if $\mathcal P(x)$ contains an epimorphism.
+	In this case the general module of state $x$ is the quotient of $P(t)$ by the kernel of a general epimorphism in $\mathcal P(x)$.
+	By~\eqref{f:cross}--\eqref{f:climit} the numbers $c(M,N)$ satisfy
+	\[
+		0\le c(M,N)\le h(\Omega M,N),\qquad
+		\dim_k\Hom_A(M,N)=B(x_M,x_N)+c(M,N)
+	\]
+	for a bilinear form $B$, and $c(M,M)$ is the codimension of the orbit of the presentation $p_M$.
+	We denote the general value of $r_f$ by $R_f$ and put $H_Y=R_{1_Y}$.
+	We shall use the continuous homogeneous piecewise linear functions given by Proposition~\ref{f:states}.
+	In particular, each $H_Y$ is the maximum of finitely many integral linear forms.
+
+	\begin{lemma}\label{np:feasible}
+		The feasible states are the integral points of a rational polyhedral cone $\mathscr V$ in the nonnegative orthant.
+		There exists a continuous homogeneous piecewise integral linear map $F\colon\mathscr V\to\mathscr V$ such that $x_{\Omega M}=F(x)$ for a general module $M$ of state $x$.
+	\end{lemma}
+	\begin{proof}
+		Apply the formula for the limiting minimum cokernel dimension following~\eqref{f:template} to the spaces $\mathcal P(x)$.
+		Its zero set in the nonnegative orthant is a rational polyhedral cone $\mathscr V$.
+		Every feasible state belongs to $\mathscr V$.
+		If $x$ is integral and belongs to $\mathscr V$, the minimum cokernel dimension for $\mathcal P(nx)$ is $o(n)$.
+		It is divisible by $n$ by Lemma~\ref{f:blowup}, since the source and target multiplicities are both multiplied by $n$.
+		Hence $nx$ is feasible for every sufficiently large $n$.
+		Choose $n$ such that $nx$ and $(n+1)x$ are feasible.
+		By Proposition~\ref{f:states}, the general decomposition of $n(n+1)x$ is obtained by repeating the general decomposition of $nx$ precisely $n+1$ times.
+		It is also obtained by repeating that of $(n+1)x$ precisely $n$ times.
+		Consequently every multiplicity in the general decomposition of $nx$ is divisible by $n$.
+		Dividing these multiplicities by $n$ and taking a direct sum gives a module of state $x$.
+
+		By Lemma~\ref{f:coordinates}, each coordinate of $x_M$ is $r_g(M)$ for a fixed morphism $g$.
+		Since $r_g(\Omega M)=r_{\Sigma g}(M)$, we can take the corresponding coordinate of $F$ to be $R_{\Sigma g}$.
+		The image of every feasible state is feasible.
+		The assertion follows by homogeneity and density of the rational points.
+	\end{proof}
+
+	We need a bound for the difference between a value and the general value.
+	In particular, the constant in the bound for a fixed morphism must be independent of both multiplicity vectors.
+
+	\begin{lemma}\label{np:rank-error}
+		For each fixed morphism $f$ there is a constant $C_f$ such that
+		\[
+			|r_f(M)-R_f(x_M)|\le C_f(1+\sqrt{c(M,M)})
+		\]
+		for every $M$.
+		In particular,
+		\[
+			x_{\Omega M}=F(x_M)+O_A(1+\sqrt{c(M,M)}).
+		\]
+	\end{lemma}
+	\begin{proof}
+		We first consider a space of block matrices with blocks in fixed subspaces
+		$L_{ji}\subseteq\Hom_k(B_i,C_j)$.
+		The source and target are $\bigoplus_i B_i^{a_i}$ and $\bigoplus_j C_j^{b_j}$, respectively.
+		The blocks in all positions can be chosen independently.
+		Denote the dimension of this matrix space by $D$ and the minimum kernel dimension by $m$.
+		Let $\mathcal Z_s$ be the set of matrices with kernel dimension at least $m+s$.
+
+		For an integer $r\ge1$, consider a matrix together with $r$ vectors in its kernel.
+		Over $\mathcal Z_s$ the dimension of the incidence variety is at least
+		$\dim\mathcal Z_s+r(m+s)$ if $\mathcal Z_s$ is nonempty.
+		For each $i$ the $a_i$ components of the $r$ vectors, taken together, span a subspace $V_i\subseteq B_i\otimes_k k^r$.
+		Put $U_j=\sum_i(L_{ji}\otimes1)V_i$.
+		The choice of the $V_i$ requires at most $Cr^2$ parameters, for a constant $C\ge1$ depending only on the $B_i$.
+		Once they are chosen, the vectors require at most $\sum_i a_i\dim V_i$ parameters.
+		For each of the $b_j$ target positions, the image of the map from the variable blocks to the $r$ output components is exactly $U_j$.
+		Thus the equations on the matrix have rank $\sum_j b_j\dim U_j$.
+		Stratifying by the dimensions of these spaces gives the upper bound
+		\[
+			D+Cr^2+\sum_i a_i\dim V_i-\sum_j b_j\dim U_j
+		\]
+		on the corresponding stratum.
+		The last two terms have sum at most $rm$.
+		Indeed, tensor a matrix with kernel dimension $m$ by $1_{k^r}$ and restrict it to $\bigoplus_i V_i^{a_i}$.
+		Its image is contained in $\bigoplus_j U_j^{b_j}$.
+		It follows that
+		\[
+			\operatorname{codim}\mathcal Z_s\ge rs-Cr^2.
+		\]
+		Taking an integer nearest to $s/(2C)$, or using the trivial bound if $s<2C$, gives
+		$s\le 2\sqrt{C\operatorname{codim}\mathcal Z_s}+2C$.
+
+		For a fixed module $Y$, the dimension of $\Hom_A(M,Y)$ is the sum of a linear function of $x_M$ and the kernel dimension of the map $\Hom_A(R(u_M),Y)\to\Ext_A^1(\top M,Y)$ induced by $p_M$, as in the proof of Proposition~\ref{f:states}.
+		The map from $\mathcal P(x_M)$ onto the allowed block matrices is linear and surjective, so inverse images preserve codimension.
+		The inverse image of the rank condition contains the orbit of $p_M$.
+		Hence the difference from the general value is bounded by a constant times $1+\sqrt{c(M,M)}$.
+		For $f\colon U\to V$, take a projective cover $P_V\to V$ and put $L=\ker(U\oplus P_V\to V)$, using $f$ on $U$.
+		The formula
+		\[
+			r_f(M)=\dim_k\Hom_A(M,U)-\dim_k\Hom_A(M,L)+\dim_k\Hom_A(M,\Omega V)
+		\]
+		gives the first assertion.
+		Apply it to the finitely many morphisms defining $F$ to obtain the second.
+	\end{proof}
+
+	Let $C_A$ be the Cartan matrix with columns $\mathbf d_{P_j}$ and let $P_\nu$ be the permutation matrix of $\nu$ on the simple modules.
+	The action of $\nu$ on states permutes the coordinates for the simple modules and those for the summands of the radical.
+	For $x=(t,u)\in\mathscr V$ put
+	\[
+		q(x)=t^t C_A t-t^t\mathbf d(x)-\mathbf d(x)^t P_\nu^{-1}t+B(x,x)-B(Fx,Fx).
+	\]
+
+	\begin{lemma}\label{np:periodic-state}
+		The function $q$ is nonnegative on $\mathscr V$.
+		For a general module $G$ of a feasible state $x$ we have
+		\[
+			c(\Omega G,\Omega G)=c(G,G)+q(x).
+		\]
+		If $q(x)=0$, the syzygies of general modules of state $x$ are general modules of state $F(x)$, up to isomorphism.
+		The set
+		\[
+			\mathscr V_\tau=\{x\in\mathscr V:\nu F^2(x)=x,\ q(x)=q(Fx)=0\}
+		\]
+		is a finite union of rational polyhedral cones.
+		For any integral point of $\mathscr V_\tau$ a general module is periodic.
+	\end{lemma}
+	\begin{proof}
+		Put $h_0(M,N)=\dim_k\Hom_A(M,N)$.
+		Applying $\Hom_A(-,\Omega N)$ to a projective cover sequence for $M$ gives
+		\[
+			h_0(\Omega M,\Omega N)=h_0(P_M,\Omega N)-h_0(M,\Omega N)+h(M,N).
+		\]
+		Similarly, $h_0(M,\Omega N)=h_0(M,P_N)-h_0(M,N)+h(M,N)$.
+		Using $\soc P_j=S_{\nu^{-1}j}$, we obtain
+		\begin{equation}\label{np:syzygy-hom}
+			h_0(\Omega M,\Omega N)-h_0(M,N)
+			=t_M^t C_A t_N-t_M^t\mathbf d_N-\mathbf d_M^tP_\nu^{-1}t_N .
+		\end{equation}
+		For independent general modules $G,G'$ of state $x$ we have $c(G,G')=0$ by Proposition~\ref{f:states}.
+		Equations~\eqref{f:bilinear} and~\eqref{np:syzygy-hom} give $q(x)=c(\Omega G,\Omega G')\ge0$.
+		Taking $G'=G$ in those equations gives the asserted difference for the diagonal.
+		The inequality extends to $\mathscr V$ by continuity and homogeneity.
+
+		Suppose that $q(x)=0$.
+		On a dense open subset of $\mathcal P(x)$ the orbits have the same codimension $a$ as those of their syzygies in $\mathcal P(Fx)$.
+		The relation between the presentations of a module and those of its syzygy is constructible.
+		Indeed, we may choose bases of the kernels on open sets determined by nonzero minors and then use the ordinary isomorphism equations.
+		Write $d_1=\dim\mathcal P(x)$ and $d_2=\dim\mathcal P(Fx)$.
+		Over the first open set the fibers of the relation have dimension $d_2-a$.
+		The fibers of the second projection have dimension at most $d_1-a$, since $\Omega$ is injective on the isomorphism classes of modules without projective summands.
+		Hence the second projection has dense image.
+		The same argument works after shrinking the first open set.
+
+		Subdivide $\mathscr V$ into finitely many rational polyhedral cones on which $F$ and $F^2$ are linear.
+		On each such cone the function
+		\[
+			Q_0(x)=\|\nu F^2(x)-x\|^2+q(x)+q(Fx)
+		\]
+		is a nonnegative rational quadratic form.
+		If this form vanishes at a point in the relative interior of a face, then the point is orthogonal to the span of the face for the associated symmetric bilinear form.
+		This follows by varying the point in both directions in that span.
+		Conversely, this orthogonality implies vanishing.
+		On each face meeting the zero set in its relative interior, the closure of that part of the zero set is therefore cut out by rational linear equations.
+		This proves the assertion about $\mathscr V_\tau$.
+
+		For an integral point of $\mathscr V_\tau$, apply the assertion on general syzygies twice, followed by $\nu$.
+		The result is a general module of the original state.
+		In the general decomposition the fixed indecomposable summands form a fixed finite multiset.
+		The remaining summands vary, and a general one of each kind is fixed by $\tau$ by Lemma~\ref{f:tame}.
+		We may avoid any prescribed finite list of isomorphism classes for these varying summands.
+		Uniqueness of decomposition now shows that $\tau$ permutes the fixed summands, with multiplicities.
+		Hence a general module of the given state is periodic.
+	\end{proof}
+
+\subsection{Approximation by the directions}
+	Let $y_i$ be the state corresponding to the direction $i$ in Theorem~\ref{t:directions}.
+	Thus
+	\[
+		\chi_i(f)=R_f(y_i),\qquad b_i(X)=\chi_i(1_X).
+	\]
+	These states are linearly independent.
+	They have the following description in terms of the general decomposition.
+	A nonzero feasible state $y$ occurs in this list if and only if a general module is indecomposable, the general orbit has codimension one and $H_P(y)=0$ for each periodic $P$.
+	In fact, the forward implication follows from the construction of the states of the chosen tubes.
+	Conversely, Proposition~\ref{t:generic} gives a homogeneous mouth whose tube has the rank function $R_{(-)}(y)$.
+	The last condition on $y$ gives \textup{(B)} for that tube, by~\eqref{t:homlayers}.
+	The state is recovered by the finitely many ranks defining its coordinates.
+
+	For each $i$ two independent general modules $G,G'$ of state $y_i$ lie in distinct homogeneous tubes, which may also be chosen to avoid each other's suspensions.
+	Hence
+	\[
+		0\le q(y_i)=c(\Omega G,\Omega G')\le h(\Omega G,G')=0.
+	\]
+	By Lemma~\ref{np:periodic-state}, $\Omega G$ is general of state $Fy_i$.
+	It is indecomposable, has orbit of codimension one and satisfies the same vanishing condition, since $\Sigma P$ is periodic for every periodic $P$.
+	Thus $Fy_i=y_{\sigma^{-1}i}$ with the permutation $\sigma$ of Section~\ref{sec:form}, since $\Omega$ induces $\sigma^{-1}$ on the directions.
+	Indeed, $\Omega^2G\cong\nu^{-1}G$ and so $F^2y_i=\nu^{-1}y_i$.
+	For any fixed $f$, we have $\chi_i(\Sigma f)=\chi_{\sigma^{-1}i}(f)$.
+
+	For arbitrary multiplicities, a sum of independent general modules of the states $y_i$ is general of the sum of their states.
+	This follows from Proposition~\ref{f:states}, since all the off-diagonal $c$ vanish when the mouths lie in distinct tubes avoiding the adjacent translates under $\Sigma$.
+	Consequently on the cone spanned by the $y_i$ we have
+	\begin{equation}\label{np:linear-directions}
+		R_f\left(\sum_i a_i y_i\right)=\sum_i a_i\chi_i(f),
+		\qquad F\left(\sum_i a_i y_i\right)=\sum_i a_i y_{\sigma^{-1}i}.
+	\end{equation}
+	For real coefficients $a_i\ge0$ this follows by homogeneity and continuity.
+
+	\begin{proposition}\label{np:uniform}
+		Let $\mathcal M$ be a collection of modules such that $h(M,M)$ and $h(\Omega M,M)$ are bounded for $M\in\mathcal M$.
+		Suppose that for each $d$ the numbers $h(M,P)$ and $h(P,M)$ are bounded as $M$ runs through $\mathcal M$ and $P$ through the periodic modules of dimension at most $d$.
+		There are nonnegative integers $a_i(M)$ such that
+		\begin{equation}\label{np:uniform-formulas}
+			x_M=\sum_i a_i(M)y_i+O(1),\qquad
+			r_f(M)=\sum_i a_i(M)\chi_i(f)+O_f(1)
+		\end{equation}
+		for every fixed morphism $f$.
+		The coefficients are unique up to a bounded error.
+		The same conclusion holds after adjoining any fixed finite number of shifts and translates of the collection, and
+		\[
+			a_{\sigma^{-1}i}(\Omega M)=a_i(M)+O(1),\qquad
+			a_i(\tau M)=a_i(M)+O(1).
+		\]
+	\end{proposition}
+
+	\begin{proof}
+		Put $x=x_M$.
+		By Lemmas~\ref{f:bounded} and~\ref{np:rank-error},
+		\[
+			\nu F^2x-x=O(1).
+		\]
+		Indeed, the second lemma applies to $M$ and $\Omega M$, since their self-extension spaces have the same dimension.
+		The map $F$ is Lipschitz, and each of the rank functions defining the coordinates of $x$ has bounded change under $\tau$.
+
+		To estimate $q(x)$ and $q(Fx)$, let $G$ be a general module of state $x$.
+		On the open sets where the syzygy is given by matrices with regular entries we have
+		$h(\Omega G,G)\le h(\Omega M,M)$ for general $G$.
+		To see this, choose such an open set containing the presentation of $M$.
+		The dimension of the ordinary Hom space is upper semicontinuous.
+		The maps factoring through projectives form the image of the composition map through $A$, whose two Hom spaces have constant dimension on this open set, by projectivity and injectivity.
+		Its rank is lower semicontinuous.
+		It follows from Lemma~\ref{np:periodic-state} that
+		\[
+			0\le q(x)\le c(\Omega G,\Omega G)\le h(\Omega G,G)=O(1).
+		\]
+		Use the same argument at the point $\Omega G$ of state $Fx$ to obtain $q(Fx)=O(1)$.
+		This estimates both values before changing the argument of a quadratic form by a bounded amount.
+
+		We claim that $x$ has bounded distance from $\mathscr V_\tau$.
+		In the notation of the preceding proof, $Q_0(x)=O(1)$.
+		Refine the subdivision there and triangulate the cones so that the zero set of $Q_0$ is a union of faces.
+		This is possible by the rational linear description of the zero set on each face.
+		On a simplicial cone write $x=\sum_j b_j w_j$ with $b_j\ge0$, where the $w_j$ are fixed generators of its rays.
+		If $Q_0(w_i)=0$, then the polar product of $w_i$ and each $w_j$ is nonnegative, as is seen by considering $w_i+t w_j$ for small $t>0$.
+		On the cone spanned by the rays with $Q_0(w_j)>0$, the form is strictly positive off the origin.
+		Indeed a nonzero zero would lie in a face on which the form vanishes, and one of those rays would belong to that face.
+		Compactness on the unit sphere now bounds the coefficients of the positive rays by a constant times $\sqrt{Q_0(x)}$.
+		For any two zero rays with positive polar product, the smaller of their coefficients satisfies the same bound.
+		Omitting all coefficients below a fixed sufficiently large bound therefore gives a vector $z_M\in\mathscr V_\tau$ at bounded distance from $x$.
+
+		Fix a cone $C$ of $\mathscr V_\tau$ containing $z_M$, and let $P$ be periodic.
+		By Lemma~\ref{np:rank-error}, $H_P(z_M)=O_P(1)$.
+		Write $H_P|_C$ as the maximum of a finite number of linear forms, omitting repetitions on the span of $C$ and forms never strictly maximal.
+		The maximum is unchanged, by density of the complement of the finitely many proper hyperplanes.
+		We show that each remaining form is bounded in absolute value at $z_M$.
+		If there is more than one, fix such a form $\ell$ and an integral $z\in C$ at which $\ell$ exceeds every other form by at least $\eta>0$.
+		This is possible by rationality of $C$.
+
+		For each positive integer $b$ choose $b$ independent general modules $G_1,\ldots,G_b$ of state $z$.
+		They are periodic and can be chosen with $c(G_i,G_j)=0$ for $i\ne j$ and $h(G_i,P)=H_P(z)$ for all $i$.
+		The dimensions of $G_i$ and their first shifts are bounded in terms of $z$.
+		The mixed terms $c(M,G_i)$ and $c(G_i,M)$ are therefore uniformly bounded by the hypothesis on periodic modules.
+		Consequently
+		\[
+			c\left(M\oplus\bigoplus_iG_i,M\oplus\bigoplus_iG_i\right)=O_z(1+b).
+		\]
+		By Lemma~\ref{np:rank-error} and the Lipschitz property of $H_P$, this gives
+		\[
+			|H_P(z_M+bz)-H_P(z_M)-bH_P(z)|=O_{P,z}(1+\sqrt b).
+		\]
+		Let $s=H_P(z_M)-\ell(z_M)$.
+		If $s>0$, take $b=\lceil s/\eta\rceil$.
+		Then $\ell$ attains the maximum at $z_M+bz$, so the left hand side is $s$.
+		Hence $s=O_{P,z}(1)$.
+		The assertion is immediate if there is only one form.
+
+		Among all these forms, as $P$ varies, choose a finite basis of their span.
+		The sum of the squares of the basis elements is bounded at $z_M$.
+		Applying the preceding distance argument to this sum of squares on $C$, we find a point of $C$ at bounded distance from $z_M$ at which all the forms vanish.
+		Their common zero set in $C$ is a rational polyhedral cone.
+		At any nonzero rational point, clear denominators and take a general decomposition.
+		All its summands are periodic.
+		There is no fixed summand $P$, since then $H_P$ would be positive there.
+		Each varying summand has a state on which $H_P$ vanishes for every periodic $P$, by additivity on the general decomposition.
+		The description at the beginning of this subsection shows that its state is one of the $y_i$.
+		By density of rational points, the entire common zero set in $C$ belongs to the cone generated by the $y_i$.
+		Only finitely many cones $C$ occur.
+
+		We may round the nonnegative coefficients of the resulting approximations to integers.
+		This gives the first equality in~\eqref{np:uniform-formulas}.
+		The second follows from Lemma~\ref{np:rank-error} and~\eqref{np:linear-directions}.
+		Linear independence of the $y_i$ gives uniqueness up to bounded error.
+		Any fixed shift or translate takes periodic modules of bounded dimension to periodic modules of bounded dimension, so we can apply the same argument to the enlarged collection.
+		The two formulas for the coefficients follow from~\eqref{np:linear-directions}, Lemma~\ref{np:rank-error} and the bounded change along $\tau$.
+	\end{proof}
+
+	\begin{lemma}\label{np:disjoint-orbits}
+		Let $X$ and $Y$ be fixed modules.
+		Suppose that no $\sigma$-orbit contains both a direction $i$ with $b_i(X)>0$ and a direction $j$ with $b_j(Y)>0$.
+		Then $h(\tau^n X,Y)$ is bounded independently of $n\in\Z$.
+	\end{lemma}
+	\begin{proof}
+		The family $M=\tau^nX$ satisfies the hypotheses of Proposition~\ref{np:uniform}.
+		Indeed the modules $\tau^{-n}P$, with $P$ periodic of bounded dimension, have bounded dimension.
+		This follows from Lemma~\ref{f:tame}, since only finitely many indecomposables of bounded dimension fail to be fixed by $\tau$, and each of the periodic exceptions has finite orbit.
+
+		We show that $a_i(M)$ is bounded whenever $b_i(X)=b_{\sigma^{-1}i}(X)=0$.
+		Choose a general homogeneous mouth $G$ of state $y_i$.
+		We have
+		\[
+			h(X,G)=h(\Omega G,X)=0,\qquad h(X,\Sigma G)=h(G,X)=0,
+		\]
+		by Serre duality, $\tau G\cong G$ and the generality of $\Omega G$.
+		These two vanishings hold with $M$ in place of $X$.
+		Thus $H_G(x_M)=H_{\Sigma G}(x_M)=0$.
+		Here we use upper semicontinuity for a fixed test.
+
+		There exists an integer $c_0\ge0$, independent of $n$, such that
+		\[
+			x'=x_M-t y_i\in\mathscr V,\qquad H_G(x')=H_{\Sigma G}(x')=0,
+			\qquad t=\max\{0,a_i(M)-c_0\}.
+		\]
+		In fact, impose the linear inequalities defining $\mathscr V$ and the nonpositivity of all the forms in the two maxima defining $H_G,H_{\Sigma G}$.
+		All the inequalities hold on each $y_j$, since $G$ and $\Sigma G$ are periodic.
+		Those which are equalities on $y_i$ do not change on subtracting $t y_i$.
+		For each remaining inequality it suffices to retain a bounded number of copies of $y_i$ to absorb the bounded error in~\eqref{np:uniform-formulas}.
+
+		By Lemma~\ref{np:feasible}, $x'$ is feasible.
+		For a general module $N$ of this state we have
+		$h(\Omega N,G)=h(N,\Sigma G)=0$ and $h(\Omega G,N)=h(N,\tau G)=0$.
+		Hence both mixed values of $c$ are zero.
+		They remain zero for independent general presentations of states $x'$ and $y_i$, by upper semicontinuity.
+		Proposition~\ref{f:states} shows that the general decomposition of $x_M$ contains at least $t$ summands of state $y_i$.
+		Each contributes one to the general self-codimension, so
+		\[
+			t\le c(M,M)\le h(\Omega X,X).
+		\]
+		This proves the bound on $a_i(M)$.
+		Apply~\eqref{np:uniform-formulas} with $f=1_Y$ to finish the proof.
+	\end{proof}

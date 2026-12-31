@@ -1,0 +1,177 @@
+\section{The signs of the cycles when the graph has no edges}\label{per:signs-section}
+	From now on suppose that the graph has no edges.
+	Choose a rigid orbit of simple modules of maximum length $q$ in a realization and take $\mathcal U_{\mathcal X}$ and $\mathcal F$ as in Proposition~\ref{per:common-period}.
+	Count the cycles of the positions of $\beta_0$ according to the action of $\nu^m$.
+	Let $p$ denote the number of positive cycles and $n$ the number of negative cycles.
+	Let $\kappa$ denote the number of cycles of the outside positions, that is, the positions of $\beta_1$.
+	All the latter cycles are positive.
+	By \eqref{per:count-formula} and Proposition~\ref{per:common-period},
+	\begin{equation}\label{per:signed-count}
+		\rho=2m(p+n),\qquad b=2m\kappa,\qquad
+		2s(A)=m(3p+3n+\kappa).
+	\end{equation}
+	At present all these numbers refer to the given choice.
+	We shall determine which of them can be recovered from the graph together with the morphism dimensions and the actions on objects.
+
+\subsection{Rigid orbits constructed from rank one summands}
+	If $d=2q$, then $f=0$ by Corollary~\ref{per:long-isolated} and Lemma~\ref{per:no-free}.
+	This leaves just the mouth coordinates in $\beta_0$.
+	Suppose $d=q$.
+	In each direction there is a mouth coordinate on a positive cycle, by Proposition~\ref{per:common-period}.
+	The two mouth values of a unit in each tube of rank two are $0$ and $1$.
+	By specifying the mouth of value one independently in each of the two tubes, we can make the mouth part of its vector any one of the four signed coordinate vectors in that direction.
+
+	\begin{lemma}\label{per:cycle-unit}
+		Suppose $d=q$ and let $P\in\mathcal F$ have rank one.
+		Prescribe a signed mouth coordinate vector in its direction on a positive cycle.
+		There is a unit $L$ with this mouth part and $M_L\cong P$.
+		Every such $L$ belongs to a rigid orbit, of length $m$ on a positive cycle of $P$ and of length $2m$ on a negative cycle of $P$.
+		Its two nonzero coordinates in $\beta_0(L)$ are on the prescribed mouth cycle and on the cycle of $P$.
+	\end{lemma}
+
+	\begin{proof}
+		Since $f>0$, there is a simple unit by Lemma~\ref{per:no-free}.
+		Its suspensions give units in all directions.
+		Use Lemma~\ref{t:realize} with the unit in the direction of $P$.
+		The ranks at all branches agree since there is just one completion point per direction.
+		This gives a unit with restriction $P$, and Proposition~\ref{np:evaluation} gives the prescribed mouth values.
+		This argument includes $d=1$.
+		As $\Phi(P,\mathcal F)=0$, the sequence \eqref{per:change} for $P$ has $C_P=0$ and $X_P\cong\Sigma P$.
+		Thus $v(P)=-\lambda(\Sigma P)$, which proves the assertion about the two coordinates.
+
+		Put $\ell=m$ if the cycle of $P$ is positive and $\ell=2m$ otherwise.
+		The powers $\nu^\ell$ and $\tau^2$ preserve the data of $L$.
+		Indeed the signed mouth vector determines the two mouths of value one, and both powers fix this vector and the restriction.
+		In particular, if $\nu^m$ interchanges the two tubes, it takes the chosen mouth in one tube to the chosen mouth in the other.
+		By Proposition~\ref{np:units} we obtain
+		\[
+			\nu^\ell L\cong L,\qquad \tau^2L\cong L.
+		\]
+		Here all units are periodic and the full turns around the two tubes act in the same way on units with the given data, even when the tubes are interchanged.
+		The orbit length of the direction under $\nu$ is $m$ both for $d=q=m$ odd and for $d=q=2m$.
+		On a negative cycle the power $\nu^m$ interchanges $P$ and $\tau P$, so the orbit length of $L$ is exactly $\ell$.
+
+		For two different members $V,W$ of this orbit the general terms $d(V,W)$ and $d(W,\tau V)$ vanish if their directions differ.
+		If they have the same direction, then $\ell=2m$ and $W\cong\nu^m V$.
+		Their mouth values are the same and their restrictions are partners.
+		Consequently
+		\[
+			Q(V,W)=1-1=0.
+		\]
+		The two values $\epsilon(V,W)$ and $\epsilon(W,V)$ are equal, since $\nu^m$ interchanges $V$ and $W$.
+		Both are zero and so are $d(V,W)$ and $d(W,\tau V)$ by Proposition~\ref{np:units}.
+		On the diagonal we have $d(V,V)=1$ and $d(V,\tau V)=0$.
+
+		There are also no morphisms with nonzero general image from $V$ to $\Sigma W$ or to $\Ser W$ for any members $V,W$ of the orbit.
+		Indeed write $W\cong\nu^j V$ and let $G=\Sigma\nu^j$ or $G=\tau\Sigma\nu^j$.
+		If $d(V,GV)>0$, then $G$ preserves the direction, and a morphism with nonzero general image followed by its $G$-image still has nonzero general image, by dimension one.
+		But $G^2V\cong\tau\nu^{2j+1}V$ in either case, contradicting $d(V,\tau\nu^{2j+1}V)=0$.
+		All the $\Phi$ terms between shifts of members of the orbit vanish since $P\in\mathcal F$.
+		Equation \eqref{per:three}, with $d(\Sigma W,\Ser V)=d(W,\tau V)$, now gives \eqref{per:rigidity}.
+	\end{proof}
+
+	\begin{proposition}\label{per:positive-count}
+		We have $1\leq p\leq2$.
+		If $p=2$, there is a vertex of orbit length $m$ which uses both positive cycles, once each.
+		For each negative cycle there is a vertex of orbit length $2m$ using this cycle and a positive mouth cycle.
+
+		Let $R$ be the maximum orbit length in the graph.
+		If $n>0$, then $R=2m$.
+		In that case $p=2$ if and only if there are vertices $\mathcal Z,\mathcal L$ of orbit lengths $2m,m$, respectively, such that $h(Z,\mathcal L)$ is odd for $Z\in\mathcal Z$.
+	\end{proposition}
+
+	\begin{proof}
+		There is at least one positive mouth cycle.
+		If $d=2q$ then $f=0$ and the table in Proposition~\ref{per:common-period} gives one or two positive cycles.
+		In the case of two, the original vertex has length $q=m$ and uses one position in each cycle by \eqref{per:mouth-vector}.
+		If $d=q$, there is just one positive mouth cycle.
+		For each positive cycle in $\mathcal F$, Lemma~\ref{per:cycle-unit} produces a vertex of orbit length $m$ using that cycle and the positive mouth cycle.
+		Two distinct such cycles in $\mathcal F$ would give two vertices with just one cycle in common.
+		By \eqref{per:w} and \eqref{per:parity} the morphism sums between them are odd in both directions.
+		Proposition~\ref{per:odd} would give an edge, a contradiction.
+
+		The only negative mouth cycle occurs for $d=q=2m$ and is used together with a positive mouth cycle by $\mathcal X$.
+		Every negative cycle in $\mathcal F$ gives the required vertex by Lemma~\ref{per:cycle-unit}.
+		Proposition~\ref{per:lengths} bounds all orbit lengths in the graph by $2m$, which proves the assertion on $R$.
+		If $p=2$, take for $\mathcal L$ a vertex using both positive cycles.
+		Every vertex of length $2m$ uses exactly one positive cycle, so the indicated sum is odd by \eqref{per:parity}.
+		If $p=1$, both entries of any vertex of length $m$ are on the same positive cycle, and its vector \eqref{per:w} vanishes modulo two.
+		This proves the converse.
+	\end{proof}
+
+\subsection{A choice of an ordinary orbit of maximum length}
+	For each of the two algebras we now allow a finite succession of the changes of realization in Proposition~\ref{np:contacts}.
+	At each change we may choose the family of tubes belonging to a rigid orbit of simple modules of the current realization.
+	The stable category up to additive equivalence and the number of simple modules are unchanged, by Proposition~\ref{f:tilt}.
+	Among the realizations so obtained, including the starting algebra, choose one with a rigid orbit of simple modules of maximum length $q$.
+	This is possible since the set of lengths is a nonempty set of positive integers bounded by the original number of simple modules.
+	We make this choice separately for the two algebras.
+	We have not required that $q$ be the maximum $R$ of the orbit lengths of the abstract vertices of the graph.
+
+	\begin{proposition}\label{per:odd-maximal}
+		After this choice, if $d=q$ is odd then we may take $\mathcal F$ with $n=0$.
+		In particular we may arrange that whenever $n>0$ we have $d=q=R=2m$.
+	\end{proposition}
+
+	\begin{proof}
+		Suppose $d=q=m$ is odd.
+		Use a family $\mathcal F$ from Proposition~\ref{per:corner-count} for the moment.
+		By Proposition~\ref{per:lengths}, in every realization obtained by the further changes of Proposition~\ref{np:contacts} for this choice of tubes the only possible lengths of the ordinary orbits are $m$ and $2m$.
+		Indeed the original rigid simple orbit is retained at every stage and the vectors can be calculated there with the transported family.
+		An ordinary orbit of length $2m$ would be rigid by that proposition, contrary to maximality.
+		Hence $\nu^m$ fixes each simple module at every stage.
+
+		Perform these changes until every vertex corresponding to a simple module in $\mathcal W$ is in contact with the sum of the visible vertices.
+		All visible simple modules and the orbit $\mathcal O$ are retained.
+		Since $\nu$ is transitive on the $m$ directions and $m$ is odd, the assignment before Lemma~\ref{per:assigned} contains no pairs of directions.
+		Thus every visible simple module is a unit.
+		Delete $\mathcal O$ by Proposition~\ref{per:delete}.
+		Write $D$ for the resulting algebra.
+		By Proposition~\ref{per:direction-comparison} and Lemma~\ref{per:restriction-comparison}, the chosen tubes in $D$ are all homogeneous, there are no simple modules in them, and the simple modules consist of the same visible units and simple modules in $\mathcal W^\circ$.
+		The contacts just obtained are still present, since products $e_j A e_i$ between two retained vertices are unchanged in the corner.
+		The Nakayama permutation of the corner is the restriction of the old permutation.
+		In particular $\nu_D^m$ fixes every simple $D$-module.
+
+		Use now the particular detecting family of Proposition~\ref{np:concrete} on $D$ and take its corresponding family $\mathcal F$ by Lemma~\ref{per:restriction-comparison}.
+		It is one of the choices in Proposition~\ref{per:corner-count}.
+		We need the following feature of the construction.
+		Each full orbit of rank one summands occurring in $\mathcal F$ meets the set $G$ in Lemma~\ref{np:socle-list} on the corner side.
+		Indeed here there are no visible simple modules of total rank two.
+		The rank one members of the first detecting family lie in the full orbits meeting $G$ by Proposition~\ref{np:detecting-first}.
+		The additional rank one members are taken from full orbits in Proposition~\ref{np:groups}, all of which meet $G$ by definition.
+		This includes the case of adding a translate of a member of a path in that proposition.
+		No assertion that every member of each such orbit occurs in $G$ is needed.
+
+		Assume that a negative cycle occurs.
+		The mouth cycle is positive, so the negative cycle is in $\mathcal F$.
+		By the preceding observation and the compatibility of the actions in Lemma~\ref{per:restriction-comparison}, there is a unit $V$ from the list defining $G$ with $P=M_V$ on this cycle and
+		\[
+			M_{\nu_D^m V}\cong\nu_D^m P\cong\tau P\not\cong P .
+		\]
+		Here all restrictions are taken on the corner side.
+		Write $C=D/\tr_{\mathcal U^\circ}D$ and let $T$ be the simple socle of $V$.
+		The functor $\nu_D^m$ acts on $\mod C$ since the trace ideal is preserved, and fixes $T$ up to isomorphism.
+		Thus $V$ and $V'=\nu_D^m V$ are nonzero submodules of the same $R_T\subseteq I_T^C$ in Lemma~\ref{np:socle-list}.
+		Each is determined there by its isomorphism class.
+		They are distinct and have the same length, hence are incomparable.
+
+		Put $K=V\cap V'$.
+		Each of $V/K$ and $V'/K$ is simple.
+		Indeed a submodule strictly between $K$ and $V$ would give a second submodule incomparable with $V'$, contrary to Lemma~\ref{np:socle-list}.
+		The argument for $V'$ is the same.
+		The two simple modules are nonisomorphic, since otherwise a diagonal simple submodule in
+		\[
+			(V+V')/K=(V/K)\oplus(V'/K)
+		\]
+		would have inverse image incomparable with both $V$ and $V'$.
+		On the other hand an isomorphism $\nu_D^m I_T^C\to I_T^C$ gives an action on the submodule lattice of $R_T$, since $R_T$ is defined by its socle and the support of the quotient by that socle.
+		This action takes $V$ to $V'$ and $V'$ back to $V$, as the restriction after two applications is again $P$ and distinct units on this list have distinct restrictions.
+		It fixes $K$ and interchanges the two nonisomorphic simple quotients, a contradiction.
+
+		We may therefore take $n=0$ in the odd case.
+		For $d=2q$ we already have $f=0$ and only positive mouth cycles.
+		The remaining possibility is $d=q=2m$, in which case $\mathcal X$ itself has orbit length $2m=R$ by Proposition~\ref{per:lengths}.
+	\end{proof}
+
+	We shall use the choices of this subsection in both realizations.
+	In particular if a choice has $n>0$, its original vertex has orbit length $R=2m$ and each of its $2m$ directions has both rank two tubes in that vertex.

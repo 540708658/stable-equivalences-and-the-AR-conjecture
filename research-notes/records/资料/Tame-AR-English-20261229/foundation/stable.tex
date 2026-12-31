@@ -1,0 +1,120 @@
+\section{The additive stable category of a self-injective algebra}\label{sec:stable}
+	From now on $A$ and $B$ are basic self-injective algebras without semisimple summands, unless otherwise stated.
+	Put $\mathcal T_A=\smod A$ and write
+	\[
+		H(X,Y)=\sHom_A(X,Y),\qquad h(X,Y)=\dim_k H(X,Y).
+	\]
+	We call a module \emph{reduced} if it has no nonzero projective summand.
+	All objects of $\mathcal T_A$ will be represented by reduced modules.
+	A reduced module is precisely a module annihilated by $\soc A$.
+	Indeed, a map from $P_i$ which is nonzero on its simple socle is a split monomorphism.
+	This also shows that for reduced $X$ all maps $S_i\to X$ and $X\to S_i$ are unchanged on passing to the stable category.
+	For the latter assertion one can also lift a projective factorization to $P_i$.
+
+	Let $\pi$ be the permutation defined by $\soc P_i\cong S_{\pi i}$.
+	Then $\nu P_i\cong P_{\pi^{-1}i}$ and $\nu S_i\cong S_{\pi^{-1}i}$.
+	We also write $\nu i=\pi^{-1}i$.
+	Recall that a basic self-injective algebra is Frobenius, since the direct sums of all indecomposable projectives and of all indecomposable injectives are isomorphic.
+	In particular, $\nu$ is an exact autoequivalence.
+	We use the triangulated structure on the stable category of a Frobenius category \cite{Happel}.
+	Its suspension is $\Sigma=\Omega^{-1}$, and Auslander--Reiten duality gives
+	\[
+		\tau\cong\Omega^2\nu,\qquad \Ser=\Sigma\tau\cong\Omega\nu,\qquad
+		D_k H(X,Y)\cong H(Y,\Ser X).
+	\]
+	Here $\Ser$ is a Serre functor.
+	We use $\operatorname{tr}_X\colon H(X,\Ser X)\to k$ for the linear form corresponding to $1_X$.
+	In particular $\operatorname{tr}_X(gf)=\operatorname{tr}_Y((\Ser f)g)$ for $f\colon X\to Y$ and $g\colon Y\to\Ser X$.
+	All these functors and pairings are taken on the side under consideration.
+
+\subsection{Isolated objects and blocks}
+	Consider the graph whose vertices are the isomorphism classes of indecomposable objects of $\mathcal T_A$, with distinct vertices joined if there is a nonzero morphism in either direction.
+	An isolated vertex is a simple module, since the embedding of a simple submodule survives in $\mathcal T_A$.
+	For an almost split triangle
+	\[
+		\tau X\longrightarrow E\longrightarrow X\longrightarrow\Ser X
+	\]
+	we have $E=0$ precisely at an isolated vertex.
+	In fact $E=0$ gives $\Ser X\cong X$ and every radical morphism into $X$ is zero.
+	Serre duality gives the same vanishing out of $X$.
+	Conversely at an isolated simple all radical morphisms into it vanish.
+
+	Suspension permutes the isolated vertices.
+	For an isolated $S$ the module $I(S)/S$ is reduced, by essentiality of $S$, and hence is a simple module.
+	It follows that $I(S)$ has length two.
+	The tops of these envelopes run through the isolated simples as well.
+	Hence the projective covers and injective envelopes at these vertices have length two and there are no arrows to or from the remaining vertices.
+	These blocks are oriented cycles with radical square zero.
+	We count their simple modules by counting the isolated objects and omit the blocks in subsequent comparisons.
+
+	For a nonisolated $X$, the vertices $X$ and $\tau X$ are in the same component by the almost split triangle.
+	So are $X$ and $\Ser X$ by duality.
+	It follows that the component is closed under $\Omega$ and $\Sigma$.
+	If $\Ext_A^1(S_i,S_j)\ne0$, then $H(\Omega S_i,S_j)\ne0$.
+	Thus all the simple modules in a remaining block are in one component, and every reduced indecomposable in the block is joined to a simple module or is itself simple.
+	There are no morphisms between different blocks.
+
+	\begin{proposition}\label{f:stable}
+		Let $F\colon\mathcal T_A\to\mathcal T_B$ be an additive equivalence.
+		It preserves $h$ and the ranks of $H(X,f)$ and $H(f,X)$ for any object $X$ and any morphism $f$.
+		On the nonisolated part it preserves the isomorphism classes of the values of $\Omega,\Sigma,\tau,\nu,\Ser$ and the isomorphism class of the cone of each morphism.
+		In particular it induces an isomorphism of the triangulated Grothendieck groups of the nonisolated parts commuting with the actions of $\nu$.
+	\end{proposition}
+	\begin{proof}
+		For indecomposable $X$ the residue field of the local algebra $H(X,X)$ is $k$.
+		Thus $h(X,Y)$ is the length of $H(X,Y)$ as a right $H(X,X)$-module.
+		The same argument applies to the image of $H(X,f)$ and to any subquotient stable under this right action.
+		Use the left action for $H(f,X)$ and add over the summands of $X$.
+		An additive equivalence preserves these rings, modules and lengths.
+
+		For $E\ne0$ the simple functor $\mathfrak s_X$ in Section~\ref{sec:reduction} has a minimal projective resolution ending in
+		\[
+			H_{\Omega E}\longrightarrow H_{\Omega X}\longrightarrow
+			H_{\tau X}\longrightarrow H_E\longrightarrow H_X
+			\longrightarrow\mathfrak s_X\longrightarrow0 .
+		\]
+		Indeed, exactness follows from the almost split triangle, and all the consecutive maps between representables are radical.
+		The connecting morphism cannot be an isomorphism since $E\ne0$.
+		Minimality follows as in Lemma~\ref{g:defect}.
+		The terms in degrees two and three therefore determine $\tau X$ and $\Omega X$.
+		The other assertions about objects follow from the displayed functorial formulas on the two sides.
+
+		Write $f=(f',0)\colon X'\oplus X_0\to Y$ with $f'$ right minimal.
+		Such a decomposition is obtained by splitting off the nilpotent part of an endomorphism $u$ with $fu=f$ whenever $u$ is not invertible.
+		Complete $f'$ to a triangle
+		\[
+			X'\xrightarrow{f'}Y\xrightarrow{g}Z\xrightarrow{w}\Sigma X'.
+		\]
+		Then $g$ is a left minimal weak cokernel of $f'$.
+		For if a nonzero summand projection $p$ of $Z$ kills $g$, then $p$ factors through $w$.
+		Composing $w$ with the inclusion of that summand gives a section killed by $\Sigma f'$, contrary to right minimality.
+		Fitting's lemma gives left minimality.
+		Two left minimal weak cokernels factor through each other and are isomorphic.
+		Thus the additive category determines $Z$ up to isomorphism, and the cone of $f$ is $Z\oplus\Sigma X_0$.
+		The relations in the triangulated Grothendieck group follow from these three object classes.
+	\end{proof}
+
+	In particular we may transport a succession of operations which take a morphism to the object given by its cone.
+	The proposition makes no assertion about a prescribed choice of the other two morphisms in the triangle.
+	Even the assertion about $\Omega$ fails without removing the isolated objects.
+	For instance, the radical square zero algebra of the oriented two-cycle and the product of two copies of $k[x]/(x^2)$ have equivalent additive stable categories.
+	The syzygy permutes the two simples in the former and fixes them in the latter.
+
+	\begin{lemma}\label{f:type}
+		After counting the isolated vertices we may compare corresponding connected blocks.
+		Representation-finiteness is the same on the two sides.
+		If one of two corresponding representation-infinite blocks is tame, so is the other.
+	\end{lemma}
+	\begin{proof}
+		The graph above gives the block correspondence.
+		Finiteness is equivalent to finiteness of the number of vertices.
+		For the last assertion apply \cite[Corollary 2 and the concluding remark (i)]{KZ}.
+		The equivalence there is between categories modulo injectives, which here are the categories modulo projectives.
+	\end{proof}
+
+	We shall also use a bound in both directions.
+	If $F$ is as above and $X$ is reduced, the length of $\top FX$ is
+	$\sum_j h(X,F^{-1}S'_j)$, where the $S'_j$ are the simple $B$-modules.
+	It is bounded by a constant times $\dim_k X$.
+	Taking a projective cover of $FX$ shows that $\dim_k FX\le c\dim_k X$ with $c$ independent of $X$.
+	The same argument works for a quasi-inverse.

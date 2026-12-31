@@ -1,0 +1,206 @@
+\section{Representation-finite blocks and corners}\label{sec:finite}
+	We record the part of the representation-finite classification which we use.
+	It will be applied both to a block and to a corner inside an algebra of infinite representation type.
+	In the latter application one must control products involving vertices outside the corner.
+
+\subsection{The representation-finite input}
+	Let $D$ be a connected basic representation-finite self-injective algebra without a semisimple summand.
+	In the standard case the category of indecomposable modules, including the projectives, is the mesh category of its Auslander--Reiten quiver.
+	The nonstandard case occurs only in characteristic two, of type $(D_{3m},1/3,1)$ for $m\ge2$.
+		We use the definition of standardness in \cite[Section 1]{LL} and the classification recalled in \cite[Theorem 1.2(3)]{LL}.
+	For the presentation in the latter case we use \cite[Section 11.2, Theorem 19(1), relations R1--R5]{Bongartz}.
+	The translation exponent here is $2m-1$.
+	We describe explicitly the consequences of this input.
+
+	\begin{lemma}\label{f:finite-model}
+		There is a representation-finite self-injective algebra $D^0$ with the same socle quotient and the same permutation $\pi$ as $D$, admitting an integral grading with homogeneous radical and a common positive socle degree.
+		In the standard case one may take $D^0=D$.
+	\end{lemma}
+	\begin{proof}
+		In the standard case restrict the path length grading of the mesh category to the projectives.
+		The endomorphism algebra of their basic sum is $D$.
+		The socle of each $e_iD$ is homogeneous, as it is the annihilator of the radical there and has dimension one.
+		Let its degree be $d_i>0$.
+		Choose a Frobenius functional $\lambda$ nonzero on each of these lines and supported on $e_iDe_{\pi i}$ in degree $d_i$ for each $i$.
+		Let $\sigma$ be given by $\lambda(xy)=\lambda(y\sigma(x))$.
+		Then $\sigma(e_i)=e_{\pi i}$.
+		If $x\in e_iDe_j$ is homogeneous of degree $b$ and nonzero, take $y\in e_jDe_{\pi i}$ homogeneous of degree $d_i-b$ with $\lambda(xy)\ne0$.
+		The automorphism $\sigma$ has no component of degree less than $b$ on $x$.
+		Indeed, twisting is an equivalence of the ordinary module category preserving the powers of its categorical radical.
+		Between projectives these powers in the mesh category consist of the sums of paths of at least the indicated length.
+		It follows from $\lambda(y\sigma(x))\ne0$ that $d_j\ge d_i$.
+		The quiver is strongly connected.
+		For each arrow from $i$ to $j$, multiply on the right to reach the simple socle at $\pi i$, and use the finite $\pi$-orbit to return to $i$.
+		Thus all $d_i$ agree.
+
+		In the nonstandard case the presentation cited above is weakly symmetric.
+		There is one vertex $p$ with a loop $\gamma$ and $e_pDe_p=k[\gamma]/(\gamma^4)$.
+		The other vertices have no loop and their local algebras have dimension two.
+		At $p$ there is a path $u$ going around the special cycle through another vertex and avoiding $\gamma$.
+		In order of traversal the relation distinguishing the two presentations is
+		\[
+			u=\gamma^2+\eta\gamma^3,\qquad \eta=0,1.
+		\]
+		Here $\gamma^3$ is the socle at $p$.
+		For $\eta=1$ the fourth power relation is explicit, and for $\eta=0$ it follows from $u^2=0$.
+		The other cycle and zero relations are unchanged.
+		Take the presentation with $\eta=0$.
+		The socle quotient and the permutation are unchanged.
+		Give $\gamma$ degree one and distribute degree two along the arrows of $u$ and degree three along each other cycle.
+		This is possible since the cycles have disjoint arrow sets, and zero degrees are allowed.
+		The socle paths on the special cycle at its other vertices traverse the cycle with one insertion of $\gamma$.
+		Hence they too have degree three.
+		The cycle equalities are homogeneous and the remaining zero relations are homogeneous.
+		This gives the desired grading.
+	\end{proof}
+
+	\begin{theorem}\label{f:finite}
+		On a basic representation-finite self-injective algebra without semisimple summands, each system of labels has as many members as there are ordinary simples.
+		Consequently corresponding representation-finite parts under an additive stable equivalence have equal numbers of nonprojective simple modules.
+	\end{theorem}
+	\begin{proof}
+		Apply Lemma~\ref{f:finite-model} on each block and rescale the integral degrees to a common positive socle degree.
+		Proposition~\ref{f:socle} transfers the system of labels.
+		Theorem~\ref{f:degree} applies since each dimension has only finitely many indecomposables.
+		For the last assertion count the isolated objects separately and use Proposition~\ref{f:stable} on the remaining part.
+	\end{proof}
+
+\subsection{Deleting one orbit}
+	\begin{lemma}\label{f:finite-corner}
+		Let $A$ be connected, self-injective and representation-infinite tame.
+		Suppose every nonzero proper corner given by a union of $\pi$-orbits is representation-finite.
+		If a nonempty proper orbit $O$ has no arrow between its vertices, including loops, then every system of labels has $s(A)$ members.
+	\end{lemma}
+	\begin{proof}
+		Put $f=\sum_{i\in O}e_i$, $e=1-f$, $D=eAe$, $W_i=e_iAe$ for $i\in O$ and $W=fAe$.
+		The permutation condition shows as in Section~\ref{sec:nodes} that $D$ is self-injective, has no semisimple summand and $\soc D=e(\soc A)e$.
+		The assumption on arrows gives
+		\[
+			f(\rad A)f=fAeAf,\qquad e_i\rad A=W_i A\quad(i\in O).
+		\]
+		Thus each $W_i$ is nonzero and annihilated by $\soc D$.
+		Left multiplication yields an isomorphism
+		\begin{equation}\label{f:outerquot}
+			A\Big/\bigoplus_{i\in O}\soc P_i
+				\ \cong\
+				\begin{pmatrix}
+					D&\Hom_D(W,D)\\
+					W&k^O+\mathcal P_D(W,W)
+				\end{pmatrix}
+				\ \subseteq\ \End_D(D\oplus W).
+		\end{equation}
+		Indeed $eAe_i\to\Hom_D(W_i,D)$ is injective, since a kernel element annihilates $e_i\rad A$ and an inner projective cannot have socle at an outer vertex.
+		The dimensions agree by Frobenius duality, which gives $\dim_k eAe_i=\dim_k e_{\pi^{-1}i}Ae=\dim_k W_i$.
+		The same kernel argument in the lower right block gives exactly the outer socles.
+		The radical maps in that block are precisely the sums of maps through $D$ by the first displayed equality and the surjectivity in the upper right block.
+		The copies of $k$ act as the projections onto the indicated $W_i$.
+		To obtain $A/\soc A$ one still has to remove $\soc D$ in the upper left corner.
+
+		\smallskip
+		\noindent\emph{Changing the finite corner.}
+		We first arrange that the corner itself admits an integral grading with a common positive socle degree.
+		Consider all nonstandard blocks requiring the change $\eta=1$ to $\eta=0$ in Lemma~\ref{f:finite-model}.
+		For each special vertex $p$ write $\omega_p=\gamma_p^3$.
+		This is also the socle of $e_pA$, since $\pi p=p$.
+		Suppose first that
+		\begin{equation}\label{f:outerloop}
+			e_pAfAe_p\subseteq(\gamma_p^2)\subseteq e_pAe_p
+		\end{equation}
+		for each such vertex.
+		Denote by $\epsilon_p(a)$ and $c_p(a)$ the coefficients of $e_p$ and $\gamma_p$ in $e_pae_p$.
+		Inserting $1=e+f$ and using \eqref{f:outerloop} gives
+		\[
+			c_p(ab)=\epsilon_p(a)c_p(b)+c_p(a)\epsilon_p(b).
+		\]
+		Products through other inner vertices belong to $\rad^2 D$, and the loop is an arrow of $D$.
+		On the whole vector space of $A$ define
+		\[
+			a*b=ab+\sum_p c_p(a)c_p(b)\omega_p .
+		\]
+		Associativity follows on expanding both products of three factors, since $a\omega_p=\omega_p a=\epsilon_p(a)\omega_p$ and $c_p(\omega_q)=0$.
+		The radical is unchanged as a subspace, since its quotient by the old socle is unchanged and it annihilates that socle on both sides.
+		If $c_p(a)\ne0$, both $e_p(a*\gamma_p)e_p$ and $e_p(\gamma_p*a)e_p$ have nonzero coefficient at $\gamma_p^2$.
+		If all $c_p(a)$ vanish, products with $a$ are unchanged.
+		Thus no socle is enlarged and the permutation is unchanged.
+		A functional nonzero on each simple projective socle and supported on the corresponding endpoint spaces is Frobenius.
+		This gives a self-injective algebra with the same socle quotient.
+		In the new corner $\gamma_p*\gamma_p=u_p$ and $(\gamma_p*\gamma_p)*\gamma_p=\omega_p$ in characteristic two.
+		The remaining path relations hold as before since the correction is killed by a further radical factor.
+		The arrows still generate, and the dimensions of the two presentations agree.
+		This constructs the required change of the corner inside the whole algebra.
+
+		If \eqref{f:outerloop} fails, some product through a vertex of $O$ has nonzero coefficient at $\gamma_p$.
+		All of $O$ is connected to $p$ by nonzero corner spaces, by applying the Nakayama permutation and using $\pi p=p$.
+		Choose another vertex $a$ in the same nonstandard block of $D$.
+		It is fixed by $\pi$ and has no loop even in $A$, since arrows with retained endpoints remain arrows in the corner.
+		Instead delete just $a$.
+		The new corner is representation-finite by the hypothesis on proper corners.
+		Its block containing $p$ contains the whole old $O$.
+		The product through $O$ now lies in the square of the new radical, as does $(\gamma_p^2)$.
+		Thus $p$ has no loop and has local dimension four, excluding the nonstandard case for this block.
+		Any other block has a vertex joined by an original arrow to $a$, by connectedness of $A$.
+		Since this block avoids $O$, its nonzero corner spaces are nonzero in $D$ as well.
+		All its vertices therefore belong to the old special block and are different from $p$.
+		Their local dimensions are two, which again excludes the nonstandard case.
+		This proves the required assertion after changing the deleted orbit.
+
+		\smallskip
+		\noindent\emph{Restoring the outer socles.}
+		Use the notation of \eqref{f:outerquot} for the actual algebra and the orbit just obtained.
+		Scale the gradings on the finite blocks of $D$ to a common positive socle degree $d$.
+		Every indecomposable $D$-module is gradable.
+		Indeed the divisible group $k^\times$ acts trivially by degree scaling on the finite set of isomorphism classes, and the generalized eigenspace construction in Section~\ref{sec:degree} gives the grading.
+		Grade the indecomposable summands of each $W_i$ with lowest degree zero.
+		Choose a homogeneous Frobenius form $\lambda$ of degree $d$ on $D$, supported on the corresponding endpoints.
+		Its Nakayama automorphism $\sigma$ is degree preserving by nondegeneracy of the degree pairings.
+		We have
+		\[
+			\nu_D W_i=D_k\Hom_D(W_i,D)\cong D_k(eAe_i)\cong W_{\pi^{-1}i}.
+		\]
+		Since $\nu_D$ twists the right action by $\sigma$, there are isomorphisms of vector spaces
+		\[
+			\gamma_i\colon W_i\longrightarrow W_{\pi i},
+			\qquad \gamma_i(xa)=\gamma_i(x)\sigma(a).
+		\]
+		They may be taken degree preserving, by matching indecomposable summands and using uniqueness of graded lifts up to translation together with the common lowest degree.
+
+		\Needspace{32\baselineskip}
+		Use the grading by degrees of maps on the right hand side of \eqref{f:outerquot}.
+		Adjoin one vector $\omega_i$ from $i$ to $\pi i$ in degree $d$ for each outer vertex $i$, with the indicated idempotent actions and annihilated by the radical.
+		Write $V_j=\Hom_D(W_j,D)$.
+		In the products of radical elements add the following coefficients at $\omega_i$ and no others.
+		\begin{align*}
+			x\in W_i,\ y\in V_{\pi i}\colon\quad
+				&\lambda\big(y(\gamma_i x)\big),\\
+			u\in\mathcal P_D(W_j,W_i),\
+			v\in\mathcal P_D(W_{\pi i},W_j)\colon\quad
+				&\sum_a\lambda\big(y_a(v(\gamma_i x_a))\big),
+				\qquad u=\sum_a x_a y_a .
+		\end{align*}
+		Here $x_a y_a$ denotes $z\mapsto x_a y_a(z)$.
+		If $v=\sum_b z_b t_b$, the second expression is also
+		$\sum_b\lambda(t_b(\gamma_i(u z_b)))$.
+		Indeed, apply $\lambda(rs)=\lambda(s\sigma(r))$ with $r=y_a(z_b)$ and $s=t_b(\gamma_i x_a)$.
+		This proves independence of both decompositions.
+		Only total degree $d$ contributes, by decomposing into homogeneous maps.
+
+		For associativity on three radical factors it suffices to check the added coefficient for a product from $i$ to $\pi i$.
+		With both intermediate vertices inner the equality is
+		$\lambda(y(\gamma_i(xa)))=\lambda(a\,y(\gamma_i x))$.
+		With one inner and one outer it is the corresponding one of the two expressions just proved for the second coefficient.
+		With both outer write the first factor as $\sum_a x_a y_a$.
+		Both bracketings evaluate $y_a$ on the composite of the final two maps at $\gamma_i x_a$ and sum the resulting values of $\lambda$.
+		This proves associativity.
+		The radical stays nilpotent since the added vectors are annihilated by it.
+
+		Use the sum of $\lambda$ on $D$ and the coefficients of the new $\omega_i$ as a linear form.
+		It pairs $W_i$ perfectly with $V_{\pi i}$ by Frobenius duality and the maps $\gamma_i$.
+		The reverse pairing of $V_i$ with $W_i$ is ordinary evaluation followed by $\lambda$.
+		For a nonzero $u$ in the lower right radical, choose $z$ with $uz\ne0$ and then $t$ detecting $\gamma_i(uz)$ in the second expression.
+		The outer vertex idempotents pair with the $\omega_i$.
+		Testing each endpoint block in this way gives nondegeneracy.
+		The algebra is therefore self-injective with the required permutation.
+		Its socle consists of the inner socles and the added lines, so its socle quotient is the one of $A$ by \eqref{f:outerquot}.
+		The indecomposable parameter bound passes through the common quotient, since only finitely many indecomposable projectives are excluded.
+		Now apply Proposition~\ref{f:socle} and Theorem~\ref{f:degree}.
+	\end{proof}

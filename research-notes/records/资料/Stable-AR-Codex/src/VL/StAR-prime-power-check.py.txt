@@ -1,0 +1,82 @@
+"""Exact group-ring checks for the fixed-window family.
+For N=343 additionally enumerate subset sums and small multisets by vertex.
+The large orders are treated using characters and explicit modular lifting.
+"""
+from math import isqrt
+
+
+def lift(N, d):
+    a = 1
+    prod = N
+    for j in range(3, d):
+        if ((prod+1) >> j) & 1:
+            prod += (N*(a+(1 << (j-2)))) << j
+            a += 1 << (j-1)
+    assert prod == N*a*a
+    size, rem = divmod(prod+1, 1 << d)
+    assert not rem and size >= 7 and a >= 5
+    return a, size
+
+
+def check(p, k, explicit=False):
+    assert p % 8 == 7 and k >= 3 and k % 2
+    assert not any(p % j == 0 for j in range(2, isqrt(p)+1))
+    N, n0 = p**k, p**(k-1)
+    d = N-n0
+    assert ((1 << d)-1) % N == 0
+    a, size = lift(N, d)
+    assert (1 << d)*size-N*a*a == 1
+    good = 0
+    for r in range(1, k+1):
+        q = p**r
+        m = N//q
+        # Multiplicity of each q-th root after deleting the p-divisible weights.
+        # The polynomial C_chi is (1-t^(q/p)+...+t^((p-1)*q/p))^m.
+        assert (p-1)*(q//p)*m == d
+        assert sum((-1)**i for i in range(p)) == 1
+        if r == 1:
+            continue
+        good += q-q//p
+        assert q//p >= p
+        for c in range(2, p):
+            val = 0
+            for l in range(1, p):
+                val = int(l in (c-1, c))-val
+                assert val == int(l == c-1)
+    assert good == N-p
+    if explicit:
+        assert N <= 512
+        weights = [v for v in range(N) if v % p]
+        # sub[j] retains the j-th elementary symmetric sum up to degree p.
+        # total retains the sum over all subset sizes, no truncation.
+        sub = [[0]*N for _ in range(p+1)]
+        multi = [[0]*N for _ in range(p+1)]
+        sub[0][0] = multi[0][0] = 1
+        total = sub[0].copy()
+
+        def shift_sum(x, y, v):
+            return [a+b for a, b in zip(x, y[-v:]+y[:-v])]
+        for v in weights:
+            total = shift_sum(total, total, v)
+            for j in range(p, 0, -1):
+                sub[j] = shift_sum(sub[j], sub[j-1], v)
+            for j in range(1, p+1):
+                multi[j] = shift_sum(multi[j], multi[j-1], v)
+        assert total == [((1 << d)-1)//N+int(i == 0) for i in range(N)]
+        assert all(v == v[-p:]+v[:-p] for v in sub[1:p]+multi[1:p])
+        assert multi[p] != multi[p][-p:]+multi[p][:-p]
+        # On the full total composition column use the exact-cover recurrence.
+        z = sub[0].copy()
+        for j in range(1, p+1):
+            s = sum(multi[j-1])*(((1 << d)-1)//N)
+            z = [s+x-y for x, y in zip(multi[j-1], z)]
+            assert min(z) >= 0 and z == z[-p:]+z[:-p]
+    print('p,k', p, k, 'vertices', N+1, 'rank <=', p+1, 'blocks', n0,
+          'explicit group computation' if explicit else 'character check', 'det=1 OK')
+
+
+if __name__ == '__main__':
+    check(7, 3, True)
+    check(7, 5)
+    check(23, 3)
+    check(31, 3)

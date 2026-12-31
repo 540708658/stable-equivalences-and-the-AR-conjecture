@@ -1,0 +1,127 @@
+\section{Excluding the graphs on three vertices}\label{cov:graphs}
+	We keep the notation and assumptions of Section~\ref{cov:loops}.
+	All statements excluding a graph apply also after a tilt, by Lemma~\ref{cov:repeat}.
+
+\subsection{The triangle}
+	\begin{lemma}\label{cov:triangle}
+		The graph cannot be a triangle.
+	\end{lemma}
+	\begin{proof}
+		Write $d_1,d_2,d_3$ for the three off-diagonal entries of $G$, ordered according to the edges.
+		They are positive since there is an arrow along each edge.
+		By Lemma~\ref{cov:sum}, after a choice of numbering,
+		\[
+			G=N^t\operatorname{diag}(d_1,d_2,d_3)N,\qquad
+			N=\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}.
+		\]
+		Thus $b=d_1d_2d_3$.
+		The $d_i$ are pairwise relatively prime, since a prime dividing two of them would give rank at most one modulo that prime, contrary to cyclicity of $\coker G$.
+		The three principal cofactors are equal.
+		By Proposition~\ref{cov:K},
+		\begin{equation}\label{cov:triangle-sum}
+			d_1d_2+d_2d_3+d_3d_1\equiv6\pmod{b-3}.
+		\end{equation}
+		If all $d_i\ge2$, they are at least $2,5,7$ in increasing order, since none is divisible by three.
+		The sum on the left is strictly between six and $b$, using $1/2+1/5+1/7<1$.
+		This is impossible by \eqref{cov:triangle-sum}.
+
+		If one $d_i$ is one, both other entries $x,y$ are at least two by \eqref{cov:3bound} and Lemma~\ref{cov:sum}.
+		Then $b=xy$ and \eqref{cov:triangle-sum} gives $x+y-3\equiv0\pmod{xy-3}$.
+		But $0<x+y-3<xy-3$ since $xy=b\ge8$ and $(x-1)(y-1)>1$.
+	\end{proof}
+
+\subsection{A path with loops at both ends}
+	\begin{lemma}\label{cov:both-loops}
+		The graph cannot be a path with loops at both ends.
+	\end{lemma}
+	\begin{proof}
+		Order the vertices as $E,Y,T$ along the path and write
+		\[
+			G=\begin{pmatrix}d&r&t\\r&a&s\\t&s&g\end{pmatrix}.
+		\]
+		Lemma~\ref{cov:sum} gives $a=r+s$.
+		We first tilt at $E$, which is not rigid.
+		For $j\in Y$, the second radical layer of $P_j$ has no factor in $E$ by the proof of Lemma~\ref{cov:estimate} at $Y$.
+		The quotient $N_j$ of \eqref{f:newsimples} kills all radical components at $Y,T$.
+		Hence $N_jJ^2=N_jJ^3=0$ and the only factor below its top is the one in $E$ in its first layer.
+		For $j\in T$ we have $N_j=S_j$.
+		Consequently only the column for $E$ changes and it becomes $e_Y-e_E$.
+		Both ends still have their loops, one by the shift and one because its simple modules are unchanged.
+		There is no edge between them, as $\Hom_B(S_i,S_j)=0$ for $i\in E$ and $j\in T$ and the new folded graph is symmetric.
+		By connectedness it is again a path with the same ends.
+		The new entries in the indicated positions are
+		\begin{equation}\label{cov:leaf-change}
+			a'=a,\qquad r'=a-r,\qquad s'=s,\qquad t'=s-t.
+		\end{equation}
+		Lemma~\ref{cov:sum} on this new algebra gives $a=a-r+s$.
+		Thus $r=s$ and $a=2r$.
+
+		Next tilt at $Y$ starting with the original algebra.
+		By Lemma~\ref{cov:neighbour} the two ends become rigid and both edges remain.
+		An edge between the ends is impossible by Lemma~\ref{cov:triangle}.
+		The column for $Y$ is $e_E-e_Y+e_T$, so $G'_{EE}=d$ and $G'_{EY}=d-r+t$ for this change.
+		Applying \eqref{cov:3bound} at the new end $E$ gives $r\le t+1$.
+		On the other hand, the path obtained in \eqref{cov:leaf-change} has $t'=r-t\ge1$.
+		Hence $r=t+1$.
+		The bound $r\le t+1$ applies also to the path in \eqref{cov:leaf-change}, where $r'=r$ and $t'=1$.
+		Since $t\ge1$ on the original path, we have proved
+		\[
+			a=4,\qquad r=s=2,\qquad t=1 .
+		\]
+
+		At each end the top, the internal arrow and the socle give $d,g\ge3$.
+		Indeed the projective has two arrows leaving its vertex, so its simple socle lies in the second radical power.
+		Put $x=d-1$ and $y=g-1$.
+		Expanding $\det G$ gives $b=xy$, and the cofactor at $Y$ is $dg-1=xy+x+y$.
+		As $Y$ is rigid, Proposition~\ref{cov:K} again gives $x+y-3\equiv0\pmod{xy-3}$.
+		This contradicts the same strict inequalities as in the proof of Lemma~\ref{cov:triangle}.
+	\end{proof}
+
+\subsection{The remaining paths}
+	\begin{proposition}\label{cov:exclude-I}
+		Case \textup{(I)} of Proposition~\ref{int:case-I} is impossible.
+	\end{proposition}
+	\begin{proof}
+		It remains to exclude three possibilities by Lemma~\ref{int:other-quiver} and the preceding two lemmas.
+		First suppose that just the end $T$ has a loop.
+		In the order $E,Y,T$ the matrix in \eqref{cov:three-K} has the form
+		\[
+			K=\begin{pmatrix}1&x&0\\ x&1&y\\0&y&z\end{pmatrix}.
+		\]
+		Tilt at $E$.
+		The simple modules in $T$ are unchanged and still give a loop.
+		The neighbors of $E$ are unchanged by Lemma~\ref{cov:neighbour}, so the connected graph is a path with middle vertex $Y$.
+		The latter is rigid by Lemma~\ref{int:other-quiver}.
+		The new column for $E$ is $e_Y-e_E$.
+		By \eqref{cov:three-tilt} the new entry at $(Y,Y)$ gives $2+2x=1$.
+
+		Tilt instead at $Y$ starting with the original path.
+		The new column is $e_E-e_Y+e_T$.
+		There is no edge between the ends by Lemma~\ref{cov:triangle}, and $T$ is now rigid by Lemma~\ref{cov:neighbour}.
+		The entries of $K'$ at $(E,T)$ and $(T,T)$ give
+		\[
+			1+x+y=0,\qquad z+2y+1=1 .
+		\]
+		Thus $x=y=-1/2$ and $z=1$.
+		This yields $\det K=1/2$ in $\Z/H\Z$, whereas \eqref{cov:three-K} gives $2/3$.
+		The difference is a unit and $H>1$.
+
+		If there is no loop, use the same matrix with $z=1$ and tilt at $Y$.
+		The middle vertex remains rigid and its two edges remain.
+		A triangle, a loop at one end or loops at both ends have already been excluded.
+		Both ends are therefore rigid.
+		The two new diagonal entries give $2+2x=2+2y=1$, resulting in the same determinant contradiction.
+
+		Finally, if $Y$ has a loop then both ends are rigid.
+		Tilt at one end.
+		By Lemma~\ref{cov:neighbour} that end stays rigid, the loop at $Y$ disappears and the simples at the other end are unchanged.
+		The resulting graph has no loop, a case already excluded.
+	\end{proof}
+
+	\begin{corollary}\label{cov:reduction-end}
+		Suppose $A,B$ are as in Theorem~\ref{int:reduction}.
+		Then either $s(A)=s(B)$ or the comparison can be made between two algebras each having a rigid orbit, with all ordinary simple modules still fixed by $\tau^2$ up to isomorphism.
+	\end{corollary}
+	\begin{proof}
+		Apply Theorem~\ref{int:reduction} and Propositions~\ref{cov:exclude-II} and~\ref{cov:exclude-I}.
+	\end{proof}

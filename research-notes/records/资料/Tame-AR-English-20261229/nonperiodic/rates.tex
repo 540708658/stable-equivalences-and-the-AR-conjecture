@@ -1,0 +1,345 @@
+\section{The rate of translation and the ranks of the tubes}\label{np:rates-section}
+
+\subsection{A relation on isomorphism classes}
+	We shall use the following consequence of Lemma~\ref{t:poles}.
+	For $X\in\mathcal N$ and a direction $i$ there exists a morphism $u\colon V\to X$, with $V\in\mathcal N$, which is surjective on the general fiber of $i$ and zero on those of all other directions.
+	In fact, in the filtration given by evaluation at one fixed homogeneous mouth in each direction one can prescribe an invertible leading coefficient in direction $i$, with zero entries in all other directions.
+	This first gives a morphism $X\to T^nX$, where $T$ is the product of the fixed evaluations.
+	In the last paragraph of the proof of Proposition~\ref{np:evaluation}, the equation $gq_X=q_Y f$ allows us to apply the inverse of each evaluation simultaneously to source and target, preserving every general rank.
+	This gives the required $u$.
+	If $b_i(X)=0$ we may take $V=0$.
+
+	For each $\sigma$-orbit $o$ choose $Z_o\in\mathcal N$ by Corollary~\ref{t:one-orbit}, so that
+	\begin{equation}\label{np:one-orbit}
+		b_i(Z_o)>0\quad(i\in o),\qquad b_i(Z_o)=0\quad(i\notin o).
+	\end{equation}
+	We record also the rank equality used in that construction.
+	For a triangle $X\xrightarrow{f} Y\to Z\to\Sigma X$ we have
+	\begin{equation}\label{np:cone-ranks}
+		b_i(Z)=b_i(Y)-\chi_i(f)+b_i(\Sigma X)-\chi_i(\Sigma f).
+	\end{equation}
+	Indeed apply $H(N_l(C),-)$, divide the dimensions by $l$ and let $l$ tend to infinity, where $C$ has direction $i$.
+	This equality applies to any family of tubes.
+	Further, every general mouth has a nonzero simple quotient, so $b_i(S)>0$ for all $i$.
+
+	\begin{proposition}\label{np:relation}
+		There are integers $p>0$ and $a_o\ne0$, one for each $\sigma$-orbit $o$, such that every isomorphism class in $\mathcal N$ has finite orbit under
+		\[
+			W=\tau^p\prod_o\Theta_o^{a_o}.
+		\]
+	\end{proposition}
+	\begin{proof}
+		For a fixed object $L$, consider all $UL$, where
+		\[
+			U=\tau^n\prod_o\Theta_o^{l_o},\qquad n,l_o\in\Z .
+		\]
+		By Lemma~\ref{np:general-evaluation} the dimensions of the stable endomorphism and self-extension spaces are constant on this family.
+		If $P$ is periodic, then $U^{-1}P=\tau^{-n}P$.
+		As in the proof of Lemma~\ref{np:disjoint-orbits}, these objects have bounded dimension when $P$ has bounded dimension.
+		Thus Proposition~\ref{np:uniform} applies to all $UL$ simultaneously.
+
+		Let $r$ be the number of $\sigma$-orbits, put $X=S\oplus\Omega S$ and consider the integer tuples satisfying
+		\[
+			0\le n\le N,\qquad KN\le l_o\le(K+1)N \quad\text{for all }o,
+		\]
+		where $K$ is a positive integer to be chosen.
+		For fixed $K$ we have $h(UX,S)=O(N)$.
+		Indeed, each evaluation changes this dimension by at most a constant, by the long exact sequence and preservation of all the $b_i$.
+		Each translation also changes it by a bounded amount by Lemma~\ref{f:bounded}, since the stable endomorphism dimension is fixed.
+		By~\eqref{np:uniform-formulas} and $b_i(S)>0$, each $a_i(UX)$ is $O(N)$.
+
+		We have $\Omega X\cong\Omega S\oplus\tau S$, since $\nu$ permutes the simple modules.
+		The coefficients of~\eqref{np:uniform-formulas} are additive up to bounded error, by linear independence of the $y_i$.
+		Apply the last assertion of Proposition~\ref{np:uniform} to $UX$ and $US$.
+		Since $U$ commutes with $\Omega$ and $\tau$, this gives
+		\[
+			a_{\sigma^{-1}i}(UX)=a_i(UX)+O(1).
+		\]
+		The coefficients are integers and the error vector in the state formula is integral and bounded.
+		It follows that only $O(N^r)$ states $x_{UX}$ occur.
+
+		For each orbit take the object $Z_o$ of~\eqref{np:one-orbit}.
+		The operations $\Theta_{o'}$ with $o'\ne o$ fix $Z_o$, since the corresponding evaluation sources are zero.
+		Moving these operations to the other argument and using~\eqref{np:linear-evaluation} gives
+		\[
+			h\left(\prod_{o'}\Theta_{o'}^{l_{o'}}X,Z_o\right)
+			=l_o\sum_{i\in o} b_i(X)b_i(\Omega Z_o)+O(1).
+		\]
+		The coefficient of $l_o$ is positive.
+		The change due to $\tau^n$ has absolute value at most $CN$ for a constant independent of $K$, again by Lemma~\ref{f:bounded}.
+		Fix $K$ so large that $h(UX,Z_o)\ge cN$ for some $c>0$ and all $o$ when $N$ is large.
+
+		For each state $x$ which occurs in this box choose one general module $M_x$ satisfying, simultaneously for all $U$ with $x_{UX}=x$,
+		\begin{equation}\label{np:common-general}
+			h(M_x,US)\le h(UX,US)=h(X,S),\qquad
+			h(M_x,Z_o)\ge h(UX,Z_o)-C_o .
+		\end{equation}
+		The first inequalities follow by upper semicontinuity, since the box is finite.
+		Only the second inequalities require uniform estimates.
+		They follow from Lemma~\ref{np:rank-error} for the fixed tests $1_{Z_o}$ and the uniform bound on $c(UX,UX)$.
+
+		The dimension of the top of $U^{-1}M_x$ is $h(U^{-1}M_x,S)$, so the first inequalities bound its dimension.
+		Write $U^{-1}M_x=Y_U\oplus P_U$ with $Y_U\in\mathcal N$ and $P_U$ periodic.
+		There are only finitely many possibilities for $Y_U$ by Lemma~\ref{f:tame}, and the dimensions of $UP_U$ are bounded.
+		For all large $N$, $Y_U$ must have positive rank somewhere on each orbit $o$.
+		Otherwise $\Theta_o$ fixes $Y_U$ and we obtain
+		\[
+			h(UY_U,Z_o)=h(\tau^n Y_U,Z_o)=O(1)
+		\]
+		by Lemma~\ref{np:disjoint-orbits} and the finite list of possible $Y_U$.
+		This contradicts the second inequality in~\eqref{np:common-general}.
+
+		There are $(N+1)^{r+1}$ tuples in the box.
+		For large $N$, two different tuples, giving operations $U,V$, yield the same pair $(x,Y_U)=(x,Y_V)$.
+		Put $Y=Y_U$.
+		Then $UY\cong VY$, since both are the nonperiodic part of the same $M_x$.
+		In particular $W=V^{-1}U$ fixes $Y$ and all $\Omega^j Y$.
+		A finite sum $Z$ of these shifts has positive rank in every direction.
+		For each $L\in\mathcal N$ the numbers $h(W^t L,Z)$ are constant.
+		By~\eqref{np:uniform-formulas} all the coefficients $a_i(W^t L)$ are bounded, so the states and dimensions of $W^t L$ are bounded.
+		Lemma~\ref{f:tame} gives finiteness of this orbit.
+
+		If the translation exponent of $W$ were zero, some evaluation exponent would be nonzero.
+		Taking $W$ or $W^{-1}$, we could assume that the latter exponent is positive.
+		On $Z_o$ for the corresponding orbit, all other evaluations act trivially, and~\eqref{np:linear-evaluation} gives unbounded stable Hom dimensions to $S$ along the positive iterates, a contradiction.
+		After replacing $W$ by its inverse if necessary, we have $p>0$.
+		If $a_o=0$, the orbit of $Z_o$ under $W$ would be its orbit under $\tau^p$.
+		This is impossible since $Z_o$ is nonzero and has no periodic summands.
+	\end{proof}
+
+\subsection{Positivity}
+	\begin{lemma}\label{np:signed-rate}
+		Put $\kappa_i=a_o/p$ for $i\in o$, with $p,a_o$ as in Proposition~\ref{np:relation}.
+		For $X,Y\in\mathcal N$ we have
+		\[
+			\epsilon_i(X,\tau^nY)=-n\kappa_i b_i(X)b_i(Y)+O_{X,Y}(1)
+			\qquad(n\in\Z).
+		\]
+	\end{lemma}
+	\begin{proof}
+		We first show that for $B'=\prod_{j\ne i}\Theta_j^{l_j}$ the numbers $d_i(X,B'Y)$ are bounded independently of the integers $l_j$.
+		It suffices to take $l_j\ge0$.
+		In fact, postcomposition with an evaluation morphism is injective on the general image in direction $i$, and we can increase negative exponents to zero.
+
+		Take $u\colon V\to X$ as in the first paragraph of this section.
+		For $f\colon X\to B'Y$ the composite $fu$ is generically zero in each direction $j\ne i$.
+		In particular it vanishes on evaluation at the mouth used in the last operation.
+		By Serre duality, as in Proposition~\ref{np:evaluation}, its composite with the last map of the evaluation triangle is zero.
+		Hence $fu$ lifts to the preceding target.
+		Since the evaluation morphism is generically invertible in every direction, the lift is still generically zero in the other directions.
+		Continuing, we obtain a lift to $Y$.
+		Precomposition by $u$ is injective on the general image in direction $i$, and consequently $d_i(X,B'Y)\le d_i(V,Y)$.
+		By simultaneous invariance,
+		$d_i(B'Y,\tau X)=d_i(Y,(B')^{-1}\tau X)$ is bounded as well.
+
+		Choose $t>0$ such that $W^tY\cong Y$.
+		For $n=ptl+r$ with $0\le r<pt$ we have
+		\[
+			\tau^nY\cong\prod_o\Theta_o^{-tla_o}\tau^rY .
+		\]
+		Apply~\eqref{np:turn} at the homogeneous mouths in direction $i$.
+		The operation in that direction contributes $-tla_{o(i)}b_i(X)b_i(Y)$.
+		The other operations contribute a bounded term by the preceding argument applied to the finitely many $\tau^rY$.
+		This gives the formula.
+	\end{proof}
+
+	\begin{lemma}\label{np:positive-rate}
+		For every $i$ and $X\in\mathcal N$ we have $\epsilon_i(X,X)\ge0$.
+		Consequently $\kappa_i>0$ for every $i$.
+	\end{lemma}
+	\begin{proof}
+		We may suppose that $b_i(X)>0$.
+		Choose a nonempty finite set $\Gamma_0$ of general homogeneous mouths of direction $i$ for which simultaneous evaluation of $H(X,\tau X)$ has rank $d_i(X,\tau X)$.
+		Indeed, if $\chi_i(f)=0$ then $H(U,f)=0$ on the entire tube by the layer formula in the proof of Proposition~\ref{np:evaluation}.
+		If $\chi_i(f)>0$, Proposition~\ref{t:generic} gives a mouth attaining this rank in any prescribed nonempty open subset of the general family.
+		Thus the intersection of the kernels over such an open subset is $K_i(X,\tau X)$.
+		Finitely many mouths suffice since the space is finite dimensional.
+		We may impose the same rank on each of $n$ sets of this size, with all the mouths in these sets pairwise distinct and avoiding each other's adjacent shifts.
+		Indeed, the rank condition is open on the strata where the relevant Hom spaces have their general dimensions.
+		Denote the union by $\Gamma$.
+		Write $s_G=h(G,X)=b_i(X)$ and $c=\sum_{G\in\Gamma_0}s_G^2$.
+
+		Put $M=X^n$.
+		At each $G\in\Gamma$ choose an $s_G$-dimensional subspace $U_G$ of $H(G,M)$.
+		Use a basis of each subspace to form a triangle
+		\[
+			L=\bigoplus_{G\in\Gamma}G^{s_G}\xrightarrow{\alpha}
+			M\xrightarrow{q}Y\longrightarrow\Sigma L .
+		\]
+		The computation of the mouth values in Proposition~\ref{np:evaluation} used only the independence of the chosen maps to compute the rank of the first map and the kernel of its suspension.
+		Since $\tau G\cong G$, these two numbers are both $s_G$ at $G$ and both zero at the other mouth objects outside $\Gamma$.
+		Thus $Y$ has the same mouth values and general ranks as $M$, and $\ker H(G,q)=U_G$.
+		The argument excluding summands in $\mathcal U$ or $\mathcal W$ applies unchanged.
+		In particular $Y\in\mathcal N$.
+
+		As in the proof of~\eqref{np:mouth-differences}, every map $M\to Y$ with zero general value in direction $i$ has zero composite to $\Sigma L$.
+		We obtain
+		\[
+			d_i(M,Y)=d_i(M,M)+h(L,\tau M)
+			-\rk\big(H(M,\tau M)\longrightarrow H(L,\tau M)\big).
+		\]
+		The rank subtracted is at most $n^2d_i(X,\tau X)$.
+		For the $j$th set of mouths choose $U_G$ to be the full space of maps to the $j$th summand $X$ of $M$.
+		The rank is then $n^2d_i(X,\tau X)$, since every matrix entry is tested on an entire set.
+		Thus equality holds on a nonempty open subset of the product of Grassmannians.
+		On that open subset we have
+		\[
+			d_i(M,Y)=n^2(\epsilon_i(X,X)+c).
+		\]
+
+		The parameter space of the subspaces has dimension $n(n-1)c$.
+		For each fixed $n$ the possible $Y$ have bounded dimension and no periodic summands.
+		There are therefore only finitely many isomorphism classes by Lemma~\ref{f:tame}.
+		Fix a representative $Y$ of one of these classes.
+		Every collection of subspaces which yields this class is recovered as the kernels of the matrices of a morphism $M\to Y$ evaluated on $\Gamma$.
+		The kernels are independent of the chosen isomorphism to the representative.
+		The image of the simultaneous evaluation of $H(M,Y)$ has dimension at most $d_i(M,Y)$, and taking kernels is regular on each rank stratum.
+		The above open set is covered by finitely many such images of rank strata.
+		Hence
+		\[
+			n(n-1)c\le n^2(\epsilon_i(X,X)+c).
+		\]
+		Letting $n$ tend to infinity proves the first assertion.
+
+		For $a(u)=\epsilon_i(X,\tau^u X)$ we have $a(1-u)=-a(u)$.
+		Put $X_N=\bigoplus_{j=0}^{N-1}\tau^j X$.
+		By additivity on direct sums and Lemma~\ref{np:signed-rate},
+		\[
+			\begin{aligned}
+				0\le 2\epsilon_i(X_N,X_N)
+				&=\sum_{j,l=0}^{N-1}\big(a(l-j)-a(l-j+1)\big)\\
+				&=\sum_{j=0}^{N-1}\big(a(-j)-a(N-j)\big)\\
+				&=N^2\kappa_i b_i(X)^2+O_X(N).
+			\end{aligned}
+		\]
+		Since $\kappa_i\ne0$ by Proposition~\ref{np:relation}, the assertion follows.
+	\end{proof}
+
+\subsection{The principal tubes and the simple modules}
+	\begin{proposition}\label{np:principal}
+		For every direction $i$ there is precisely one completion point and at most one nonhomogeneous tube in $\mathcal U$ of that direction.
+		Take the latter as $C_i$ if it exists, and otherwise choose any homogeneous tube of the direction.
+		Put $r_i=r_{C_i}$.
+		Then $\kappa_i=1/r_i$ and, for $X,Y\in\mathcal N$,
+		\begin{equation}\label{np:principal-form}
+			Q(X,Y)=\sum_i\sum_{U\in\partial C_i}v_U(X)v_U(Y)
+			+(\lambda(M_X),\lambda(M_Y)).
+		\end{equation}
+	\end{proposition}
+	\begin{proof}
+		Denote the set of completion points over $i$ by $E_i$.
+		For a tube $C$ in direction $i$ write $v_C^0(X)$ for the column $(v_U(X))_{U\in\partial C}$ minus the constant column with entry $b_i(X)/r_C$.
+		Theorem~\ref{t:form} gives
+		\[
+			\begin{aligned}
+				Q(X,Y)&=\epsilon(X,Y)+\epsilon(Y,X)\\
+				&=\sum_i k_i b_i(X)b_i(Y)+\sum_C(v_C^0(X),v_C^0(Y))
+				    +(\lambda(M_X),\lambda(M_Y)),\\
+				k_i&=2-|E_i|-\sum_{C\text{ in direction }i}(1-1/r_C).
+			\end{aligned}
+		\]
+		All scalar products are taken over the integers or the rationals.
+		The vector $\lambda$ has one coordinate for each unpaired rank one summand, and one difference of multiplicities for each pair.
+		The integers $|E_i|$ are positive and $k_i$ is constant on $\sigma$-orbits.
+
+		Let $Y$ be the sum of all the nonperiodic simple modules.
+		Then $b_i(Y)>0$ for every $i$.
+		By Proposition~\ref{t:paired} the restrictions of these simple modules contain no unpaired rank one summands.
+		Thus $\lambda(M_{\tau Y})=-\lambda(M_Y)$.
+		Choose $l>0$ divisible by two, by all nonhomogeneous tube ranks in $\mathcal U$, and by $p$ times the period of $Y$ under $W$.
+		There are only finitely many of the indicated nonhomogeneous tubes by Theorem~\ref{t:form}.
+		Average $Q(X,\tau^jY)$ for $0\le j<l$.
+		The centered mouth columns have mean zero, as do the restriction coordinates.
+		On the other hand,
+		\[
+			Q(X,Z)=\epsilon(X,Z)-\epsilon(X,\tau Z),\qquad
+			\tau^lY\cong\prod_o\Theta_o^{-la_o/p}Y .
+		\]
+		Using~\eqref{np:turn} for all directions together, we get
+		\[
+			\sum_i k_i b_i(X)b_i(Y)
+			=\frac{\epsilon(X,Y)-\epsilon(X,\tau^lY)}{l}
+			=\sum_i\kappa_i b_i(X)b_i(Y).
+		\]
+		Take $X=Z_o$ as in~\eqref{np:one-orbit}, successively for every orbit.
+		This proves $k_i=\kappa_i>0$ by Lemma~\ref{np:positive-rate}.
+		Since each nonhomogeneous tube contributes at least $1/2$ to the sum subtracted in $k_i$, we obtain $|E_i|=1$ and at most one such tube.
+		It follows that $k_i=1/r_i$.
+		Adding back the mean of the mouth column gives~\eqref{np:principal-form}.
+	\end{proof}
+
+	We refer to $C_i$ as a principal tube of direction $i$.
+	A position at the mouth of a principal tube is used by a visible simple module $S_j$ if $v_U(S_j)>0$ at that position.
+	By Proposition~\ref{t:epsilon} we have $d(S_j,S_j)=1$ and $d(S_j,\tau S_j)=0$ for a visible simple module.
+	For two distinct visible simple modules $S_j,S_l$ we have
+	\[
+		Q(S_j,S_l)=-d(S_l,\tau S_j)-d(S_j,\tau S_l)\le0.
+	\]
+	Thus the vector in~\eqref{np:principal-form} for a visible simple module is an integral vector of squared length two.
+	Its mouth entries are nonnegative and at least one of them is positive.
+	There are precisely two possibilities.
+	\begin{enumerate}
+		\item The module uses one position, with value one.
+		Its restriction is a single paired rank one summand.
+		\item The module uses two different positions, with value one at both.
+		Its restriction has $\lambda=0$ and is fixed by $\tau$.
+	\end{enumerate}
+	Here we used Theorem~\ref{t:lattices} and Proposition~\ref{t:paired}, and the fact that the sum of the ranks at the completion points equals the total general rank, since each direction has just one point.
+	In particular a position can be used twice only by two modules of the first kind whose restrictions are partners.
+	No position is used three times.
+
+	Let $a$ be the number of visible simple modules of the first kind, $d_0$ the number of positions used twice, and $z$ the number of simple modules in $\mathcal W$.
+	We claim that
+	\begin{equation}\label{np:ordinary-count}
+		2s(A)=\sum_i r_i+a+d_0+2z .
+	\end{equation}
+	Indeed, if $p_0$ denotes the number of visible simple modules, the number of positions used is $2p_0-a-d_0$.
+	By Proposition~\ref{t:mesh}, the number of positions not used in a principal tube $C$ is $z_C+z_{\Ser C}$, where $z_C$ denotes the number of simple modules in $C$.
+	There are no simple modules in homogeneous tubes.
+	Each nonhomogeneous tube in the family is principal, and the Serre functor permutes these tubes.
+	Thus the number of unused positions is twice the number of simple modules in $\mathcal U$.
+	Adding the contributions proves~\eqref{np:ordinary-count}.
+
+	\begin{lemma}\label{np:parity}
+		For any compatible family closed under shifts the function $X\mapsto\sum_i b_i(X)\pmod2$ is additive on triangles.
+	\end{lemma}
+	\begin{proof}
+		Let $\sigma$ denote the permutation of the chosen directions induced by $\Sigma$, as in Section~\ref{sec:form}.
+		In~\eqref{np:cone-ranks} we have $\chi_i(\Sigma f)=\chi_{\sigma^{-1}i}(f)$ by change of variables in the rank functions.
+		As $\sigma$ permutes the directions, the sum of the two ranks subtracted is even.
+	\end{proof}
+
+	\begin{proposition}\label{np:no-unit}
+		Under the hypotheses of Proposition~\ref{np:principal}, if no unit exists then $a=d_0=z=0$ and
+		\[
+			2s(A)=\sum_i r_i.
+		\]
+		If a unit exists, every direction admits a unit and every rank one restriction summand occurs as the entire restriction of a unit.
+	\end{proposition}
+	\begin{proof}
+		Draw an edge from each $i$ to $\sigma i$ and join the two directions of any visible simple module of the second kind.
+		Mark a direction if there is a simple module of the first kind in it.
+		If there is a unit then there is a mark, by Lemma~\ref{np:parity} applied along a composition series.
+
+		Consider a connected component without a mark.
+		For a visible simple module $L$ supported on this component we have $\tau M_L\cong M_L$.
+		It has no extensions in either direction with a simple module $T$ in $\mathcal W$.
+		In fact $h(T,\tau L)=h(T,L)=0$ by evaluating the restrictions.
+		Also $h(L,\tau T)=h(\Ser^{-1}T,\tau^{-1}L)=h(L,T)=0$ by Serre duality and restriction.
+		If $T$ is visible on another component, the general images from $T$ to $\tau L$ and from $\tau L$ to $\Ser T$ are zero by disjointness of the supports and their shifts.
+		The remaining term in~\eqref{np:three-terms} is $\phi(M_T,M_L)=0$.
+		In the reverse direction $h(L,\tau T)=h(\tau^{-1}L,T)=0$ by the same argument, since $\phi(M_L,M_T)=0$.
+		A simple module lying in a chosen tube can have an extension with a visible simple module only along the orbit of its own direction, by the mouth formula and Serre duality.
+		Two simple modules in chosen tubes belonging to different components are orthogonal in degree one.
+		The same holds for a simple module in a chosen tube and one in $\mathcal W$, since both subcategories are closed under shifts.
+
+		Every direction occurs on a visible simple module since $b_i(S)>0$.
+		Connectedness of the ordinary quiver now implies that if there is a mark, every component has a mark.
+		Starting with a simple unit, we obtain units along the $\sigma$-edges by shifts.
+		Along an edge coming from a module of the second kind we subtract the known unit from its rank vector, using the realization of nonnegative differences in Lemma~\ref{t:realize}.
+		Removing the periodic part gives the required unit in the other direction.
+		The same realization lemma, with one completion point per direction, now realizes any given rank one summand.
+
+		If there is no unit then there are no marks and there are no simple modules in $\mathcal W$, by the extension vanishings and connectedness.
+		Equation~\eqref{np:ordinary-count} gives the formula.
+	\end{proof}

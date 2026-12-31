@@ -1,0 +1,103 @@
+"""Independent integer calculations for the two cyclic factors.
+No external packages. Run using python -B StAR-shift-window-check.py.
+"""
+from math import isqrt
+
+
+def squares(n):
+    # Try large first coordinates before searching the smaller remainders.
+    while n and n % 4 == 0:
+        return [2*x for x in squares(n//4)]
+    for a in range(isqrt(n), -1, -1):
+        rem = n-a*a
+        if rem % 8 == 7:
+            continue
+        for b in range(isqrt(rem), -1, -1):
+            rest = rem-b*b
+            for c in range(isqrt(rest), -1, -1):
+                d = isqrt(rest-c*c)
+                if c*c+d*d == rest:
+                    return [a, b, c, d]
+    raise AssertionError(n)
+
+
+def det(x):
+    x = [r[:] for r in x]
+    old = 1
+    for k in range(len(x)-1):
+        pivot = x[k][k]
+        assert pivot > 0
+        for i in range(k+1, len(x)):
+            for j in range(k+1, len(x)):
+                x[i][j], t = divmod(pivot*x[i][j]-x[i][k]*x[k][j], old)
+                assert t == 0
+        old = pivot
+    return x[-1][-1]
+
+
+def trans(m):
+    return list(map(list, zip(*m)))
+
+
+def gram(m, n):
+    return [[sum(u*v for u, v in zip(x, y)) for y in n] for x in m]
+
+
+def check(p, h):
+    n = p*h
+    d = p*(h-1)
+    sub = [[0]*n for _ in range(d+1)]
+    multi = [[0]*n for _ in range(p+1)]
+    sub[0][0] = multi[0][0] = 1
+
+    def minus(i, j):
+        return ((i//h-j//h) % p)*h + (i%h-j%h) % h
+    shift = [[minus(i, j) for j in range(n)] for i in range(n)]
+
+    def conv(a, b):
+        return [sum(a[j]*b[z] for j, z in enumerate(row)) for row in shift]
+
+    def zero_v(x):
+        return all(x[i]-x[i//h*h]-x[i%h]+x[0] == 0 for i in range(n))
+
+    for j in range(n):
+        if j % h == 0:
+            continue
+        for l in range(d, 0, -1):
+            for i in range(n):
+                sub[l][i] += sub[l-1][shift[i][j]]
+        for l in range(1, p+1):
+            for i in range(n):
+                multi[l][i] += multi[l-1][shift[i][j]]
+    old = list(map(sum, zip(*sub)))
+    cartan = [[old[z] for z in row] for row in shift]
+    a = squares((2**(h-1)-1)//h)
+    b = squares((2**d-2**(h-1))//n)
+    r = 4*p+4
+    u = [[a[j % 4] if j//4 == i//h else 0 for j in range(4*p)]+b for i in range(n)]
+    l = [[1]*r]+[[5+int(j == i) for j in range(r)] for i in range(1, r)]
+    l[0] = [x+1 for x in l[1]]
+    assert det(l) == 1
+    assert gram(u, u) == [[x-int(i == j) for j, x in enumerate(row)] for i, row in enumerate(cartan)]
+    links, extra = gram(u, l), gram(l, l)
+    assert all(zero_v(x) and min(x) >= 5 for x in trans(links))
+    total = [x+y for x, y in zip(cartan, links)]+[x+y for x, y in zip(trans(links), extra)]
+    assert det(total) == 1
+    z = [sub[0]]+[[0]*n for _ in range(d)]
+    for s in range(1, p+1):
+        raw = [[t-y for t, y in zip(conv(layer, multi[s-1]), z[l])]
+               for l, layer in enumerate(sub)]
+        assert not any(raw[0]) and all(min(x) >= 0 for x in raw)
+        z = raw[1:]+[[0]*n]
+        assert z[0] == multi[s] and z[-2] == multi[s-1]
+        assert zero_v(list(map(sum, zip(*z))))
+        assert [j for j, v in enumerate(z) if not zero_v(v)] == [p*q-s for q in range(1, h)]
+        if s < p:
+            assert zero_v(multi[s])
+    print('p,h', p, h, 'vertices', n+r, 'codimension', (p-1)*(h-1),
+          'det 1, layers checked through', p, 'OK')
+
+
+if __name__ == '__main__':
+    for pair in [(5, 3), (7, 3), (5, 7), (7, 5), (13, 3), (11, 5)]:
+        check(*pair)

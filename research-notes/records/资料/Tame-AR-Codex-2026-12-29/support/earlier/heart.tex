@@ -1,0 +1,42 @@
+\subsection{去底投射子模和半单商的支撑}\label{sec:heart}
+置顶 2 的 \src{StAR-heartcut} 第 1 节把非单的 $X_i$ 写为
+\[
+    0\longrightarrow \bar P(a_i)\longrightarrow X_i
+                   \longrightarrow T(b_i)\longrightarrow0,\qquad
+    \bar P_v=B f_v/\operatorname{soc}B f_v .                       \tag{S19}
+\]
+括号内是直和重数列。以 $P,Q'$ 分别记 $a_i,b_i$ 所用顶点的并集，$H$ 为 $B$ 的箭数矩阵。该稿给出的单向计数上界是
+$|P|+|Q'|-\max\{\operatorname{rank} H_{P,Q'},\operatorname{rank} H_{\pi P,Q'}\}$。
+下面采纳置顶 3 同步稿式 (10) 的内射包论证，把先前仅对箭的检查加强为整个 Cartan 子块的检查。零块和计数只用加性稳定等价，转移符号仍在本节归一化等价的前提下。
+
+\begin{proposition}\label{prop:heart}
+假设全部非单像都容许 \textup{(S19)}，取定一组这样的切分。允许 $P,Q'$ 重合。则
+\[
+                    (C_B-I-\Pi)_{P\setminus Q',\,Q'\setminus P}=0 .\tag{S27}
+\]
+特别地，从 $Q'\setminus P$ 到 $P\setminus Q'$ 没有箭。若 $P\cap Q'=\varnothing$，则所有 $b_i$ 实际都是零，单模像在未匹配点恰好是全部去底投射模，各出现一次，且 $\epsilon(F)=1$。
+\end{proposition}
+\begin{proof}
+\textbf{一、核实顶和底。}
+将 $P(b_i)=\bigoplus_v (B f_v)^{b_i(v)}$ 的投射盖提升到 $X_i$，在 $JP(b_i)$ 上得到到 $\bar P(a_i)$ 的映射。若某分量 $JB f_v\to\bar P_u$ 在顶上非零，则它是满射。两模都被 $\operatorname{soc}B$ 杀掉，靶在这个商代数上投射，故满射分裂。源有单底，故该分量是同构。这会使 $B f_v\to X_i$ 在根基上单射，从而整体单射。因 $B$ 自入射，$X_i$ 有投射项，矛盾。于是
+\[
+     JX_i=J\bar P(a_i),\qquad \operatorname{top}X_i=T(a_i+b_i).
+\]
+非单不可分解模的底在根基内，故每个底因子一定来自某个 $\bar P_u$。由稳定正交和检测，$P\cup Q'$ 恰为未匹配点集 $Q$，每个 $v\in Q$ 也在某个非单像的底上出现。对 $v\in Q$ 有 $J^2 B f_v\ne0$，理由与定理 \ref{thm:twoall} 记号段相同。因而每个 $\bar P_u$ 的底都是其原投射模的第二底层。该层中 $T_v$ 的重数是 $H_{\pi u,v}$，见引理 \ref{lem:lo} 中的完全配对。
+
+\textbf{二、用具有指定顶底的商模检验。}
+若 $v\in Q'\setminus P,\ u\in P\setminus Q'$，且 $0\ne w\in f_u J\bar P_v$，则 $Bw$ 有单顶 $T_u$。把 $Bw\to T_u\hookrightarrow I(T_u)$ 沿包含延拓到 $\bar P_v$，以 $Z$ 记其像。$Z$ 是 $Bf_v$ 的非零真商，有单顶 $T_v$ 和单底 $T_u$，且 $JZ\ne0$，故非投射。
+
+任取 $X_i\to Z$。匹配的单模不能映到 $Z$ 的底。对非单像，$\bar P(a_i)$ 只能映入 $JZ$，因为其顶不含 $T_v$。把各个顶生成元的值提升到 $JB f_v$，所得从各投射模出发的箭杀掉原投射的底，因正则模的底右乘根基为零。故限制在 $\bar P(a_i)$ 的箭经 $B f_v$ 分解，到该投射模的箭可用内射性延拓到 $X_i$。减去此因子化，余下箭穿过 $T(b_i)$，而 $b_i$ 不含 $u$。这样所有稳定箭均为零，违反检测性。因此 $f_u J\bar P_v=0$，这正是 \textup{(S27)}。因 $J^2 B f_v\ne0$，原投射的单底在 $J^2 B f_v$ 中，故相应箭数也为零。
+
+\textbf{三、排除全部半单商并判号。}
+写 $S=H^{\mathsf T}\Pi,\ D=C_B-I-\Pi$，则 $\operatorname{soc}X_i=T(Sa_i)$。由 \src{StAR-heartcut} 式 (3)、(4) 有
+\[
+ p(X_i,X_j)=a_i^{\mathsf T}D a_j+b_i^{\mathsf T}S a_j,
+ \qquad b_i^{\mathsf T}S a_j=a_i^{\mathsf T}H b_j .
+\]
+核对第一式时将因子化限制到 $\bar P(a_i)$，由内射性限制满。取值恰在 $JX_j$，因任意此种取值可从投射盖的根基提升。限制核是所有 $T(b_i)\to\operatorname{soc}X_j$，这些箭与商映射的复合因稳定正交且不可逆而经投射分解。第二式由 $p(X_i,X_j)=p(X_j,\nu X_i)$，取第 $i$ 个切分的 $\nu$ 像，并用 $D^{\mathsf T}=D\Pi^{-1}$ 得到。无须预设切分受置换保持。
+
+现在 $P\cap Q'=\varnothing$ 给 $H_{P,Q'}=0$，故 $b_i^{\mathsf T}S a_j=0$ 对全部 $i,j$ 成立。由底的覆盖性，$b_i=0$。于是不可分解性和顶的覆盖性、稳定正交性一起给出所述逐点匹配。按定理 \ref{thm:twoall} 证明第一步消去已是单模的配对，余下 $L=C-\Pi,\ V=L^{\mathsf T}-I$，这里 $C,\Pi$ 均取 $Q$ 主块。按第 \ref{sec:map} 节去底投射的两次消元即得正号。
+\end{proof}
+本命题不需要箭数矩阵非奇异。有支撑重合时，\textup{(S27)} 只限制两侧各自独有的点，可再用原稿的秩界。若只对一部分标号给出切分，就没有排除其他标号到 $Z$ 的稳定箭，不能直接套用本命题。

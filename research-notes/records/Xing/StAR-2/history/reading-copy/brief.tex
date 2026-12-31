@@ -1,0 +1,111 @@
+\documentclass[UTF8,fontset=windows,11pt,a4paper]{ctexart}
+\usepackage[margin=22mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs,xcolor,hyperref}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{sea}{HTML}{00695F}
+\definecolor{mut}{HTML}{486373}
+\hypersetup{colorlinks=true,linkcolor=sea}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.43em}
+\linespread{1.31}
+\setlength{\emergencystretch}{2em}
+\newcommand{\hero}[1]{{\sffamily\bfseries\fontsize{21}{29}\selectfont #1\par}\smallskip}
+\newcommand{\subt}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1\par}\nobreak}
+\newcommand{\refnote}[1]{\par\vfill{\small\color{mut}#1\par}}
+\newcommand{\hl}[1]{{\bfseries\color{sea}#1}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rr}{\mathfrak r}
+\DeclareMathOperator{\End}{End}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}\DeclareMathOperator{\Ann}{Ann}\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\gld}{gl.dim}\DeclareMathOperator{\domd}{dom.dim}
+\begin{document}
+\color{ink}
+\hero{拟遗传代数与稳定 AR 猜想}
+\hl{截至 2026 年 12 月 15 日中断时，一般情形仍未解决。}
+项目已把 Morita 型的计数问题归约到一端左强拟遗传的情形，并给出两层单模像、主维数受控的忠实商等情形的证明。最后一稿在附加假设下把计数推广到任意 Loewy 长度。
+
+设 $k$ 为代数闭域，代数和左模均有限维。用 $s(A)$ 表示 $A$ 的非投射单模同构类数。给定 Morita 型稳定等价，目标是证明 $s(A)=s(B)$。
+
+\subt{1\quad 哪个代数可以要求拟遗传？}
+记 $F:A\text{-mod}\to B\text{-mod}$、$G:B\text{-mod}\to A\text{-mod}$ 为实现等价的正合张量函子。选取生成余生成元 $X$，使其包含 $A, D_k A, G(B\oplus D_k B)$ 的各个不可分解项，$D_k$ 表示 $k$-对偶。用强拟遗传构造和稳定等价的提升，令
+\[
+  \Lambda=\End_A(X)^{\op},\qquad \Gamma=\End_B(FX)^{\op}.
+\]
+稿中证明可以选到 $\Lambda$ 左强拟遗传，$\Lambda,\Gamma$ 仍 Morita 型稳定等价，且
+\[
+  \gld\Lambda=\gld\Gamma<\infty,\qquad
+  \min\{\domd\Lambda,\domd\Gamma\}\ge 2.
+\]
+两端生成元的非投射不可分解项种数相等，因而
+\[
+ \boxed{\ s(\Lambda)-s(\Gamma)=s(A)-s(B)\ } .
+\]
+这个归约不需要 CKL 的 simple-image 假设。另一端 $\Gamma$ 的拟遗传性没有保证。
+
+\subt{2\quad 特征倾斜模怎样参与计数？}
+以下取无半单直积因子的基本自入射代数 $A,B$。此时 $n=s(A),\,m=s(B)$ 是全部单模数。沿 $A$ 的双边理想组成列取各列模组成生成元。稿中利用 Adachi--Chan--Kimura--Tsukamoto 的判据，把指定倾斜模的特征倾斜性、组成重数矩阵可排成上单位三角、存在相应的理想链三者联系起来。
+
+若目标端的指定倾斜模也有此性质，单模像就落在 $m$ 条投射模的子模链上。同链两个单模像间的包含在稳定范畴中非零，稳定正交性使每条链至多容纳一个像。每种单底又必须出现，故 $n=m$。合痕自等价已有例子使这种传递失败。
+
+\hl{更弱的检验。}记 $\widetilde N_i$ 为单模像的无投射项代表，$\Omega_B$ 为极小合痕。若存在经投射模分解的非零同态 $\Omega_B\widetilde N_i\to\widetilde N_j$，就画箭 $i\to j$。稿中证明，无有向圈等价于能选取合适的生成元和左强拟遗传序，使指定各项同时有标准滤过，进而推出 $n=m$。这个判据与附录的两类箭判据不同。
+\refnote{原稿定位\quad QH-tilting 第 2--8、22--25、70 页。本文按原稿区分已写出证明与未完成的推断，未对全部引文和长证明作独立复核。}
+
+\clearpage
+\hero{两种归约之间还缺什么}
+设 $S_i$ 跑遍 $A$ 的单模，$\widetilde N_i$ 为 $FS_i$ 去掉投射项后的代表，置
+\[
+   \widetilde N=\bigoplus_{i=1}^{n}\widetilde N_i,\qquad
+   H_0=B/\Ann_B\widetilde N.
+\]
+这里的 $H_0$ 是单模像的忠实商。第 1 页的主维数下界只控制 $\Lambda,\Gamma$。
+
+\subt{3\quad 两个独立的正面结果}
+\hl{两层定理。}若 $(\rad B)^2\widetilde N_i=0$ 对每个 $i$ 成立，则 $n=m$。只需检验一个方向，底代数的 Loewy 长度不限。更一般地，在 $\underline{B\text{-mod}}$ 中，任何成员都至多两层的 simple-minded system（sms）都有 $m$ 个对象，无须先把它实现为某个等价下的单模像。
+
+\hl{忠实商定理。}若 $\domd H_0\ge 2$，稿中得到 $n=m$，并给出更强的结构描述。$\widetilde N$ 由全部不可分解投射内射 $H_0$-模各一份，以及其余顶点的单模各一份组成。这个结论不要求 $H_0$ 拟遗传。
+
+\subt{4\quad 加点能保证什么？}
+对任意 $d\ge \mathrm{LL}(H_0)$，其中 $\mathrm{LL}$ 是 Loewy 长度，可同时扩张两端的自入射代数。新的单模数分别为 $n+(d-1)m$ 和 $dm$，新增的 $(d-1)m$ 对单模逐一匹配。新忠实商左强拟遗传，未匹配像都有余标准滤过，原计数差保持不变。
+
+新商的主维数仍可能是零，具有余标准滤过的模也未必有标准滤过。取 $B=k[x,y]/(x^2,y^2)$ 和合痕自等价 $\Omega_B$，则 $\widetilde N=(x,y)$，$H_0=B/(xy)$。取 $d=2$ 时，两个障碍同时出现。这个例子本身满足 $n=m=1$。
+
+\subt{5\quad 两种精确的计数比较}
+\hl{扩张矩阵。}设 $c$ 是单模像仍为单模的匹配数。在特选的两端非投射项所成的角上，用源端同一组标准模测试单模。目标端二次 Ext 维数矩阵的秩为 $n-c$，一次 Ext 维数矩阵相对源端的增量秩为 $m-c$。缺的是两个秩相等。
+
+\hl{Ringel 对偶。}另一构造在同一个自入射代数上得到两个忠实商。除去各自的半单直积项后，两商互为 Ringel 对偶。每侧各有 $n$ 个特殊投射像和 $n$ 个特殊内射像逐项对应，中间单模被送到同标号的 $S[-1]$。还需把 $2n$ 个像与 $n+m$ 个端点作比较，逐项对应本身未给出这个等式。
+
+这里容易多算一部分端点。投射内射项可能同时在两种检验中出现，原稿第 29 页的小例子展示了必须扣除的重叠。
+\refnote{原稿定位\quad QH-tilting 第 12--21、58--64 页，AR-faithful 第 1、16--18 页，QH-reduction 第 1、15--20 页，QH-Ringel 第 1、14--16、27--29 页。}
+
+\clearpage
+\hero{中断时的证明走到了哪一步}
+删去已匹配的 $c$ 对单模，记 $p=n-c,\ q=m-c$。以 $e$ 表示 $B$ 端剩余本原幂等元之和。若 $e=0$，计数已完成。否则仅对未匹配的 $i$ 取 $N_i=e\widetilde N_i$，记
+\[
+\begin{gathered}
+ R=eBe,\quad N=\bigoplus_i N_i,\quad K=\Ann_R N,\quad H=R/K,\quad\rr=\rad H,\\
+ L=(\Ann_R K+K)/K,\quad C=\{x\in H:\rr x=0\},\quad
+ D=\{x\in C:x\rr=0\}.
+\end{gathered}
+\]
+对理想 $J\subseteq H$ 写 $N[J]=\{v\in N:Jv=0\}$。最新两稿始终保留
+\[
+      \boxed{\ L\subseteq D,\qquad N[C]=\soc N\ } .\tag{A}
+\]
+\subt{6\quad 从单侧不等式到等式}
+在 (A) 下，经投射模分解的同态恰好是从顶到底的映射。利用 $D$ 从顶到底的作用，稿中在一个遗传代数的倾斜心内选出 $q$ 个不同标号，组成集合 $\mathscr S$，故 $p\ge q$。每个 $N_i$ 的顶和底都按同一组重数 $a_{is}\ge 0$ 由选出项相加得到。
+
+记 $[M]$ 为模 $M$ 的组成重数向量。剩下只需对每个 $i$ 逐坐标证明
+\[
+      [N_i]\ \ge\ \sum_{s\in\mathscr S}a_{is}[N_s].\tag{*}
+\]
+原逆向张量函子 $G$ 正合，复合中多出的投射项按同一组重数抵消。于是 $(*)$ 推出 $[S_i]\ge\sum_s a_{is}[S_s]$。右侧非零，若 $i\notin\mathscr S$ 就矛盾，故 $p=q$。这里不需要把整个滤过提升到原模。
+
+\subt{7\quad 现有的充分条件与下一步}
+\hl{已整理稿。}若两个方向各自满足 (A)，交换两端就得到等号。只检验一个方向时，令 $U=\{u\in\rr:Cu\subseteq D\}$。若选出项都满足 $UN_s=\rr N_s$，则 $(*)$ 成立。特别地，$\rr^3=0$ 时 $U=\rr$。仍须保留 (A)。
+
+\hl{合并草稿。}两条理想链可逐层给出 $(*)$。若 $H/C$ 与右模 $C$ 有附录式 (11) 的相容分次，即使层数任意也可用。另一判据要求一次扩张箭与顶截面的障碍箭合并后无有向圈。前者已单独排圈，后者只排除了自环。
+
+\hl{两个缺口。}在 (A) 下，要处理含第二类箭的长圈，或直接证明 $(*)$。在一般情形还须绕开 (A)。例如 $k[t]/(t^4)$ 的合痕自等价给出 $L=(t)\not\subseteq D=(t^2)$。
+\refnote{原稿定位\quad QH-boundary 第 1--6、16--19、24 页。附录另编页码，其中 $n,m$ 对应本页的 $p,q$。附录第 7 页是分次推论，第 10--12 页是无圈判据。}
+\end{document}

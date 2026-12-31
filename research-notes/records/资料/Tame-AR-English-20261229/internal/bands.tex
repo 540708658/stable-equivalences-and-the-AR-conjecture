@@ -1,0 +1,168 @@
+\section{Gradings and orbit lengths for the algebras given by two permutations}\label{int:bands}
+
+	Throughout this section we assume the conditions of \eqref{int:eq-paths} with all $c_\alpha\ne0$.
+	Thus $f^3=\sigma_0$ on the arrows.
+	We work with the multiplication in which the relations $\alpha(f\alpha)=c_\alpha A_{\bar\alpha}$ hold exactly.
+	As in Section~\ref{int:matrix}, we write $\mathcal X$ for the system obtained from the images of the simple $B$-modules by Proposition~\ref{f:socle}.
+
+\subsection{Quotients of the hearts of projective modules}
+
+	\begin{lemma}\label{int:bands-degree}
+		Give $A$ any group grading in which the vertices have degree one and the arrows are homogeneous.
+		Every indecomposable quotient of a finite direct sum of the modules $\mathcal H(P_i)$ is gradable.
+		In particular every indecomposable summand of the radical of each label is gradable.
+	\end{lemma}
+
+	\begin{proof}
+		The turns and the last proper prefixes $A_\alpha$ annihilate $\mathcal H(P_i)$.
+		Indeed, preceding a turn by an arrow gives zero or a product of three arrows along $f$ in $Z$.
+		Preceding a last proper prefix by an arrow gives zero or a full straight path.
+		Thus we can work over the monomial algebra with the same quiver and zero relations consisting of the turns and the $A_\alpha$.
+		This is a finite dimensional string algebra, since there are two arrows in each direction at each vertex and each arrow admits at most one nonzero continuation on either side.
+
+		We use the classification of string and band modules in \cite[Theorems~1.1 and~1.2]{CBstring}, applied to left modules of the opposite algebra.
+		All modules here are finite dimensional, hence finitely controlled in the terminology of that paper.
+		The indecomposables are given by finite strings and cyclic words with a finite dimensional indecomposable invertible linear operator.
+		We read the words in order of travel, writing an arrow or its formal inverse according to the traversal.
+		The positions of a string carry one-dimensional spaces.
+		The positions in a primitive period of a band carry copies of one space, with invertible maps along the edges in the direction of their arrows.
+		One edge can carry the parameter operator and the others the identity.
+		Strings can always be graded by following the word from one end.
+		For bands it suffices that the product of the degrees around a period be one, using inverse degrees for inverse arrows.
+
+		We determine the possible words for a band which is a quotient as in the lemma.
+		Call a position with both arrows pointing away from it a peak, and one with both pointing towards it a valley.
+		There is a peak since a directed path cannot be repeated indefinitely.
+		At a peak the corresponding space occurs in the top.
+		Under the epimorphism to the band, one of the two generators of one heart must have nonzero component at this peak.
+		Write $\alpha,\beta=\bar\alpha$ for the two arrows from the vertex of that projective, and $u,v$ for their images in the band.
+		We may take $u$ to have this nonzero component.
+		Let $U,V$ be the paths obtained from $B_\alpha,B_\beta$, respectively, by deleting the first and last arrows.
+		Both have positive length.
+		The relations give
+		\begin{equation}\label{int:eq-peaks}
+			u(f\alpha)=c_\alpha v V,\qquad v(f\beta)=c_\beta u U .
+		\end{equation}
+
+		The two outgoing arrows at the peak are $g\alpha$ and $f\alpha$.
+		Follow $f\alpha$.
+		The component under consideration is still nonzero at the next position, because the edge map is invertible and an arrow cannot enter a fixed position twice in a reduced word.
+		By the first equation in \eqref{int:eq-peaks}, the path $V$ must also end at this position.
+		Its last arrow differs from $f\alpha$, since its straight successor is $f^2\alpha$, whereas $g(f\alpha)\ne f^2\alpha$.
+		Thus the position is a valley.
+		Follow $V$ in reverse to a position where $v$ has a nonzero component.
+		It is a peak, since preceding $V$ by a further arrow in the same direction would give the forbidden path $A_\beta$.
+		The next edge must be $f\beta$.
+		Apply the second equation in \eqref{int:eq-peaks} and repeat, using the same two elements $u,v$ throughout.
+		Consequently the word is a repetition of
+		\begin{equation}\label{int:eq-band}
+			(f\alpha)\, V^{-1}(f\beta)\, U^{-1}.
+		\end{equation}
+		This is its primitive period, since the two forward segments are distinct single arrows.
+		The argument also applies when $U$ or $V$ has length one.
+
+		Writing $z_C$ for the degree of a path $C$, we have
+		\[
+			z_\alpha z_{f\alpha}=z_\beta z_V,\qquad
+			z_\beta z_{f\beta}=z_\alpha z_U .
+		\]
+		Hence $z_{f\alpha}z_V^{-1}z_{f\beta}z_U^{-1}=1$, with the indicated order valid for an arbitrary group.
+		Give the entire vector space at each position the degree obtained by following this word.
+		The parameter operator respects the grading, so the band is gradable.
+		The last assertion now follows from the proof of Lemma~\ref{int:divisibility}.
+	\end{proof}
+
+\subsection{The Nakayama automorphism}
+
+	\begin{lemma}\label{int:scalars}
+		Choose the Frobenius form $\lambda$ which vanishes on the trivial paths and proper prefixes and is one on a chosen basis element in each $\soc P_i$.
+		Then for every arrow $\alpha$,
+		\begin{equation}\label{int:eq-scalars}
+			\sigma(\alpha)=z_\alpha\sigma_0\alpha,\qquad
+			z_\alpha=\frac{\lambda(B_\alpha)}{\lambda(B_{g\alpha})}
+			=\frac{d_\alpha}{d_{f\alpha}},\qquad
+			d_\alpha=\lambda\bigl(\alpha(f\alpha)(f^2\alpha)\bigr).
+		\end{equation}
+	\end{lemma}
+
+	\begin{proof}
+		In the chosen basis the only element $C$ giving $\lambda(\alpha C)\ne0$ is the straight complement of $\alpha$ in $B_\alpha$.
+		A turn with one arrow gives a proper prefix, and a turn followed by a straight pair gives zero.
+		The complement is also the unique basis element giving $\lambda(C\,\sigma_0\alpha)\ne0$, and this product is $B_{g\alpha}$.
+		This proves the first formula for $z_\alpha$ on the actual arrows.
+		Rotating the triple product under $\lambda$ and using $f^3=\sigma_0$ gives the second.
+	\end{proof}
+
+	\begin{proposition}\label{int:straight-periods}
+		Let $q$ be the common vertex orbit length of $A$.
+		\begin{enumerate}
+			\item In \eqref{int:eq-two} every orbit of labels has length $q$, and
+			\[
+				G_A=\begin{pmatrix}4a&2a\\2a&a+b\end{pmatrix}.
+			\]
+			If $c,d$ are the displacements of $u,x$ and $t$ is the sum of the displacements of $v,w$, then
+			\begin{equation}\label{int:eq-displacements}
+				3c=d+t=a(c+t)=bd=1\quad\text{in }\Z/q\Z .
+			\end{equation}
+			\item Suppose that there is one vertex orbit and that the arrows form two $\sigma_0$-orbits.
+			Every label orbit has length $q$.
+			The assigned lengths are all equal to an even integer $L$, and $G_A=[2L]$.
+			We have $\gcd(q,3)=1$ and $q\mid L-3$.
+			\item Suppose that there is one vertex orbit and that the arrows form one $\sigma_0$-orbit.
+			Every label orbit has length $q$ or $2q$.
+			The assigned lengths are all equal to $L$, and $G_A=[2L]$.
+			We have $q$ even, $\gcd(q,3)=1$ and $q\mid L-3$.
+		\end{enumerate}
+	\end{proposition}
+
+	\begin{proof}
+		Counting the proper prefixes at each source, together with the top and socle, gives the asserted Cartan matrices.
+		For example in (1) the two paths of full length $3a$ starting in $U$ each pass along the three types $u,v,w$ in cyclic order, giving $2a$ endpoints in $U$ and $a$ in $V$ including the full path.
+		The passage from the two full paths to one socle and one top preserves this count.
+		Reading the endpoints of $u^3,vxw,(uvw)^a,x^b$ gives \eqref{int:eq-displacements}.
+
+		First we bound the label orbit lengths from above.
+		In (1) the arrows of each type form one $\sigma_0$-orbit of length $q$.
+		Let $Z_u,Z_v,Z_w,Z_x$ be the products of $z_\alpha$ over the four orbits.
+		The second ratio in \eqref{int:eq-scalars} gives $Z_u=1$, and the first gives $Z_x=1$ and $Z_uZ_vZ_w=1$.
+		Thus $\sigma^q$ is conjugation by $Z_v e_U+e_V$.
+		In particular $\nu^q$ fixes all label classes.
+
+		In (2), $f^3=\sigma_0$ implies that $f$ preserves each of the two arrow orbits.
+		The two displacements both satisfy $3c=1$ in $\Z/q\Z$, hence coincide and $\gcd(q,3)=1$.
+		The permutation $g$ interchanges the two arrow orbits, since the two arrows at a source are in different orbits.
+		All lengths are consequently equal to $L$, with $L$ even and $Lc=1$ in $\Z/q\Z$.
+		This gives $q\mid L-3$.
+		The second ratio in \eqref{int:eq-scalars} gives $\sigma^q=1$ by multiplication on each arrow orbit.
+
+		In (3), $\sigma_0$ is a cycle of length $2q$ and $f$ commutes with it.
+		Hence
+		\[
+			f=\sigma_0^c,\qquad \bar\alpha=\sigma_0^q\alpha,\qquad
+			g=\sigma_0^{c+q},\qquad 3c\equiv L(c+q)\equiv1\pmod{2q}.
+		\]
+		Both $c$ and $c+q$ must be odd, so $q$ is even.
+		The other assertions on $q$ and $L$ follow by reduction modulo $q$.
+		The same ratio gives $\sigma^{2q}=1$.
+		Thus in all three cases the indicated upper bounds hold as divisibilities.
+
+		For the lower bound let $Y$ be an indecomposable quotient as in Lemma~\ref{int:bands-degree} with $\nu^\ell Y\cong Y$, $\ell>0$.
+		By \eqref{int:eq-scalars}, twisting by the Nakayama automorphism permutes the arrows up to nonzero scalars.
+		Thus $\nu$ acts on the letters of a string or band word by $\sigma_0^{-1}$, preserving the signs of the letters.
+		Scalars can be absorbed by changes of bases along a string or all but one edge of a band.
+		By the isomorphism criterion in \cite[Theorem~1.2]{CBstring}, the resulting string must agree with the original one up to reversal, and the resulting primitive band word up to a cyclic shift and possibly reversal.
+		Reversal of a band also imposes a condition on its parameter, which we do not need.
+
+		For a string the induced permutation of positions has a fixed vertex.
+		Indeed, a reversal fixing an edge and interchanging its two ends would change the sign of its letter.
+		This gives $q\mid\ell$.
+		For a band, a reversal followed by a cyclic shift acts as a reflection of the period polygon.
+		It too must fix a vertex, since a fixed edge with interchanged ends is impossible for the same reason.
+		For an orientation preserving cyclic shift, the two peaks of \eqref{int:eq-band} are fixed or interchanged.
+		If fixed, we again have $q\mid\ell$.
+		In (1) and (2) the two forward arrows $f\alpha,f\beta$ belong to different $\sigma_0$-orbits and cannot be interchanged.
+		In (3) the interchange is possible, but its square fixes all positions and hence all letters.
+		This gives $2q\mid2\ell$ since the arrow orbit has length $2q$.
+		Thus always $q\mid\ell$.
+		Apply Lemma~\ref{int:divisibility} with $d=q$.
+	\end{proof}

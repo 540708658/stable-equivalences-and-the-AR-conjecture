@@ -1,0 +1,230 @@
+\section{Tilting at a union of Nakayama orbits}\label{sec:tilts}
+	In several places we change the ordinary simple modules on one side.
+	For this purpose we construct an algebra and a derived equivalence.
+	We first explain why a condition on the second translate of the simple modules is preserved under the particular changes which we use.
+
+	\begin{lemma}\label{f:twist}
+		Suppose that $\Omega^d\nu^c$, with $d>0$ and $c\in\Z$, permutes the ordinary simple modules in $\mathcal T_A$.
+		On the stable category this functor is induced by twisting modules by an automorphism of $A$.
+		If it fixes all the simples, we may take the automorphism to fix the $e_i$.
+	\end{lemma}
+	\begin{proof}
+		Take a minimal projective bimodule resolution of $A$ and let $K$ be its $d$-th kernel.
+		It is projective on both sides, since the resolution splits on each side separately.
+		Tensoring on the left with a right module $M$ gives a projective resolution of $M$, and $M\otimes_A K$ represents $\Omega^d M$ stably.
+		This is functorial modulo projectives by the comparison of resolutions.
+		For $M=S_i$ the resolution obtained is minimal.
+		Indeed the radical of the enveloping algebra is the sum of the two ideals obtained from $\rad A$ on the two sides, since $A/\rad A$ is split semisimple.
+		After tensoring with $S_i$ one of these ideals acts by zero and the other gives maps into radicals.
+		In particular the kernels for simple modules are reduced.
+
+		Composing with $\nu^c$, which is already a twist, gives an exact tensor functor $F$ on $\mod A$ with $F(S_i)$ the indicated ordinary simple modules.
+		It preserves dimension by exactness and basicness, is faithful since it kills no nonzero image, and sends projectives to projectives.
+		Every $F(P_i)$ maps onto $F(S_i)$, hence contains its projective cover as a summand.
+		Their sum $F(A)$ has dimension $\dim_k A$, so $F(A)\cong A$ as right modules.
+		The left action on $F(A)$ is injective by faithfulness and is an isomorphism $A\to\End_A(F(A))$ by dimension.
+		This proves the first assertion.
+		When the simples are fixed, composing with an inner automorphism makes the two complete sets of primitive idempotents agree.
+	\end{proof}
+
+	We use cohomological grading.
+	For a nonempty proper union $U$ of $\nu$-orbits let $V$ be its complement and put $e=\sum_{j\in V}e_j$.
+	For $i\in U$ take a minimal left $\add eA$-approximation $u_i\colon P_i\to E_i$.
+	Set
+	\[
+		T_i=[P_i\xrightarrow{u_i}E_i]\quad(i\in U),\qquad
+		T_j=P_j\quad(j\in V),\qquad T=\bigoplus_i T_i,
+	\]
+	where the terms of $T_i$ are in degrees $-1,0$.
+	We call this operation tilting at $U$.
+
+	\begin{proposition}\label{f:tilt}
+		The complex $T$ is a basic tilting complex and $A'=\End_{K^b(\proj A)}(T)$ is self-injective with the same Nakayama permutation.
+		The derived equivalence taking the indecomposable projectives of $A'$ to the $T_i$ takes the corresponding simple modules to
+		\begin{equation}\label{f:newsimples}
+			S_i[1]\quad(i\in U),\qquad
+			N_j=e_jA/e_jJeA\quad(j\in V).
+		\end{equation}
+		Here $J=\rad A$, and $[E_i:P_j]=\dim_k N_je_i$.
+		If $A$ is connected and representation-infinite tame, so is $A'$.
+		The two stable categories are triangle equivalent.
+		If $\tau^2$ fixes each ordinary simple module of $A$ up to isomorphism, the same holds for $A'$.
+	\end{proposition}
+	\begin{proof}
+		In a chain map $T\to T[1]$ the only possible components are maps from $P_i$, $i\in U$, to objects in $\add eA$.
+		They factor through the $u_i$, so the map is null homotopic.
+		Higher positive shifts give zero as well.
+		Since $\nu$ permutes the minimal approximations up to isomorphism, $\nu T\cong T$ with the same permutation of the indices.
+		Nakayama duality for perfect complexes gives the negative vanishings.
+		The approximation triangles show that $T$ generates $K^b(\proj A)$.
+		All complexes are minimal, so a homotopy equivalence between them is a chain isomorphism, by reduction modulo the radical.
+		A decomposition of $T_i$ with $i\in U$ would split off a stalk summand in degree zero, contrary to minimality of $u_i$.
+		The terms in degree $-1$ distinguish these summands from each other and from the retained ones.
+
+		Apply Rickard's tilting theorem \cite[Theorem 6.4, Proposition 8.1 and Corollary 8.3]{RickardM}.
+		To specify the correspondence, the endomorphism differential graded algebra of $T$ has cohomology only in degree zero.
+		Its truncation with cycles in degree zero and zero in positive degrees maps by quasi-isomorphisms to the endomorphism differential graded algebra and to $A'$.
+		In the derived tensor construction the regular module goes to $T$ and the projections onto the $T_i$ are represented by the corresponding chain projections.
+		Equivalently, the tilting equivalence restricts to the usual equivalence $\proj A'\simeq\add T$.
+		The functor dual to $\Hom(T_i,-)$ in the bounded derived category is represented on the other side of Hom by $\nu T_i$, by termwise projective duality.
+		For the projective of $A'$ it is represented by the corresponding injective.
+		Thus the injectives of $A'$ are projective and the permutation is as claimed.
+		A decomposition of $A'$ into two blocks would give an orthogonal decomposition of the perfect category.
+		The summands of the regular module $A$ would split between the two parts, since $A$ generates, contrary to connectedness.
+		For the stable equivalence pass to the quotients of the bounded derived categories by perfect complexes \cite[Theorem 2.1 and Corollary 2.2]{RickardS}.
+		Lemma~\ref{f:type} now gives the assertion about representation type.
+
+		To check \eqref{f:newsimples} we calculate all morphisms from the $T_l$ to shifts of the indicated objects.
+		For $S_i[1]$ they vanish except at $l=i$ in shift zero, where the space has dimension one.
+		The components of $u_i$ ending in copies of $P_j$ form a basis of
+		\[
+			e_jAe_i/e_jJeAe_i.
+		\]
+		Indeed $\Hom_A(-,eA)$ turns the approximation into a projective cover of the left $eAe$-module $eAe_i$.
+		Surjectivity is the approximation property, and minimality follows from the duality on $\add eA$.
+		The radical of $eAe$ is $eJe$.
+		As $N_je$ is the simple $eAe$-module at $j$, precomposition with $u_i$ gives an isomorphism
+		$\Hom_A(E_i,N_j)\to\Hom_A(P_i,N_j)$.
+		This also proves the multiplicity formula.
+		Thus the only nonzero space for $N_j$ is the one from $P_j$ in shift zero, of dimension one.
+		These tests characterize the simple modules, since morphisms from projectives detect all cohomology and its vertex dimensions.
+
+		Finally $\tau^2\cong\Omega^4\nu^2$.
+		If it fixes the ordinary simples, Lemma~\ref{f:twist} gives a twist fixing all vertex idempotents and hence preserving $J$, $e$ and the quotients $N_j$.
+		It commutes with suspension up to isomorphism.
+		The stable triangle equivalence preserves the translation, so the assertion follows from \eqref{f:newsimples}.
+	\end{proof}
+
+	When $i$ has no incoming path from a specified collection of retained vertices, none of their projectives occurs in $E_i$.
+	In particular a retained simple $S_j$ is unchanged if $e_jAe_i=0$ for all $i\in U$.
+	The description \eqref{f:newsimples} is needed for the remaining retained vertices.
+
+\subsection{The folded Cartan matrix}
+	Index the $\nu$-orbits by $a$ and let $q_a$ denote their lengths.
+	Let $L$ be the matrix with columns their indicator vectors and $\Delta=L^t L=\operatorname{diag}(q_a)$.
+	For $i$ in orbit $a$ put
+	\[
+		G_{ab}=\sum_{j\in b}\dim_k e_iAe_j .
+	\]
+	Thus $G$ is written with one source projective in each row.
+	As $C_A^t=C_AP_A=P_AC_A$, we have $C_A L=C_A^tL=LG$ and
+	\begin{equation}\label{f:folded}
+		L^tC_A L=\Delta G=G^t\Delta .
+	\end{equation}
+	If $X$ has as columns the coordinates of the new orbit sums of projectives in the old basis of orbit sums under Proposition~\ref{f:tilt}, then
+	\begin{equation}\label{f:foldtilt}
+		G'=\Delta^{-1}X^t\Delta G X .
+	\end{equation}
+	Indeed the Euler form on the orbit sums of perfect complexes has matrix $\Delta G$, by \eqref{f:folded}.
+	The classes of the new terms are $[E_i]-[P_i]$ and $[P_j]$.
+	In particular, the entries of $X$ must be calculated using all the vertices of a changed orbit.
+
+	\begin{proposition}\label{f:fold}
+		Assume $A$ is tame.
+		The symmetric matrix $\Delta G$ is positive semidefinite.
+		If $z$ is integral and $Gz\ne0$, then
+		\[
+			z^t\Delta Gz\ \ge\ 2\min_a q_a.
+		\]
+		In particular, if all orbits have the same length, every nonzero value of $z^tGz$ on integral vectors is at least two.
+	\end{proposition}
+	\begin{proof}
+		Set $v=Lz$.
+		View it as a class of projectives, and take a general two-term complex in this class, from the projective given by $v^-$ to the one given by $v^+$.
+		The supports of $v^+$ and $v^-$ are disjoint.
+		We use generic decomposition and the description of its indecomposable terms for tame algebras in \cite[Theorems 2.3 and 3.8]{PY}.
+		The general summands have zero morphisms to the first positive shifts of the other summands.
+		Each class occurring is either represented by an indecomposable presilting complex or has general cokernel a brick $M$ with $\tau M\cong M$.
+		For repeated nonrigid classes the general differentials in the different copies are chosen independently.
+		To relate these vanishings to complexes with disjoint supports, first allow fixed extra copies of the same projectives in degrees $-1$ and $0$.
+		The vanishing for a pair is open in the two differentials.
+		On a dense open set the corresponding square blocks on the common summands are invertible and can be canceled as contractible summands.
+		A vanishing attained with extra terms is therefore attained also with the disjoint supports prescribed by the classes.
+		All the required pairwise vanishing conditions hold simultaneously, since they are finitely many dense open conditions on the product of the spaces of differentials.
+
+		Let $U$ be the sum of the presilting terms and $u$ its class.
+		The uniqueness of the generic decomposition and $P_Av=v$ give $P_Au=u$.
+		In fact $\nu U\cong U$.
+		For a two-term presilting complex the orbit of its differential under changes of bases is open.
+		The cokernel of the infinitesimal change of bases is $\Hom_{K^b}(U,U[1])=0$, and the stabilizer is the unit group of the chain endomorphism algebra.
+		Thus the orbit has full dimension.
+		Since the terms are determined by the class here, the open orbit is unique.
+		For each remaining class $w$ we have a minimal projective presentation of its cokernel $M$.
+		A redundant term in degree $-1$ would split off a shifted projective, and a redundant isomorphism is excluded by disjoint supports.
+		Consequently
+		\[
+			C_Aw=d_A(M)-d_A(\Omega^2 M)=(1-P_A^{-1})d_A(M).
+		\]
+		Summing shows that $C_A(v-u)$ lies in both the fixed space of $P_A$ and the image of $1-P_A^{-1}$.
+		These spaces have zero intersection over $\Q$, so $C_A(v-u)=0$.
+		Since $C_A^t=P_AC_A$, the transpose also annihilates $v-u$.
+		By $\nu U\cong U$ and Serre duality all negative shifts between summands of $U$ vanish as well.
+		Thus
+		\[
+			z^t\Delta Gz=v^t C_Av=u^tC_Au=\dim_k\End_{K^b(\proj A)}U\ge0.
+		\]
+		The assertion over $\mathbb R$ follows by rational approximation.
+
+		If $Gz\ne0$, then $U\ne0$.
+		Complete a minimal left $\add U$-approximation of $A$ to a triangle
+		\[
+			A\longrightarrow U'\longrightarrow W\longrightarrow A[1].
+		\]
+		Here $W$ is again two-term and $\nu W\cong W$.
+		We have $\Hom(U,W[1])=0$ since $\Hom(U,A[2])=0$, and $\Hom(W,U[1])=0$ by the approximation.
+		Using $\Hom(W,A[2])=0$ gives $\Hom(W,W[1])=0$.
+		Higher positive shifts vanish by the degrees.
+		The triangle gives generation.
+		Thus the basic sum of $U$ and $W$ is silting, and its indecomposable terms form an integral basis of $K_0(K^b(\proj A))$ by \cite[Theorem 2.27]{AI}.
+		The permutation of this basis by $\nu$ has the same cycle lengths as $P_A$, since the traces of all powers agree and one recovers the numbers of cycles successively by divisibility.
+		Hence $U$ contains a full orbit of length at least $\min q_a$.
+
+		For a term $Y$ in an orbit of length greater than one, count the identity and a nonzero map to $\nu Y$ given by duality.
+		For a fixed term $Y$ we claim that $\dim_k\End(Y)\ge2$.
+		Otherwise take a nonzero morphism $P_i[l]\to Y$.
+		Such a morphism exists since the projectives generate.
+		Duality with $\nu Y\cong Y$ gives a map $Y\to P_i[l]$ such that the composite on $Y$ is nonzero.
+		It is invertible if $\End(Y)=k$, so $Y\cong P_i[l]$.
+		Now $\nu P_i\cong P_i$, and projection to its top followed by inclusion of its socle gives a nonzero noninvertible endomorphism since $P_i$ is nonsimple.
+		This proves the claim and the lower bound.
+	\end{proof}
+
+	\begin{proposition}\label{f:pairing}
+		Let $A$ and $B$ correspond under an additive stable equivalence on the nonisolated part.
+		The groups $\coker G_A^t$ and $\coker G_B^t$ are isomorphic.
+		For each $l>0$ the numbers of orbits whose lengths have $2$-adic valuation $l$ have the same parity on the two sides.
+		If all the orbit lengths on both sides have a common value $q$ and $G_A$ is nonsingular, then the finite bilinear forms with matrices $G_A^{-1}$ and $G_B^{-1}$ modulo $\Z$ are isometric.
+	\end{proposition}
+	\begin{proof}
+		The Grothendieck group of the stable category is the ordinary Grothendieck group modulo the classes of the projectives.
+		This follows by representing triangles by short exact sequences and conversely.
+		Take the coinvariants for $\nu$.
+		There is one generator for each orbit of simples and one relation for each orbit of projectives.
+		The relations are the rows of $G_A$, so Proposition~\ref{f:stable} gives the first assertion.
+
+		Use the images of the simple $B$-modules for $\mathcal X$ in Proposition~\ref{f:cartan}.
+		Let $M_+$ be the restriction of $M$ to the integral fixed lattice of $\Pi$ in the bases of orbit sums.
+		Its inverse is the corresponding restriction of $M^{-1}$, so $M_+$ is unimodular.
+		The upper left block of $M_+$ is $G_A$ and the lower right block of $M_+^{-1}$ is $-G_B$.
+		With $\Delta_*$ the combined diagonal matrix of the two sets of orbit lengths we have
+		\[
+			\Delta_* M_+= M_+^t\Delta_* .
+		\]
+		Order the indices by increasing $2$-adic valuation of their lengths.
+		Modulo two the matrix is block lower triangular with symmetric nonsingular diagonal blocks.
+		For an orbit of even length $b$ the diagonal entry is even, since in the sum over $j$ modulo $b$ we have
+		\[
+			p_A(Z,\nu^j Z)=p_A(Z,\nu^{1-j}Z)
+		\]
+		and the involution has no fixed point.
+		Each block of positive valuation is therefore alternating modulo two and has even size.
+
+		In the last case $M_+$ is symmetric.
+		In its unimodular lattice $\mathcal L$ let $U$ be generated by the first group of coordinate vectors and $V$ by the last group of columns of $M_+^{-1}$.
+		They are primitive, $V=U^\perp$, and the forms on them have matrices $G_A$ and $-G_B$.
+		Both are nonsingular by the first assertion.
+		Orthogonal projection embeds $\mathcal L/(U\oplus V)$ into each of $U^*/U$ and $V^*/V$, by primitivity.
+		Both projections are onto since every integral linear form on a primitive summand extends to the full lattice and $\mathcal L$ is unimodular.
+		The two discriminant forms add to zero on the image because the form on $\mathcal L$ is integral.
+		Removing the minus sign on $G_B$ gives the asserted isometry.
+	\end{proof}

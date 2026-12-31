@@ -1,0 +1,257 @@
+\section{Modules over the quotient by the trace of the chosen tubes}\label{np:trace-section}
+	We shall replace the simple modules in $\mathcal W$ in the count by a finite set of modules with simple socle.
+	For this purpose we use ordinary modules over a quotient of $A$ and keep track of the image of each Hom space under general evaluation.
+	Continue with the assumptions of Section~\ref{np:four-section}.
+	Let $e$ be the sum of the primitive idempotents of the visible simple modules, so $w=1-e$.
+	Put
+	\[
+		K_{\mathcal U}=\tr_{\mathcal U}A
+		=\sum_{U\in\mathcal U,\ f\in\Hom_A(U,A)}\Im f,\qquad C=A/K_{\mathcal U}.
+	\]
+	The modules $U$ in this formula have no projective summands.
+	The sum is a two-sided ideal contained in $\rad A$, since a map from such a $U$ onto the top of an indecomposable projective through that projective would split off a projective summand.
+	In particular all simple $A$-modules are $C$-modules.
+
+\subsection{An exact category}
+	\begin{lemma}\label{np:trace-quotient}
+		For each $U\in\mathcal U$ choose a projective cover $P_U\to U$.
+		An $A$-module $Z$ is a $C$-module if and only if
+		$\Hom_A(U,Z)\to\Hom_A(P_U,Z)$ is surjective for every $U$.
+		For a $C$-module both spaces are naturally isomorphic to $H(U,Z)$.
+		The mouth values and general ranks are additive on short exact sequences of $C$-modules and these modules have no summands in $\mathcal U$.
+
+		For $C$-modules $X,Y$ we have
+		\begin{equation}\label{np:trace-formulas}
+			\begin{aligned}
+				D(X,Y)&\cong\Im\big(\Hom_C(X,Y)\to\Hom_{eCe}(Xe,Ye)\big),\\
+				\Ext^1_C(X,Y)&\cong I(X,\Sigma Y)\subseteq H(X,\Sigma Y),\\
+				\dim_k\Ext^1_C(X,Y)&=d(Y,\tau X)+\phi(M_X,\Sigma M_Y).
+			\end{aligned}
+		\end{equation}
+	\end{lemma}
+	\begin{proof}
+		The surjectivity condition means that every map $P_U\to Z$ kills the image of $\Omega U$ in $P_U$.
+		This holds if $ZK_{\mathcal U}=0$ by writing $P_U$ as a summand of a free module, since $\Omega U\in\mathcal U$.
+		Conversely every map $\Omega U\to A$ extends to $P_U$ by injectivity of $A$.
+		Composing the extension with all maps $A\to Z$ shows that $Z$ annihilates the trace of $\Omega U$.
+		As the chosen tubes are closed under both shifts, this gives $ZK_{\mathcal U}=0$.
+		For such $Z$ every map $U\to Z$ through a projective is zero by the definition of the trace, proving the first assertions.
+
+		Consequently $H(U,-)$ is exact on $C$-modules.
+		The mouth values and the slopes of the entire layers are then additive.
+		For each simple module the sum of the mouth values on any chosen tube is its general rank there, since no simple module belongs to a chosen tube.
+		The same equality follows for every $C$-module by a composition series.
+		The nonnegative correction terms in~\eqref{t:homlayers} exclude all chosen tube summands.
+
+		The tops of the $U$ together involve precisely the vertices of $e$.
+		Indeed every visible simple module is detected by some mouth, and the other simple modules are orthogonal to $\mathcal U$.
+		Thus a map $X\to Y$ induces zero on all $H(U,-)$ precisely when its restriction to $Xe$ is zero.
+		By~\eqref{t:kerneltest} this is equivalent to vanishing of the general image.
+		This proves the first line of~\eqref{np:trace-formulas}.
+
+		A short exact sequence $0\to Y\to L\to X\to0$ over $A$ has $L$ in $\mod C$ precisely when $H(U,L)\to H(U,X)$ is surjective for every $U$.
+		For the converse, this surjectivity implies ordinary surjectivity on $\Hom_A(U,-)$ since factorizations through projectives lift along $L\to X$.
+		By left exactness and the equalities for $X,Y$, the dimensions of $\Hom_A(U,L)$ and $\Hom_A(P_U,L)$ agree, which gives the criterion just proved.
+		The condition on stable Hom is exactly that the connecting map $X\to\Sigma Y$ vanish on the chosen tubes.
+		Equivalence of extensions between $C$-modules can be checked over $A$, so this proves the second line.
+		The last line follows from the exact sequence of Proposition~\ref{t:restrictions} and $J(X,\Sigma Y)\cong\Hom_k(D(Y,\tau X),k)$.
+	\end{proof}
+
+	Let $\mathcal R$ be the full subcategory of $\mod C$ consisting of the modules whose socle is supported on $e$.
+	It is closed under submodules and extensions, and we use the exact structure given by the short exact sequences in $\mod C$.
+	If $Y\in\mathcal R$, any map $X\to Y$ vanishing on $Xe$ has image supported on $w$, and thus is zero.
+	Hence for all $X\in\mod C$ and $Y\in\mathcal R$,
+	\begin{equation}\label{np:trace-hom}
+		\Hom_C(X,Y)\cong H(X,Y)\cong D(X,Y),\qquad \Phi(M_X,M_Y)=0 .
+	\end{equation}
+	A nonzero indecomposable $Y\in\mathcal R$ is visible, since some visible simple composition factor contributes positively to the general ranks.
+	In particular no nonzero projective $A$-module belongs to $\mathcal R$.
+
+	For each vertex $j$ write $Q_j$ for the quotient of $e_j C$ by its largest submodule supported on $w$.
+	Then $Q_j$ belongs to $\mathcal R$ and
+	\begin{equation}\label{np:exact-projectives}
+		\Hom_C(Q_j,Y)\cong Ye_j\qquad(Y\in\mathcal R).
+	\end{equation}
+	Indeed a submodule of the quotient supported on $w$ would lift to a larger such submodule.
+	Every map into $Y$ kills the submodule removed.
+	For $e_j\le e$ we have the quotient $S_j$, so $Q_j\ne0$.
+	For $e_j\le w$ the construction in Proposition~\ref{np:contacts} gives a module of top $S_j$ and simple visible socle with all its other factors supported on $w$.
+	The quotient by the socle is a $C$-module since it admits no nonzero map from any $P_U$.
+	Along the short exact sequence with this quotient the test of Lemma~\ref{np:trace-quotient} is therefore surjective.
+	Thus the module belongs to $\mathcal R$, and $Q_j\ne0$ in this case as well.
+	Each $Q_j$ has simple top $S_j$ and is projective in the exact category by~\eqref{np:exact-projectives}.
+	The ordinary projective cover of any $Y\in\mathcal R$ over $C$ gives an epimorphism from the corresponding sum of the $Q_j$ with kernel in $\mathcal R$.
+	This proves that the $Q_j$ are all the indecomposable projectives of $\mathcal R$.
+
+\subsection{The number of visible composition factors}
+	For $X\in\mod C$ we write $v(X)$ for the column of its values at all the principal mouths.
+	We call a composition factor visible if it is a visible simple $A$-module.
+
+	\begin{lemma}\label{np:two-visible}
+		Let $X\in\mathcal R$ be indecomposable.
+		Then $\dim_k Xe\le2$.
+		If $\dim_k Xe=2$, both visible factors use a single mouth position and $\lambda(M_X)=0$.
+		Moreover $X$ is projective and injective in $\mathcal R$.
+	\end{lemma}
+	\begin{proof}
+		Put $x_i=\dim_k Xe_i$ for $e_i\le e$.
+		The local endomorphism algebra of $X$ acts faithfully on $Xe$ by~\eqref{np:trace-hom}.
+		Choose a composition series for the action on each $Xe_i$.
+		The simple factors are one dimensional and all diagonal entries of an endomorphism in these bases are the same scalar.
+		Consequently
+		\[
+			\begin{aligned}
+				\sum_i x_i^2+\|\lambda(M_X)\|^2
+				&\le \|v(X)\|^2+\|\lambda(M_X)\|^2\\
+				&=2d(X,X)-2d(X,\tau X)\\
+				&\le 2\dim_k\End_C X
+				\le 2+\sum_i x_i(x_i-1).
+			\end{aligned}
+		\]
+		For the first inequality use additivity of $v$.
+		The column for every visible simple module has nonnegative entries and squared length at least one.
+		It follows that $\sum_i x_i\le2$.
+		If equality holds, all inequalities are equalities and $\lambda(M_X)=0$.
+		In that case the visible factors all use one position each, different simple modules among them use different positions, and $d(X,\tau X)=0$.
+
+		For a second indecomposable $Y\in\mathcal R$ not isomorphic to $X$ put $y_i=\dim_k Ye_i$.
+		For the action of $\End_C(X\oplus Y)$ on $(X\oplus Y)e_i$, take a composition series and choose a basis adapted to it and to the two projections.
+		Such a choice is possible since every term is stable under both projections.
+		The two types of simple factors are one dimensional, and maps between the distinct summands belong to the radical.
+		For every pair consisting of an $X$ basis vector and a $Y$ basis vector, at most one of the two opposite matrix entries is allowed by upper triangularity.
+		Faithfulness gives
+		\begin{equation}\label{np:mixed-hom-bound}
+			d(X,Y)+d(Y,X)\le\sum_i x_i y_i .
+		\end{equation}
+		When $\dim_k Xe=2$ we have $Q(X,Y)=(v(X),v(Y))\ge\sum_i x_i y_i$.
+		Thus $d(X,\tau Y)=d(Y,\tau X)=0$ for every $Y\in\mathcal R$, including $X$ by the preceding equalities.
+
+		The restriction $M_X$ has total rank two with $\lambda(M_X)=0$.
+		By Theorem~\ref{t:lattices} it is an indecomposable of rank two or the sum of two partners, so $\tau M_X\cong M_X$.
+		By~\eqref{np:trace-hom} and the duality on $\Phi$,
+		\[
+			\phi(M_X,\Sigma M_Y)=\phi(M_Y,\tau M_X)=0,\qquad
+			\phi(M_Y,\Sigma M_X)=\phi(\tau^{-1}M_X,M_Y)=0.
+		\]
+		Now~\eqref{np:trace-formulas} proves the last assertion.
+	\end{proof}
+
+	There are some simple modules for which all the relevant extensions over $C$ can already be determined.
+	A visible simple module using two positions is an isolated vertex of $C$.
+	Its restriction is fixed by $\tau$ and neither position is shared.
+	As in the preceding proof, the two $\Phi$ contributions to extensions with any simple module vanish, now using orthogonality to $M_*$.
+	The two general image terms vanish by~\eqref{np:principal-form} and the equality $d(S,\tau S)=0$.
+	If $M_S,M_{S'}\in N$ are partners, then the $\Phi$ contributions with all simple modules in both directions again vanish, since both partners occur in $M_*$.
+	Thus the simple modules using a common position give two isolated vertices of $C$.
+	For partners using different positions the only extension between either of them and a simple module is one dimensional, in the direction $S\to S'$ with $d(S',\tau S)=1$.
+	They form a component of type $A_2$ in the ordinary quiver of $C$.
+
+\subsection{The modules with a given simple socle}
+	For a simple module $T$ with $M_T\in N$, let $I_T^C=\Hom_k(Ce_T,k)$ be its injective envelope in $\mod C$.
+	Denote by $R_T$ the inverse image of the largest submodule of $I_T^C/T$ supported on $w$.
+	Then the units in $\mathcal R$ are precisely the nonzero submodules of the modules $R_T$, up to isomorphism.
+	Indeed a unit has just one visible factor, a simple module $T$ of rank one, and it is the socle.
+	It embeds in $I_T^C$ with image in $R_T$.
+	The converse follows from additivity of the general ranks.
+	Together with the isolated simple modules using two positions and the indecomposables in Lemma~\ref{np:two-visible} with two visible factors, this exhausts the indecomposable objects of $\mathcal R$.
+
+	\begin{lemma}\label{np:socle-list}
+		Let $G$ be the set of restrictions $M_X$ of the units $X$ in $\mathcal R$.
+		Then $G$ is finite and stable under $\nu$, and distinct units in $\mathcal R$ have distinct restrictions.
+		All members of $G$ are paired, and $\Phi(G,G)=0$.
+
+		The nonzero submodules of $R_T$ are ordered by inclusion as a sequence of singletons and incomparable pairs.
+		Every member of an earlier part of this sequence is contained in every member of a later part.
+		The intersection and sum of each incomparable pair are the terms immediately below and above the pair, respectively.
+	\end{lemma}
+	\begin{proof}
+		For two units in $\mathcal R$, a map is determined by its restriction to the socle.
+		In fact if it vanishes there, its image is supported on $w$ and so must be zero.
+		Thus there are no nonzero maps between units with different socles.
+		For nonzero $X,Y\subseteq R_T$ any nonzero map $X\to Y$, normalized to be the identity on $T$, agrees with the inclusion into $I_T^C$ after composing with $Y\to I_T^C$.
+		This follows by subtracting the inclusion and applying the same argument to the difference.
+		In particular $d(X,Y)=[X\subseteq Y]$ and distinct submodules are nonisomorphic.
+
+		If different units $X,Y$ had the same restriction, then $Q(X,Y)$ would be at least one for different socles and two for equal socles.
+		Both contradict $Q(X,Y)\le d(X,Y)+d(Y,X)$.
+		For incomparable $X,Y\subseteq R_T$, $Q(X,Y)\le0$ and the common mouth position contributes one.
+		As their restriction vectors are integral unit vectors, they must be opposite.
+		Thus the restrictions are partners, even without excluding unpaired objects in advance.
+		By uniqueness of the restriction, each $X$ is incomparable with at most one $Y$.
+		At most two submodules have any given length.
+		This proves finiteness.
+		Every third member is comparable with both members of an incomparable pair and must lie on the same side of both.
+		The intersection is nonzero since it contains $T$, and intersection and sum give the stated immediate neighbors.
+		This proves the assertion on the order.
+
+		The functor $\nu$ preserves the trace ideal, the visible vertices and the total general rank, hence permutes $G$.
+		We have $\Phi(G,G)=0$ by~\eqref{np:trace-hom}.
+		We can now apply Proposition~\ref{t:paired} to conclude that every member of $G$ is paired.
+	\end{proof}
+
+\subsection{Cokernels in the two variables}
+	We record a calculation for maps with cone in $\mathcal W$.
+	It will also be used to determine the positions between two members of $G$.
+	Let $X,Y$ be visible and let
+	\[
+		\Omega R\xrightarrow{a}X\xrightarrow{g}Y\xrightarrow{b}R
+	\]
+	be part of a triangle, with $R\in\mathcal W$.
+	Then $g$ is invertible on all general fibers and $M_g$ is invertible on all fraction spaces.
+	For a restriction summand $P$ put
+	\begin{equation}\label{np:cokernels}
+		\begin{aligned}
+			q_g^+(P)&=\dim_k\mathcal B(M_X,P)/\mathcal B(M_Y,P)M_g,\\
+			q_g^-(P)&=\dim_k\mathcal B(P,M_Y)/M_g\mathcal B(P,M_X).
+		\end{aligned}
+	\end{equation}
+	The dimensions are finite by invertibility on the fraction spaces.
+
+	Since the fiber $\Omega R$ belongs to $\mathcal W$, we may apply Lemma~\ref{t:cokernels}.
+	With this notation, for every visible object $V$, equation~\eqref{t:qsize} reads
+	\begin{equation}\label{np:cokernel-epsilon}
+		\begin{aligned}
+			q_g^+(M_V)&=\epsilon(X,V)-\epsilon(Y,V),\\
+			q_g^-(M_V)&=\epsilon(V,Y)-\epsilon(V,X).
+		\end{aligned}
+	\end{equation}
+
+	For the units in $\mathcal R$ define
+	\[
+		j_0=\sum_{X,Y}d(Y,\tau X),\qquad
+		o=\tfrac12|\{P\in G\mid\tau P\in G\}|,
+	\]
+	where the sum runs over ordered pairs of isomorphism classes.
+	Let $D_{\mathrm{inc}}$ be the total number of unordered incomparable pairs of nonzero submodules in the modules $R_T$.
+
+	\begin{lemma}\label{np:partners}
+		We have
+		\begin{equation}\label{np:partner-count}
+			o=j_0+d_0+D_{\mathrm{inc}} .
+		\end{equation}
+		If $d(Y,\tau X)>0$ for two units in $\mathcal R$, then the value is one, $M_Y\cong\tau M_X$, $X=R_T$ for $T=\soc X$, and $Y$ is simple.
+	\end{lemma}
+	\begin{proof}
+		By Lemma~\ref{np:socle-list} the two Hom dimensions are given by inclusion at a common socle and are zero for different socles.
+		For distinct units whose restrictions are not partners, the two general terms $d(Y,\tau X),d(X,\tau Y)$ are zero.
+		Indeed for different socles the mouth contribution is nonnegative and the Hom spaces vanish.
+		For the same socle the units are comparable and the mouth contribution is one.
+		The self term is zero by Proposition~\ref{np:units}.
+		For partners using different positions $Q(X,Y)=-1$, so exactly one term is one.
+		For partners using the same position $Q(X,Y)=0$, and the same conclusion holds if there is a comparison by inclusion.
+		If there is no comparison both terms are zero.
+		This last case consists of the incomparable pairs for a common socle and the two isolated simple modules at a position used twice.
+		Indeed simple modules at a common position are isolated in $C$, so there are no further units with either of those socles.
+		This proves~\eqref{np:partner-count}.
+
+		For an inclusion of units with the same socle the quotient is supported on $w$, hence belongs to $\mathcal W$ in the stable category.
+		Equation~\eqref{np:cokernel-epsilon} gives
+		\[
+			\epsilon(X,Y)\ge\epsilon(X',Y)\quad(X\subsetneq X'),\qquad
+			\epsilon(X,Y)\ge\epsilon(X,Y')\quad(Y'\subsetneq Y).
+		\]
+		If $d(Y,\tau X)=1$ and the socles are different, the left side is $-1$ and either right side would be zero by uniqueness of the partner.
+		For equal socles, $X\subsetneq Y$ would give $0\ge1$ by taking $X'=Y$.
+		If $Y\subsetneq X$ the left side is $-1$ and either right side would again be zero.
+		Thus $X$ is maximal at its socle and $Y$ minimal at its socle.
+	\end{proof}

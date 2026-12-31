@@ -1,0 +1,305 @@
+\section{The multiplication on the radical layers}\label{int:lengths}
+
+	Throughout this section there are two arrows starting and two arrows ending at each vertex.
+	In particular, $e_iJ^2\ne0$ and $Z\subseteq J^2$.
+	We first separate the arrows according to the powers of $J$ which annihilate suitable representatives.
+	We will then use the multiplication in three successive layers to determine the possible products of the longer arrows.
+
+\subsection{The lengths of the arrows}
+
+	Since $A$ is basic and self-injective, we can choose a Frobenius form $\lambda:A\to k$ nonzero on each $\soc P_i$ and zero on $e_iAe_j$ for $j\ne\pi i$.
+	Indeed, any nonzero right ideal contains a simple right ideal and the simple summands of $Z$ are pairwise nonisomorphic.
+	Let $\sigma$ be given by $\lambda(xy)=\lambda(y\sigma(x))$.
+	Then $\sigma(e_i)=e_{\pi i}$.
+	The map $a\mapsto (x\mapsto\lambda(xa))$ is a bimodule isomorphism ${}_1A_\sigma\to D_k A$, since $\lambda(bxa)=\lambda(xa\sigma(b))$.
+	Thus $\nu M\cong M_\sigma$, where the action in $M_\sigma$ is given by $m*b=m\sigma(b)$.
+	We will use the implication
+	\begin{equation}\label{int:eq-kill}
+		xJ^d=0\quad\Longrightarrow\quad J^a xJ^b=0\quad(a+b\geq d).
+	\end{equation}
+	For $v\in J^a$, $w\in J^b$ and $z\in A$, we have $\lambda(vxwz)=\lambda(xwz\sigma(v))=0$.
+	This proves \eqref{int:eq-kill}, and the same argument shows that $xJ^d=0$ if and only if $J^dx=0$.
+
+	Let $\mathfrak r=J/Z$ and $V=J/J^2=\mathfrak r/\mathfrak r^2$.
+	We write $t$ also for the image of the element in Lemma~\ref{int:generator} in $\mathfrak r$.
+	Let $K_0=0$ and
+	\begin{equation}\label{int:eq-kernel}
+		K_d=\{x\in\mathfrak r:xt^d=0\}
+		=\{x:x\mathfrak r^d=0\}
+		=\{x:\mathfrak r^dx=0\}
+		=\{x:t^dx=0\}\qquad(d\geq1).
+	\end{equation}
+	In fact, for a representative $x\in J$, the condition $xt^d\in Z$ is equivalent to $xt^dJ=xJ^{d+1}=0$.
+	This proves the first equality of kernels, and the others follow by \eqref{int:eq-kill} and its left analogue.
+	In particular, the $K_d$ are independent of $t$, decompose according to the endpoints, and are preserved by $\sigma$.
+	Also,
+	\begin{equation}\label{int:eq-kernel-prod}
+		K_d\mathfrak r^a+\mathfrak r^aK_d\subseteq K_{\max\{d-a,0\}}\quad(a\geq1).
+	\end{equation}
+
+	Choose an arrow basis of $V$ by endpoints, adapted to the filtration by the images of $K_d$.
+	For each basis arrow $\alpha$ let $L_\alpha-1$ be the first index at which its class occurs in the filtration.
+	Choose a representative, again denoted by $\alpha$, such that $\alpha J^{L_\alpha}=0$.
+	By \eqref{int:eq-kill}, every path containing $\alpha$ of length greater than $L_\alpha$ is zero.
+	We call $L_\alpha$ the length assigned to $\alpha$.
+	We call an arrow long if $L_\alpha\geq4$ and short if $L_\alpha\leq3$.
+	Let $W_2,W_3$ denote the spans of the chosen arrows of lengths two and three, respectively, in $V$.
+
+	\begin{lemma}\label{int:chains}
+		The elements
+		\[
+			\alpha t^j,\qquad 0\leq j<L_\alpha-1,
+		\]
+		form a basis of $\mathfrak r$, as do the elements $t^j\alpha$ with the same indices.
+		At each vertex, the lengths of the incoming arrows and those of the outgoing arrows agree as multisets.
+		If $A$ has no rigid orbit and every simple module is fixed by $\tau^2$, then $W_2=0$.
+	\end{lemma}
+
+	\begin{proof}
+		Right multiplication by $t^j$ maps $V$ onto $\mathfrak r^{j+1}/\mathfrak r^{j+2}$.
+		Its kernel is the image of $K_j$ in $V$, since $\mathfrak r^{j+2}=\mathfrak r^2t^j$.
+		This gives the first basis by taking the layers in succession, and the second follows in the same way.
+		They are Jordan chains for multiplication by $t$ on the right and on the left, respectively.
+
+		The pairing
+		\begin{equation}\label{int:eq-rad-pair}
+			\mathfrak r\times\mathfrak r\longrightarrow k,\qquad (x,y)\longmapsto\lambda(xy)
+		\end{equation}
+		is well defined and nondegenerate, since the left and right kernels on $J\times J$ are both $Z$.
+		It pairs $e_i\mathfrak r$ perfectly with $\mathfrak r e_{\pi i}$, and right multiplication by $t$ on the former space is adjoint to left multiplication by $t$ on the latter.
+		The lengths of the outgoing arrows at $i$ therefore agree with those of the incoming arrows at $\pi i$.
+		Since $\sigma$ preserves the filtration, they agree with those at $i$.
+
+		Under the last hypotheses, Lemma~\ref{int:quadratic} gives $Z\subseteq J^3$ and $\dim_k J^2/J^3=\dim_k V$.
+		Right multiplication by $t$ from $V$ to $J^2/J^3$ is thus an isomorphism.
+		An arrow with $L_\alpha=2$ would have $\alpha J\subseteq Z\subseteq J^3$, a contradiction.
+	\end{proof}
+
+	\begin{lemma}\label{int:short-pair}
+		The form induced by $\lambda(xy)$ on $W_2$ is nondegenerate.
+		The space $K_1\cap\mathfrak r^2$ pairs perfectly on either side with $V/W_2$.
+		Moreover,
+		\begin{equation}\label{int:eq-short-pair}
+			(W_3e_i)\times(e_iW_3)\longrightarrow k,\qquad
+			(y,z)\longmapsto\lambda(tyz)
+		\end{equation}
+		is a perfect pairing for each $i$, using the chosen representatives.
+	\end{lemma}
+
+	\begin{proof}
+		The left and right annihilators of $\mathfrak r^2$ for \eqref{int:eq-rad-pair} are both $K_1$.
+		Indeed, $\lambda(xJ^2)=0$ implies $xJ^2=0$ by nondegeneracy on $A$, since $J^2$ is a right ideal.
+		Thus $K_1$ pairs perfectly with $V$.
+		Its image in $V$ is $W_2$ and the two kernels of the restricted form on $K_1$ are $K_1\cap\mathfrak r^2$.
+		This gives the first two assertions.
+
+		By the left chains of Lemma~\ref{int:chains}, left multiplication by $t$ on the representatives of $W_3$ induces an isomorphism
+		\[
+			W_3\longrightarrow
+			(K_1\cap\mathfrak r^2)/(K_1\cap\mathfrak r^3).
+		\]
+		Indeed, the last positions of the chains of length $L_\alpha-1$ span $K_1$, and those in $\mathfrak r^j$ are precisely the ones with $L_\alpha-1\geq j$.
+		The subspace $K_1\cap\mathfrak r^3$ annihilates $W_3$ under the pairing by \eqref{int:eq-kill}.
+		Its dimension is the number of long arrows.
+		Hence the displayed quotient pairs perfectly with $W_3$.
+		Decomposing at the vertex between $y$ and $z$ gives \eqref{int:eq-short-pair}.
+	\end{proof}
+
+	Every product of two chosen arrows including one in $W_3$ has image in $K_1\cap\mathfrak r^2$ by \eqref{int:eq-kernel-prod}.
+	Its image there is determined by pairing on the right with all arrows.
+	In evaluating a product of three arrows which includes one in $W_3$, the other two arrows can be taken modulo $J^2$ by \eqref{int:eq-kill}.
+	If two of the three are in $W_3$, any one of the three representatives can be changed by an element of $J^2$ without changing the product, provided the other short representative still satisfies its annihilation condition.
+	Every product of three arrows containing one in $W_2$ is zero.
+
+\subsection{Changing a product by a socle element}
+
+	We record precisely the changes of multiplication to be used below.
+	They are made on representatives with the same quotient by the socle.
+	When we compare the two algebras by a tilting complex we will use the original multiplication.
+
+	\begin{lemma}\label{int:socle-change}
+		Choose the representatives above and change any products of pairs of arrows by socle elements with the same endpoints, keeping the products of two arrows in $W_2$ unchanged.
+		More precisely, add to the multiplication on $J$ a bilinear map $V\times V\to Z$ respecting the vertices and vanishing on $W_2\times W_2$.
+		Then the resulting algebra is self-injective with the same radical, radical square, socle quotient and permutation $\pi$.
+	\end{lemma}
+
+	\begin{proof}
+		The multiplication remains associative, since the new terms are annihilated by $J$, all products of two elements of $J$ lie in $J^2$ and the change respects the vertex idempotents.
+		Products of three or more elements of $J$ are unchanged.
+		Thus $J$ is still the radical.
+		If $x\in J$ annihilates $J$ on the right for the new multiplication, then $xJ^2=0$ for the old one, so its image in $V$ belongs to $W_2$.
+		A nonzero such image can be detected by multiplying on the right by an element of $W_2$, since $J^2W_2=0$ on our representatives and Lemma~\ref{int:short-pair} applies.
+		Thus $x\in J^2$, where multiplication is unchanged, giving $x\in Z$.
+		No element outside $J$ annihilates $J$, as one sees on the arrow space.
+		Hence the right socle is still $Z$ and the same Frobenius form is nondegenerate for the new multiplication.
+		Each $\soc P_i$ lies in $e_iJ^3$ if that space is nonzero.
+		Otherwise both arrows from $i$ belong to $W_2$ and their products with $W_2$ span this socle.
+		Thus $Z$ is still contained in the radical square, which proves the remaining assertions.
+	\end{proof}
+
+	By Propositions~\ref{f:socle} and~\ref{f:cartan}, we may use such a multiplication when studying the reduced representatives of the images of the simple $B$-modules, their Nakayama orbits and their relative composition vectors.
+	The bound on the dimensions of families in Lemma~\ref{f:parameters} still holds, since the nonprojective indecomposable modules on both sides are precisely the indecomposable modules annihilated by the socle.
+	The module varieties of the common quotient are the corresponding closed subvarieties, and the remaining indecomposables form finitely many orbits.
+	In particular, if a multiplication as in Lemma~\ref{int:socle-change} admits an integral grading with all socle elements in the same nonzero degree, Theorem~\ref{f:degree} gives $s(A)=s(B)$.
+
+	\begin{corollary}\label{int:all-short}
+		If there are no long arrows, then $s(A)=s(B)$.
+	\end{corollary}
+
+	\begin{proof}
+		Lemma~\ref{int:chains} gives $\mathfrak r^3=0$ and hence $J^4=0$.
+		Choose a lift of $\mathfrak r^2$ in $J^2$ by endpoints, and delete all socle components in products of pairs of arrows except for pairs in $W_2\times W_2$.
+		All products of $W_2$ with $W_3$ in either order are then zero.
+		Give $W_2,W_3$, the lift of $\mathfrak r^2$, and $Z$ degrees $3,2,4,6$, respectively.
+		All nonzero products are homogeneous.
+	\end{proof}
+
+\subsection{The algebra on the long arrows}
+
+	For $d\geq4$ and $1\leq j<d$ put
+	\[
+		V_j(d)=\mathfrak r^j/
+		\bigl(\mathfrak r^{j+1}+(\mathfrak r^j\cap K_{d-j-1})\bigr).
+	\]
+	By \eqref{int:eq-kernel-prod}, multiplication induces maps from $V_i(d)\times V_j(d)$ to $V_{i+j}(d)$ whenever $i+j<d$.
+	By Lemma~\ref{int:chains}, a basis of $V_j(d)$ is given by $\alpha t^{j-1}$ for $L_\alpha\geq d$.
+	Indeed, in the chain of $\alpha$ the position $j-1$ is killed by $t^{d-j-1}$ precisely when $L_\alpha<d$.
+	The analogous assertion holds for the left chains.
+	Thus right and left multiplication by $t$ both give isomorphisms between successive spaces.
+
+	Suppose that $V_1(d)\ne0$.
+	For $a,b\in V_1(d)$ define $\theta$ and $\mu$ by
+	\[
+		ta=\theta(a)t,\qquad ab=\mu(a,b)t
+		\quad\text{in } V_2(d).
+	\]
+	Then $\theta$ is invertible and fixes $t$.
+	Comparing $t(ab)$ with $(ta)b$ and $(ab)c$ with $a(bc)$ in $V_3(d)$ gives
+	\[
+		\theta\mu(a,b)=\mu(\theta(a),\theta(b)),\qquad
+		\mu(\mu(a,b),\theta(c))=\mu(a,\mu(b,c)).
+	\]
+	It follows that
+	\[
+		a\circ b=\mu(a,\theta^{-1}(b))
+	\]
+	is an associative multiplication on $V_1(d)$ with identity $t$, and $\theta$ is an automorphism.
+	Denote this unital algebra by $E_d$.
+	The $p_i=e_it$ are orthogonal idempotents with sum $t$, some of which may be zero.
+	Left multiplication by $p_i$ in $E_d$ is the original left action of $e_i$, and right multiplication by $\theta(p_i)$ is the original right action of $e_i$, since $(ae_i)t=a(e_it)$.
+	Consequently
+	\begin{equation}\label{int:eq-idempotents}
+		\dim_k p_i E_d=\dim_k E_d p_i
+		=\#\{\alpha\mid s(\alpha)=i,\ L_\alpha\geq d\}\leq2
+	\end{equation}
+	by the balance in Lemma~\ref{int:chains}.
+	Writing $az^j$ for $at^{j-1}$ and using the multiplication of $E_d$ on coefficients, the original multiplication takes the form
+	\begin{equation}\label{int:eq-twisted}
+		(az^i)(bz^j)=a\theta^i(b)z^{i+j}\qquad(i,j\geq1,\ i+j<d).
+	\end{equation}
+	This follows by moving the powers of $t$ past $b$.
+	The right endpoint $l$ in degree $j$ corresponds to multiplication on the right by $\theta^j(p_l)$.
+	The natural projections from the layers for $d$ to those for $d+1$ preserve the products and both multiplications by $t$.
+	In particular every nonzero $E_d$ is a quotient of $E_4$ compatible with $\theta$.
+
+	\begin{proposition}\label{int:long-types}
+		Suppose that at least one arrow is long.
+		One of the following holds.
+		\begin{enumerate}
+			\item $E_4$ is a product of copies of $k$.
+			There is a basis of long arrow directions and a permutation $g$ of these directions such that the products $\alpha(g\alpha)$ form a basis of $V_2(4)$ and all other products of long arrows vanish in this space.
+			\item All arrows are long.
+			The vertices form a cyclically ordered set of pairs, with an arrow from each vertex of a pair to each vertex of the next pair.
+			In a suitable arrow basis the two paths of length two with the same endpoints are equal modulo $J^3$ and nonzero modulo $J^3$.
+			\item All arrows are long.
+			There are commuting permutations $p,r_0$ of the vertices and arrows
+			\[
+				X_i:i\to pi,\qquad Y_i:i\to pr_0i .
+			\]
+			The relations modulo $J^3$ are
+			\[
+				X_iY_{pi}=\lambda_i Y_iX_{pr_0i},\qquad
+				Y_iY_{pr_0i}=0,\qquad \lambda_i\in k^\times .
+			\]
+			The images of the $XX$ and $XY$ paths form a basis of $J^2/J^3$.
+		\end{enumerate}
+	\end{proposition}
+
+	\begin{proof}
+		Put $E=E_4$.
+		Split the nonzero $p_i$ into primitive idempotents.
+		If $p_i$ splits into two, the right and left ideals of each summand are one-dimensional by \eqref{int:eq-idempotents}.
+		Each such summand thus gives a direct factor $k$, as does any $p_i$ with one-dimensional right ideal.
+		Consider a remaining primitive $p_i$ with two-dimensional right and left ideals.
+		If its simple top has dimension two, the corresponding factor of $E/\rad E$ is $\Mat_2(k)$.
+		Both primitive idempotents for this factor already have two-dimensional ideals on each side modulo the radical.
+		They annihilate $\rad E$ on both sides and give a direct factor $\Mat_2(k)$ of $E$.
+		For each remaining $p_i$, the right and left radicals are one-dimensional, hence annihilated by $\rad E$.
+		These factors are the algebras of disjoint oriented cycles modulo the radical square, including possibly cycles of length one.
+
+		The three kinds of factors are preserved as sets by $\theta$.
+		A vertex of either of the last two kinds already has two incoming and two outgoing long arrows.
+		By \eqref{int:eq-twisted} it is adjacent only to vertices of the same kind.
+		Connectedness proves that if either kind occurs, all vertices are of that kind and all arrows are long.
+		In either case $V_j(4)$ has dimension $2n$ for $j=1,2,3$, where $n$ is the number of vertices.
+		Since multiplication by $t$ maps each radical layer onto the next, the natural surjections $J^j/J^{j+1}\to V_j(4)$ are isomorphisms in these three degrees.
+
+		If $E$ is a product of fields, its primitive idempotents give the required basis, with $g=\theta^{-1}$ on these idempotents.
+		For the matrix factors the permutation induced by $\theta$ on the factors is a single cycle by connectedness.
+		Number the factors so that $\theta$ sends the next one to the preceding one.
+		Choose matrix units in each with the $p_i$ on the diagonal.
+		We may replace $z$ by $wz$ for a unit $w\in E$, which replaces $\theta$ by $\operatorname{Int}(w)\theta$ in \eqref{int:eq-twisted}.
+		As an isomorphism between two full sets of matrix units is given by a change of basis, we can choose the components of $w$ so that the new automorphism sends each set to the preceding set in the given order.
+		The matrix units in degree one now give the arrows of (2) and composition of matrix units gives the stated equalities.
+
+		In the remaining case we may likewise assume $\theta(p_i)=p_{p^{-1}i}$ for a permutation $p$.
+		Indeed, if $f_i$ and $g_i$ are two complete sets of orthogonal idempotents agreeing modulo the radical, then $w=\sum_i g_if_i$ is a unit with $wf_i=g_iw$.
+		The successor $r_0$ on the oriented cycles commutes with $p$ since $\theta$ preserves the radical arrows.
+		Take the idempotents and the radical arrows as the coefficients of $z$ in degree one.
+		Equation~\eqref{int:eq-twisted} gives (3), with the scalars allowing for the action of $\theta$ on the one-dimensional radical spaces.
+	\end{proof}
+
+	\begin{lemma}\label{int:long-words}
+		In case \textup{(1)} of Proposition~\ref{int:long-types}, the long arrows may be chosen compatibly with the filtration above.
+		The length $L_\alpha$ is constant along each cycle of $g$.
+		Write
+		\[
+			U_\alpha(j)=\alpha(g\alpha)\cdots(g^{j-1}\alpha).
+		\]
+		The action of $\sigma$ on the long arrow lines in $V_1(4)$ induces a permutation $\sigma_0$ and
+		\begin{equation}\label{int:eq-long}
+			0\ne U_\alpha(L_\alpha)\in Z,\qquad
+			g^{L_\alpha}\alpha=\sigma_0\alpha.
+		\end{equation}
+		For $j\geq3$, the images of the $U_\alpha(j)$ with $L_\alpha>j$ form a basis of $\mathfrak r^j/\mathfrak r^{j+1}$.
+		Further, $K_1\cap\mathfrak r^3$ has basis the images of $U_\alpha(L_\alpha-1)$ for all long arrows.
+	\end{lemma}
+
+	\begin{proof}
+		The passage from $E_4$ to $E_d$ deletes entire cycles of $g$ since its kernel is an ideal preserved by $\theta$.
+		Thus the primitive idempotents of $E_4$ give a basis adapted to the higher filtration.
+		Choose representatives as before.
+		By \eqref{int:eq-twisted}, the $U_\alpha(j)$ for $L_\alpha\geq d$ form a basis of $V_j(d)$ for $1\leq j<d$.
+		This proves the assertion about $\mathfrak r^j/\mathfrak r^{j+1}$ by taking $d=j+1$.
+		The long arrow lines are characterized in $V_1(4)$ by the condition that multiplication on the right by the whole first layer gives a one-dimensional image.
+		Hence $\sigma$ permutes these lines and the induced permutation commutes with $g$.
+
+		Let $L=L_\alpha$.
+		The prefix $U_\alpha(L-1)$ is nonzero modulo $Z$, so it can be extended to a nonzero product by an arrow.
+		For long arrows $\delta,\epsilon$ with $\epsilon\ne g\delta$ we have
+		\[
+			\delta\epsilon\in J^3+\{y\in A:yJ^2=0\}
+		\]
+		by the definition of $V_2(4)$.
+		If the last two arrows of the extension have this form, the second summand is killed by the preceding $L-2\geq2$ arrows.
+		The first summand increases the length and leaves an arrow of assigned length $L$, so it gives zero by \eqref{int:eq-kill}.
+		A short arrow cannot extend the prefix either.
+		Thus the nonzero extension is $U_\alpha(L)$, and it belongs to $Z$ by \eqref{int:eq-kill}.
+		Moving $\alpha$ to the end under $\lambda$ replaces it by $\sigma(\alpha)$.
+		The short components and the terms in $J^2$ give zero in this product.
+		The only possible long arrow is $g^L\alpha$, proving \eqref{int:eq-long}.
+
+		The same argument shows that the prefix of length $L-1$ can be extended on either side only along $g$.
+		Its image belongs to $K_1\cap\mathfrak r^3$.
+		These prefixes are independent by the bases just obtained, and Lemma~\ref{int:chains} gives the required dimension.
+	\end{proof}
