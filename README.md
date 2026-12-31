@@ -35,7 +35,7 @@ For arbitrary additive stable equivalences, it suffices to allow at most one add
 
 Suppose that a given stable equivalence $F$ from $A$ to $B$ sends at least one nonprojective simple module to a simple module. Then the sequence of proper corner steps, together with the additional stable equivalence if necessary, can be chosen so that its composite is naturally isomorphic to $F$. Moreover, every nonprojective simple module sent to a simple module by $F$ remains simple at each intermediate stage.
 
-If $F$ is of Morita type, no additional stable equivalence is needed. More precisely, given any minimal bimodule $M$ inducing $F$, the steps can be chosen so that the tensor product of the corresponding bimodules is isomorphic to $M\oplus P$, where $P$ is a projective $A$-$B$-bimodule.
+If $F$ is of Morita type, no additional stable equivalence is needed. More precisely, given any minimal bimodule $M$ inducing $F$, the steps can be chosen so that the tensor product of the corresponding bimodules is isomorphic to $M\oplus P$, where $P$ is a projective $A\text{-}B$-bimodule.
 
 Without the assumption that $F$ sends at least one nonprojective simple module to a simple module, such a factorization of $F$ need not exist.
 
